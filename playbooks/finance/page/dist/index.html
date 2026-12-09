@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance</title>
+<meta name="claude:search" content="Finance: a clean, minimal spending log and budget tracker in Hong Kong dollars with pounds beside it. Type a line like lunch 85 octopus or upload a receipt photo; it files the spend by category and payment method, totals each month against the last, tracks budgets with alerts and pace, and flags duplicates, price changes and top-ups that aren't accounted for. Ink on white with one teal accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet and exact: the answer first, everything else one tap away. Sister page of Cash Rebate.
+   IDEA: a household ledger: one line to write in, the month's total ruled underneath.
+   PICTURE: the entry line, then the month's total in HK$ and £ with budget meters.
+   COLOUR and TYPE: ink on white, one deep teal for money and actions, amber for warnings; Hanken Grotesk.
+   LAYOUT: plain text tabs; single 640px column; hairline rules; details behind expanders. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141516);--ink:light-dark(#16181d,#ecedee);--mute:light-dark(#6b6f76,#9a9ea5);--line:light-dark(#e6e7e9,#2b2d30);--soft:light-dark(#f5f5f6,#1d1f21);--blue:light-dark(#0f5c4c,#5ec2a8);--red:light-dark(#b3261e,#f2a19b);--amber:light-dark(#8a5300,#e8b45c);--onblue:light-dark(#fff,#0b1f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h2,h3{margin:0;font-weight:600;line-height:1.2}h2{font-size:20px}h3{font-size:16px}
+.mute{color:var(--mute)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}button:hover{background:var(--soft)}
+button.primary{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
+input,select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.col{max-width:640px;margin:0 auto;padding:0 20px}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;max-width:640px;margin:0 auto;padding:22px 20px 0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}.tabs a{flex:none;padding:4px 0;color:var(--mute);text-decoration:none;font-size:15px}.tabs a[aria-current=page]{color:var(--ink);font-weight:600}
+.tabs .badge{margin-left:5px;color:var(--amber);font-weight:600;font-size:13px}
+.view{padding:36px 0 72px}.view[hidden]{display:none}
+@media(max-width:520px){.bar{flex-direction:column;align-items:flex-start;gap:10px}}
+</style>
+<header class="bar">
+  <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h12l4 4v14H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="5" fill="var(--blue)"/><path d="M18 15.5v5M16.2 17h2.8a1 1 0 010 2h-2.2" fill="none" stroke="var(--bg)" stroke-width="1.4" stroke-linecap="round"/></svg>Finance</div>
+  <nav class="tabs" aria-label="Sections"><a href="#log" data-tab="log">Log</a><a href="#month" data-tab="month">Month</a><a href="#budgets" data-tab="budgets">Budgets <span class="badge" id="budBadge" hidden></span></a><a href="#setup" data-tab="setup">Set up</a></nav>
+</header>
+
+<style>
+.ql{display:block;font-size:26px;font-weight:600;color:var(--ink);margin:0 0 10px;line-height:1.2}
+.say{display:flex;align-items:center;gap:6px;border-bottom:2px solid var(--ink)}.say:focus-within{border-bottom-color:var(--blue)}
+.say input{border:0;border-radius:0;padding:8px 0;min-height:52px;font-size:20px;background:transparent}.say input:focus-visible{outline:0}
+.say button,.say label.ic{border:0;min-height:44px;padding:0 6px;color:var(--blue);font-weight:600;background:none;margin:0;display:flex;align-items:center;cursor:pointer;font-size:15px}
+.read{margin:12px 0 0;font-size:15px;min-height:24px}.read b{font-weight:600}.read .warn{color:var(--amber)}
+details.ed summary{cursor:pointer;font-size:13px;color:var(--mute);min-height:32px;display:inline-flex;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px 0}@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.look{margin-top:40px}.look p{margin:8px 0;padding-left:12px;border-left:2px solid var(--amber);font-size:14px}.look p.tip{border-left-color:var(--line)}
+.who{font-size:12px;color:var(--mute);margin-right:6px}
+.list{margin-top:40px}.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.row .l{overflow:hidden;flex:1}.row .r{flex:none}.row .l div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .r{text-align:right;display:flex;align-items:center;gap:6px}
+.x{border:0;min-height:36px;padding:0 8px;color:var(--mute);background:none}.x:hover{color:var(--red);background:none}
+.ref{color:var(--blue)}.mv{color:var(--mute)}
+</style>
+<main>
+<section class="view" id="v-log" data-view="log"><div class="col">
+  <form id="logForm" autocomplete="off">
+    <label class="ql" for="fText">What did you spend?</label>
+    <div class="say"><input id="fText" placeholder="lunch 85 octopus" aria-describedby="readOut"><label class="ic" for="rcpt" title="Read a receipt photo" id="rcptLbl">Photo<input type="file" id="rcpt" accept="image/*" hidden></label><button type="submit">Save</button></div>
+  </form>
+  <p class="read" id="readOut" aria-live="polite"><span class="mute">Amount, what for and how you paid, in any order. Try "taxi 68 cash yesterday" or "£12.50 Pret card".</span></p>
+  <details class="ed" id="ed"><summary>Edit details</summary>
+    <div class="grid">
+      <div><label for="eAmt">Amount</label><input id="eAmt" inputmode="decimal"></div>
+      <div><label for="eCur">Currency</label><select id="eCur"><option>HKD</option><option>GBP</option><option>JPY</option><option>CNY</option><option>USD</option><option>EUR</option><option>TWD</option><option>KRW</option><option>THB</option><option>SGD</option><option>MOP</option></select></div>
+      <div><label for="eDate">Date</label><input id="eDate" type="date"></div>
+      <div><label for="eCat">Category</label><select id="eCat"></select></div>
+      <div><label for="eMeth">Paid with</label><select id="eMeth"></select></div>
+      <div><label for="eKind">Type</label><select id="eKind"><option value="spend">Spend</option><option value="refund">Refund</option><option value="topup">Top-up (not spending)</option><option value="transfer">Cash out (not spending)</option></select></div>
+      <div id="eWalletBox" hidden><label for="eWallet">Into</label><select id="eWallet"><option value="octopus">Octopus</option><option value="payme">PayMe</option><option value="alipayhk">AlipayHK</option><option value="wechatpay">WeChat Pay</option><option value="cash">Cash</option></select></div>
+      <div id="eHkdBox" hidden><label for="eHkd">In HK$</label><input id="eHkd" inputmode="decimal"></div>
+      <div style="grid-column:1/-1"><label for="eNote">Shop or note</label><input id="eNote"></div>
+    </div>
+  </details>
+  <p class="small mute" id="saveState">Loading…</p>
+  <div class="look" id="look" hidden><h3>Worth a look</h3><div id="lookList"></div></div>
+  <div class="list"><h3>Latest</h3><div id="recent"></div></div>
+</div></section>
+
+<style>
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:8px 0 6px}
+.big .v{font-size:clamp(30px,8vw,44px);font-weight:500;line-height:1.1;color:var(--blue);letter-spacing:-.01em}.big .u{font-size:13px;color:var(--mute)}
+.mnav{display:flex;justify-content:space-between;align-items:center}.mnav button{min-height:36px;padding:0 10px}
+.cat{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.track{height:8px;background:var(--soft);border-radius:4px;position:relative;overflow:hidden}.fill{height:100%;background:var(--blue);border-radius:4px}
+.prevtick{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--mute)}
+.chg{font-size:12px;color:var(--mute);display:block;text-align:right}
+.sect{margin-top:36px}
+</style>
+<section class="view" id="v-month" data-view="month" hidden><div class="col">
+  <div class="mnav"><button type="button" id="mPrev" aria-label="Previous month">‹</button><h2 id="mTitle"></h2><button type="button" id="mNext" aria-label="Next month">›</button></div>
+  <div class="big"><div><div class="v num" id="mHkd"></div><div class="u">Hong Kong dollars</div></div><div><div class="v num" id="mGbp"></div><div class="u" id="mGbpU">Pounds</div></div></div>
+  <p class="small mute" id="mVs"></p>
+  <div class="sect"><h3>By category</h3><p class="small mute">The grey mark is last month.</p><div id="mCats"></div></div>
+  <div class="sect"><h3>How you paid</h3><div id="mMeth"></div></div>
+  <div class="sect"><h3>Every entry</h3><div id="mList"></div></div>
+</div></section>
+
+<style>
+.bud{padding:14px 0;border-bottom:1px solid var(--line)}
+.bud .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.bud .track{height:10px;margin:8px 0 6px;overflow:visible}.bud .even{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bud.l-over .fill{background:var(--red)}.bud.l-near .fill,.bud.l-pace .fill{background:var(--amber)}
+.bud .s{font-size:13px;color:var(--mute)}.bud .s b{color:var(--ink);font-weight:500}
+.lv{font-size:13px;font-weight:600}.lv.over{color:var(--red)}.lv.near,.lv.pace{color:var(--amber)}.lv.ok{color:var(--blue)}
+.bedit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,9em) auto;gap:8px;margin-top:10px}
+</style>
+<section class="view" id="v-budgets" data-view="budgets" hidden><div class="col">
+  <h2 id="bTitle">Budgets</h2>
+  <p class="small mute">The black mark is where you'd be if you spent evenly through the month. Fixed monthly charges count once.</p>
+  <div id="bList"></div>
+  <div class="sect"><h3>Set a budget</h3>
+    <div class="bedit"><select id="bCat" aria-label="Category"></select><input id="bAmt" inputmode="decimal" placeholder="HK$ a month" aria-label="HK$ a month"><button type="button" id="bSave" class="primary">Set</button></div>
+    <p class="small mute">Set HK$0 to remove one.</p>
+  </div>
+</div></section>
+
+<style>
+.rep{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,4em) minmax(0,1fr) auto;gap:8px;margin-top:10px;align-items:end}
+@media(max-width:520px){.rep{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.imp table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.imp td,.imp th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.imp td.r{text-align:right}
+.btnlike{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:6px;cursor:pointer;color:var(--ink);font-size:16px;margin:0}
+.two{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+<section class="view" id="v-setup" data-view="setup" hidden><div class="col">
+  <h2>Repeating payments</h2>
+  <p class="small mute">Rent, phone, subscriptions: added on their day each month. If you log the same payment yourself, or a statement has it, it isn't counted twice.</p>
+  <div id="repList"></div>
+  <div class="rep"><div><label for="rName">Name</label><input id="rName" placeholder="Rent"></div><div><label for="rAmt">HK$ a month</label><input id="rAmt" inputmode="decimal"></div><div><label for="rDay">Day</label><input id="rDay" inputmode="numeric" value="1"></div><div><label for="rCat">Category</label><select id="rCat"></select></div><button type="button" id="rAdd" class="primary">Add</button></div>
+  <div class="sect"><h2>Pounds</h2>
+    <p class="small mute" id="fxInfo"></p>
+    <div class="two"><input id="fxGbp" inputmode="decimal" style="max-width:12em" aria-label="HK$ per £1"><button type="button" id="fxSave">Save rate</button></div>
+  </div>
+  <div class="sect imp"><h2>Bring in spending</h2>
+    <p class="small mute">From Cash Rebate: there, go to Wallet → Export backup, then choose the file here. Purchases already copied are skipped. In chat, Claude can also copy them for you.</p>
+    <div class="two"><label class="btnlike" for="crFile">Cash Rebate backup<input type="file" id="crFile" accept="application/json,.json" hidden></label><label class="btnlike" for="stFile" id="stLbl">Card statement (PDF or CSV)<input type="file" id="stFile" accept=".pdf,.csv,text/csv,application/pdf" hidden></label></div>
+    <div id="impBox" hidden></div>
+  </div>
+  <div class="sect"><h2>Backup</h2><div class="two"><button type="button" id="bkExport">Export backup</button><label class="btnlike" for="bkFile">Import backup<input type="file" id="bkFile" accept="application/json,.json" hidden></label></div><p class="small mute" id="bkState"></p></div>
+</div></section>
+</main>
+
+<script>
+/*
+ * Instant, offline reading of a purchase description, e.g.
+ *   "¥12,000 dinner in Osaka, Apple Pay"   "HK$800 Wellcome"   "Agoda hotel 2,400 HKD"
+ * Returns only what it found; the page fills the rest with defaults or asks Claude.
+ * Foreign amounts are converted with APPROX rates (HKD per unit) — rough, labelled as such.
+ */
+(function (root) {
+  const APPROX = { date: "2026-12", JPY: 0.052, CNY: 1.08, KRW: 0.0056, TWD: 0.24, THB: 0.22, MOP: 0.97, SGD: 5.8, USD: 7.78, EUR: 8.4, GBP: 9.9, AUD: 5.1 };
+
+  // currency tokens, checked in order (longer/more specific first)
+  const CUR = [
+    [/hk\$|hkd|港幣|港元/i, "HKD"], [/nt\$|twd|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/s\$|sgd|新加坡元|新幣/i, "SGD"],
+    [/a\$|aud|澳元|澳幣/i, "AUD"], [/rmb|cny|人民幣|￥(?=\s*\d)|元(?!朗)/i, "CNY"], [/jpy|yen|円|日圓|日元/i, "JPY"], [/¥/, "JPY?"],
+    [/₩|krw|\bwon\b|韓圜|韓元/i, "KRW"], [/฿|thb|baht|泰銖/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|英鎊/i, "GBP"],
+  ];
+  const PLACES = [
+    [/japan|tokyo|osaka|kyoto|fukuoka|sapporo|okinawa|日本|東京|大阪|京都|福岡|北海道|沖繩/i, "JPY"],
+    [/korea|seoul|busan|韓國|首爾|釜山/i, "KRW"], [/taiwan|taipei|台灣|台北|台中|高雄/i, "TWD"],
+    [/thailand|bangkok|phuket|chiang mai|泰國|曼谷|布吉|清邁/i, "THB"], [/macau|macao|澳門/i, "MOP"],
+    [/china|shenzhen|shanghai|beijing|guangzhou|內地|大陸|深圳|上海|北京|廣州|珠海/i, "CNY"], [/singapore|新加坡/i, "SGD"],
+    [/\busa?\b|america|new york|los angeles|san francisco|美國|紐約/i, "USD"], [/\buk\b|london|britain|英國|倫敦/i, "GBP"],
+    [/paris|france|italy|rome|germany|spain|europe|法國|巴黎|意大利|德國|西班牙|歐洲/i, "EUR"], [/australia|sydney|melbourne|澳洲|悉尼/i, "AUD"],
+  ];
+  // Merchants: [pattern, canonical name, category, channel?, overseas-registered (charges HKD from abroad)?]
+  const MERCHANTS = [
+    [/sushiro|壽司郎/i, "Sushiro", "dining"], [/tam ?jai|譚仔/i, "TamJai", "dining"], [/mcdonald|麥當勞/i, "McDonald's", "dining"], [/starbucks|星巴克/i, "Starbucks", "dining"],
+    [/maxim|美心/i, "Maxim's", "dining"], [/foodpanda/i, "foodpanda", "dining", "online"], [/keeta/i, "Keeta", "dining", "online"], [/deliveroo/i, "Deliveroo", "dining", "online"],
+    [/wellcome|惠康/i, "Wellcome", "supermarket"], [/park ?n ?shop|百佳/i, "ParknShop", "supermarket"], [/aeon|永旺/i, "AEON", "supermarket"], [/yata|一田/i, "YATA", "supermarket"],
+    [/city'?super/i, "city'super", "supermarket"], [/\bfusion\b|\btaste\b/i, "Fusion/Taste", "supermarket"], [/759/i, "759 Store", "supermarket"], [/hktv ?mall/i, "HKTVmall", "shopping", "online"],
+    [/uniqlo/i, "Uniqlo", "shopping"], [/muji|無印/i, "MUJI", "shopping"], [/ikea/i, "IKEA", "shopping"], [/sephora/i, "Sephora", "shopping"], [/decathlon/i, "Decathlon", "shopping"],
+    [/fortress|豐澤/i, "Fortress", "shopping"], [/broadway|百老滙/i, "Broadway", "shopping"], [/mannings|萬寧/i, "Mannings", "shopping"], [/watsons|屈臣氏/i, "Watsons", "shopping"],
+    [/apple store|apple\.com/i, "Apple Store", "shopping"], [/taobao|淘寶/i, "Taobao", "shopping", "online", true], [/amazon/i, "Amazon", "shopping", "online", true],
+    [/familymart/i, "FamilyMart", "shopping"], [/olive ?young/i, "OLIVE YOUNG", "shopping"], [/\bsuica\b/i, "Suica", "travel"], [/t-?money/i, "Tmoney", "travel"],
+    [/agoda/i, "Agoda", "travel", "online", true], [/booking\.com|\bbooking\b/i, "Booking.com", "travel", "online", true], [/airbnb/i, "Airbnb", "travel", "online", true],
+    [/trip\.com|攜程/i, "Trip.com", "travel", "online"], [/klook/i, "Klook", "travel", "online"], [/cathay|國泰/i, "Cathay Pacific", "travel"], [/hk ?express|香港快運/i, "HK Express", "travel"],
+    [/uber/i, "Uber", "travel", "online", true], [/netflix/i, "Netflix", "shopping", "online", true], [/spotify/i, "Spotify", "shopping", "online", true],
+    [/xiaomi|小米/i, "Xiaomi", "shopping"], [/sogo|崇光/i, "SOGO", "shopping"], [/k11/i, "K11", "shopping"],
+    [/clp|中電/i, "CLP", "bills"], [/hk ?electric|港燈/i, "HK Electric", "bills"], [/towngas|煤氣/i, "Towngas", "bills"],
+  ];
+  // Restaurants inside hotels are their own category: HSBC's RYC dining (Visa Signature extra 3X) excludes them.
+  const HOTEL = /st\.? ?regis|four seasons|mandarin oriental|landmark mandarin|peninsula|ritz[- ]?carlton|rosewood|grand hyatt|park hyatt|hyatt|conrad|shangri-?la|intercontinental|regent hong kong|\bregent\b|cordis|langham|marriott|\bw hong kong\b|upper house|the murray|hotel icon|eaton hk|harbour grand|sheraton|kerry hotel|the mira|hilton|半島|文華|四季|瑞吉|麗晶|香格里拉|萬豪|朗廷|君悅|酒店/i;
+  const STAY = /\bstay\b|room|night|nights|booking|booked|agoda|booking\.com|trip\.com|expedia|hotels\.com|check[- ]?in|住宿|訂房|房間/i;
+  const CATS = [
+    [/tax|交稅|稅單|稅款/i, "tax"], [/tuition|學費|exam fee|考試費|course fee|cuhk fee/i, "tuition"],
+    [/dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|bar\b|食飯|晚飯|午餐|早餐|餐廳|茶餐廳|ramen|sushi|izakaya|居酒屋|拉麵|壽司|燒肉|火鍋|dim sum|飲茶|meal|dining/i, "dining"],
+    [/supermarket|grocer|超市|買餸/i, "supermarket"],
+    [/hotel|flight|air ?ticket|airline|機票|酒店|train|jr pass|taxi|的士|transport|交通/i, "travel"],
+    [/insurance|保險|保費|premium/i, "insurance"],
+    [/bill|electricity|water|gas bill|broadband|phone bill|電費|水費|差餉|管理費|rent|租/i, "bills"],
+    [/shop|shopping|clothes|shoes|bag|cosmetic|skincare|phone|laptop|iphone|ipad|camera|electronics|買衫|購物|電器/i, "shopping"],
+  ];
+
+  function amountIn(text) {
+    // 1.2萬 / 12k / 12,000.50
+    let m = text.match(/(\d+(?:\.\d+)?)\s*萬/);
+    if (m) return parseFloat(m[1]) * 10000;
+    m = text.match(/(\d+(?:\.\d+)?)\s*k\b/i);
+    if (m) return parseFloat(m[1]) * 1000;
+    const nums = [...text.matchAll(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g)].map((x) => parseFloat(x[0].replace(/,/g, "")));
+    const big = nums.filter((n) => !(n === 759)); // store name
+    return big.length ? Math.max(...big) : null;
+  }
+
+  function quickParse(text) {
+    const t = String(text || "");
+    const out = { found: [] };
+    if (!t.trim()) return out;
+
+    // currency + place
+    let cur = null;
+    for (const [re, c] of CUR) if (re.test(t)) { cur = c; break; }
+    let placeCur = null;
+    for (const [re, c] of PLACES) if (re.test(t)) { placeCur = c; break; }
+    if (cur === "JPY?") cur = placeCur === "CNY" || /taobao|淘寶|天貓|tmall|京東|jd\.com|拼多多/i.test(t) ? "CNY" : placeCur === "TWD" ? "TWD" : "JPY";
+    const overseas = !!placeCur;
+
+    // merchant
+    let merch = null;
+    for (const m of MERCHANTS) if (m[0].test(t)) { merch = m; break; }
+    if (merch) { out.merchant = merch[1]; out.category = merch[2]; if (merch[3]) out.channel = merch[3]; out.found.push("merchant"); }
+
+    // channel / payment
+    if (/online|網購|網上|\bapp\b|website|\.com\b|e-?shop/i.test(t)) out.channel = "online";
+    if (/in ?store|門市|實體/i.test(t)) out.channel = "instore";
+    if (/top ?up|增值|充值/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) ? "octopus" : "ewallet_topup";
+    else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
+    else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
+    else if (/(online|e-?)banking|網上理財|bill ?pay|繳費靈|ppS\b/i.test(t)) out.payment = "billpay";
+    else if (/apple ?pay|google ?pay|samsung ?pay|card|碌卡|信用卡/i.test(t)) out.payment = "card";
+
+    // category (merchant wins unless a stronger word appears)
+    if (HOTEL.test(t) && !STAY.test(t) && !overseas && !/flight|機票/i.test(t)) { out.category = "hoteldining"; out.found.push("category"); }
+    else for (const [re, c] of CATS) if (re.test(t)) { if (!out.category || c === "tax" || c === "tuition" || (c === "dining" && out.category !== "supermarket")) out.category = c; break; }
+    if (out.category === "tax" && !out.payment) out.payment = "billpay";
+
+    // amount + currency mode
+    const amt = amountIn(t);
+    const dcc = /\bdcc\b|charged? (me )?in hkd|pay in hkd|選港幣|港幣結算/i.test(t);
+    if (dcc || (cur === "HKD" && overseas && out.channel !== "online")) {
+      out.currency = "dcc"; out.region = "overseas";
+      if (amt != null) out.amount = amt;
+    } else if (cur && cur !== "HKD") {
+      out.currency = "fx"; out.region = "overseas"; out.fxCurrency = cur;
+      if (amt != null) { out.fxAmount = amt; out.amount = Math.round(amt * APPROX[cur] * 100) / 100; out.approx = true; }
+    } else if (!cur && placeCur && amt != null && out.channel !== "online") {
+      // "dinner in Osaka 12000" → assume local currency
+      out.currency = "fx"; out.region = "overseas"; out.fxCurrency = placeCur; out.fxAmount = amt;
+      out.amount = Math.round(amt * APPROX[placeCur] * 100) / 100; out.approx = true; out.assumedCurrency = true;
+    } else {
+      out.currency = "hkd";
+      if (amt != null) out.amount = amt;
+      out.region = merch && merch[4] ? "overseas" : overseas ? "overseas" : "hk";
+    }
+    if (amt != null) out.found.push("amount");
+    if (cur || placeCur) out.found.push("currency");
+    return out;
+  }
+
+  const api = { quickParse, APPROX };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.QuickParse = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/*
+ * Reads one typed spending line into a Finance entry, instantly and offline, e.g.
+ *   "lunch 85 octopus"   "taxi 68 cash yesterday"   "£12.50 Pret card"   "FPS 15000 rent 1 Dec"
+ *   "top up octopus 500 red"   "refund Uniqlo 199"   "ATM 2000"
+ * Amount, currency and shop come from the Cash rebate reader (QuickParse); this adds the date,
+ * how it was paid, the Finance category and the kind (spend, refund, top-up, transfer).
+ * Returns only what it found in `found`; the page fills the rest with defaults.
+ */
+(function (root) {
+  const Q = typeof module !== "undefined" && module.exports ? require("../../cash-rebate/src/parse.js") : root.QuickParse;
+  const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  const pad = (n) => String(n).padStart(2, "0");
+  const iso = (y, m, d) => y + "-" + pad(m) + "-" + pad(d);
+  function addDays(day, n) { const [y, m, d] = day.split("-").map(Number); const t = new Date(Date.UTC(y, m - 1, d + n)); return t.toISOString().slice(0, 10); }
+  function valid(y, m, d) { const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCMonth() === m - 1 && t.getUTCDate() === d; }
+
+  // Finds a date and returns it with the text it came from, so the amount reader doesn't see "2026" or "3" as money.
+  function dateIn(text, today) {
+    const ty = Number(today.slice(0, 4));
+    const back = (y, m, d) => { if (!valid(y, m, d)) return null; let s = iso(y, m, d); if (s > today) s = iso(y - 1, m, d); return valid(Number(s.slice(0, 4)), m, d) ? s : null; };
+    let m = text.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
+    if (m && valid(+m[1], +m[2], +m[3])) return { date: iso(+m[1], +m[2], +m[3]), cut: m[0] };
+    m = text.match(/\b(\d{1,2})\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\b/i);
+    if (m) { const d = back(ty, MONTHS.indexOf(m[2].toLowerCase()) + 1, +m[1]); if (d) return { date: d, cut: m[0] }; }
+    m = text.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(\d{1,2})(?:st|nd|rd|th)?\b/i);
+    if (m) { const d = back(ty, MONTHS.indexOf(m[1].toLowerCase()) + 1, +m[2]); if (d) return { date: d, cut: m[0] }; }
+    m = text.match(/(?:^|\s)(\d{1,2})\/(\d{1,2})(?=\s|$)/); // Hong Kong and UK order: day/month
+    if (m) { const d = back(ty, +m[2], +m[1]); if (d) return { date: d, cut: m[0] }; }
+    m = text.match(/(\d{1,2})月(\d{1,2})[日號号]/);
+    if (m) { const d = back(ty, +m[1], +m[2]); if (d) return { date: d, cut: m[0] }; }
+    if (/\b(day before yesterday)\b|前日|前天/i.test(text)) return { date: addDays(today, -2), cut: "" };
+    if (/\byesterday\b|\byday\b|昨天|琴日|尋日|昨日/i.test(text)) return { date: addDays(today, -1), cut: "" };
+    if (/\btoday\b|今日|今天/i.test(text)) return { date: today, cut: "" };
+    return null;
+  }
+
+  const WALLETS = [[/octopus|八達通|\boct\b/i, "octopus"], [/\bpayme\b/i, "payme"], [/alipay|支付寶/i, "alipayhk"], [/wechat|微信/i, "wechatpay"]];
+
+  function parse(text, cats, opts) {
+    opts = opts || {};
+    const today = opts.today || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+    const fx = opts.fx || {};
+    let t = String(text || "");
+    const out = { found: [] };
+    if (!t.trim()) return out;
+
+    const dt = dateIn(t, today);
+    if (dt) { out.date = dt.date; out.found.push("date"); if (dt.cut) t = t.replace(dt.cut, " "); }
+
+    // How it was paid
+    let card = null;
+    for (const c of cats.cards || []) if (c.aliases.some((a) => new RegExp(a, "i").test(t))) { card = c.id; break; }
+    let wallet = null;
+    for (const [re, w] of WALLETS) if (re.test(t)) { wallet = w; break; }
+    const isTopup = /top ?up|增值|充值|add ?value|入錢/i.test(t) && !!wallet;
+    if (/\batm\b|withdraw|提款|攞錢/i.test(t)) { out.kind = "transfer"; out.wallet = "cash"; out.method = card ? "card" : "bank"; }
+    else if (isTopup) { out.kind = "topup"; out.wallet = wallet; out.method = card || /card|碌卡|信用卡/i.test(t) ? "card" : /fps|轉數快/i.test(t) ? "fps" : "card"; }
+    else {
+      if (card) out.method = "card";
+      else if (/\bcash\b|現金|cash ?only/i.test(t)) out.method = "cash";
+      else if (wallet) out.method = wallet;
+      else if (/\bfps\b|轉數快/i.test(t)) out.method = "fps";
+      else if (/bank transfer|transfer|轉帳|過數/i.test(t)) out.method = "bank";
+      else if (/\bcard\b|碌卡|信用卡|apple ?pay|google ?pay|credit/i.test(t)) out.method = "card";
+      if (/refund|退款|退錢|reversal|returned/i.test(t)) out.kind = "refund";
+    }
+    if (card) out.card = card;
+    if (out.method) out.found.push("method");
+    if (!out.kind) out.kind = "spend";
+
+    // Amount, currency and shop (Cash rebate reader)
+    const q = Q.quickParse(t);
+    if (q.merchant) { out.merchant = q.merchant; out.found.push("merchant"); }
+    if (q.currency === "fx" && q.fxCurrency) {
+      out.currency = q.fxCurrency;
+      if (q.fxAmount != null) {
+        out.amount = q.fxAmount;
+        const rate = fx[q.fxCurrency] || Q.APPROX[q.fxCurrency];
+        out.hkd = Math.round(q.fxAmount * rate * 100) / 100;
+        out.approx = !fx[q.fxCurrency];
+      }
+      if (q.assumedCurrency) out.assumedCurrency = true;
+    } else {
+      out.currency = "HKD";
+      if (q.amount != null) { out.amount = q.amount; out.hkd = q.amount; }
+    }
+    if (out.amount != null) out.found.push("amount");
+
+    // Category: Finance words first, then the shop's category from the Cash rebate reader
+    if (out.kind === "spend" || out.kind === "refund") {
+      for (const [c, re] of cats.keywords) if (new RegExp(re, "i").test(t)) { out.category = c; break; }
+      if (!out.category && q.category) out.category = (cats.fromCashRebate || {})[q.category] || "other";
+      if (out.category) out.found.push("category");
+    }
+
+    // A short note: the words left once amount, currency, date and payment words are gone
+    const note = t.replace(/(hk\$|us\$|£|€|¥|\$)?\s*\d[\d,]*(\.\d+)?\s*(k\b|萬)?/gi, " ")
+      .replace(/\b(hkd|gbp|usd|jpy|eur|cny|rmb|cash|card|fps|octopus|payme|alipay|wechat ?pay|top ?up|refund|today|yesterday|on|at|for|with|by|paid|via)\b/gi, " ")
+      .replace(/現金|八達通|轉數快|增值|退款|琴日|今日/g, " ")
+      .replace(/\b(hsbc|red|citi|premier ?miles|visa signature|cuhk|hang seng)\b|恒生/gi, " ").replace(/\s+/g, " ").trim();
+    if (note) out.note = note.slice(0, 80);
+    return out;
+  }
+
+  const api = { parse, dateIn, addDays };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.FinanceParse = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+/*
+ * Finance engine: where the money went, budgets, and anything unusual. Pure functions, no I/O,
+ * shared by the page (window.FinanceEngine) and the command line (require).
+ *
+ * An entry (me/profile/tx/<id> in the Finance page's database):
+ *   { id, date "YYYY-MM-DD", amount (in `currency`), currency "HKD"|"GBP"|…, hkd (HK$ value),
+ *     kind "spend"|"refund"|"topup"|"transfer", category, merchant, note,
+ *     method "card"|"cash"|"octopus"|"fps"|"payme"|"alipayhk"|"wechatpay"|"bank", card, wallet,
+ *     source "page"|"chat"|"receipt"|"statement"|"cash-rebate"|"repeat", srcId }
+ *
+ * Money rules
+ *   - Spending = spends minus refunds. Top-ups (card → Octopus/PayMe…) and transfers (ATM cash) are
+ *     moves between your own pots, so they are left out; the spending paid from the pot counts instead.
+ *   - Both currencies: HK$ is the stored `hkd`. £ is the entry's own amount when it was paid in GBP,
+ *     otherwise hkd ÷ settings.fx.GBP (HK$ per £1).
+ *   - Repeating payments (settings.repeats) are added on their day each month, unless a logged entry
+ *     already covers them (same month, amount within 5%, and the same name or category).
+ */
+(function (root) {
+  const r2 = (x) => Math.round(x * 100) / 100;
+  const monthOf = (d) => String(d).slice(0, 7);
+  const dayNum = (d) => Number(String(d).slice(8, 10));
+  const daysIn = (month) => { const [y, m] = month.split("-").map(Number); return new Date(Date.UTC(y, m, 0)).getUTCDate(); };
+  const prevMonth = (month) => { const [y, m] = month.split("-").map(Number); return m === 1 ? (y - 1) + "-12" : y + "-" + String(m - 1).padStart(2, "0"); };
+  const ms = (d) => Date.parse(d + "T00:00:00Z");
+  const addDays = (d, n) => new Date(ms(d) + n * 86400000).toISOString().slice(0, 10);
+  const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9一-鿿]+/g, "");
+  const nice = (d) => { const [, m, dd] = String(d).split("-").map(Number); return dd + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]; };
+  const median = (a) => { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y); const i = s.length >> 1; return s.length % 2 ? s[i] : (s[i - 1] + s[i]) / 2; };
+
+  /** HK$ and £ of one entry, signed: spend +, refund −, top-up/transfer 0. */
+  function value(tx, settings) {
+    const sign = tx.kind === "refund" ? -1 : tx.kind === "topup" || tx.kind === "transfer" ? 0 : 1;
+    const hkd = Math.abs(Number(tx.hkd != null ? tx.hkd : tx.amount) || 0);
+    const rate = ((settings || {}).fx || {}).GBP;
+    const gbp = tx.currency === "GBP" ? Math.abs(Number(tx.amount) || 0) : rate ? hkd / rate : null;
+    return { hkd: sign * hkd, gbp: gbp == null ? null : sign * gbp };
+  }
+
+  /** Repeating payments due in `month` up to `today`, as entries, skipping any a logged entry covers. */
+  function repeatsFor(repeats, txs, month, today, settings) {
+    const out = [];
+    const lastDay = monthOf(today) === month ? dayNum(today) : month < monthOf(today) ? 31 : 0;
+    for (const r of repeats || []) {
+      if (!r || !r.id || !(r.amount > 0)) continue;
+      if (r.from && month < r.from) continue;
+      if (r.until && month > r.until) continue;
+      const day = Math.min(Number(r.day) || 1, daysIn(month));
+      if (day > lastDay) continue;
+      const hkd = r.currency === "GBP" ? r2(r.amount * (((settings || {}).fx || {}).GBP || 0)) : r.hkd || r.amount;
+      const covered = txs.some((t) => t.kind !== "topup" && t.kind !== "transfer" && monthOf(t.date) === month &&
+        Math.abs((t.hkd != null ? t.hkd : t.amount) - hkd) <= hkd * 0.05 &&
+        (norm(t.merchant || t.note).includes(norm(r.name)) || norm(r.name).includes(norm(t.merchant)) && norm(t.merchant) || t.category === r.category));
+      if (covered) continue;
+      out.push({ id: "repeat-" + r.id + "-" + month, date: month + "-" + String(day).padStart(2, "0"), amount: r.amount, currency: r.currency || "HKD", hkd,
+        kind: "spend", category: r.category || "home", merchant: r.name, method: r.method || "bank", card: r.card, source: "repeat" });
+    }
+    return out;
+  }
+
+  /** Every entry that counts, with repeating payments filled in for each month the entries touch, up to today. */
+  function withRepeats(txs, settings, today) {
+    const months = new Set(txs.map((t) => monthOf(t.date)));
+    months.add(monthOf(today));
+    const extra = [];
+    for (const m of months) if (m <= monthOf(today)) extra.push(...repeatsFor((settings || {}).repeats, txs, m, today, settings));
+    return txs.concat(extra);
+  }
+
+  function sum(list, settings) {
+    let hkd = 0, gbp = 0, gbpOk = true;
+    for (const t of list) { const v = value(t, settings); hkd += v.hkd; if (v.gbp == null) gbpOk = false; else gbp += v.gbp; }
+    return { hkd: r2(hkd), gbp: gbpOk ? r2(gbp) : null, count: list.filter((t) => t.kind === "spend" || t.kind === "refund" || !t.kind).length };
+  }
+
+  /** Totals for a month: overall, by category and by how it was paid, each with last month beside it. */
+  function monthTotals(txsIn, month, settings, today) {
+    const upTo = today || month + "-" + daysIn(month);
+    const txs = withRepeats(txsIn.filter((t) => t.date <= upTo), settings, upTo); // nothing dated after today counts yet
+    const counted = (t) => t.kind !== "topup" && t.kind !== "transfer";
+    const cur = txs.filter((t) => monthOf(t.date) === month && counted(t));
+    const prev = txs.filter((t) => monthOf(t.date) === prevMonth(month) && counted(t));
+    const group = (list, key) => { const g = {}; for (const t of list) (g[key(t)] = g[key(t)] || []).push(t); return g; };
+    const catKey = (t) => t.category || "other";
+    const methKey = (t) => t.method || "card";
+    const cg = group(cur, catKey), pg = group(prev, catKey);
+    const byCategory = Object.keys(Object.assign({}, cg, pg)).map((c) => {
+      const a = sum(cg[c] || [], settings), b = sum(pg[c] || [], settings);
+      return { category: c, hkd: a.hkd, gbp: a.gbp, count: a.count, prevHkd: b.hkd, change: r2(a.hkd - b.hkd) };
+    }).filter((x) => x.hkd !== 0 || x.prevHkd !== 0).sort((x, y) => y.hkd - x.hkd);
+    const mg = group(cur, methKey);
+    const byMethod = Object.keys(mg).map((m) => Object.assign({ method: m }, sum(mg[m], settings))).sort((x, y) => y.hkd - x.hkd);
+    const total = sum(cur, settings), last = sum(prev, settings);
+    return { month, hkd: total.hkd, gbp: total.gbp, count: total.count, prev: { month: prevMonth(month), hkd: last.hkd, gbp: last.gbp }, byCategory, byMethod, entries: cur.sort((a, b) => (a.date < b.date ? 1 : -1)) };
+  }
+
+  /** Shops that charged about a month apart (25–35 days) at least twice in the last 100 days: treated as fixed monthly charges. */
+  function monthlyShops(txs, today) {
+    const by = {};
+    for (const t of txs) if ((t.kind || "spend") === "spend" && norm(t.merchant) && t.date <= today && t.date >= addDays(today, -100)) (by[norm(t.merchant)] = by[norm(t.merchant)] || []).push(t.date);
+    const out = new Set();
+    for (const [k, ds] of Object.entries(by)) {
+      const s = [...new Set(ds)].sort();
+      if (s.length > 4) continue; // weekly or daily habits are not monthly charges
+      for (let i = 1; i < s.length; i++) { const g = (ms(s[i]) - ms(s[i - 1])) / 86400000; if (g >= 25 && g <= 35) { out.add(k); break; } }
+    }
+    return out;
+  }
+
+  /**
+   * Budget status for today's month. budgets = { total?: HK$, <category>: HK$ } a month.
+   * level: "over" (spent > budget), "near" (≥ 80%), "pace" (on track to pass it: from day 7, the month-end
+   * projection is over 105%), else "ok". The projection counts fixed monthly charges once and extrapolates the rest.
+   */
+  function budgetStatus(txs, budgets, today, settings) {
+    const month = monthOf(today);
+    const mt = monthTotals(txs, month, settings, today);
+    const day = dayNum(today), dim = daysIn(month);
+    const rate = ((settings || {}).fx || {}).GBP;
+    // Month-end projection: fixed monthly charges (repeating payments, and shops that charge about once a month)
+    // count once at their full amount, due or not; only the rest is extrapolated at today's daily rate.
+    const fixedShops = monthlyShops(txs, today);
+    const allRepeats = repeatsFor((settings || {}).repeats, txs, month, month + "-" + dim, settings);
+    const isFixed = (t) => t.source === "repeat" || fixedShops.has(norm(t.merchant));
+    const lastMonth = txs.filter((t) => monthOf(t.date) === prevMonth(month) && (t.kind || "spend") === "spend" && fixedShops.has(norm(t.merchant)));
+    const expectedFixed = allRepeats.filter((r) => !mt.entries.some((e) => e.id === r.id))
+      .concat(lastMonth.filter((t) => !mt.entries.some((e) => norm(e.merchant) === norm(t.merchant))));
+    const out = [];
+    for (const [key, budget] of Object.entries(budgets || {})) {
+      if (!(budget > 0)) continue;
+      const inCat = (t) => key === "total" || (t.category || "other") === key;
+      const spent = key === "total" ? mt.hkd : ((mt.byCategory.find((c) => c.category === key) || {}).hkd || 0);
+      const pct = r2((spent / budget) * 100);
+      const fixed = mt.entries.filter((t) => inCat(t) && isFixed(t)).reduce((a, t) => a + value(t, settings).hkd, 0)
+        + expectedFixed.filter(inCat).reduce((a, t) => a + value(t, settings).hkd, 0);
+      const variable = mt.entries.filter((t) => inCat(t) && !isFixed(t)).reduce((a, t) => a + value(t, settings).hkd, 0);
+      const projected = r2(fixed + (variable / day) * dim);
+      const level = spent > budget ? "over" : spent >= budget * 0.8 ? "near" : day >= 7 && projected > budget * 1.05 ? "pace" : "ok";
+      const left = r2(budget - spent);
+      out.push({ category: key, budget, spent: r2(spent), left, pct, pace: r2((budget * day) / dim), projected, level,
+        leftGbp: rate ? r2(left / rate) : null, perDayLeft: day < dim && left > 0 ? r2(left / (dim - day)) : 0 });
+    }
+    const order = { over: 0, near: 1, pace: 2, ok: 3 };
+    return out.sort((a, b) => order[a.level] - order[b.level] || b.pct - a.pct);
+  }
+
+  /** Alerts for budgets that need a look, as short sentences. */
+  function budgetAlerts(status, names) {
+    const nm = (c) => (c === "total" ? "Total spending" : (names && names[c]) || c);
+    const f = (x) => "HK$" + Math.round(x).toLocaleString("en-GB");
+    return status.filter((s) => s.level !== "ok").map((s) => ({
+      category: s.category, level: s.level,
+      text: s.level === "over" ? nm(s.category) + " is " + f(-s.left) + " over its " + f(s.budget) + " budget."
+        : s.level === "near" ? nm(s.category) + " has used " + Math.round(s.pct) + "% of its " + f(s.budget) + " budget; " + f(s.left) + " left."
+        : nm(s.category) + " is on course for " + f(s.projected) + " this month against a " + f(s.budget) + " budget.",
+    }));
+  }
+
+  /**
+   * Things worth a look (each { type, who, text, ids }):
+   *   duplicate     same amount and shop on the same day, logged from two sources (e.g. by hand and imported) or HK$200+
+   *   repeating     a charge from the same shop about once a month, 3+ times: a subscription you may not have listed
+   *   price_change  a repeating charge whose latest amount moved by more than 2%
+   *   large         a spend in the last 30 days at least 3× the usual for its category and 1.5× its previous largest (HK$500+)
+   *   pot_gap       a month's top-ups to Octopus/PayMe/… or cash taken out are well above the spending logged from it,
+   *                 so part of that money isn't in your totals
+   */
+  function unusual(txs, today, settings) {
+    const out = [];
+    const f = (x) => { const a = Math.round(x * 100) / 100, w = Number.isInteger(a); return "HK$" + a.toLocaleString("en-GB", { minimumFractionDigits: w ? 0 : 2, maximumFractionDigits: w ? 0 : 2 }); };
+    const spends = txs.filter((t) => (t.kind || "spend") === "spend" && t.date <= today);
+    const hk = (t) => Number(t.hkd != null ? t.hkd : t.amount) || 0;
+
+    // Duplicates in the last 60 days
+    const recent = spends.filter((t) => t.date >= addDays(today, -60)).sort((a, b) => (a.date < b.date ? -1 : 1));
+    const seen = new Set();
+    for (let i = 0; i < recent.length; i++) for (let j = i + 1; j < recent.length; j++) {
+      const a = recent[i], b = recent[j];
+      if (b.date !== a.date) break;
+      if (Math.abs(hk(a) - hk(b)) > 0.01 || !norm(a.merchant) || norm(a.merchant) !== norm(b.merchant)) continue;
+      // Two MTR rides or two coffees on one day are normal: only flag a pair from different sources, or HK$200+.
+      if ((a.source || "page") === (b.source || "page") && hk(a) < 200) continue;
+      const key = [a.id, b.id].sort().join("|");
+      if (seen.has(key)) continue; seen.add(key);
+      out.push({ type: "duplicate", who: "you", ids: [a.id, b.id], text: a.merchant + " " + f(hk(a)) + " appears twice on " + nice(a.date) + ". Delete one if it's the same purchase." });
+    }
+
+    // Repeating charges and price changes (by shop)
+    const listed = ((settings || {}).repeats || []).map((r) => norm(r.name));
+    const byShop = {};
+    for (const t of spends) if (norm(t.merchant)) (byShop[norm(t.merchant)] = byShop[norm(t.merchant)] || []).push(t);
+    for (const list of Object.values(byShop)) {
+      const s = [...list].sort((a, b) => (a.date < b.date ? -1 : 1));
+      // the longest run of charges about a month apart (25–35 days)
+      let run = [s[0]], best = [s[0]];
+      for (let i = 1; i < s.length; i++) {
+        const gap = (ms(s[i].date) - ms(run[run.length - 1].date)) / 86400000;
+        if (gap >= 25 && gap <= 35) run.push(s[i]); else if (gap >= 25) run = [s[i]];
+        if (run.length > best.length) best = [...run];
+      }
+      if (best.length < 3) continue;
+      // Only a shop that charges about monthly and not in between (a café you visit weekly isn't a subscription),
+      // with steady amounts (each within 15% of the usual).
+      const since = s.filter((t) => t.date >= best[0].date).length;
+      const amts = best.map(hk), med = median(amts.slice(0, -1));
+      if (since > best.length + 1 || amts.some((a) => Math.abs(a - med) > med * 0.15)) continue;
+      const last = best[best.length - 1], prev = best[best.length - 2];
+      const active = (ms(today) - ms(last.date)) / 86400000 <= 40;
+      const name = last.merchant;
+      if (!active) continue;
+      if (!listed.some((n) => n && (n.includes(norm(name)) || norm(name).includes(n))))
+        out.push({ type: "repeating", who: "tip", ids: best.map((t) => t.id), text: name + " charges about " + f(med) + " a month (" + best.length + " times since " + nice(best[0].date) + "). Add it to Repeating payments if it's a subscription." });
+      if (Math.abs(hk(last) - hk(prev)) > hk(prev) * 0.02)
+        out.push({ type: "price_change", who: "you", ids: [prev.id, last.id], text: name + " went from " + f(hk(prev)) + " to " + f(hk(last)) + " on " + nice(last.date) + "." });
+    }
+
+    // Large for its category (last 30 days vs the 90 days before each spend)
+    for (const t of spends.filter((x) => x.date >= addDays(today, -30))) {
+      if (hk(t) < 500) continue;
+      const before = spends.filter((x) => x.id !== t.id && (x.category || "other") === (t.category || "other") && x.date < t.date && x.date >= addDays(t.date, -90)).map(hk);
+      if (before.length < 5) continue;
+      const usual = median(before), top = Math.max(...before);
+      if (hk(t) >= usual * 3 && hk(t) >= top * 1.5) out.push({ type: "large", who: "tip", ids: [t.id], text: (t.merchant || t.note || "A " + (t.category || "other") + " spend") + " " + f(hk(t)) + " on " + nice(t.date) + " is your largest " + (t.category || "other") + " spend in 90 days (usual " + f(usual) + ", previous largest " + f(top) + ")." });
+    }
+
+    // Money moved into a pot (Octopus, PayMe, cash…) but little logged as spent from it, this month
+    const month = monthOf(today);
+    const NAMES = { octopus: "Octopus", payme: "PayMe", alipayhk: "AlipayHK", wechatpay: "WeChat Pay", cash: "cash" };
+    for (const w of Object.keys(NAMES)) {
+      const inn = txs.filter((t) => monthOf(t.date) === month && (t.kind === "topup" || t.kind === "transfer") && (t.wallet || (t.kind === "transfer" ? "cash" : "")) === w).reduce((a, t) => a + hk(t), 0);
+      if (inn <= 0) continue;
+      const outSp = txs.filter((t) => monthOf(t.date) === month && (t.kind || "spend") === "spend" && t.method === w).reduce((a, t) => a + hk(t), 0);
+      if (outSp < inn * 0.5) out.push({ type: "pot_gap", who: "you", ids: [], text: (w === "cash" ? "You took out " + f(inn) + " in cash" : f(inn) + " went into " + NAMES[w]) + " this month, but only " + f(outSp) + " of " + NAMES[w] + " spending is logged. The rest isn't in your totals." });
+    }
+    return out;
+  }
+
+  /** The weekly summary: last full week (Mon–Sun before `today`, or this week so far with thisWeek), month so far, budgets and alerts. */
+  function weekly(txsIn, today, settings, names, opts) {
+    const dow = (new Date(ms(today)).getUTCDay() + 6) % 7; // Mon = 0
+    const from = (opts || {}).thisWeek ? addDays(today, -dow) : addDays(today, -dow - 7);
+    const to = (opts || {}).thisWeek ? today : addDays(from, 6);
+    const txs = withRepeats(txsIn, settings, today);
+    const counted = (t) => t.kind !== "topup" && t.kind !== "transfer";
+    const wk = txs.filter((t) => t.date >= from && t.date <= to && counted(t));
+    const pw = txs.filter((t) => t.date >= addDays(from, -7) && t.date <= addDays(to, -7) && counted(t));
+    const cats = {};
+    for (const t of wk) cats[t.category || "other"] = r2((cats[t.category || "other"] || 0) + value(t, settings).hkd);
+    const top = Object.entries(cats).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([category, hkd]) => ({ category, hkd }));
+    const budgets = budgetStatus(txsIn, (settings || {}).budgets, today, settings);
+    return {
+      from, to,
+      week: Object.assign(sum(wk, settings), { top }),
+      prevWeek: sum(pw, settings),
+      month: (({ month, hkd, gbp, count, prev }) => ({ month, hkd, gbp, count, prev }))(monthTotals(txsIn, monthOf(today), settings, today)),
+      budgets,
+      alerts: budgetAlerts(budgets, names),
+      unusual: unusual(txsIn, today, settings),
+    };
+  }
+
+  /** A Cash rebate purchase (me/profile/tx in the Cash Rebate page) as a Finance entry. Same id each time, so copying again never doubles it. */
+  function fromCashRebate(t, cats) {
+    const map = (cats && cats.fromCashRebate) || {};
+    let category = map[t.category] || "other";
+    if (/uber|taxi|的士|mtr|citybus|kmb/i.test(t.merchant || "")) category = "transport";
+    if (/netflix|spotify|disney|icloud|youtube/i.test(t.merchant || "")) category = "subscriptions";
+    const e = { id: "cr-" + t.id, srcId: t.id, source: "cash-rebate", date: String(t.date).slice(0, 10), hkd: r2(Number(t.amount) || 0), merchant: t.merchant || "", category, method: "card", card: t.card };
+    if (t.currency === "fx" && t.fxCurrency && t.fxAmount) { e.currency = t.fxCurrency; e.amount = Number(t.fxAmount); } else { e.currency = "HKD"; e.amount = e.hkd; }
+    if (e.hkd < 0) { e.kind = "refund"; e.hkd = -e.hkd; e.amount = Math.abs(e.amount); }
+    else if (t.payment === "octopus") { e.kind = "topup"; e.wallet = "octopus"; e.category = undefined; }
+    else if (t.payment === "ewallet_topup") { e.kind = "topup"; e.wallet = /alipay/i.test(t.merchant || "") ? "alipayhk" : /wechat/i.test(t.merchant || "") ? "wechatpay" : "payme"; e.category = undefined; }
+    else e.kind = "spend";
+    if (e.category === undefined) delete e.category;
+    return e;
+  }
+
+  /**
+   * Lines read from a card statement against what's logged: each line is "matched" to a logged entry on the same
+   * card (or with no card given) for the same HK$ amount (±HK$1 or 1%) within 3 days, each entry used once; the rest are "new".
+   */
+  function matchStatement(lines, txs, card) {
+    const pool = txs.filter((t) => t.kind !== "transfer" && (t.method === "card" || !t.method) && (!card || !t.card || t.card === card));
+    const used = new Set();
+    return lines.map((l) => {
+      const amt = Math.abs(Number(l.hkd != null ? l.hkd : l.amount) || 0);
+      const m = pool.find((t) => !used.has(t.id) && Math.abs((t.hkd != null ? t.hkd : t.amount) - amt) <= Math.max(1, amt * 0.01) && Math.abs(ms(t.date) - ms(l.date)) <= 3 * 86400000);
+      if (m) used.add(m.id);
+      return { line: l, status: m ? "matched" : "new", match: m ? m.id : null };
+    });
+  }
+
+  const api = { value, repeatsFor, withRepeats, monthTotals, budgetStatus, budgetAlerts, unusual, weekly, fromCashRebate, matchStatement, util: { monthOf, prevMonth, daysIn, addDays } };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.FinanceEngine = api;
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+{
+const CATS = {"version":1,"categories":[{"id":"groceries","name":"Groceries"},{"id":"dining","name":"Eating out"},{"id":"transport","name":"Transport"},{"id":"home","name":"Rent and bills"},{"id":"shopping","name":"Shopping"},{"id":"subscriptions","name":"Subscriptions"},{"id":"health","name":"Health"},{"id":"fun","name":"Fun"},{"id":"travel","name":"Travel"},{"id":"education","name":"Education"},{"id":"insurance","name":"Insurance"},{"id":"tax","name":"Tax"},{"id":"other","name":"Other"}],"fromCashRebate":{"supermarket":"groceries","convenience":"groceries","dining":"dining","hoteldining":"dining","shopping":"shopping","electronics":"shopping","travel":"travel","tuition":"education","bills":"home","insurance":"insurance","tax":"tax","other":"other"},"methods":[{"id":"card","name":"Card"},{"id":"cash","name":"Cash"},{"id":"octopus","name":"Octopus"},{"id":"fps","name":"FPS"},{"id":"payme","name":"PayMe"},{"id":"alipayhk","name":"AlipayHK"},{"id":"wechatpay","name":"WeChat Pay"},{"id":"bank","name":"Bank transfer"}],"wallets":["octopus","payme","alipayhk","wechatpay"],"cards":[{"id":"hsbc-red","name":"HSBC Red","aliases":["hsbc red","red card","\\bred\\b"]},{"id":"hsbc-vs","name":"HSBC Visa Signature","aliases":["visa signature","\\bvs\\b"]},{"id":"citi-pm","name":"Citi PremierMiles","aliases":["premiermiles","premier miles","\\bciti\\b","\\bpm\\b"]},{"id":"hangseng-cuhk","name":"Hang Seng CUHK","aliases":["cuhk","hang seng","恒生"]}],"keywords":[["subscriptions","netflix|spotify|disney\\+|youtube premium|icloud|apple one|chatgpt|claude pro|claude max|notion|dropbox|google one|adobe|patreon|subscription|月費"],["transport","\\bmtr\\b|港鐵|\\bbus\\b|巴士|minibus|小巴|taxi|的士|uber|ferry|渡輪|tram|電車|citybus|kmb|\\bfuel\\b|petrol|parking|泊車|tunnel"],["home","\\brent\\b|租金|交租|management fee|管理費|electricity|電費|water bill|水費|gas bill|煤氣|towngas|\\bclp\\b|中電|hk electric|港燈|broadband|寬頻|phone bill|電話費|mobile plan|csl|smartone|\\b3hk\\b|china mobile|rates|差餉|utilities"],["health","clinic|診所|doctor|睇醫生|dentist|牙醫|pharmacy|藥房|medicine|藥|physio|hospital|醫院|gym|健身|yoga|瑜伽"],["education","tuition|學費|course|課程|exam|考試|textbook|udemy|coursera"],["insurance","insurance|保險|premium|保費"],["tax","\\btax\\b|交稅|稅單|稅款|ird"],["dining","dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|咖啡|食飯|晚飯|午飯|午餐|早餐|餐廳|茶餐廳|dim sum|飲茶|takeaway|外賣|bubble tea|奶茶|drinks|\\bbar\\b|pret|costa|greggs|nando|wagamama|pizza|burger"],["groceries","supermarket|grocer|超市|買餸|market|街市|fruit|生果|7-?eleven|circle ?k|ok便利店|convenience"],["travel","hotel|酒店|flight|機票|airline|airbnb|agoda|booking\\.com|trip\\.com|klook|train ticket|high speed rail|高鐵"],["fun","cinema|movie|戲院|睇戲|concert|演唱會|門票|tickets? for|karaoke|k歌|\\bgames?\\b|steam|playstation|nintendo|museum|博物館|bookshop|書店|kindle"],["shopping","shop|shopping|clothes|衫|shoes|鞋|bag|cosmetic|skincare|護膚|化妝品|uniqlo|muji|ikea|taobao|淘寶|amazon|hktvmall|watsons|屈臣氏|mannings|萬寧|gift|禮物"]]};
+const E = window.FinanceEngine, FP = window.FinanceParse;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = (n) => String(n).padStart(2, "0");
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+const CATNAME = Object.fromEntries(CATS.categories.map((c) => [c.id, c.name]));
+const METHNAME = Object.fromEntries(CATS.methods.map((m) => [m.id, m.name]));
+const CARDNAME = Object.fromEntries(CATS.cards.map((c) => [c.id, c.name]));
+const hk = (x) => { const a = Math.abs(x), whole = Math.abs(a - Math.round(a)) < 0.005 || a >= 1000; return (x < 0 ? "−" : "") + "HK$" + a.toLocaleString("en-GB", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 }); };
+const gb = (x) => x == null ? "—" : (x < 0 ? "−" : "") + "£" + Math.abs(x).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtDate = (d) => { const [y, m, dd] = d.split("-").map(Number); return dd + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + (y !== new Date().getFullYear() ? " " + y : ""); };
+const monthName = (m) => { const [y, mm] = m.split("-").map(Number); return ["January","February","March","April","May","June","July","August","September","October","November","December"][mm - 1] + " " + y; };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const opts = (list, sel) => list.map(([v, n]) => '<option value="' + esc(v) + '"' + (v === sel ? " selected" : "") + ">" + esc(n) + "</option>").join("");
+
+let db = null, sample = null, txs = [], loaded = false;
+let settings = { fx: {}, budgets: {}, repeats: [] };
+let viewMonth = today().slice(0, 7);
+
+// --- form ---------------------------------------------------------------
+$("#eCat").innerHTML = opts(CATS.categories.map((c) => [c.id, c.name]), "other");
+$("#bCat").innerHTML = opts([["total", "Total spending"]].concat(CATS.categories.map((c) => [c.id, c.name])), "total");
+$("#rCat").innerHTML = opts(CATS.categories.map((c) => [c.id, c.name]), "home");
+$("#eMeth").innerHTML = opts(CATS.methods.map((m) => [m.id, m.name]).concat(CATS.cards.map((c) => ["card:" + c.id, c.name])), "card");
+let draft = {}, touched = new Set();
+const fields = { eAmt: "amount", eCur: "currency", eDate: "date", eCat: "category", eMeth: "method", eKind: "kind", eWallet: "wallet", eHkd: "hkd", eNote: "note" };
+for (const id of Object.keys(fields)) $("#" + id).addEventListener("input", () => { touched.add(id); readFields(); showRead(); });
+function fillFields() {
+  const set = (id, v) => { if (!touched.has(id) && v != null) $("#" + id).value = v; };
+  set("eAmt", draft.amount); set("eCur", draft.currency || "HKD"); set("eDate", draft.date || today()); set("eCat", draft.category || "other");
+  set("eMeth", draft.card ? "card:" + draft.card : draft.method || "card"); set("eKind", draft.kind || "spend"); set("eWallet", draft.wallet || "octopus");
+  set("eHkd", draft.hkd); set("eNote", draft.merchant || draft.note || "");
+}
+function readFields() {
+  const amt = parseFloat($("#eAmt").value), cur = $("#eCur").value, m = $("#eMeth").value, kind = $("#eKind").value;
+  const fx = settings.fx || {};
+  let hkd = cur === "HKD" ? amt : touched.has("eHkd") ? parseFloat($("#eHkd").value) : cur === "GBP" && fx.GBP ? Math.round(amt * fx.GBP * 100) / 100 : draft.hkd;
+  draft = Object.assign({}, draft, { amount: isNaN(amt) ? undefined : amt, currency: cur, date: $("#eDate").value || today(), category: $("#eCat").value, kind,
+    method: m.startsWith("card:") ? "card" : m, card: m.startsWith("card:") ? m.slice(5) : undefined, wallet: kind === "topup" || kind === "transfer" ? $("#eWallet").value : undefined,
+    hkd: hkd == null || isNaN(hkd) ? undefined : hkd, note: $("#eNote").value.trim() });
+  $("#eWalletBox").hidden = !(kind === "topup" || kind === "transfer");
+  $("#eHkdBox").hidden = cur === "HKD";
+}
+function showRead() {
+  const d = draft, out = $("#readOut");
+  if (d.amount == null) { out.innerHTML = '<span class="mute">Amount, what for and how you paid, in any order. Try "taxi 68 cash yesterday" or "£12.50 Pret card".</span>'; return; }
+  const money = d.currency === "HKD" ? hk(d.amount) : d.currency === "GBP" ? gb(d.amount) + (d.hkd != null ? " (" + hk(d.hkd) + ")" : "") : d.amount + " " + d.currency + (d.hkd != null ? " ≈ " + hk(d.hkd) : "");
+  const what = d.kind === "topup" ? "Top-up to " + ({ octopus: "Octopus", payme: "PayMe", alipayhk: "AlipayHK", wechatpay: "WeChat Pay", cash: "cash" }[d.wallet] || d.wallet) + ", not counted as spending"
+    : d.kind === "transfer" ? "Cash taken out, not counted as spending" : (d.kind === "refund" ? "Refund · " : "") + (CATNAME[d.category] || "Other");
+  const paid = d.card ? CARDNAME[d.card] : METHNAME[d.method] || "Card";
+  out.innerHTML = "<b>" + esc(money) + "</b> · " + esc(what) + " · " + esc(paid) + " · " + esc(d.date === today() ? "today" : fmtDate(d.date)) +
+    (d.currency !== "HKD" && d.hkd == null ? ' · <span class="warn">add the HK$ amount in Edit details</span>' : d.approx ? ' <span class="mute small">(rough rate)</span>' : "");
+}
+let qt;
+$("#fText").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => {
+  const p = FP.parse($("#fText").value, CATS, { today: today(), fx: settings.fx });
+  draft = Object.assign({ date: today(), kind: "spend", currency: "HKD", category: "other" }, p);
+  touched = new Set(); fillFields(); readFields(); draft.approx = p.approx; showRead();
+}, 120); });
+$("#logForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  readFields();
+  const d = draft;
+  if (d.amount == null || !(d.amount > 0)) { $("#readOut").innerHTML = '<span class="warn">Add an amount first.</span>'; return; }
+  if (d.hkd == null) { $("#ed").open = true; $("#readOut").innerHTML = '<span class="warn">Add the HK$ amount for this ' + esc(d.currency) + " spend.</span>"; return; }
+  const t = { id: newId(), date: d.date, amount: d.amount, currency: d.currency, hkd: d.hkd, kind: d.kind, method: d.method, source: d.source || "page", created: new Date().toISOString() };
+  if (d.kind === "spend" || d.kind === "refund") t.category = d.category;
+  if (d.card) t.card = d.card;
+  if (d.wallet) t.wallet = d.wallet;
+  if (d.merchant) t.merchant = d.merchant;
+  if (d.note && d.note !== d.merchant) t.note = d.note.slice(0, 80);
+  await saveTx(t);
+  $("#fText").value = ""; draft = {}; touched = new Set(); $("#ed").open = false; showRead();
+  $("#saveState").textContent = "Saved: " + (t.merchant || t.note || CATNAME[t.category] || "entry") + " " + hk(t.hkd) + ".";
+});
+
+// --- receipt photo ---------------------------------------------------------
+$("#rcpt").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!sample) { $("#readOut").textContent = "Reading receipts needs Claude, which isn't available here. Type the total instead."; return; }
+  $("#readOut").textContent = "Reading the receipt…";
+  try {
+    const r = await sample.json("Read this shop receipt (likely Hong Kong or the UK). Reply with one JSON object: {\"date\": \"YYYY-MM-DD\" or null, \"merchant\": shop name, \"total\": the amount paid as a number, \"currency\": 3-letter code, \"category\": one of " + CATS.categories.map((c) => c.id).join(", ") + ", \"method\": one of cash, card, octopus, payme, alipayhk, wechatpay or null if not printed, \"refund\": true if it is a refund}. Today is " + today() + ".", { images: [f], modelTier: "default" });
+    if (!r || typeof r.total !== "number") throw new Error("no total found");
+    const cur = /^[A-Z]{3}$/.test(r.currency || "") ? r.currency : "HKD";
+    draft = { amount: Math.abs(r.total), currency: cur, hkd: cur === "HKD" ? Math.abs(r.total) : cur === "GBP" && settings.fx.GBP ? Math.round(Math.abs(r.total) * settings.fx.GBP * 100) / 100 : undefined,
+      date: /^\d{4}-\d{2}-\d{2}$/.test(r.date || "") && r.date <= today() ? r.date : today(), merchant: String(r.merchant || "").slice(0, 60),
+      category: CATNAME[r.category] ? r.category : "other", method: METHNAME[r.method] ? r.method : "card", kind: r.refund ? "refund" : "spend", source: "receipt" };
+    touched = new Set(); fillFields(); readFields(); draft.source = "receipt"; showRead(); $("#ed").open = true;
+    $("#saveState").textContent = "Check the details, then Save.";
+  } catch (err) { $("#readOut").textContent = "Couldn't read that receipt" + (err && err.message ? " (" + err.message + ")" : "") + ". Type the total instead."; }
+});
+
+// --- storage ---------------------------------------------------------------
+async function saveTx(t) {
+  txs = txs.filter((x) => x.id !== t.id).concat(t); render();
+  if (db) try { await db.doc("me/profile/tx/" + t.id).set(t); } catch (e) { $("#saveState").textContent = "Could not save: " + (e.message || e); }
+}
+async function delTx(id) {
+  txs = txs.filter((x) => x.id !== id); render();
+  if (db) try { await db.doc("me/profile/tx/" + id).delete(); } catch (e) {}
+}
+async function saveSettings() {
+  render();
+  if (!db || !loaded) return;
+  try { await db.doc("me/profile").set({ settings, updated: new Date().toISOString() }); } catch (e) { $("#saveState").textContent = "Could not save settings: " + (e.message || e); }
+}
+
+// --- render ---------------------------------------------------------------
+function rowHtml(t, del) {
+  const v = E.value(t, settings);
+  const label = t.merchant || t.note || CATNAME[t.category] || (t.kind === "topup" ? "Top-up" : t.kind === "transfer" ? "Cash out" : "Entry");
+  const sub = [fmtDate(t.date), t.kind === "topup" ? "top-up, not spending" : t.kind === "transfer" ? "cash out, not spending" : CATNAME[t.category] || "Other",
+    t.card ? CARDNAME[t.card] || t.card : METHNAME[t.method] || "", t.source === "repeat" ? "repeating" : t.source === "cash-rebate" ? "from Cash Rebate" : t.source === "statement" ? "from statement" : ""].filter(Boolean).join(" · ");
+  const amt = t.kind === "topup" || t.kind === "transfer" ? '<span class="mv num">' + esc(hk(t.hkd)) + "</span>" : '<span class="num' + (t.kind === "refund" ? " ref" : "") + '">' + esc(hk(v.hkd)) + "</span>";
+  const fx = t.currency && t.currency !== "HKD" ? '<div class="small mute num">' + esc((t.currency === "GBP" ? gb(t.amount) : t.amount + " " + t.currency)) + "</div>" : "";
+  return '<div class="row"><div class="l"><div>' + esc(label) + '</div><div class="small mute">' + esc(sub) + '</div></div><div class="r"><div>' + amt + fx + "</div>" +
+    (del && t.source !== "repeat" ? '<button type="button" class="x" data-del="' + esc(t.id) + '" aria-label="Delete ' + esc(label) + '">×</button>' : "") + "</div></div>";
+}
+function render() {
+  const td = today();
+  // Log
+  const recent = [...txs].sort((a, b) => (a.date === b.date ? String(b.created || "").localeCompare(String(a.created || "")) : a.date < b.date ? 1 : -1)).slice(0, 12);
+  $("#recent").innerHTML = recent.length ? recent.map((t) => rowHtml(t, true)).join("") : '<p class="mute small">Nothing logged yet.</p>';
+  const st = E.budgetStatus(txs, settings.budgets, td, settings);
+  const al = E.budgetAlerts(st, CATNAME), un = E.unusual(txs, td, settings);
+  const look = al.map((a) => ({ who: "you", text: a.text })).concat(un);
+  $("#look").hidden = !look.length;
+  $("#lookList").innerHTML = look.map((x) => '<p class="' + (x.who === "tip" ? "tip" : "") + '"><span class="who">' + esc(x.who) + "</span>" + esc(x.text) + "</p>").join("");
+  const nAl = al.length; $("#budBadge").hidden = !nAl; $("#budBadge").textContent = nAl;
+  // Month
+  const m = E.monthTotals(txs, viewMonth, settings, viewMonth === td.slice(0, 7) ? td : undefined);
+  $("#mTitle").textContent = monthName(viewMonth) + (viewMonth === td.slice(0, 7) ? " so far" : "");
+  $("#mNext").disabled = viewMonth >= td.slice(0, 7);
+  $("#mHkd").textContent = hk(m.hkd); $("#mGbp").textContent = gb(m.gbp);
+  $("#mGbpU").textContent = settings.fx.GBP ? "Pounds, at HK$" + settings.fx.GBP + " per £1" : "Pounds: set a rate in Set up";
+  const diff = m.hkd - m.prev.hkd;
+  $("#mVs").textContent = m.count + " entries. " + monthName(m.prev.month) + ": " + hk(m.prev.hkd) + (m.prev.hkd ? " (" + (diff >= 0 ? "+" : "") + hk(diff) + ")" : "") + ".";
+  const max = Math.max(1, ...m.byCategory.map((c) => Math.max(c.hkd, c.prevHkd)));
+  $("#mCats").innerHTML = m.byCategory.map((c) => '<div class="cat"><div>' + esc(CATNAME[c.category] || c.category) + '</div><div class="track"><div class="fill" style="width:' + Math.max(0, (c.hkd / max) * 100).toFixed(1) + '%"></div><div class="prevtick" style="left:' + ((c.prevHkd / max) * 100).toFixed(1) + '%"></div></div><div class="num">' + esc(hk(c.hkd)) + '<span class="chg">' + (c.change >= 0 ? "+" : "") + esc(hk(c.change)) + "</span></div></div>").join("") || '<p class="mute small">No spending this month.</p>';
+  $("#mMeth").innerHTML = m.byMethod.map((b) => '<div class="row"><div>' + esc(METHNAME[b.method] || b.method) + '</div><div class="num">' + esc(hk(b.hkd)) + ' <span class="mute small">' + esc(gb(b.gbp)) + "</span></div></div>").join("");
+  $("#mList").innerHTML = m.entries.map((t) => rowHtml(t, true)).join("") || '<p class="mute small">None.</p>';
+  // Budgets
+  $("#bTitle").textContent = "Budgets for " + monthName(td.slice(0, 7));
+  $("#bList").innerHTML = st.length ? st.map((s) => {
+    const w = Math.min(100, (s.spent / s.budget) * 100), p = Math.min(100, (s.pace / s.budget) * 100);
+    const lvl = { over: "Over", near: "Nearly used", pace: "On course to go over", ok: "On track" }[s.level];
+    return '<div class="bud l-' + s.level + '"><div class="t"><h3>' + esc(s.category === "total" ? "Total spending" : CATNAME[s.category] || s.category) + '</h3><span class="lv ' + s.level + '">' + lvl + '</span></div><div class="track"><div class="fill" style="width:' + w.toFixed(1) + '%"></div><div class="even" style="left:' + p.toFixed(1) + '%" title="Even pace"></div></div><div class="s"><b class="num">' + esc(hk(s.spent)) + "</b> of " + esc(hk(s.budget)) + " · " + (s.left >= 0 ? esc(hk(s.left)) + " left" + (s.leftGbp != null ? " (" + esc(gb(s.leftGbp)) + ")" : "") + (s.perDayLeft ? ", " + esc(hk(s.perDayLeft)) + " a day" : "") : esc(hk(-s.left)) + " over") + " · heading for " + esc(hk(s.projected)) + "</div></div>";
+  }).join("") : '<p class="mute">No budgets yet. Set one below.</p>';
+  // Set up
+  $("#repList").innerHTML = (settings.repeats || []).map((r) => '<div class="row"><div class="l"><div>' + esc(r.name) + '</div><div class="small mute">Day ' + esc(r.day) + " · " + esc(CATNAME[r.category] || r.category) + '</div></div><div class="r"><span class="num">' + esc(hk(r.amount)) + '</span><button type="button" class="x" data-rep="' + esc(r.id) + '" aria-label="Remove ' + esc(r.name) + '">×</button></div></div>').join("") || '<p class="mute small">None yet.</p>';
+  $("#fxInfo").textContent = settings.fx.GBP ? "HK$" + settings.fx.GBP + " per £1" + (settings.fx.date ? ", from " + settings.fx.date : "") + (settings.fx.source ? " (" + settings.fx.source + ")" : "") + ". The weekly summary refreshes it; you can set your own." : "No rate yet. Enter HK$ per £1 so totals show in pounds too.";
+}
+document.addEventListener("click", (e) => {
+  const d = e.target.closest("[data-del]"); if (d) delTx(d.dataset.del);
+  const r = e.target.closest("[data-rep]"); if (r) { settings.repeats = settings.repeats.filter((x) => x.id !== r.dataset.rep); saveSettings(); }
+});
+$("#mPrev").addEventListener("click", () => { viewMonth = E.util.prevMonth(viewMonth); render(); });
+$("#mNext").addEventListener("click", () => { const [y, m] = viewMonth.split("-").map(Number); viewMonth = m === 12 ? (y + 1) + "-01" : y + "-" + pad(m + 1); render(); });
+$("#bSave").addEventListener("click", () => { const v = parseFloat($("#bAmt").value); const c = $("#bCat").value; if (isNaN(v)) return; settings.budgets = Object.assign({}, settings.budgets); if (v > 0) settings.budgets[c] = v; else delete settings.budgets[c]; $("#bAmt").value = ""; saveSettings(); });
+$("#rAdd").addEventListener("click", () => { const name = $("#rName").value.trim(), amt = parseFloat($("#rAmt").value), day = Math.min(31, Math.max(1, parseInt($("#rDay").value, 10) || 1)); if (!name || !(amt > 0)) return;
+  settings.repeats = (settings.repeats || []).concat({ id: newId(), name: name.slice(0, 40), amount: amt, currency: "HKD", category: $("#rCat").value, method: "bank", day, from: today().slice(0, 7) }); $("#rName").value = ""; $("#rAmt").value = ""; saveSettings(); });
+$("#fxSave").addEventListener("click", () => { const v = parseFloat($("#fxGbp").value); if (!(v > 0)) return; settings.fx = { GBP: v, date: today(), source: "set by you" }; saveSettings(); });
+
+// --- imports ---------------------------------------------------------------
+async function addMany(list, msg) {
+  for (const t of list) { txs = txs.filter((x) => x.id !== t.id).concat(t); if (db) try { await db.doc("me/profile/tx/" + t.id).set(t); } catch (_) {} }
+  render(); $("#impBox").hidden = false; $("#impBox").textContent = msg;
+}
+$("#crFile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    const b = JSON.parse(await f.text());
+    if (b.app !== "cash-rebate" || !Array.isArray(b.tx)) throw new Error("this isn't a Cash Rebate backup");
+    const have = new Set(txs.map((t) => t.id));
+    const add = b.tx.filter((t) => t && t.id && /^\d{4}-\d{2}-\d{2}/.test(t.date || "") && typeof t.amount === "number").map((t) => E.fromCashRebate(t, CATS)).filter((t) => !have.has(t.id));
+    await addMany(add, add.length + " purchases copied from Cash Rebate (" + (b.tx.length - add.length) + " already here).");
+  } catch (err) { $("#impBox").hidden = false; $("#impBox").textContent = "Couldn't read that file: " + (err.message || err); }
+});
+let pdfReady = null;
+function loadPdf() {
+  if (pdfReady) return pdfReady;
+  const add = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  pdfReady = add("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js").then(() => add("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"));
+  return pdfReady;
+}
+async function fileText(f) {
+  if (!/\.pdf$/i.test(f.name)) return await f.text();
+  await loadPdf();
+  const doc = await window.pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+  let out = "";
+  for (let i = 1; i <= Math.min(doc.numPages, 12); i++) { const pg = await doc.getPage(i); const c = await pg.getTextContent(); out += c.items.map((x) => x.str).join(" ") + "\n"; }
+  return out;
+}
+$("#stFile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const box = $("#impBox"); box.hidden = false;
+  if (!sample) { box.textContent = "Reading statements needs Claude, which isn't available here."; return; }
+  box.textContent = "Reading " + f.name + "…";
+  try {
+    const text = (await fileText(f)).slice(0, 40000);
+    const r = await sample.json("This is a card statement (Hong Kong bank, unless it says otherwise). List every purchase and refund; skip payments received, fees, interest and rewards credited. Reply with JSON {\"card\": one of " + CATS.cards.map((c) => c.id + " (" + c.name + ")").join(", ") + " or null, \"items\": [{\"date\": \"YYYY-MM-DD\", \"hkd\": the HK$ amount posted (positive), \"refund\": true|false, \"merchant\": string, \"category\": one of " + CATS.categories.map((c) => c.id).join(", ") + "}]}.\n\nStatement:\n" + text, { modelTier: "default" });
+    const lines = (r.items || []).filter((x) => x && /^\d{4}-\d{2}-\d{2}$/.test(x.date || "") && typeof x.hkd === "number");
+    let card = CARDNAME[r.card] ? r.card : CATS.cards[0].id;
+    const draw = () => {
+      const res = E.matchStatement(lines, txs, card);
+      const nNew = res.filter((x) => x.status === "new").length;
+      box.innerHTML = "<h3>" + lines.length + " lines found, " + nNew + " not logged yet</h3><p class=\"small mute\">Lines that match something you logged (same amount within 3 days) are skipped.</p><div class=\"two\"><select id=\"stCard\" style=\"width:auto\" aria-label=\"Card\">" + opts(CATS.cards.map((c) => [c.id, c.name]), card) + '</select><button type="button" class="primary" id="stGo">Add ' + nNew + '</button><button type="button" id="stNo">Cancel</button></div><div class="scroll"><table><tbody>' +
+        res.map((x) => '<tr><td class="num">' + esc(x.line.date) + "</td><td>" + esc(x.line.merchant) + '</td><td class="r num">' + esc(hk(Math.abs(x.line.hkd) * (x.line.refund ? -1 : 1))) + '</td><td class="mute">' + (x.status === "matched" ? "already logged" : "new") + "</td></tr>").join("") + "</tbody></table></div>";
+      $("#stCard").addEventListener("change", (ev) => { card = ev.target.value; draw(); });
+      $("#stNo").addEventListener("click", () => { box.hidden = true; });
+      $("#stGo").addEventListener("click", async () => {
+        const add = res.filter((x) => x.status === "new").map((x) => ({ id: "st-" + card + "-" + x.line.date + "-" + Math.round(Math.abs(x.line.hkd) * 100) + "-" + newId().slice(-4), date: x.line.date, amount: Math.abs(x.line.hkd), currency: "HKD", hkd: Math.abs(x.line.hkd), kind: x.line.refund ? "refund" : "spend", category: CATNAME[x.line.category] ? x.line.category : "other", merchant: String(x.line.merchant || "").slice(0, 60), method: "card", card, source: "statement" }));
+        await addMany(add, add.length + " statement lines added.");
+      });
+    };
+    draw();
+  } catch (err) { box.textContent = "Couldn't read that statement: " + (err.message || err); }
+});
+$("#bkExport").addEventListener("click", async () => {
+  const text = JSON.stringify({ app: "finance", version: 1, exported: new Date().toISOString(), settings, tx: txs }, null, 1);
+  let dl = null; try { dl = await claude.use("downloads"); } catch (_) {}
+  if (dl) { try { await dl.save({ filename: "finance-backup-" + today() + ".json", data: text }); $("#bkState").textContent = "Backup saved: " + txs.length + " entries."; } catch (e) { $("#bkState").textContent = "Backup not saved."; } return; }
+  try { await navigator.clipboard.writeText(text); $("#bkState").textContent = "Copied the backup to your clipboard."; } catch (_) { $("#bkState").textContent = "Couldn't export here."; }
+});
+$("#bkFile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try { const b = JSON.parse(await f.text()); if (b.app !== "finance") throw new Error("not a Finance backup");
+    const have = new Set(txs.map((t) => t.id)); const add = (b.tx || []).filter((t) => t && t.id && !have.has(t.id) && /^\d{4}-\d{2}-\d{2}$/.test(t.date || ""));
+    if (b.settings && !Object.keys(settings.budgets).length && !settings.repeats.length) { settings = Object.assign({ fx: {}, budgets: {}, repeats: [] }, b.settings); await saveSettings(); }
+    await addMany(add, add.length + " entries restored."); $("#bkState").textContent = add.length + " entries restored.";
+  } catch (err) { $("#bkState").textContent = "Couldn't import: " + (err.message || err); }
+});
+
+// --- tabs ------------------------------------------------------------------
+function route() {
+  const v = (location.hash || "#log").slice(1); const ok = ["log", "month", "budgets", "setup"].includes(v) ? v : "log";
+  document.querySelectorAll("[data-view]").forEach((s) => (s.hidden = s.dataset.view !== ok));
+  document.querySelectorAll("[data-tab]").forEach((a) => (a.dataset.tab === ok ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+}
+window.addEventListener("hashchange", route); route();
+render();
+
+// --- connect ---------------------------------------------------------------
+(async () => {
+  try { db = await claude.use("db"); } catch (e) { db = null; }
+  if (!db) { $("#saveState").textContent = "Not saving here: open this page in Claude to keep your log."; return; }
+  let gotP = false, gotT = false;
+  const timer = setTimeout(() => { if (!(gotP && gotT)) $("#saveState").textContent = "Still loading your log…"; }, 10000);
+  const done = () => { if (gotP && gotT) { clearTimeout(timer); loaded = true; $("#saveState").textContent = txs.length + " entries. Saved privately to this page."; } };
+  db.doc("me/profile").onSnapshot((s) => {
+    if (s.exists) { const d = s.data(); const st = d.settings || {}; settings = { fx: Object.assign({}, st.fx || {}), budgets: Object.assign({}, st.budgets || {}), repeats: Array.isArray(st.repeats) ? st.repeats.filter((r) => r && r.id && typeof r.name === "string").map((r) => Object.assign({}, r)) : [] }; }
+    if (!s.metadata || !s.metadata.fromCache) gotP = true; render(); done();
+  }, (e) => { $("#saveState").textContent = "Could not load settings: " + (e.message || e); });
+  db.collection("me/profile/tx").onSnapshot((s) => {
+    txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })).filter((t) => /^\d{4}-\d{2}-\d{2}$/.test(String(t.date || "")));
+    gotT = true; render(); done();
+  }, (e) => { $("#saveState").textContent = "Could not load your log: " + (e.message || e); });
+})();
+(typeof claude !== "undefined" ? claude.use("sample") : Promise.resolve(null)).then((s) => { sample = s; if (!s) { $("#rcptLbl").hidden = true; $("#stLbl").hidden = true; } }).catch(() => { $("#rcptLbl").hidden = true; $("#stLbl").hidden = true; });
+}
+</script>
+</body>
+</html>

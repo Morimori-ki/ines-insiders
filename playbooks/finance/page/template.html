@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finance</title>
+<meta name="claude:search" content="Finance: a clean, minimal spending log and budget tracker in Hong Kong dollars with pounds beside it. Type a line like lunch 85 octopus or upload a receipt photo; it files the spend by category and payment method, totals each month against the last, tracks budgets with alerts and pace, and flags duplicates, price changes and top-ups that aren't accounted for. Ink on white with one teal accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet and exact: the answer first, everything else one tap away. Sister page of Cash Rebate.
+   IDEA: a household ledger: one line to write in, the month's total ruled underneath.
+   PICTURE: the entry line, then the month's total in HK$ and £ with budget meters.
+   COLOUR and TYPE: ink on white, one deep teal for money and actions, amber for warnings; Hanken Grotesk.
+   LAYOUT: plain text tabs; single 640px column; hairline rules; details behind expanders. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141516);--ink:light-dark(#16181d,#ecedee);--mute:light-dark(#6b6f76,#9a9ea5);--line:light-dark(#e6e7e9,#2b2d30);--soft:light-dark(#f5f5f6,#1d1f21);--blue:light-dark(#0f5c4c,#5ec2a8);--red:light-dark(#b3261e,#f2a19b);--amber:light-dark(#8a5300,#e8b45c);--onblue:light-dark(#fff,#0b1f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h2,h3{margin:0;font-weight:600;line-height:1.2}h2{font-size:20px}h3{font-size:16px}
+.mute{color:var(--mute)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}button:hover{background:var(--soft)}
+button.primary{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
+input,select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.col{max-width:640px;margin:0 auto;padding:0 20px}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;max-width:640px;margin:0 auto;padding:22px 20px 0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}
+.tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}.tabs a{flex:none;padding:4px 0;color:var(--mute);text-decoration:none;font-size:15px}.tabs a[aria-current=page]{color:var(--ink);font-weight:600}
+.tabs .badge{margin-left:5px;color:var(--amber);font-weight:600;font-size:13px}
+.view{padding:36px 0 72px}.view[hidden]{display:none}
+@media(max-width:520px){.bar{flex-direction:column;align-items:flex-start;gap:10px}}
+</style>
+<header class="bar">
+  <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h12l4 4v14H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10h8M8 14h8M8 18h5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="5" fill="var(--blue)"/><path d="M18 15.5v5M16.2 17h2.8a1 1 0 010 2h-2.2" fill="none" stroke="var(--bg)" stroke-width="1.4" stroke-linecap="round"/></svg>Finance</div>
+  <nav class="tabs" aria-label="Sections"><a href="#log" data-tab="log">Log</a><a href="#month" data-tab="month">Month</a><a href="#budgets" data-tab="budgets">Budgets <span class="badge" id="budBadge" hidden></span></a><a href="#setup" data-tab="setup">Set up</a></nav>
+</header>
+
+<style>
+.ql{display:block;font-size:26px;font-weight:600;color:var(--ink);margin:0 0 10px;line-height:1.2}
+.say{display:flex;align-items:center;gap:6px;border-bottom:2px solid var(--ink)}.say:focus-within{border-bottom-color:var(--blue)}
+.say input{border:0;border-radius:0;padding:8px 0;min-height:52px;font-size:20px;background:transparent}.say input:focus-visible{outline:0}
+.say button,.say label.ic{border:0;min-height:44px;padding:0 6px;color:var(--blue);font-weight:600;background:none;margin:0;display:flex;align-items:center;cursor:pointer;font-size:15px}
+.read{margin:12px 0 0;font-size:15px;min-height:24px}.read b{font-weight:600}.read .warn{color:var(--amber)}
+details.ed summary{cursor:pointer;font-size:13px;color:var(--mute);min-height:32px;display:inline-flex;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:10px 0}@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.look{margin-top:40px}.look p{margin:8px 0;padding-left:12px;border-left:2px solid var(--amber);font-size:14px}.look p.tip{border-left-color:var(--line)}
+.who{font-size:12px;color:var(--mute);margin-right:6px}
+.list{margin-top:40px}.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.row .l{overflow:hidden;flex:1}.row .r{flex:none}.row .l div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row .r{text-align:right;display:flex;align-items:center;gap:6px}
+.x{border:0;min-height:36px;padding:0 8px;color:var(--mute);background:none}.x:hover{color:var(--red);background:none}
+.ref{color:var(--blue)}.mv{color:var(--mute)}
+</style>
+<main>
+<section class="view" id="v-log" data-view="log"><div class="col">
+  <form id="logForm" autocomplete="off">
+    <label class="ql" for="fText">What did you spend?</label>
+    <div class="say"><input id="fText" placeholder="lunch 85 octopus" aria-describedby="readOut"><label class="ic" for="rcpt" title="Read a receipt photo" id="rcptLbl">Photo<input type="file" id="rcpt" accept="image/*" hidden></label><button type="submit">Save</button></div>
+  </form>
+  <p class="read" id="readOut" aria-live="polite"><span class="mute">Amount, what for and how you paid, in any order. Try "taxi 68 cash yesterday" or "£12.50 Pret card".</span></p>
+  <details class="ed" id="ed"><summary>Edit details</summary>
+    <div class="grid">
+      <div><label for="eAmt">Amount</label><input id="eAmt" inputmode="decimal"></div>
+      <div><label for="eCur">Currency</label><select id="eCur"><option>HKD</option><option>GBP</option><option>JPY</option><option>CNY</option><option>USD</option><option>EUR</option><option>TWD</option><option>KRW</option><option>THB</option><option>SGD</option><option>MOP</option></select></div>
+      <div><label for="eDate">Date</label><input id="eDate" type="date"></div>
+      <div><label for="eCat">Category</label><select id="eCat"></select></div>
+      <div><label for="eMeth">Paid with</label><select id="eMeth"></select></div>
+      <div><label for="eKind">Type</label><select id="eKind"><option value="spend">Spend</option><option value="refund">Refund</option><option value="topup">Top-up (not spending)</option><option value="transfer">Cash out (not spending)</option></select></div>
+      <div id="eWalletBox" hidden><label for="eWallet">Into</label><select id="eWallet"><option value="octopus">Octopus</option><option value="payme">PayMe</option><option value="alipayhk">AlipayHK</option><option value="wechatpay">WeChat Pay</option><option value="cash">Cash</option></select></div>
+      <div id="eHkdBox" hidden><label for="eHkd">In HK$</label><input id="eHkd" inputmode="decimal"></div>
+      <div style="grid-column:1/-1"><label for="eNote">Shop or note</label><input id="eNote"></div>
+    </div>
+  </details>
+  <p class="small mute" id="saveState">Loading…</p>
+  <div class="look" id="look" hidden><h3>Worth a look</h3><div id="lookList"></div></div>
+  <div class="list"><h3>Latest</h3><div id="recent"></div></div>
+</div></section>
+
+<style>
+.big{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:8px 0 6px}
+.big .v{font-size:clamp(30px,8vw,44px);font-weight:500;line-height:1.1;color:var(--blue);letter-spacing:-.01em}.big .u{font-size:13px;color:var(--mute)}
+.mnav{display:flex;justify-content:space-between;align-items:center}.mnav button{min-height:36px;padding:0 10px}
+.cat{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.track{height:8px;background:var(--soft);border-radius:4px;position:relative;overflow:hidden}.fill{height:100%;background:var(--blue);border-radius:4px}
+.prevtick{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--mute)}
+.chg{font-size:12px;color:var(--mute);display:block;text-align:right}
+.sect{margin-top:36px}
+</style>
+<section class="view" id="v-month" data-view="month" hidden><div class="col">
+  <div class="mnav"><button type="button" id="mPrev" aria-label="Previous month">‹</button><h2 id="mTitle"></h2><button type="button" id="mNext" aria-label="Next month">›</button></div>
+  <div class="big"><div><div class="v num" id="mHkd"></div><div class="u">Hong Kong dollars</div></div><div><div class="v num" id="mGbp"></div><div class="u" id="mGbpU">Pounds</div></div></div>
+  <p class="small mute" id="mVs"></p>
+  <div class="sect"><h3>By category</h3><p class="small mute">The grey mark is last month.</p><div id="mCats"></div></div>
+  <div class="sect"><h3>How you paid</h3><div id="mMeth"></div></div>
+  <div class="sect"><h3>Every entry</h3><div id="mList"></div></div>
+</div></section>
+
+<style>
+.bud{padding:14px 0;border-bottom:1px solid var(--line)}
+.bud .t{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.bud .track{height:10px;margin:8px 0 6px;overflow:visible}.bud .even{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.bud.l-over .fill{background:var(--red)}.bud.l-near .fill,.bud.l-pace .fill{background:var(--amber)}
+.bud .s{font-size:13px;color:var(--mute)}.bud .s b{color:var(--ink);font-weight:500}
+.lv{font-size:13px;font-weight:600}.lv.over{color:var(--red)}.lv.near,.lv.pace{color:var(--amber)}.lv.ok{color:var(--blue)}
+.bedit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,9em) auto;gap:8px;margin-top:10px}
+</style>
+<section class="view" id="v-budgets" data-view="budgets" hidden><div class="col">
+  <h2 id="bTitle">Budgets</h2>
+  <p class="small mute">The black mark is where you'd be if you spent evenly through the month. Fixed monthly charges count once.</p>
+  <div id="bList"></div>
+  <div class="sect"><h3>Set a budget</h3>
+    <div class="bedit"><select id="bCat" aria-label="Category"></select><input id="bAmt" inputmode="decimal" placeholder="HK$ a month" aria-label="HK$ a month"><button type="button" id="bSave" class="primary">Set</button></div>
+    <p class="small mute">Set HK$0 to remove one.</p>
+  </div>
+</div></section>
+
+<style>
+.rep{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,4em) minmax(0,1fr) auto;gap:8px;margin-top:10px;align-items:end}
+@media(max-width:520px){.rep{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.imp table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}.imp td,.imp th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.imp td.r{text-align:right}
+.btnlike{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:6px;cursor:pointer;color:var(--ink);font-size:16px;margin:0}
+.two{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+<section class="view" id="v-setup" data-view="setup" hidden><div class="col">
+  <h2>Repeating payments</h2>
+  <p class="small mute">Rent, phone, subscriptions: added on their day each month. If you log the same payment yourself, or a statement has it, it isn't counted twice.</p>
+  <div id="repList"></div>
+  <div class="rep"><div><label for="rName">Name</label><input id="rName" placeholder="Rent"></div><div><label for="rAmt">HK$ a month</label><input id="rAmt" inputmode="decimal"></div><div><label for="rDay">Day</label><input id="rDay" inputmode="numeric" value="1"></div><div><label for="rCat">Category</label><select id="rCat"></select></div><button type="button" id="rAdd" class="primary">Add</button></div>
+  <div class="sect"><h2>Pounds</h2>
+    <p class="small mute" id="fxInfo"></p>
+    <div class="two"><input id="fxGbp" inputmode="decimal" style="max-width:12em" aria-label="HK$ per £1"><button type="button" id="fxSave">Save rate</button></div>
+  </div>
+  <div class="sect imp"><h2>Bring in spending</h2>
+    <p class="small mute">From Cash Rebate: there, go to Wallet → Export backup, then choose the file here. Purchases already copied are skipped. In chat, Claude can also copy them for you.</p>
+    <div class="two"><label class="btnlike" for="crFile">Cash Rebate backup<input type="file" id="crFile" accept="application/json,.json" hidden></label><label class="btnlike" for="stFile" id="stLbl">Card statement (PDF or CSV)<input type="file" id="stFile" accept=".pdf,.csv,text/csv,application/pdf" hidden></label></div>
+    <div id="impBox" hidden></div>
+  </div>
+  <div class="sect"><h2>Backup</h2><div class="two"><button type="button" id="bkExport">Export backup</button><label class="btnlike" for="bkFile">Import backup<input type="file" id="bkFile" accept="application/json,.json" hidden></label></div><p class="small mute" id="bkState"></p></div>
+</div></section>
+</main>
+
+<script>
+/*QUICKPARSE*/
+</script>
+<script>
+/*FPARSE*/
+</script>
+<script>
+/*ENGINE*/
+</script>
+<script>
+{
+const CATS = /*CATS*/;
+const E = window.FinanceEngine, FP = window.FinanceParse;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = (n) => String(n).padStart(2, "0");
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+const CATNAME = Object.fromEntries(CATS.categories.map((c) => [c.id, c.name]));
+const METHNAME = Object.fromEntries(CATS.methods.map((m) => [m.id, m.name]));
+const CARDNAME = Object.fromEntries(CATS.cards.map((c) => [c.id, c.name]));
+const hk = (x) => { const a = Math.abs(x), whole = Math.abs(a - Math.round(a)) < 0.005 || a >= 1000; return (x < 0 ? "−" : "") + "HK$" + a.toLocaleString("en-GB", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 }); };
+const gb = (x) => x == null ? "—" : (x < 0 ? "−" : "") + "£" + Math.abs(x).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtDate = (d) => { const [y, m, dd] = d.split("-").map(Number); return dd + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + (y !== new Date().getFullYear() ? " " + y : ""); };
+const monthName = (m) => { const [y, mm] = m.split("-").map(Number); return ["January","February","March","April","May","June","July","August","September","October","November","December"][mm - 1] + " " + y; };
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const opts = (list, sel) => list.map(([v, n]) => '<option value="' + esc(v) + '"' + (v === sel ? " selected" : "") + ">" + esc(n) + "</option>").join("");
+
+let db = null, sample = null, txs = [], loaded = false;
+let settings = { fx: {}, budgets: {}, repeats: [] };
+let viewMonth = today().slice(0, 7);
+
+// --- form ---------------------------------------------------------------
+$("#eCat").innerHTML = opts(CATS.categories.map((c) => [c.id, c.name]), "other");
+$("#bCat").innerHTML = opts([["total", "Total spending"]].concat(CATS.categories.map((c) => [c.id, c.name])), "total");
+$("#rCat").innerHTML = opts(CATS.categories.map((c) => [c.id, c.name]), "home");
+$("#eMeth").innerHTML = opts(CATS.methods.map((m) => [m.id, m.name]).concat(CATS.cards.map((c) => ["card:" + c.id, c.name])), "card");
+let draft = {}, touched = new Set();
+const fields = { eAmt: "amount", eCur: "currency", eDate: "date", eCat: "category", eMeth: "method", eKind: "kind", eWallet: "wallet", eHkd: "hkd", eNote: "note" };
+for (const id of Object.keys(fields)) $("#" + id).addEventListener("input", () => { touched.add(id); readFields(); showRead(); });
+function fillFields() {
+  const set = (id, v) => { if (!touched.has(id) && v != null) $("#" + id).value = v; };
+  set("eAmt", draft.amount); set("eCur", draft.currency || "HKD"); set("eDate", draft.date || today()); set("eCat", draft.category || "other");
+  set("eMeth", draft.card ? "card:" + draft.card : draft.method || "card"); set("eKind", draft.kind || "spend"); set("eWallet", draft.wallet || "octopus");
+  set("eHkd", draft.hkd); set("eNote", draft.merchant || draft.note || "");
+}
+function readFields() {
+  const amt = parseFloat($("#eAmt").value), cur = $("#eCur").value, m = $("#eMeth").value, kind = $("#eKind").value;
+  const fx = settings.fx || {};
+  let hkd = cur === "HKD" ? amt : touched.has("eHkd") ? parseFloat($("#eHkd").value) : cur === "GBP" && fx.GBP ? Math.round(amt * fx.GBP * 100) / 100 : draft.hkd;
+  draft = Object.assign({}, draft, { amount: isNaN(amt) ? undefined : amt, currency: cur, date: $("#eDate").value || today(), category: $("#eCat").value, kind,
+    method: m.startsWith("card:") ? "card" : m, card: m.startsWith("card:") ? m.slice(5) : undefined, wallet: kind === "topup" || kind === "transfer" ? $("#eWallet").value : undefined,
+    hkd: hkd == null || isNaN(hkd) ? undefined : hkd, note: $("#eNote").value.trim() });
+  $("#eWalletBox").hidden = !(kind === "topup" || kind === "transfer");
+  $("#eHkdBox").hidden = cur === "HKD";
+}
+function showRead() {
+  const d = draft, out = $("#readOut");
+  if (d.amount == null) { out.innerHTML = '<span class="mute">Amount, what for and how you paid, in any order. Try "taxi 68 cash yesterday" or "£12.50 Pret card".</span>'; return; }
+  const money = d.currency === "HKD" ? hk(d.amount) : d.currency === "GBP" ? gb(d.amount) + (d.hkd != null ? " (" + hk(d.hkd) + ")" : "") : d.amount + " " + d.currency + (d.hkd != null ? " ≈ " + hk(d.hkd) : "");
+  const what = d.kind === "topup" ? "Top-up to " + ({ octopus: "Octopus", payme: "PayMe", alipayhk: "AlipayHK", wechatpay: "WeChat Pay", cash: "cash" }[d.wallet] || d.wallet) + ", not counted as spending"
+    : d.kind === "transfer" ? "Cash taken out, not counted as spending" : (d.kind === "refund" ? "Refund · " : "") + (CATNAME[d.category] || "Other");
+  const paid = d.card ? CARDNAME[d.card] : METHNAME[d.method] || "Card";
+  out.innerHTML = "<b>" + esc(money) + "</b> · " + esc(what) + " · " + esc(paid) + " · " + esc(d.date === today() ? "today" : fmtDate(d.date)) +
+    (d.currency !== "HKD" && d.hkd == null ? ' · <span class="warn">add the HK$ amount in Edit details</span>' : d.approx ? ' <span class="mute small">(rough rate)</span>' : "");
+}
+let qt;
+$("#fText").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => {
+  const p = FP.parse($("#fText").value, CATS, { today: today(), fx: settings.fx });
+  draft = Object.assign({ date: today(), kind: "spend", currency: "HKD", category: "other" }, p);
+  touched = new Set(); fillFields(); readFields(); draft.approx = p.approx; showRead();
+}, 120); });
+$("#logForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  readFields();
+  const d = draft;
+  if (d.amount == null || !(d.amount > 0)) { $("#readOut").innerHTML = '<span class="warn">Add an amount first.</span>'; return; }
+  if (d.hkd == null) { $("#ed").open = true; $("#readOut").innerHTML = '<span class="warn">Add the HK$ amount for this ' + esc(d.currency) + " spend.</span>"; return; }
+  const t = { id: newId(), date: d.date, amount: d.amount, currency: d.currency, hkd: d.hkd, kind: d.kind, method: d.method, source: d.source || "page", created: new Date().toISOString() };
+  if (d.kind === "spend" || d.kind === "refund") t.category = d.category;
+  if (d.card) t.card = d.card;
+  if (d.wallet) t.wallet = d.wallet;
+  if (d.merchant) t.merchant = d.merchant;
+  if (d.note && d.note !== d.merchant) t.note = d.note.slice(0, 80);
+  await saveTx(t);
+  $("#fText").value = ""; draft = {}; touched = new Set(); $("#ed").open = false; showRead();
+  $("#saveState").textContent = "Saved: " + (t.merchant || t.note || CATNAME[t.category] || "entry") + " " + hk(t.hkd) + ".";
+});
+
+// --- receipt photo ---------------------------------------------------------
+$("#rcpt").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!sample) { $("#readOut").textContent = "Reading receipts needs Claude, which isn't available here. Type the total instead."; return; }
+  $("#readOut").textContent = "Reading the receipt…";
+  try {
+    const r = await sample.json("Read this shop receipt (likely Hong Kong or the UK). Reply with one JSON object: {\"date\": \"YYYY-MM-DD\" or null, \"merchant\": shop name, \"total\": the amount paid as a number, \"currency\": 3-letter code, \"category\": one of " + CATS.categories.map((c) => c.id).join(", ") + ", \"method\": one of cash, card, octopus, payme, alipayhk, wechatpay or null if not printed, \"refund\": true if it is a refund}. Today is " + today() + ".", { images: [f], modelTier: "default" });
+    if (!r || typeof r.total !== "number") throw new Error("no total found");
+    const cur = /^[A-Z]{3}$/.test(r.currency || "") ? r.currency : "HKD";
+    draft = { amount: Math.abs(r.total), currency: cur, hkd: cur === "HKD" ? Math.abs(r.total) : cur === "GBP" && settings.fx.GBP ? Math.round(Math.abs(r.total) * settings.fx.GBP * 100) / 100 : undefined,
+      date: /^\d{4}-\d{2}-\d{2}$/.test(r.date || "") && r.date <= today() ? r.date : today(), merchant: String(r.merchant || "").slice(0, 60),
+      category: CATNAME[r.category] ? r.category : "other", method: METHNAME[r.method] ? r.method : "card", kind: r.refund ? "refund" : "spend", source: "receipt" };
+    touched = new Set(); fillFields(); readFields(); draft.source = "receipt"; showRead(); $("#ed").open = true;
+    $("#saveState").textContent = "Check the details, then Save.";
+  } catch (err) { $("#readOut").textContent = "Couldn't read that receipt" + (err && err.message ? " (" + err.message + ")" : "") + ". Type the total instead."; }
+});
+
+// --- storage ---------------------------------------------------------------
+async function saveTx(t) {
+  txs = txs.filter((x) => x.id !== t.id).concat(t); render();
+  if (db) try { await db.doc("me/profile/tx/" + t.id).set(t); } catch (e) { $("#saveState").textContent = "Could not save: " + (e.message || e); }
+}
+async function delTx(id) {
+  txs = txs.filter((x) => x.id !== id); render();
+  if (db) try { await db.doc("me/profile/tx/" + id).delete(); } catch (e) {}
+}
+async function saveSettings() {
+  render();
+  if (!db || !loaded) return;
+  try { await db.doc("me/profile").set({ settings, updated: new Date().toISOString() }); } catch (e) { $("#saveState").textContent = "Could not save settings: " + (e.message || e); }
+}
+
+// --- render ---------------------------------------------------------------
+function rowHtml(t, del) {
+  const v = E.value(t, settings);
+  const label = t.merchant || t.note || CATNAME[t.category] || (t.kind === "topup" ? "Top-up" : t.kind === "transfer" ? "Cash out" : "Entry");
+  const sub = [fmtDate(t.date), t.kind === "topup" ? "top-up, not spending" : t.kind === "transfer" ? "cash out, not spending" : CATNAME[t.category] || "Other",
+    t.card ? CARDNAME[t.card] || t.card : METHNAME[t.method] || "", t.source === "repeat" ? "repeating" : t.source === "cash-rebate" ? "from Cash Rebate" : t.source === "statement" ? "from statement" : ""].filter(Boolean).join(" · ");
+  const amt = t.kind === "topup" || t.kind === "transfer" ? '<span class="mv num">' + esc(hk(t.hkd)) + "</span>" : '<span class="num' + (t.kind === "refund" ? " ref" : "") + '">' + esc(hk(v.hkd)) + "</span>";
+  const fx = t.currency && t.currency !== "HKD" ? '<div class="small mute num">' + esc((t.currency === "GBP" ? gb(t.amount) : t.amount + " " + t.currency)) + "</div>" : "";
+  return '<div class="row"><div class="l"><div>' + esc(label) + '</div><div class="small mute">' + esc(sub) + '</div></div><div class="r"><div>' + amt + fx + "</div>" +
+    (del && t.source !== "repeat" ? '<button type="button" class="x" data-del="' + esc(t.id) + '" aria-label="Delete ' + esc(label) + '">×</button>' : "") + "</div></div>";
+}
+function render() {
+  const td = today();
+  // Log
+  const recent = [...txs].sort((a, b) => (a.date === b.date ? String(b.created || "").localeCompare(String(a.created || "")) : a.date < b.date ? 1 : -1)).slice(0, 12);
+  $("#recent").innerHTML = recent.length ? recent.map((t) => rowHtml(t, true)).join("") : '<p class="mute small">Nothing logged yet.</p>';
+  const st = E.budgetStatus(txs, settings.budgets, td, settings);
+  const al = E.budgetAlerts(st, CATNAME), un = E.unusual(txs, td, settings);
+  const look = al.map((a) => ({ who: "you", text: a.text })).concat(un);
+  $("#look").hidden = !look.length;
+  $("#lookList").innerHTML = look.map((x) => '<p class="' + (x.who === "tip" ? "tip" : "") + '"><span class="who">' + esc(x.who) + "</span>" + esc(x.text) + "</p>").join("");
+  const nAl = al.length; $("#budBadge").hidden = !nAl; $("#budBadge").textContent = nAl;
+  // Month
+  const m = E.monthTotals(txs, viewMonth, settings, viewMonth === td.slice(0, 7) ? td : undefined);
+  $("#mTitle").textContent = monthName(viewMonth) + (viewMonth === td.slice(0, 7) ? " so far" : "");
+  $("#mNext").disabled = viewMonth >= td.slice(0, 7);
+  $("#mHkd").textContent = hk(m.hkd); $("#mGbp").textContent = gb(m.gbp);
+  $("#mGbpU").textContent = settings.fx.GBP ? "Pounds, at HK$" + settings.fx.GBP + " per £1" : "Pounds: set a rate in Set up";
+  const diff = m.hkd - m.prev.hkd;
+  $("#mVs").textContent = m.count + " entries. " + monthName(m.prev.month) + ": " + hk(m.prev.hkd) + (m.prev.hkd ? " (" + (diff >= 0 ? "+" : "") + hk(diff) + ")" : "") + ".";
+  const max = Math.max(1, ...m.byCategory.map((c) => Math.max(c.hkd, c.prevHkd)));
+  $("#mCats").innerHTML = m.byCategory.map((c) => '<div class="cat"><div>' + esc(CATNAME[c.category] || c.category) + '</div><div class="track"><div class="fill" style="width:' + Math.max(0, (c.hkd / max) * 100).toFixed(1) + '%"></div><div class="prevtick" style="left:' + ((c.prevHkd / max) * 100).toFixed(1) + '%"></div></div><div class="num">' + esc(hk(c.hkd)) + '<span class="chg">' + (c.change >= 0 ? "+" : "") + esc(hk(c.change)) + "</span></div></div>").join("") || '<p class="mute small">No spending this month.</p>';
+  $("#mMeth").innerHTML = m.byMethod.map((b) => '<div class="row"><div>' + esc(METHNAME[b.method] || b.method) + '</div><div class="num">' + esc(hk(b.hkd)) + ' <span class="mute small">' + esc(gb(b.gbp)) + "</span></div></div>").join("");
+  $("#mList").innerHTML = m.entries.map((t) => rowHtml(t, true)).join("") || '<p class="mute small">None.</p>';
+  // Budgets
+  $("#bTitle").textContent = "Budgets for " + monthName(td.slice(0, 7));
+  $("#bList").innerHTML = st.length ? st.map((s) => {
+    const w = Math.min(100, (s.spent / s.budget) * 100), p = Math.min(100, (s.pace / s.budget) * 100);
+    const lvl = { over: "Over", near: "Nearly used", pace: "On course to go over", ok: "On track" }[s.level];
+    return '<div class="bud l-' + s.level + '"><div class="t"><h3>' + esc(s.category === "total" ? "Total spending" : CATNAME[s.category] || s.category) + '</h3><span class="lv ' + s.level + '">' + lvl + '</span></div><div class="track"><div class="fill" style="width:' + w.toFixed(1) + '%"></div><div class="even" style="left:' + p.toFixed(1) + '%" title="Even pace"></div></div><div class="s"><b class="num">' + esc(hk(s.spent)) + "</b> of " + esc(hk(s.budget)) + " · " + (s.left >= 0 ? esc(hk(s.left)) + " left" + (s.leftGbp != null ? " (" + esc(gb(s.leftGbp)) + ")" : "") + (s.perDayLeft ? ", " + esc(hk(s.perDayLeft)) + " a day" : "") : esc(hk(-s.left)) + " over") + " · heading for " + esc(hk(s.projected)) + "</div></div>";
+  }).join("") : '<p class="mute">No budgets yet. Set one below.</p>';
+  // Set up
+  $("#repList").innerHTML = (settings.repeats || []).map((r) => '<div class="row"><div class="l"><div>' + esc(r.name) + '</div><div class="small mute">Day ' + esc(r.day) + " · " + esc(CATNAME[r.category] || r.category) + '</div></div><div class="r"><span class="num">' + esc(hk(r.amount)) + '</span><button type="button" class="x" data-rep="' + esc(r.id) + '" aria-label="Remove ' + esc(r.name) + '">×</button></div></div>').join("") || '<p class="mute small">None yet.</p>';
+  $("#fxInfo").textContent = settings.fx.GBP ? "HK$" + settings.fx.GBP + " per £1" + (settings.fx.date ? ", from " + settings.fx.date : "") + (settings.fx.source ? " (" + settings.fx.source + ")" : "") + ". The weekly summary refreshes it; you can set your own." : "No rate yet. Enter HK$ per £1 so totals show in pounds too.";
+}
+document.addEventListener("click", (e) => {
+  const d = e.target.closest("[data-del]"); if (d) delTx(d.dataset.del);
+  const r = e.target.closest("[data-rep]"); if (r) { settings.repeats = settings.repeats.filter((x) => x.id !== r.dataset.rep); saveSettings(); }
+});
+$("#mPrev").addEventListener("click", () => { viewMonth = E.util.prevMonth(viewMonth); render(); });
+$("#mNext").addEventListener("click", () => { const [y, m] = viewMonth.split("-").map(Number); viewMonth = m === 12 ? (y + 1) + "-01" : y + "-" + pad(m + 1); render(); });
+$("#bSave").addEventListener("click", () => { const v = parseFloat($("#bAmt").value); const c = $("#bCat").value; if (isNaN(v)) return; settings.budgets = Object.assign({}, settings.budgets); if (v > 0) settings.budgets[c] = v; else delete settings.budgets[c]; $("#bAmt").value = ""; saveSettings(); });
+$("#rAdd").addEventListener("click", () => { const name = $("#rName").value.trim(), amt = parseFloat($("#rAmt").value), day = Math.min(31, Math.max(1, parseInt($("#rDay").value, 10) || 1)); if (!name || !(amt > 0)) return;
+  settings.repeats = (settings.repeats || []).concat({ id: newId(), name: name.slice(0, 40), amount: amt, currency: "HKD", category: $("#rCat").value, method: "bank", day, from: today().slice(0, 7) }); $("#rName").value = ""; $("#rAmt").value = ""; saveSettings(); });
+$("#fxSave").addEventListener("click", () => { const v = parseFloat($("#fxGbp").value); if (!(v > 0)) return; settings.fx = { GBP: v, date: today(), source: "set by you" }; saveSettings(); });
+
+// --- imports ---------------------------------------------------------------
+async function addMany(list, msg) {
+  for (const t of list) { txs = txs.filter((x) => x.id !== t.id).concat(t); if (db) try { await db.doc("me/profile/tx/" + t.id).set(t); } catch (_) {} }
+  render(); $("#impBox").hidden = false; $("#impBox").textContent = msg;
+}
+$("#crFile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    const b = JSON.parse(await f.text());
+    if (b.app !== "cash-rebate" || !Array.isArray(b.tx)) throw new Error("this isn't a Cash Rebate backup");
+    const have = new Set(txs.map((t) => t.id));
+    const add = b.tx.filter((t) => t && t.id && /^\d{4}-\d{2}-\d{2}/.test(t.date || "") && typeof t.amount === "number").map((t) => E.fromCashRebate(t, CATS)).filter((t) => !have.has(t.id));
+    await addMany(add, add.length + " purchases copied from Cash Rebate (" + (b.tx.length - add.length) + " already here).");
+  } catch (err) { $("#impBox").hidden = false; $("#impBox").textContent = "Couldn't read that file: " + (err.message || err); }
+});
+let pdfReady = null;
+function loadPdf() {
+  if (pdfReady) return pdfReady;
+  const add = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  pdfReady = add("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js").then(() => add("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"));
+  return pdfReady;
+}
+async function fileText(f) {
+  if (!/\.pdf$/i.test(f.name)) return await f.text();
+  await loadPdf();
+  const doc = await window.pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+  let out = "";
+  for (let i = 1; i <= Math.min(doc.numPages, 12); i++) { const pg = await doc.getPage(i); const c = await pg.getTextContent(); out += c.items.map((x) => x.str).join(" ") + "\n"; }
+  return out;
+}
+$("#stFile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const box = $("#impBox"); box.hidden = false;
+  if (!sample) { box.textContent = "Reading statements needs Claude, which isn't available here."; return; }
+  box.textContent = "Reading " + f.name + "…";
+  try {
+    const text = (await fileText(f)).slice(0, 40000);
+    const r = await sample.json("This is a card statement (Hong Kong bank, unless it says otherwise). List every purchase and refund; skip payments received, fees, interest and rewards credited. Reply with JSON {\"card\": one of " + CATS.cards.map((c) => c.id + " (" + c.name + ")").join(", ") + " or null, \"items\": [{\"date\": \"YYYY-MM-DD\", \"hkd\": the HK$ amount posted (positive), \"refund\": true|false, \"merchant\": string, \"category\": one of " + CATS.categories.map((c) => c.id).join(", ") + "}]}.\n\nStatement:\n" + text, { modelTier: "default" });
+    const lines = (r.items || []).filter((x) => x && /^\d{4}-\d{2}-\d{2}$/.test(x.date || "") && typeof x.hkd === "number");
+    let card = CARDNAME[r.card] ? r.card : CATS.cards[0].id;
+    const draw = () => {
+      const res = E.matchStatement(lines, txs, card);
+      const nNew = res.filter((x) => x.status === "new").length;
+      box.innerHTML = "<h3>" + lines.length + " lines found, " + nNew + " not logged yet</h3><p class=\"small mute\">Lines that match something you logged (same amount within 3 days) are skipped.</p><div class=\"two\"><select id=\"stCard\" style=\"width:auto\" aria-label=\"Card\">" + opts(CATS.cards.map((c) => [c.id, c.name]), card) + '</select><button type="button" class="primary" id="stGo">Add ' + nNew + '</button><button type="button" id="stNo">Cancel</button></div><div class="scroll"><table><tbody>' +
+        res.map((x) => '<tr><td class="num">' + esc(x.line.date) + "</td><td>" + esc(x.line.merchant) + '</td><td class="r num">' + esc(hk(Math.abs(x.line.hkd) * (x.line.refund ? -1 : 1))) + '</td><td class="mute">' + (x.status === "matched" ? "already logged" : "new") + "</td></tr>").join("") + "</tbody></table></div>";
+      $("#stCard").addEventListener("change", (ev) => { card = ev.target.value; draw(); });
+      $("#stNo").addEventListener("click", () => { box.hidden = true; });
+      $("#stGo").addEventListener("click", async () => {
+        const add = res.filter((x) => x.status === "new").map((x) => ({ id: "st-" + card + "-" + x.line.date + "-" + Math.round(Math.abs(x.line.hkd) * 100) + "-" + newId().slice(-4), date: x.line.date, amount: Math.abs(x.line.hkd), currency: "HKD", hkd: Math.abs(x.line.hkd), kind: x.line.refund ? "refund" : "spend", category: CATNAME[x.line.category] ? x.line.category : "other", merchant: String(x.line.merchant || "").slice(0, 60), method: "card", card, source: "statement" }));
+        await addMany(add, add.length + " statement lines added.");
+      });
+    };
+    draw();
+  } catch (err) { box.textContent = "Couldn't read that statement: " + (err.message || err); }
+});
+$("#bkExport").addEventListener("click", async () => {
+  const text = JSON.stringify({ app: "finance", version: 1, exported: new Date().toISOString(), settings, tx: txs }, null, 1);
+  let dl = null; try { dl = await claude.use("downloads"); } catch (_) {}
+  if (dl) { try { await dl.save({ filename: "finance-backup-" + today() + ".json", data: text }); $("#bkState").textContent = "Backup saved: " + txs.length + " entries."; } catch (e) { $("#bkState").textContent = "Backup not saved."; } return; }
+  try { await navigator.clipboard.writeText(text); $("#bkState").textContent = "Copied the backup to your clipboard."; } catch (_) { $("#bkState").textContent = "Couldn't export here."; }
+});
+$("#bkFile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try { const b = JSON.parse(await f.text()); if (b.app !== "finance") throw new Error("not a Finance backup");
+    const have = new Set(txs.map((t) => t.id)); const add = (b.tx || []).filter((t) => t && t.id && !have.has(t.id) && /^\d{4}-\d{2}-\d{2}$/.test(t.date || ""));
+    if (b.settings && !Object.keys(settings.budgets).length && !settings.repeats.length) { settings = Object.assign({ fx: {}, budgets: {}, repeats: [] }, b.settings); await saveSettings(); }
+    await addMany(add, add.length + " entries restored."); $("#bkState").textContent = add.length + " entries restored.";
+  } catch (err) { $("#bkState").textContent = "Couldn't import: " + (err.message || err); }
+});
+
+// --- tabs ------------------------------------------------------------------
+function route() {
+  const v = (location.hash || "#log").slice(1); const ok = ["log", "month", "budgets", "setup"].includes(v) ? v : "log";
+  document.querySelectorAll("[data-view]").forEach((s) => (s.hidden = s.dataset.view !== ok));
+  document.querySelectorAll("[data-tab]").forEach((a) => (a.dataset.tab === ok ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+}
+window.addEventListener("hashchange", route); route();
+render();
+
+// --- connect ---------------------------------------------------------------
+(async () => {
+  try { db = await claude.use("db"); } catch (e) { db = null; }
+  if (!db) { $("#saveState").textContent = "Not saving here: open this page in Claude to keep your log."; return; }
+  let gotP = false, gotT = false;
+  const timer = setTimeout(() => { if (!(gotP && gotT)) $("#saveState").textContent = "Still loading your log…"; }, 10000);
+  const done = () => { if (gotP && gotT) { clearTimeout(timer); loaded = true; $("#saveState").textContent = txs.length + " entries. Saved privately to this page."; } };
+  db.doc("me/profile").onSnapshot((s) => {
+    if (s.exists) { const d = s.data(); const st = d.settings || {}; settings = { fx: Object.assign({}, st.fx || {}), budgets: Object.assign({}, st.budgets || {}), repeats: Array.isArray(st.repeats) ? st.repeats.filter((r) => r && r.id && typeof r.name === "string").map((r) => Object.assign({}, r)) : [] }; }
+    if (!s.metadata || !s.metadata.fromCache) gotP = true; render(); done();
+  }, (e) => { $("#saveState").textContent = "Could not load settings: " + (e.message || e); });
+  db.collection("me/profile/tx").onSnapshot((s) => {
+    txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })).filter((t) => /^\d{4}-\d{2}-\d{2}$/.test(String(t.date || "")));
+    gotT = true; render(); done();
+  }, (e) => { $("#saveState").textContent = "Could not load your log: " + (e.message || e); });
+})();
+(typeof claude !== "undefined" ? claude.use("sample") : Promise.resolve(null)).then((s) => { sample = s; if (!s) { $("#rcptLbl").hidden = true; $("#stLbl").hidden = true; } }).catch(() => { $("#rcptLbl").hidden = true; $("#stLbl").hidden = true; });
+}
+</script>
+</body>
+</html>

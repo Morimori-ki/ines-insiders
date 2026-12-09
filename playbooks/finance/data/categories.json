@@ -1,0 +1,199 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "groceries",
+      "name": "Groceries"
+    },
+    {
+      "id": "dining",
+      "name": "Eating out"
+    },
+    {
+      "id": "transport",
+      "name": "Transport"
+    },
+    {
+      "id": "home",
+      "name": "Rent and bills"
+    },
+    {
+      "id": "shopping",
+      "name": "Shopping"
+    },
+    {
+      "id": "subscriptions",
+      "name": "Subscriptions"
+    },
+    {
+      "id": "health",
+      "name": "Health"
+    },
+    {
+      "id": "fun",
+      "name": "Fun"
+    },
+    {
+      "id": "travel",
+      "name": "Travel"
+    },
+    {
+      "id": "education",
+      "name": "Education"
+    },
+    {
+      "id": "insurance",
+      "name": "Insurance"
+    },
+    {
+      "id": "tax",
+      "name": "Tax"
+    },
+    {
+      "id": "other",
+      "name": "Other"
+    }
+  ],
+  "fromCashRebate": {
+    "supermarket": "groceries",
+    "convenience": "groceries",
+    "dining": "dining",
+    "hoteldining": "dining",
+    "shopping": "shopping",
+    "electronics": "shopping",
+    "travel": "travel",
+    "tuition": "education",
+    "bills": "home",
+    "insurance": "insurance",
+    "tax": "tax",
+    "other": "other"
+  },
+  "methods": [
+    {
+      "id": "card",
+      "name": "Card"
+    },
+    {
+      "id": "cash",
+      "name": "Cash"
+    },
+    {
+      "id": "octopus",
+      "name": "Octopus"
+    },
+    {
+      "id": "fps",
+      "name": "FPS"
+    },
+    {
+      "id": "payme",
+      "name": "PayMe"
+    },
+    {
+      "id": "alipayhk",
+      "name": "AlipayHK"
+    },
+    {
+      "id": "wechatpay",
+      "name": "WeChat Pay"
+    },
+    {
+      "id": "bank",
+      "name": "Bank transfer"
+    }
+  ],
+  "wallets": [
+    "octopus",
+    "payme",
+    "alipayhk",
+    "wechatpay"
+  ],
+  "cards": [
+    {
+      "id": "hsbc-red",
+      "name": "HSBC Red",
+      "aliases": [
+        "hsbc red",
+        "red card",
+        "\\bred\\b"
+      ]
+    },
+    {
+      "id": "hsbc-vs",
+      "name": "HSBC Visa Signature",
+      "aliases": [
+        "visa signature",
+        "\\bvs\\b"
+      ]
+    },
+    {
+      "id": "citi-pm",
+      "name": "Citi PremierMiles",
+      "aliases": [
+        "premiermiles",
+        "premier miles",
+        "\\bciti\\b",
+        "\\bpm\\b"
+      ]
+    },
+    {
+      "id": "hangseng-cuhk",
+      "name": "Hang Seng CUHK",
+      "aliases": [
+        "cuhk",
+        "hang seng",
+        "恒生"
+      ]
+    }
+  ],
+  "keywords": [
+    [
+      "subscriptions",
+      "netflix|spotify|disney\\+|youtube premium|icloud|apple one|chatgpt|claude pro|claude max|notion|dropbox|google one|adobe|patreon|subscription|月費"
+    ],
+    [
+      "transport",
+      "\\bmtr\\b|港鐵|\\bbus\\b|巴士|minibus|小巴|taxi|的士|uber|ferry|渡輪|tram|電車|citybus|kmb|\\bfuel\\b|petrol|parking|泊車|tunnel"
+    ],
+    [
+      "home",
+      "\\brent\\b|租金|交租|management fee|管理費|electricity|電費|water bill|水費|gas bill|煤氣|towngas|\\bclp\\b|中電|hk electric|港燈|broadband|寬頻|phone bill|電話費|mobile plan|csl|smartone|\\b3hk\\b|china mobile|rates|差餉|utilities"
+    ],
+    [
+      "health",
+      "clinic|診所|doctor|睇醫生|dentist|牙醫|pharmacy|藥房|medicine|藥|physio|hospital|醫院|gym|健身|yoga|瑜伽"
+    ],
+    [
+      "education",
+      "tuition|學費|course|課程|exam|考試|textbook|udemy|coursera"
+    ],
+    [
+      "insurance",
+      "insurance|保險|premium|保費"
+    ],
+    [
+      "tax",
+      "\\btax\\b|交稅|稅單|稅款|ird"
+    ],
+    [
+      "dining",
+      "dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|咖啡|食飯|晚飯|午飯|午餐|早餐|餐廳|茶餐廳|dim sum|飲茶|takeaway|外賣|bubble tea|奶茶|drinks|\\bbar\\b|pret|costa|greggs|nando|wagamama|pizza|burger"
+    ],
+    [
+      "groceries",
+      "supermarket|grocer|超市|買餸|market|街市|fruit|生果|7-?eleven|circle ?k|ok便利店|convenience"
+    ],
+    [
+      "travel",
+      "hotel|酒店|flight|機票|airline|airbnb|agoda|booking\\.com|trip\\.com|klook|train ticket|high speed rail|高鐵"
+    ],
+    [
+      "fun",
+      "cinema|movie|戲院|睇戲|concert|演唱會|門票|tickets? for|karaoke|k歌|\\bgames?\\b|steam|playstation|nintendo|museum|博物館|bookshop|書店|kindle"
+    ],
+    [
+      "shopping",
+      "shop|shopping|clothes|衫|shoes|鞋|bag|cosmetic|skincare|護膚|化妝品|uniqlo|muji|ikea|taobao|淘寶|amazon|hktvmall|watsons|屈臣氏|mannings|萬寧|gift|禮物"
+    ]
+  ]
+}
