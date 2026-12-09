@@ -70,7 +70,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .say{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--ink)}
 .say input{border:0;border-radius:0;outline:0;padding:8px 0;min-height:52px;font-size:20px;background:transparent}.say input:focus-visible{outline:0}.say:focus-within{border-bottom-color:var(--blue)}
 .say button{border:0;min-height:40px;padding:0 4px;color:var(--blue);font-weight:600;background:none}
-.sum{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font-size:14px}.sum button{min-height:30px;padding:0;border:0;background:none;color:var(--ink);border-bottom:1px dotted var(--mute);border-radius:0}.sum button.q{color:var(--mute)}.sum button:hover{background:none;color:var(--blue)}
+.sum{margin:12px 0 0;font-size:14px}.sumamt{margin:0;font-size:15px}.summiss{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0 0}.sum button{min-height:30px;padding:0;border:0;background:none;color:var(--ink);border-bottom:1px dotted var(--mute);border-radius:0}.sum button.q{color:var(--mute)}.sum button:hover{background:none;color:var(--blue)}
 #parseMsg{margin:8px 0 0}#parseMsg:empty{display:none}
 .undo{background:none;border:0;min-height:0;padding:0;color:var(--blue);cursor:pointer;font-size:inherit}
 #det{margin-top:4px}#det summary{cursor:pointer;font-size:13px;color:var(--mute);min-height:32px;display:inline-flex;align-items:center}
@@ -1116,15 +1116,10 @@ function renderSum() {
   const tok = (f, txt, cls) => '<button type="button" data-edit="' + f + '" class="' + (cls || "") + '">' + esc(txt) + "</button>";
   const amtTxt = p.amount ? money(p.amount) : "Amount?";
   const fxTxt = p.currency === "fx" && fxInfo.amount ? (p.fxCurrency || "") + " " + fxInfo.amount.toLocaleString() + (fxInfo.approx ? " ≈ " + amtTxt + " (approx. rate)" : " = " + amtTxt) : amtTxt;
-  box.innerHTML = [
-    tok("fAmt", fxTxt, p.amount ? "k" : "q"),
-    tok("currency", p.currency === "fx" ? "Foreign currency" + (fxInfo.assumed ? " (assumed)" : "") : p.currency === "dcc" ? "HKD abroad (DCC)" : "HKD"),
-    tok("region", p.region === "overseas" ? "Overseas merchant" : "In Hong Kong"),
-    tok("channel", p.channel === "online" ? "Online" : "In store"),
-    tok("category", CATN[p.category] || p.category, p.category === "other" ? "q" : ""),
-    tok("fMerchant", p.merchant || "Merchant?", p.merchant ? "" : "q"),
-    tok("fPay", PAYN[p.payment] || p.payment),
-  ].join("");
+  // Show the amount (with the conversion) and only what's missing; everything else is in Edit details.
+  const missing = [!p.amount && ["fAmt", "amount"], p.category === "other" && ["category", "category"], !p.merchant && ["fMerchant", "shop"]].filter(Boolean);
+  box.innerHTML = (p.amount ? '<p class="sumamt">' + esc(fxTxt) + (p.currency === "dcc" ? " · charged in HKD abroad" : "") + "</p>" : "") +
+    (missing.length ? '<p class="summiss">' + missing.map(([f, label]) => tok(f, "Add " + label, "q")).join("") + "</p>" : "");
 }
 $("#sum").addEventListener("click", (e) => {
   const b = e.target.closest("[data-edit]"); if (!b) return;
