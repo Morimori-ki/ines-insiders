@@ -65,9 +65,34 @@
     return null;
   }
 
+  // Fees for one card and purchase, line by line.
+  //  currency "fx":  issuer FX fee + the network's rate spread for that currency (Visa vs Mastercard)
+  //  currency "dcc": merchant charged HKD abroad: DCC markup + the card's cross-border HKD fee
+  //  currency "hkd" at an overseas merchant (e.g. online, priced in HKD): cross-border HKD fee
+  function feesFor(rules, card, p, settings) {
+    const f = rules.fees || {};
+    const lines = [];
+    if (p.currency === "fx") {
+      lines.push({ label: "Foreign currency fee " + pctTxt(card.fxFee || 0), amount: p.amount * (card.fxFee || 0) });
+      const spreads = Object.assign({}, (f.networkSpread || {})[card.network] || {}, ((settings.networkSpread || {})[card.network]) || {});
+      const s = spreads[p.fxCurrency] ?? spreads["*"] ?? 0;
+      if (s) lines.push({ label: card.network + " exchange rate vs market " + pctTxt(s) + (p.fxCurrency ? " (" + p.fxCurrency + ")" : ""), amount: p.amount * s });
+    } else if (p.currency === "dcc") {
+      const m = settings.dccMarkup ?? f.dccMarkup ?? 0.03;
+      lines.push({ label: "DCC conversion markup ~" + pctTxt(m), amount: p.amount * m });
+      lines.push({ label: "Cross-border HKD fee " + pctTxt(card.hkdOverseasFee || 0), amount: p.amount * (card.hkdOverseasFee || 0) });
+    } else if (p.region === "overseas") {
+      lines.push({ label: "Cross-border HKD fee " + pctTxt(card.hkdOverseasFee || 0), amount: p.amount * (card.hkdOverseasFee || 0) });
+    }
+    return lines.filter((l) => l.amount);
+  }
+  function pctTxt(x) { return (Math.round(x * 10000) / 100) + "%"; }
+
   // ctx: { used: {poolKey: spend}, statementSpend, settings }
-  function evaluateCard(rules, card, p, ctx) {
+  function evaluateCard(rules, card, p0, ctx) {
     const settings = ctx.settings || {};
+    // DCC is an HKD transaction for earning purposes (overseas, HKD): no foreign-currency bonuses.
+    const p = p0.currency === "dcc" ? Object.assign({}, p0, { currency: "hkd", region: "overseas" }) : p0;
     const mileValue = settings.mileValue ?? 0.1;
     const date = DAY(p.date);
     const lines = [];
@@ -126,13 +151,14 @@
     }
 
     const value = units * unitValue(rules, card.unit, mileValue);
-    let fee = 0;
-    if (p.currency === "fx") fee = p.amount * (card.fxFee || 0);
-    else if (p.region === "overseas") fee = p.amount * (card.hkdOverseasFee || 0);
+    const feeLines = feesFor(rules, card, p0, settings);
+    const fee = feeLines.reduce((s, l) => s + l.amount, 0);
     const net = value - fee;
     return {
       card: card.id,
       name: card.name,
+      network: card.network,
+      feeLines: feeLines.map((l) => ({ label: l.label, amount: round2(l.amount) })),
       unit: card.unit,
       units: round2(units),
       value: round2(value),
@@ -183,6 +209,16 @@
       });
     results.sort((a, b) => b.net - a.net || b.value - a.value);
     return results;
+  }
+
+  // At an overseas till: compare paying in the local currency with accepting HKD (DCC).
+  function settlementChoice(rules, purchase, wallet, history, settings) {
+    const p = norm(purchase);
+    if (p.region !== "overseas" || p.channel === "online" && p.currency === "hkd") return null;
+    const fx = recommend(rules, Object.assign({}, p, { currency: "fx" }), wallet, history, settings)[0];
+    const dcc = recommend(rules, Object.assign({}, p, { currency: "dcc" }), wallet, history, settings)[0];
+    if (!fx || !dcc) return null;
+    return { local: { card: fx.card, name: fx.name, net: fx.net }, hkd: { card: dcc.card, name: dcc.name, net: dcc.net }, saving: round2(fx.net - dcc.net), better: fx.net >= dcc.net ? "local" : "hkd" };
   }
 
   // Cap status for the wallet: how much of each capped bonus is left this period.
@@ -291,7 +327,7 @@
     return hints;
   }
 
-  const api = { recommend, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints };
+  const api = { recommend, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CardEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

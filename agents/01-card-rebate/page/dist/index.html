@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which Card</title>
-<meta name="claude:search" content="A Hong Kong credit card rebate picker: type a purchase and it ranks the cards in your wallet by net rebate after fees, with monthly and yearly caps tracked from your spend log. It also tracks seasonal bank offers, registration reminders and progress toward spend thresholds. Looks like a ruled planning-office ledger in stone, black and brick red.">
+<meta name="claude:search" content="A Hong Kong credit card rebate picker: type a purchase and it ranks the cards in your wallet by net rebate after foreign-currency fees, DCC and Visa or Mastercard exchange rates, with monthly and yearly caps tracked from your spend log. It also tracks seasonal bank offers, registration reminders and progress toward spend thresholds. Looks like a ruled planning-office ledger in stone, black and brick red.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +48,8 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .why{grid-column:1/-1;font-size:13px;color:var(--mute)}
 .warn{color:var(--warn);font-size:13px}
 .hint{font-size:13px;color:var(--ok)}
+.fees{font-size:13px;color:var(--mute);margin:4px 0 0}
+.settle{margin:0 0 14px;padding:10px 12px;border-left:4px solid var(--brick);background:light-dark(#f6f1ea,#2a2622);font-size:15px}
 .empty{padding:28px 0;color:var(--mute)}
 @media(max-width:760px){.ask{grid-template-columns:1fr}.form{border-right:0;border-bottom:1px solid var(--rule)}}
 </style>
@@ -67,7 +69,8 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
         <div><label for="fAmt">Amount in HK$</label><input id="fAmt" class="amt num" inputmode="decimal" value="1000"></div>
         <div><label for="fDate">Date</label><input id="fDate" type="date"></div>
       </div>
-      <div><label>Charged in</label><div class="seg" data-k="currency"><button type="button" data-v="hkd">HKD</button><button type="button" data-v="fx">Foreign currency</button></div></div>
+      <div><label>Charged in</label><div class="seg" data-k="currency"><button type="button" data-v="hkd">HKD</button><button type="button" data-v="fx">Foreign currency</button><button type="button" data-v="dcc" title="An overseas till or site offers to charge you in HKD (dynamic currency conversion)">HKD abroad (DCC)</button></div></div>
+      <div id="fxRow" hidden><label for="fFx">Currency</label><select id="fFx"><option value="JPY">JPY Japanese yen</option><option value="CNY">CNY Renminbi</option><option value="KRW">KRW Korean won</option><option value="TWD">TWD Taiwan dollar</option><option value="THB">THB Thai baht</option><option value="MOP">MOP Macau pataca</option><option value="SGD">SGD Singapore dollar</option><option value="USD">USD US dollar</option><option value="EUR">EUR Euro</option><option value="GBP">GBP Pound</option><option value="AUD">AUD Australian dollar</option><option value="">Other</option></select></div>
       <div><label>Merchant is</label><div class="seg" data-k="region"><button type="button" data-v="hk">In Hong Kong</button><button type="button" data-v="overseas">Overseas / China / Macau</button></div></div>
       <div><label>Channel</label><div class="seg" data-k="channel"><button type="button" data-v="instore">In store</button><button type="button" data-v="online">Online</button></div></div>
       <div><label>Category</label><div class="chips" data-k="category">
@@ -140,6 +143,9 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
       <h3>How to value rewards</h3>
       <div><label for="sMile">Value of 1 Asia Mile (HK$)</label><input id="sMile" class="num" inputmode="decimal" value="0.10"></div>
       <div><label for="sStmt">Citi PremierMiles statement starts on day</label><input id="sStmt" class="num" inputmode="numeric" value="1"></div>
+      <div><label for="sDcc">DCC markup when you accept HKD abroad (%)</label><input id="sDcc" class="num" inputmode="decimal" value="3"></div>
+      <div class="row2"><div><label for="sVisa">Visa rate vs market (%)</label><input id="sVisa" class="num" inputmode="decimal" value="0"></div><div><label for="sMc">Mastercard rate vs market (%)</label><input id="sMc" class="num" inputmode="decimal" value="0"></div></div>
+      <p class="small mute" id="fxInfo">Applies to every foreign currency unless a measured rate for that currency is available. Your cards: Visa Signature and CUHK card are Visa; Red and PremierMiles are Mastercard.</p>
       <p class="small mute">HSBC RewardCash counts as HK$1 or 10 miles, whichever is worth more at your mile value. +FUN Dollars count as HK$1.</p>
     </div>
   </div>
@@ -153,7 +159,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
   <p class="small mute" id="rulesSrc"></p>
 </div></div>
 
-<script type="application/json" id="rulesData">{"version":"2026-12-09","verifiedOn":"2026-12-09","market":"HK","notes":["Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.","Caps are on spend (HK$), counted per pool and period. Pools can be shared across cards.","Rules in the same group do not stack: only the most valuable one applies to a purchase."],"units":{"RC":{"name":"HSBC RewardCash","cash":1,"miles":10,"note":"1 RC = HK$1 off a bill, or 10 Asia Miles (no conversion fee)"},"FUN":{"name":"Hang Seng +FUN Dollars","cash":1,"miles":0,"note":"1 +FUN Dollar = HK$1 at +FUN merchants"},"MILE":{"name":"Citi points as Asia Miles","cash":0,"miles":1,"note":"12 Citi points = 1 mile; Citi charges HK$200 per points transfer (not counted per purchase)"}},"cards":[{"id":"hsbc-red","name":"HSBC Red","issuer":"HSBC","network":"Mastercard","unit":"RC","fxFee":0.0195,"hkdOverseasFee":0.01,"earn":[{"id":"red-base","kind":"base","label":"Basic 0.4%","rate":0.004,"when":{},"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"]},{"id":"red-online","kind":"bonus","group":"red-bonus","label":"Online 4% (first HK$10,000 a calendar month)","rate":0.036,"when":{"channel":["online"]},"cap":{"spend":10000,"per":"month","pool":"red-online"},"valid":{"to":"2026-12-31"},"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/","https://www.mrmiles.hk/hsbc-red-mastercard/"],"note":"Online is decided by the merchant's transaction code. Bill payments, insurance, securities, rent and e-wallet transactions are excluded. 2027 terms not yet published."},{"id":"red-merchants","kind":"bonus","group":"red-bonus","label":"Designated merchants 8% (first HK$1,250 a calendar month)","rate":0.076,"when":{"merchant":["sushiro","壽司郎","tamjai","譚仔","bakehouse","decathlon","namco","taito","sephora","@cosme","cosme","3coins","familymart japan","suica","olive young","tmoney"]},"cap":{"spend":1250,"per":"month","pool":"red-merchants"},"valid":{"to":"2026-12-31"},"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"],"note":"HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney."}],"exclude":[{"payment":["ewallet","ewallet_topup"],"label":"E-wallet payments and top-ups (PayMe, Alipay, WeChat Pay) earn nothing"},{"payment":["billpay"],"rate":0.004,"label":"Bill payment through HSBC banking earns basic 0.4% only"},{"payment":["octopus"],"rate":0.004,"label":"Octopus auto top-up earns basic 0.4% only"}]},{"id":"hsbc-vs","name":"HSBC Visa Signature","issuer":"HSBC","network":"Visa","unit":"RC","fxFee":0.0195,"hkdOverseasFee":0.01,"settings":{"rycAllocation":{"world":5}},"earn":[{"id":"vs-base","kind":"base","label":"Basic 0.4%","rate":0.004,"when":{},"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/"]},{"id":"vs-ryc-world","kind":"bonus","label":"Red Hot Rewards of Your Choice: 賞世界 +5X (+2.0%)","rate":0.02,"when":{"region":["overseas"],"currency":["fx"]},"cap":{"spend":100000,"per":"year","pool":"hsbc-ryc"},"valid":{"from":"2026-01-01","to":"2027-12-31"},"needsRegistration":true,"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/","https://www.redhotoffers.hsbc.com.hk/media/100629193/TC_TC_2025_2026_RYC.pdf"],"note":"Overseas, mainland China and Macau, charged in foreign currency. Cap is the first HK$100,000 a calendar year, shared by all your eligible HSBC cards (HSBC Red is not eligible). Assumes all 5X is on 賞世界 for 2026 and 2027."},{"id":"vs-extra-3x","kind":"bonus","label":"Visa Signature extra 3X (+1.2%) in RYC categories","rate":0.012,"when":{"any":[{"region":["overseas"],"currency":["fx"]},{"region":["hk"],"category":["dining"]}]},"capUnknown":true,"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/products/visa-signature/","https://www.mrmiles.hk/hsbc-visa-signature/"],"note":"Automatic, no registration. HSBC does not publish a cap on its card page. Also applies at RYC designated merchants (supermarkets, shopping, entertainment lists), which this engine does not list yet."}],"exclude":[{"payment":["ewallet","ewallet_topup"],"label":"E-wallet payments and top-ups earn nothing"},{"payment":["billpay"],"rate":0,"label":"Bill payment through HSBC banking is not eligible"},{"payment":["octopus"],"rate":0.004,"label":"Octopus auto top-up earns basic 0.4% only"}]},{"id":"citi-pm","name":"Citi PremierMiles","issuer":"Citi","network":"Mastercard","unit":"MILE","fxFee":0.0195,"hkdOverseasFee":0.01,"earn":[{"id":"pm-local","kind":"base","label":"Local HK$8 = 1 mile","rate":0.125,"when":{"currency":["hkd"],"region":["hk"]},"sources":["https://www.citibank.com.hk/english/credit-cards/premiermiles-cards","https://www.mrmiles.hk/citi-premiermiles/"]},{"id":"pm-fx","kind":"base","label":"Foreign currency HK$4 = 1 mile","rate":0.25,"when":{"currency":["fx"]},"sources":["https://www.citibank.com.hk/english/credit-cards/premiermiles-cards"],"note":"Overseas and online foreign currency spend."},{"id":"pm-fx-tier","kind":"bonus","label":"Statement ≥ HK$20,000: foreign currency HK$3 = 1 mile","rate":0.083333,"when":{"currency":["fx"],"minStatementSpend":20000},"sources":["https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/"],"note":"Needs HK$20,000 of eligible spend (local and overseas) in the same statement cycle."}],"exclude":[{"payment":["billpay"],"rate":0,"label":"Online bill payments are not eligible"},{"payment":["octopus"],"rate":0,"label":"Octopus top-up: treated as no points (not confirmed in Citi's terms)"},{"regionCurrency":"overseas-hkd","rate":0,"label":"Paying in HKD at an overseas merchant earns no points (and a 1% fee)"}]},{"id":"hs-cuhk","name":"Hang Seng CUHK card","issuer":"Hang Seng","network":"Visa","unit":"FUN","fxFee":0.0195,"hkdOverseasFee":0.01,"earn":[{"id":"cuhk-base","kind":"base","label":"Basic 0.4% +FUN Dollars","rate":0.004,"when":{},"sources":["https://www.mrmiles.hk/hang-seng-student/"]},{"id":"cuhk-tuition","kind":"bonus","label":"Tuition / exam fees / bookstores 2.4%","rate":0.02,"when":{"category":["tuition"]},"cap":{"spend":10000,"per":"promo","pool":"cuhk-tuition"},"valid":{"to":"2026-12-31"},"needsRegistration":true,"sources":["https://www.mrmiles.hk/hang-seng-student/","https://cms.hangseng.com/cms/emkt/pmo/grp06/p16/eng/index.html"],"note":"Extra capped at $200 +FUN Dollars (= HK$10,000 spend). One-time registration at hangseng.com/aupromo."}],"exclude":[{"payment":["ewallet_topup","octopus"],"rate":0,"label":"E-wallet and Octopus top-ups earn no +FUN Dollars"},{"payment":["billpay"],"rate":0,"label":"Bills paid through Hang Seng e-Banking earn nothing"}]}]}</script>
+<script type="application/json" id="rulesData">{"version":"2026-12-09","verifiedOn":"2026-12-09","market":"HK","notes":["Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.","Caps are on spend (HK$), counted per pool and period. Pools can be shared across cards.","Rules in the same group do not stack: only the most valuable one applies to a purchase."],"units":{"RC":{"name":"HSBC RewardCash","cash":1,"miles":10,"note":"1 RC = HK$1 off a bill, or 10 Asia Miles (no conversion fee)"},"FUN":{"name":"Hang Seng +FUN Dollars","cash":1,"miles":0,"note":"1 +FUN Dollar = HK$1 at +FUN merchants"},"MILE":{"name":"Citi points as Asia Miles","cash":0,"miles":1,"note":"12 Citi points = 1 mile; Citi charges HK$200 per points transfer (not counted per purchase)"}},"cards":[{"id":"hsbc-red","name":"HSBC Red","issuer":"HSBC","network":"Mastercard","unit":"RC","fxFee":0.0195,"hkdOverseasFee":0.01,"earn":[{"id":"red-base","kind":"base","label":"Basic 0.4%","rate":0.004,"when":{},"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"]},{"id":"red-online","kind":"bonus","group":"red-bonus","label":"Online 4% (first HK$10,000 a calendar month)","rate":0.036,"when":{"channel":["online"]},"cap":{"spend":10000,"per":"month","pool":"red-online"},"valid":{"to":"2026-12-31"},"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/","https://www.mrmiles.hk/hsbc-red-mastercard/"],"note":"Online is decided by the merchant's transaction code. Bill payments, insurance, securities, rent and e-wallet transactions are excluded. 2027 terms not yet published."},{"id":"red-merchants","kind":"bonus","group":"red-bonus","label":"Designated merchants 8% (first HK$1,250 a calendar month)","rate":0.076,"when":{"merchant":["sushiro","壽司郎","tamjai","譚仔","bakehouse","decathlon","namco","taito","sephora","@cosme","cosme","3coins","familymart japan","suica","olive young","tmoney"]},"cap":{"spend":1250,"per":"month","pool":"red-merchants"},"valid":{"to":"2026-12-31"},"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"],"note":"HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney."}],"exclude":[{"payment":["ewallet","ewallet_topup"],"label":"E-wallet payments and top-ups (PayMe, Alipay, WeChat Pay) earn nothing"},{"payment":["billpay"],"rate":0.004,"label":"Bill payment through HSBC banking earns basic 0.4% only"},{"payment":["octopus"],"rate":0.004,"label":"Octopus auto top-up earns basic 0.4% only"}],"feeNote":"HSBC fee schedule via MoneyHero/MoneySmart: 1.95% foreign currency (includes the network fee); 1% on HKD transactions outside HK or with non-HK merchants."},{"id":"hsbc-vs","name":"HSBC Visa Signature","issuer":"HSBC","network":"Visa","unit":"RC","fxFee":0.0195,"hkdOverseasFee":0.01,"settings":{"rycAllocation":{"world":5}},"earn":[{"id":"vs-base","kind":"base","label":"Basic 0.4%","rate":0.004,"when":{},"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/"]},{"id":"vs-ryc-world","kind":"bonus","label":"Red Hot Rewards of Your Choice: 賞世界 +5X (+2.0%)","rate":0.02,"when":{"region":["overseas"],"currency":["fx"]},"cap":{"spend":100000,"per":"year","pool":"hsbc-ryc"},"valid":{"from":"2026-01-01","to":"2027-12-31"},"needsRegistration":true,"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/","https://www.redhotoffers.hsbc.com.hk/media/100629193/TC_TC_2025_2026_RYC.pdf"],"note":"Overseas, mainland China and Macau, charged in foreign currency. Cap is the first HK$100,000 a calendar year, shared by all your eligible HSBC cards (HSBC Red is not eligible). Assumes all 5X is on 賞世界 for 2026 and 2027."},{"id":"vs-extra-3x","kind":"bonus","label":"Visa Signature extra 3X (+1.2%) in RYC categories","rate":0.012,"when":{"any":[{"region":["overseas"],"currency":["fx"]},{"region":["hk"],"category":["dining"]}]},"capUnknown":true,"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/products/visa-signature/","https://www.mrmiles.hk/hsbc-visa-signature/"],"note":"Automatic, no registration. HSBC does not publish a cap on its card page. Also applies at RYC designated merchants (supermarkets, shopping, entertainment lists), which this engine does not list yet."}],"exclude":[{"payment":["ewallet","ewallet_topup"],"label":"E-wallet payments and top-ups earn nothing"},{"payment":["billpay"],"rate":0,"label":"Bill payment through HSBC banking is not eligible"},{"payment":["octopus"],"rate":0.004,"label":"Octopus auto top-up earns basic 0.4% only"}],"feeNote":"HSBC fee schedule via MoneyHero: 1.95% foreign currency; 1% on HKD transactions outside HK or with non-HK merchants."},{"id":"citi-pm","name":"Citi PremierMiles","issuer":"Citi","network":"Mastercard","unit":"MILE","fxFee":0.0195,"hkdOverseasFee":0.01,"earn":[{"id":"pm-local","kind":"base","label":"Local HK$8 = 1 mile","rate":0.125,"when":{"currency":["hkd"],"region":["hk"]},"sources":["https://www.citibank.com.hk/english/credit-cards/premiermiles-cards","https://www.mrmiles.hk/citi-premiermiles/"]},{"id":"pm-fx","kind":"base","label":"Foreign currency HK$4 = 1 mile","rate":0.25,"when":{"currency":["fx"]},"sources":["https://www.citibank.com.hk/english/credit-cards/premiermiles-cards"],"note":"Overseas and online foreign currency spend."},{"id":"pm-fx-tier","kind":"bonus","label":"Statement ≥ HK$20,000: foreign currency HK$3 = 1 mile","rate":0.083333,"when":{"currency":["fx"],"minStatementSpend":20000},"sources":["https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/"],"note":"Needs HK$20,000 of eligible spend (local and overseas) in the same statement cycle."}],"exclude":[{"payment":["billpay"],"rate":0,"label":"Online bill payments are not eligible"},{"payment":["octopus"],"rate":0,"label":"Octopus top-up: treated as no points (not confirmed in Citi's terms)"},{"regionCurrency":"overseas-hkd","rate":0,"label":"Paying in HKD at an overseas merchant earns no points (and a 1% fee)"}],"feeNote":"Citi: 1.95% foreign currency and 1% cross-border HKD fee (MoneySmart fee table for Citi cards); PremierMiles assumed the same."},{"id":"hs-cuhk","name":"Hang Seng CUHK card","issuer":"Hang Seng","network":"Visa","unit":"FUN","fxFee":0.0195,"hkdOverseasFee":0.01,"earn":[{"id":"cuhk-base","kind":"base","label":"Basic 0.4% +FUN Dollars","rate":0.004,"when":{},"sources":["https://www.mrmiles.hk/hang-seng-student/"]},{"id":"cuhk-tuition","kind":"bonus","label":"Tuition / exam fees / bookstores 2.4%","rate":0.02,"when":{"category":["tuition"]},"cap":{"spend":10000,"per":"promo","pool":"cuhk-tuition"},"valid":{"to":"2026-12-31"},"needsRegistration":true,"sources":["https://www.mrmiles.hk/hang-seng-student/","https://cms.hangseng.com/cms/emkt/pmo/grp06/p16/eng/index.html"],"note":"Extra capped at $200 +FUN Dollars (= HK$10,000 spend). One-time registration at hangseng.com/aupromo."}],"exclude":[{"payment":["ewallet_topup","octopus"],"rate":0,"label":"E-wallet and Octopus top-ups earn no +FUN Dollars"},{"payment":["billpay"],"rate":0,"label":"Bills paid through Hang Seng e-Banking earn nothing"}],"feeNote":"Hang Seng fee schedule via MoneyHero: 1.95% foreign currency for ordinary cards; 1% levy on HKD transactions with overseas / non-HK-registered merchants."}],"fees":{"dccMarkup":0.03,"dccNote":"DCC (letting an overseas merchant charge you in HKD) adds the merchant's conversion markup, typically 1.5%–4% (HKMA), plus the card's 1% cross-border fee. 3% is used unless you change it.","networkSpread":{"Visa":{},"Mastercard":{}},"networkNote":"Visa and Mastercard each convert at their own daily rate. Mastercard is usually a little better, but it varies by currency and day. Spreads are the network rate's markup over the mid-market rate, per currency; 0 until measured.","sources":["https://www.hkma.gov.hk/chi/news-and-media/insight/2015/12/20151210/","https://www.moneyhero.com.hk/zh/credit-card/blog/旅行簽賬-debit-card-credit-card-手續費-回贈","https://www.moneysmart.hk/zh-hk/credit-cards/dcc-cbf-ms","https://www.nerdwallet.com/article/credit-cards/currency-conversion-rates-study"]}}</script>
 <script type="application/json" id="promosData">{"version":"2026-12-09","verifiedOn":"2026-12-09","notes":["Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.","Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.","flags lists anything sources disagree on or that could not be confirmed."],"promos":[{"id":"hsbc-winter-2026","bank":"HSBC","title":"HSBC Red Hot Winter Delight (最紅冬日賞): local and overseas","cards":["hsbc-red","hsbc-vs"],"period":{"from":"2026-11-20","to":"2027-02-28"},"register":{"required":true,"where":"HSBC Reward+ app: 最紅冬日賞—本地及海外簽賬優惠","by":"2027-02-28","beforeSpend":true,"url":"https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/winter-delight/local-and-overseas/"},"requirements":[{"id":"t15k","label":"HK$15,000 eligible spend → extra 3% on in-store dining and overseas (max $150 RC)","target":15000,"per":"period","cards":["hsbc-red","hsbc-vs"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay"],"excludeMerchant":["sogo","broadway","百老滙","mannings","萬寧","gnc"],"reward":{"units":150,"unit":"RC"}},{"id":"t30k","label":"HK$30,000 eligible spend → extra 5% on in-store dining and overseas (max $300 RC)","target":30000,"per":"period","cards":["hsbc-red","hsbc-vs"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay"],"excludeMerchant":["sogo","broadway","百老滙","mannings","萬寧","gnc"],"reward":{"units":300,"unit":"RC"}},{"id":"visa58k","label":"HK$58,000 on an HSBC Visa card (your Visa Signature) → extra $500 RC","target":58000,"per":"period","cards":["hsbc-vs"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay"],"excludeMerchant":["sogo","broadway","百老滙","mannings","萬寧","gnc"],"reward":{"units":500,"unit":"RC"}}],"draw":"One lucky-draw entry for each eligible spend of HK$250 or more.","credit":"Extra RC credited by 31 May 2027.","sources":["https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/winter-delight/local-and-overseas/","https://www.mrmiles.hk/red-hot-winter/"],"flags":["Whether the 3%/5% applies only to spend above the threshold or to all dining/overseas spend in the period is not clear from the official page. The official T&C PDF could not be read; Mr Miles says spend caps are HK$5,000 (3%) and HK$6,000 (5%)."]},{"id":"hsbc-tax-2026","bank":"HSBC","title":"HSBC tax payment offer 2026/27","cards":["hsbc-red","hsbc-vs"],"period":{"from":"2026-11-20","to":"2027-02-28"},"register":{"required":true,"where":"HSBC Reward+ app","by":"2027-02-28","beforeSpend":true,"url":"https://www.hsbc.com.hk/content/dam/hsbc/hk/vam/pdf/26taxpayTnC_TC.pdf"},"requirements":[{"id":"retail15k","label":"HK$15,000 eligible retail spend (needed as well as the tax)","target":15000,"per":"period","cards":["hsbc-red","hsbc-vs"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay","tax"]},{"id":"tax30k","label":"HK$30,000+ tax paid by card through HSBC Online/Mobile Banking → $50 RC (HK$50k $100, HK$75k $150, HK$100k $300, HK$200k $400)","target":30000,"per":"period","cards":["hsbc-red","hsbc-vs"],"onlyCategory":["tax"],"reward":{"units":50,"unit":"RC"}}],"credit":"Extra RC credited by 31 May 2027.","sources":["https://www.mrmiles.hk/hsbc-tax/","https://www.hsbc.com.hk/content/dam/hsbc/hk/vam/pdf/26taxpayTnC_TC.pdf"],"flags":["Red is not named in the tax tiers but appears in the T&C card list (per Mr Miles). Pay the tax with the Visa Signature to be safe."]},{"id":"hs-winter-2026","bank":"Hang Seng","title":"Hang Seng Winter Spending Rewards 2026/27 (冬日簽賬賞)","cards":["hs-cuhk"],"period":{"from":"2026-12-01","to":"2027-02-28"},"phases":[{"id":"p1","from":"2026-12-01","to":"2026-12-31"},{"id":"p2","from":"2027-01-01","to":"2027-01-31"},{"id":"p3","from":"2027-02-01","to":"2027-02-28"}],"register":{"required":true,"where":"Hang Seng app → +FUN Centre, or the online registration page (once, with the primary card)","by":"2027-02-28","beforeSpend":true,"url":"https://cms.hangseng.com/cms/emkt/pmo/grp05/p52/eng/index.html"},"requirements":[{"id":"r1-6k","label":"Reward 1: HK$6,000 in the phase → $100 +FUN Dollars (Visa cards)","target":6000,"per":"phase","minTxn":500,"cards":["hs-cuhk"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay","tax"],"excludeCategory":["tuition"],"reward":{"units":100,"unit":"FUN"}},{"id":"r1-12k","label":"Reward 1: HK$12,000 in the phase → $200 +FUN Dollars","target":12000,"per":"phase","minTxn":500,"cards":["hs-cuhk"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay","tax"],"excludeCategory":["tuition"],"reward":{"units":200,"unit":"FUN"}},{"id":"r2-dining-online","label":"Reward 2: plus HK$6,000 local dining or online in the phase → $200 +FUN Dollars","target":6000,"per":"phase","minTxn":500,"cards":["hs-cuhk"],"onlyWhen":{"any":[{"region":["hk"],"category":["dining"],"channel":["instore"]},{"channel":["online"]}]},"excludePayment":["ewallet","ewallet_topup","octopus","billpay","tax"],"reward":{"units":200,"unit":"FUN"}},{"id":"r3-60k","label":"Reward 3: HK$60,000 over the whole period → $600 +FUN Dollars (+$200 if all on Visa)","target":60000,"per":"period","minTxn":500,"cards":["hs-cuhk"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay","tax"],"excludeCategory":["tuition"],"reward":{"units":800,"unit":"FUN"}}],"credit":"Spend must post by 15 Mar 2027; +FUN Dollars credited by end of May 2027.","sources":["https://www.hangseng.com/cms/emkt/pmo/grp05/p52/chi/pdf/Winter%20Spending%20Rewards%20TnC%201126.pdf","https://www.mrmiles.hk/hangseng-winter/"],"flags":["Sources disagree: Mr Miles says HK$12,000 in a phase gives $400 +FUN Dollars on a Visa card; the Hang Seng T&C table shows $200 (with $400 as the per-phase maximum, which may include Reward 2). Using the lower T&C figure until confirmed.","The T&C covers affinity cards. Your CUHK card is listed as a Visa Platinum card by MoneyHero, so the Visa-only rewards should apply. Confirm on the card."]},{"id":"hs-tuition-2026","bank":"Hang Seng","title":"Hang Seng affinity card: 2.4% on tuition, exam fees and bookstores","cards":["hs-cuhk"],"period":{"from":"2026-01-01","to":"2026-12-31"},"register":{"required":true,"where":"hangseng.com/aupromo (one time)","by":"2026-12-31","beforeSpend":true,"url":"https://cms.hangseng.com/cms/emkt/pmo/grp06/p16/eng/index.html"},"requirements":[{"id":"tuition","label":"Extra 2% on up to HK$10,000 of tuition (max $200 +FUN Dollars)","target":10000,"per":"period","cards":["hs-cuhk"],"onlyCategory":["tuition"],"reward":{"units":200,"unit":"FUN"}}],"sources":["https://www.mrmiles.hk/hang-seng-student/"],"flags":["Mr Miles does not say whether the $200 cap is per year or for the whole offer."]},{"id":"citi-wow-draw","bank":"Citi","title":"Citi 簽出驚喜大抽獎 WOW (Mastercard lucky draw)","cards":["citi-pm"],"period":{"from":"2026-11-02","to":"2027-01-31"},"register":{"required":true,"where":"citibank.hk/megadraw","by":"2027-01-31","beforeSpend":true,"url":"https://www.citibank.com.hk"},"requirements":[],"draw":"Spend a set amount on a Citi Mastercard to enter a draw (prizes near HK$1,000,000 in total). No guaranteed rebate.","sources":["https://www.moneyhero.com.hk/zh/credit-card/products/citi-premiermiles-card?tid=djw0wpjwzi","https://www.moneysmart.hk/zh-hk/credit-cards/citibank-premiermiles-card?utm_format=text"],"flags":["The spend amount per draw entry was not found in either source. Not confirmed on Citi's own site."]},{"id":"citi-payall-2026","bank":"Citi","title":"Citi PayAll tax and bills bonus","cards":["citi-pm"],"period":{"from":"2026-11-15","to":"2027-03-31"},"register":{"required":true,"where":"Citi Mobile App → Get More (first 20,000 registrants)","by":"2027-03-31","beforeSpend":true,"quota":20000,"url":"https://www.citibank.com.hk"},"requirements":[{"id":"payall50k","label":"HK$50,000 of Citi PayAll payments → extra cash rebate (up to 1%, max HK$3,500)","target":50000,"per":"period","cards":["citi-pm"],"onlyCategory":["payall"]}],"sources":["https://www.moneyhero.com.hk/zh/credit-card/products/citi-premiermiles-card?tid=djw0wpjwzi"],"flags":["You must pay the Citi PayAll service fee for transactions to count, so the net gain may be small. Tier table not confirmed on Citi's site."]}],"watch":[{"id":"red-2027","date":"2027-01-01","label":"HSBC Red 4% online / 8% merchant terms end 31 Dec 2026. Check the 2027 terms."},{"id":"ryc-2027","date":"2027-01-01","label":"HSBC Red Hot Rewards of Your Choice 2027 starts. Confirm your 5X is on 賞世界 in Reward+ (2027 registration closes 31 Oct 2027)."}]}</script>
 <script>/*
  * Card rebate engine: ranks the cards in a wallet for one purchase.
@@ -222,9 +228,34 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
     return null;
   }
 
+  // Fees for one card and purchase, line by line.
+  //  currency "fx":  issuer FX fee + the network's rate spread for that currency (Visa vs Mastercard)
+  //  currency "dcc": merchant charged HKD abroad: DCC markup + the card's cross-border HKD fee
+  //  currency "hkd" at an overseas merchant (e.g. online, priced in HKD): cross-border HKD fee
+  function feesFor(rules, card, p, settings) {
+    const f = rules.fees || {};
+    const lines = [];
+    if (p.currency === "fx") {
+      lines.push({ label: "Foreign currency fee " + pctTxt(card.fxFee || 0), amount: p.amount * (card.fxFee || 0) });
+      const spreads = Object.assign({}, (f.networkSpread || {})[card.network] || {}, ((settings.networkSpread || {})[card.network]) || {});
+      const s = spreads[p.fxCurrency] ?? spreads["*"] ?? 0;
+      if (s) lines.push({ label: card.network + " exchange rate vs market " + pctTxt(s) + (p.fxCurrency ? " (" + p.fxCurrency + ")" : ""), amount: p.amount * s });
+    } else if (p.currency === "dcc") {
+      const m = settings.dccMarkup ?? f.dccMarkup ?? 0.03;
+      lines.push({ label: "DCC conversion markup ~" + pctTxt(m), amount: p.amount * m });
+      lines.push({ label: "Cross-border HKD fee " + pctTxt(card.hkdOverseasFee || 0), amount: p.amount * (card.hkdOverseasFee || 0) });
+    } else if (p.region === "overseas") {
+      lines.push({ label: "Cross-border HKD fee " + pctTxt(card.hkdOverseasFee || 0), amount: p.amount * (card.hkdOverseasFee || 0) });
+    }
+    return lines.filter((l) => l.amount);
+  }
+  function pctTxt(x) { return (Math.round(x * 10000) / 100) + "%"; }
+
   // ctx: { used: {poolKey: spend}, statementSpend, settings }
-  function evaluateCard(rules, card, p, ctx) {
+  function evaluateCard(rules, card, p0, ctx) {
     const settings = ctx.settings || {};
+    // DCC is an HKD transaction for earning purposes (overseas, HKD): no foreign-currency bonuses.
+    const p = p0.currency === "dcc" ? Object.assign({}, p0, { currency: "hkd", region: "overseas" }) : p0;
     const mileValue = settings.mileValue ?? 0.1;
     const date = DAY(p.date);
     const lines = [];
@@ -283,13 +314,14 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
     }
 
     const value = units * unitValue(rules, card.unit, mileValue);
-    let fee = 0;
-    if (p.currency === "fx") fee = p.amount * (card.fxFee || 0);
-    else if (p.region === "overseas") fee = p.amount * (card.hkdOverseasFee || 0);
+    const feeLines = feesFor(rules, card, p0, settings);
+    const fee = feeLines.reduce((s, l) => s + l.amount, 0);
     const net = value - fee;
     return {
       card: card.id,
       name: card.name,
+      network: card.network,
+      feeLines: feeLines.map((l) => ({ label: l.label, amount: round2(l.amount) })),
       unit: card.unit,
       units: round2(units),
       value: round2(value),
@@ -340,6 +372,16 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
       });
     results.sort((a, b) => b.net - a.net || b.value - a.value);
     return results;
+  }
+
+  // At an overseas till: compare paying in the local currency with accepting HKD (DCC).
+  function settlementChoice(rules, purchase, wallet, history, settings) {
+    const p = norm(purchase);
+    if (p.region !== "overseas" || p.channel === "online" && p.currency === "hkd") return null;
+    const fx = recommend(rules, Object.assign({}, p, { currency: "fx" }), wallet, history, settings)[0];
+    const dcc = recommend(rules, Object.assign({}, p, { currency: "dcc" }), wallet, history, settings)[0];
+    if (!fx || !dcc) return null;
+    return { local: { card: fx.card, name: fx.name, net: fx.net }, hkd: { card: dcc.card, name: dcc.name, net: dcc.net }, saving: round2(fx.net - dcc.net), better: fx.net >= dcc.net ? "local" : "hkd" };
   }
 
   // Cap status for the wallet: how much of each capped bonus is left this period.
@@ -448,7 +490,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
     return hints;
   }
 
-  const api = { recommend, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints };
+  const api = { recommend, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CardEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -464,6 +506,12 @@ const E = window.CardEngine;
 let RULES = JSON.parse($("#rulesData").textContent);
 let PROMOS = JSON.parse($("#promosData").textContent);
 let FLAGS = [];
+let FXRATES = null; // {date, spreads:{Visa:{JPY:0.004}, Mastercard:{...}}, source}
+function effSettings() {
+  const ns = {};
+  for (const net of ["Visa", "Mastercard"]) ns[net] = Object.assign({}, (FXRATES && FXRATES.spreads && FXRATES.spreads[net]) || {}, ((profile.settings.networkSpread || {})[net]) || {});
+  return Object.assign({}, profile.settings, { networkSpread: ns });
+}
 const ALLCARDS = () => RULES.cards.map((c) => c.id);
 const cardName = (id) => (RULES.cards.find((c) => c.id === id) || { name: id }).name;
 
@@ -480,14 +528,14 @@ function syncSegs() {
 document.querySelectorAll("[data-k]").forEach((g) => g.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-v]"); if (!b) return;
   state[g.dataset.k] = b.dataset.v;
-  if (g.dataset.k === "currency" && b.dataset.v === "fx") state.region = "overseas";
+  if (g.dataset.k === "currency" && b.dataset.v !== "hkd") state.region = "overseas";
   syncSegs(); render();
 }));
-["#fAmt", "#fDate", "#fMerchant", "#fPay"].forEach((s) => $(s).addEventListener("input", render));
+["#fAmt", "#fDate", "#fMerchant", "#fPay", "#fFx"].forEach((s) => $(s).addEventListener("input", render));
 $("#askForm").addEventListener("submit", (e) => e.preventDefault());
 
 function purchase() {
-  return Object.assign({}, state, { amount: Math.max(0, parseFloat(String($("#fAmt").value).replace(/[^0-9.]/g, "")) || 0), date: $("#fDate").value || today(), merchant: $("#fMerchant").value.trim(), payment: $("#fPay").value });
+  return Object.assign({}, state, { amount: Math.max(0, parseFloat(String($("#fAmt").value).replace(/[^0-9.]/g, "")) || 0), date: $("#fDate").value || today(), merchant: $("#fMerchant").value.trim(), payment: $("#fPay").value, fxCurrency: state.currency === "fx" ? $("#fFx").value || undefined : undefined });
 }
 
 function renderLedger() {
@@ -495,15 +543,21 @@ function renderLedger() {
   const L = $("#ledger");
   if (!p.amount) { L.innerHTML = '<p class="empty">Enter an amount to rank your cards.</p>'; return; }
   if (!profile.wallet.length) { L.innerHTML = '<p class="empty">Tick the cards you hold under Wallet and settings.</p>'; return; }
-  const res = E.recommend(RULES, p, profile.wallet, txs, profile.settings);
+  $("#fxRow").hidden = state.currency !== "fx";
+  const S = effSettings();
+  const res = E.recommend(RULES, p, profile.wallet, txs, S);
+  const sc = E.settlementChoice(RULES, p, profile.wallet, txs, S);
   const w = res[0];
   const pct = (r) => (r.netRate * 100).toFixed(2) + "%";
   const unitTxt = (r) => r.unit === "MILE" ? Math.round(r.units).toLocaleString() + " miles" : r.unit === "RC" ? "$" + r.units + " RewardCash" : "$" + r.units + " +FUN Dollars";
   const hints = (r) => E.promoHints(PROMOS, p, r.card, profile.registrations).map((h) => '<div class="hint">Counts toward: ' + esc(h.label) + (h.registered ? "" : " (register first)") + "</div>").join("");
+  const feeTxt = (r) => r.feeLines.length ? '<p class="fees">Fees: ' + r.feeLines.map((f) => esc(f.label) + " " + money(f.amount)).join(" · ") + "</p>" : "";
   const lines = (r) => r.lines.map((l) => esc(l.label) + (l.spend !== p.amount ? " on " + money(l.spend) : "")).join(" + ");
-  let html = '<div class="win"><p class="small mute" style="margin:0">Use</p><div class="n">' + esc(w.name) + '</div><div class="v num">' + money(w.net) + '</div><p class="small" style="margin:6px 0 0">' + esc(unitTxt(w)) + (w.fee ? " − " + money(w.fee) + " fee" : "") + " · " + pct(w) + " net</p>" +
+  let html = "";
+  if (sc && sc.saving > 0) html += '<div class="settle">' + (p.currency === "dcc" ? "<strong>Say no to HKD.</strong> Paying in the local currency with " + esc(sc.local.name) + " comes out " + money(sc.saving) + " better than accepting HKD at the till." : "If the till offers HKD, <strong>decline it</strong>: accepting HKD would cost you about " + money(sc.saving) + " more on this purchase.") + "</div>";
+  html += '<div class="win"><p class="small mute" style="margin:0">Use</p><div class="n">' + esc(w.name) + '</div><div class="v num">' + money(w.net) + '</div><p class="small" style="margin:6px 0 0">' + esc(unitTxt(w)) + (w.fee ? " − " + money(w.fee) + " fees" : "") + " · " + pct(w) + " net · " + esc(w.network) + "</p>" + feeTxt(w) +
     '<p class="why" style="margin:6px 0 0">' + lines(w) + "</p>" + w.warnings.map((x) => '<div class="warn">' + esc(x) + "</div>").join("") + w.notes.map((x) => '<div class="small mute">' + esc(x) + "</div>").join("") + hints(w) + "</div>";
-  html += res.slice(1).map((r) => '<div class="line"><div><strong>' + esc(r.name) + '</strong> <span class="small mute">' + esc(unitTxt(r)) + (r.fee ? " − " + money(r.fee) + " fee" : "") + '</span></div><div class="net num">' + money(r.net) + '</div><div class="why">' + lines(r) + " · " + pct(r) + "</div>" + r.warnings.map((x) => '<div class="why warn">' + esc(x) + "</div>").join("") + "</div>").join("");
+  html += res.slice(1).map((r) => '<div class="line"><div><strong>' + esc(r.name) + '</strong> <span class="small mute">' + esc(r.network) + " · " + esc(unitTxt(r)) + (r.fee ? " − " + money(r.fee) + " fees" : "") + '</span></div><div class="net num">' + money(r.net) + '</div><div class="why">' + lines(r) + " · " + pct(r) + "</div>" + (r.feeLines.length ? '<div class="why">Fees: ' + r.feeLines.map((f) => esc(f.label) + " " + money(f.amount)).join(" · ") + "</div>" : "") + r.warnings.map((x) => '<div class="why warn">' + esc(x) + "</div>").join("") + "</div>").join("");
   L.innerHTML = html;
   const sel = $("#logCard"), cur = sel.value;
   sel.innerHTML = res.map((r) => '<option value="' + esc(r.card) + '">' + esc(r.name) + "</option>").join("");
@@ -513,7 +567,7 @@ $("#logCard").addEventListener("change", (e) => (e.target.dataset.touched = "1")
 
 function renderCaps() {
   const d = $("#fDate").value || today();
-  const caps = E.capStatus(RULES, profile.wallet, txs, profile.settings, d).filter((c) => c.active);
+  const caps = E.capStatus(RULES, profile.wallet, txs, effSettings(), d).filter((c) => c.active);
   const perTxt = { month: "this month", year: "this year", promo: "for the offer", statement: "this statement" };
   $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="panel meter"><div class="small mute">' + esc(c.name) + '</div><strong>' + esc(c.label) + '</strong><div class="bar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small" style="font-variant-numeric:tabular-nums">' + money(c.left) + " left of " + money(c.cap) + " " + (perTxt[c.per] || "") + (c.validTo ? " · offer ends " + esc(c.validTo) : "") + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards on this date.</p>';
 }
@@ -539,7 +593,7 @@ $("#offers").addEventListener("click", (e) => {
   if (b.dataset.unreg) { const r = Object.assign({}, profile.registrations); delete r[b.dataset.unreg]; profile.registrations = r; saveProfile(); render(); }
 });
 
-const typeTxt = (t) => [t.currency === "fx" ? "foreign" : "", t.region === "overseas" ? "overseas" : "", t.channel === "online" ? "online" : "", t.category && t.category !== "other" ? t.category : "", t.payment && t.payment !== "card" ? t.payment : ""].filter(Boolean).join(", ") || "local";
+const typeTxt = (t) => [t.currency === "fx" ? "foreign" + (t.fxCurrency ? " " + t.fxCurrency : "") : t.currency === "dcc" ? "HKD abroad (DCC)" : "", t.region === "overseas" ? "overseas" : "", t.channel === "online" ? "online" : "", t.category && t.category !== "other" ? t.category : "", t.payment && t.payment !== "card" ? t.payment : ""].filter(Boolean).join(", ") || "local";
 function renderTx() {
   const rows = [...txs].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 200);
   $("#txTable tbody").innerHTML = rows.length ? rows.map((t) => '<tr><td class="num">' + esc(t.date) + "</td><td>" + esc(t.merchant || "—") + (t.source === "statement" ? ' <span class="small mute">statement</span>' : "") + "</td><td>" + esc(cardName(t.card)) + "</td><td>" + esc(typeTxt(t)) + '</td><td class="r num">' + money(t.amount) + '</td><td class="r"><button type="button" class="ghost" data-del="' + esc(t.id) + '" aria-label="Delete">Delete</button></td></tr>').join("") : '<tr><td colspan="6" class="mute">Nothing logged yet. Log purchases as you go, or import a statement.</td></tr>';
@@ -550,9 +604,15 @@ function renderWallet() {
   $("#walletList").innerHTML = RULES.cards.map((c) => '<label class="cardrow" style="color:var(--ink);font-size:16px;margin:0"><input type="checkbox" data-card="' + esc(c.id) + '"' + (profile.wallet.includes(c.id) ? " checked" : "") + "> " + esc(c.name) + ' <span class="small mute">' + esc(c.network) + "</span></label>").join("");
   $("#sMile").value = profile.settings.mileValue ?? 0.1;
   $("#sStmt").value = (profile.settings.statementDay || {})["citi-pm"] ?? 1;
+  $("#sDcc").value = ((profile.settings.dccMarkup ?? (RULES.fees || {}).dccMarkup ?? 0.03) * 100).toFixed(1);
+  const ns = profile.settings.networkSpread || {};
+  $("#sVisa").value = (((ns.Visa || {})["*"] || 0) * 100).toFixed(2);
+  $("#sMc").value = (((ns.Mastercard || {})["*"] || 0) * 100).toFixed(2);
 }
 $("#walletList").addEventListener("change", (e) => { const c = e.target.dataset.card; if (!c) return; profile.wallet = e.target.checked ? [...new Set([...profile.wallet, c])] : profile.wallet.filter((x) => x !== c); saveProfile(); render(); });
 $("#sMile").addEventListener("change", () => { const v = parseFloat($("#sMile").value); if (v >= 0 && v < 1) { profile.settings = Object.assign({}, profile.settings, { mileValue: v }); saveProfile(); render(); } });
+$("#sDcc").addEventListener("change", () => { const v = parseFloat($("#sDcc").value); if (v >= 0 && v <= 20) { profile.settings = Object.assign({}, profile.settings, { dccMarkup: v / 100 }); saveProfile(); render(); } });
+for (const [id, net] of [["#sVisa", "Visa"], ["#sMc", "Mastercard"]]) $(id).addEventListener("change", () => { const v = parseFloat($(id).value); if (v >= -5 && v <= 10) { const ns = JSON.parse(JSON.stringify(profile.settings.networkSpread || {})); ns[net] = Object.assign({}, ns[net], { "*": v / 100 }); profile.settings = Object.assign({}, profile.settings, { networkSpread: ns }); saveProfile(); render(); } });
 $("#sStmt").addEventListener("change", () => { const v = parseInt($("#sStmt").value, 10); if (v >= 1 && v <= 28) { profile.settings = Object.assign({}, profile.settings, { statementDay: { "citi-pm": v } }); saveProfile(); render(); } });
 
 function renderFlags() {
@@ -597,13 +657,14 @@ $("#logBtn").addEventListener("click", () => {
   db.collection("me/profile/tx").onSnapshot((s) => { txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); gotTx = true; render(); done(); }, (e) => { $("#saveState").textContent = "Could not load your log: " + (e.message || e); });
   db.doc("config/rules").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.rules && d.rules.version >= RULES.version) { RULES = JSON.parse(JSON.stringify(d.rules)); renderWallet(); renderFlags(); render(); } } }, () => {});
   db.doc("config/promos").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.promos && d.promos.version >= PROMOS.version) { PROMOS = JSON.parse(JSON.stringify(d.promos)); renderFlags(); render(); } } }, () => {});
+  db.doc("config/fxrates").onSnapshot((s) => { if (s.exists) { FXRATES = JSON.parse(JSON.stringify(s.data())); $("#fxInfo").textContent = "Measured network rates from " + (FXRATES.date || "?") + " are used per currency where available; your % applies to other currencies. Visa Signature and CUHK card are Visa; Red and PremierMiles are Mastercard."; render(); } }, () => {});
   db.doc("config/flags").onSnapshot((s) => { if (s.exists) { FLAGS = (s.data().items || []).map((x) => ({ text: x.text, about: x.about })); renderFlags(); } }, () => {});
 })();
 
 // ---------- Claude: describe a purchase, read a statement ----------
 let sample = null;
 claude.use("sample").then((s) => { sample = s; if (!s) { $("#parseBtn").hidden = true; } }).catch(() => { $("#parseBtn").hidden = true; });
-const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd" or "fx" = charged in a foreign currency), region ("hk" or "overseas" incl. mainland China and Macau), channel ("instore" or "online"), category (one of dining, supermarket, shopping, travel, tuition, bills, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
+const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd", "fx" = charged in a foreign currency, or "dcc" = an overseas merchant charged in HKD), fxCurrency (ISO code like JPY if fx), region ("hk" or "overseas" incl. mainland China and Macau), channel ("instore" or "online"), category (one of dining, supermarket, shopping, travel, tuition, bills, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
 $("#parseBtn").addEventListener("click", async () => {
   const text = $("#fText").value.trim(); if (!text || !sample) return;
   const m = $("#parseMsg"); m.hidden = false; m.textContent = "Reading…";
@@ -612,6 +673,7 @@ $("#parseBtn").addEventListener("click", async () => {
     if (r.amount) $("#fAmt").value = Math.round(r.amount * 100) / 100;
     if (r.merchant) $("#fMerchant").value = String(r.merchant).slice(0, 80);
     for (const k of ["currency", "region", "channel", "category"]) if (r[k] && document.querySelector('[data-k="' + k + '"] [data-v="' + CSS.escape(r[k]) + '"]')) state[k] = r[k];
+    if (r.fxCurrency && [...$("#fFx").options].some((o) => o.value === r.fxCurrency)) $("#fFx").value = r.fxCurrency;
     if (r.payment && [...$("#fPay").options].some((o) => o.value === r.payment)) $("#fPay").value = r.payment;
     syncSegs(); render(); m.textContent = "Filled from your description. Check the amount: foreign currency is converted at an estimated rate.";
   } catch (e) { m.textContent = e.code === "not_granted" ? "Claude is not available on this page." : "Could not read that. Fill the form instead."; }
@@ -644,7 +706,7 @@ $("#stmtFile").addEventListener("change", async (e) => {
     const r = await sample.json("This is a Hong Kong credit card statement. List every purchase (skip payments received, fees, interest, rebates credited). For each give date (YYYY-MM-DD), amount (the HKD amount posted; refunds negative), and " + FIELDS + " Also give card: which of these the statement is for, if you can tell: " + RULES.cards.map((c) => c.id + " = " + c.name).join(", ") + ". Reply with JSON {\"card\": string|null, \"items\": [...]}.\n\nStatement text:\n" + text, { modelTier: "default" });
     const items = (r.items || []).filter((x) => x && x.date && typeof x.amount === "number");
     const guess = ALLCARDS().includes(r.card) ? r.card : profile.wallet[0];
-    pending = items.map((x) => ({ date: String(x.date).slice(0, 10), amount: Math.round(x.amount * 100) / 100, currency: x.currency === "fx" ? "fx" : "hkd", region: x.region === "overseas" ? "overseas" : "hk", channel: x.channel === "online" ? "online" : "instore", category: x.category || "other", merchant: String(x.merchant || "").slice(0, 80), payment: x.payment || "card" }));
+    pending = items.map((x) => ({ date: String(x.date).slice(0, 10), amount: Math.round(x.amount * 100) / 100, currency: ["fx", "dcc"].includes(x.currency) ? x.currency : "hkd", region: x.region === "overseas" ? "overseas" : "hk", channel: x.channel === "online" ? "online" : "instore", category: x.category || "other", merchant: String(x.merchant || "").slice(0, 80), payment: x.payment || "card" }));
     const dup = (t, card) => txs.find((y) => y.card === card && Math.abs(y.amount - t.amount) < 0.01 && Math.abs(Date.parse(y.date) - Date.parse(t.date)) <= 3 * 86400000);
     const draw = () => {
       const card = $("#impCard") ? $("#impCard").value : guess;

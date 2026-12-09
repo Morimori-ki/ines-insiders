@@ -8,9 +8,24 @@
     "Rules in the same group do not stack: only the most valuable one applies to a purchase."
   ],
   "units": {
-    "RC": { "name": "HSBC RewardCash", "cash": 1, "miles": 10, "note": "1 RC = HK$1 off a bill, or 10 Asia Miles (no conversion fee)" },
-    "FUN": { "name": "Hang Seng +FUN Dollars", "cash": 1, "miles": 0, "note": "1 +FUN Dollar = HK$1 at +FUN merchants" },
-    "MILE": { "name": "Citi points as Asia Miles", "cash": 0, "miles": 1, "note": "12 Citi points = 1 mile; Citi charges HK$200 per points transfer (not counted per purchase)" }
+    "RC": {
+      "name": "HSBC RewardCash",
+      "cash": 1,
+      "miles": 10,
+      "note": "1 RC = HK$1 off a bill, or 10 Asia Miles (no conversion fee)"
+    },
+    "FUN": {
+      "name": "Hang Seng +FUN Dollars",
+      "cash": 1,
+      "miles": 0,
+      "note": "1 +FUN Dollar = HK$1 at +FUN merchants"
+    },
+    "MILE": {
+      "name": "Citi points as Asia Miles",
+      "cash": 0,
+      "miles": 1,
+      "note": "12 Citi points = 1 mile; Citi charges HK$200 per points transfer (not counted per purchase)"
+    }
   },
   "cards": [
     {
@@ -23,36 +38,104 @@
       "hkdOverseasFee": 0.01,
       "earn": [
         {
-          "id": "red-base", "kind": "base", "label": "Basic 0.4%", "rate": 0.004,
+          "id": "red-base",
+          "kind": "base",
+          "label": "Basic 0.4%",
+          "rate": 0.004,
           "when": {},
-          "sources": ["https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"]
+          "sources": [
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
+          ]
         },
         {
-          "id": "red-online", "kind": "bonus", "group": "red-bonus",
+          "id": "red-online",
+          "kind": "bonus",
+          "group": "red-bonus",
           "label": "Online 4% (first HK$10,000 a calendar month)",
           "rate": 0.036,
-          "when": { "channel": ["online"] },
-          "cap": { "spend": 10000, "per": "month", "pool": "red-online" },
-          "valid": { "to": "2026-12-31" },
-          "sources": ["https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/", "https://www.mrmiles.hk/hsbc-red-mastercard/"],
+          "when": {
+            "channel": [
+              "online"
+            ]
+          },
+          "cap": {
+            "spend": 10000,
+            "per": "month",
+            "pool": "red-online"
+          },
+          "valid": {
+            "to": "2026-12-31"
+          },
+          "sources": [
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
+            "https://www.mrmiles.hk/hsbc-red-mastercard/"
+          ],
           "note": "Online is decided by the merchant's transaction code. Bill payments, insurance, securities, rent and e-wallet transactions are excluded. 2027 terms not yet published."
         },
         {
-          "id": "red-merchants", "kind": "bonus", "group": "red-bonus",
+          "id": "red-merchants",
+          "kind": "bonus",
+          "group": "red-bonus",
           "label": "Designated merchants 8% (first HK$1,250 a calendar month)",
           "rate": 0.076,
-          "when": { "merchant": ["sushiro", "壽司郎", "tamjai", "譚仔", "bakehouse", "decathlon", "namco", "taito", "sephora", "@cosme", "cosme", "3coins", "familymart japan", "suica", "olive young", "tmoney"] },
-          "cap": { "spend": 1250, "per": "month", "pool": "red-merchants" },
-          "valid": { "to": "2026-12-31" },
-          "sources": ["https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"],
+          "when": {
+            "merchant": [
+              "sushiro",
+              "壽司郎",
+              "tamjai",
+              "譚仔",
+              "bakehouse",
+              "decathlon",
+              "namco",
+              "taito",
+              "sephora",
+              "@cosme",
+              "cosme",
+              "3coins",
+              "familymart japan",
+              "suica",
+              "olive young",
+              "tmoney"
+            ]
+          },
+          "cap": {
+            "spend": 1250,
+            "per": "month",
+            "pool": "red-merchants"
+          },
+          "valid": {
+            "to": "2026-12-31"
+          },
+          "sources": [
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
+          ],
           "note": "HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney."
         }
       ],
       "exclude": [
-        { "payment": ["ewallet", "ewallet_topup"], "label": "E-wallet payments and top-ups (PayMe, Alipay, WeChat Pay) earn nothing" },
-        { "payment": ["billpay"], "rate": 0.004, "label": "Bill payment through HSBC banking earns basic 0.4% only" },
-        { "payment": ["octopus"], "rate": 0.004, "label": "Octopus auto top-up earns basic 0.4% only" }
-      ]
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "label": "E-wallet payments and top-ups (PayMe, Alipay, WeChat Pay) earn nothing"
+        },
+        {
+          "payment": [
+            "billpay"
+          ],
+          "rate": 0.004,
+          "label": "Bill payment through HSBC banking earns basic 0.4% only"
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 0.004,
+          "label": "Octopus auto top-up earns basic 0.4% only"
+        }
+      ],
+      "feeNote": "HSBC fee schedule via MoneyHero/MoneySmart: 1.95% foreign currency (includes the network fee); 1% on HKD transactions outside HK or with non-HK merchants."
     },
     {
       "id": "hsbc-vs",
@@ -62,39 +145,108 @@
       "unit": "RC",
       "fxFee": 0.0195,
       "hkdOverseasFee": 0.01,
-      "settings": { "rycAllocation": { "world": 5 } },
+      "settings": {
+        "rycAllocation": {
+          "world": 5
+        }
+      },
       "earn": [
         {
-          "id": "vs-base", "kind": "base", "label": "Basic 0.4%", "rate": 0.004,
+          "id": "vs-base",
+          "kind": "base",
+          "label": "Basic 0.4%",
+          "rate": 0.004,
           "when": {},
-          "sources": ["https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/"]
+          "sources": [
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/"
+          ]
         },
         {
-          "id": "vs-ryc-world", "kind": "bonus",
+          "id": "vs-ryc-world",
+          "kind": "bonus",
           "label": "Red Hot Rewards of Your Choice: 賞世界 +5X (+2.0%)",
           "rate": 0.02,
-          "when": { "region": ["overseas"], "currency": ["fx"] },
-          "cap": { "spend": 100000, "per": "year", "pool": "hsbc-ryc" },
-          "valid": { "from": "2026-01-01", "to": "2027-12-31" },
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc"
+          },
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2027-12-31"
+          },
           "needsRegistration": true,
-          "sources": ["https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/", "https://www.redhotoffers.hsbc.com.hk/media/100629193/TC_TC_2025_2026_RYC.pdf"],
+          "sources": [
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629193/TC_TC_2025_2026_RYC.pdf"
+          ],
           "note": "Overseas, mainland China and Macau, charged in foreign currency. Cap is the first HK$100,000 a calendar year, shared by all your eligible HSBC cards (HSBC Red is not eligible). Assumes all 5X is on 賞世界 for 2026 and 2027."
         },
         {
-          "id": "vs-extra-3x", "kind": "bonus",
+          "id": "vs-extra-3x",
+          "kind": "bonus",
           "label": "Visa Signature extra 3X (+1.2%) in RYC categories",
           "rate": 0.012,
-          "when": { "any": [ { "region": ["overseas"], "currency": ["fx"] }, { "region": ["hk"], "category": ["dining"] } ] },
+          "when": {
+            "any": [
+              {
+                "region": [
+                  "overseas"
+                ],
+                "currency": [
+                  "fx"
+                ]
+              },
+              {
+                "region": [
+                  "hk"
+                ],
+                "category": [
+                  "dining"
+                ]
+              }
+            ]
+          },
           "capUnknown": true,
-          "sources": ["https://www.hsbc.com.hk/zh-hk/credit-cards/products/visa-signature/", "https://www.mrmiles.hk/hsbc-visa-signature/"],
+          "sources": [
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/products/visa-signature/",
+            "https://www.mrmiles.hk/hsbc-visa-signature/"
+          ],
           "note": "Automatic, no registration. HSBC does not publish a cap on its card page. Also applies at RYC designated merchants (supermarkets, shopping, entertainment lists), which this engine does not list yet."
         }
       ],
       "exclude": [
-        { "payment": ["ewallet", "ewallet_topup"], "label": "E-wallet payments and top-ups earn nothing" },
-        { "payment": ["billpay"], "rate": 0, "label": "Bill payment through HSBC banking is not eligible" },
-        { "payment": ["octopus"], "rate": 0.004, "label": "Octopus auto top-up earns basic 0.4% only" }
-      ]
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "label": "E-wallet payments and top-ups earn nothing"
+        },
+        {
+          "payment": [
+            "billpay"
+          ],
+          "rate": 0,
+          "label": "Bill payment through HSBC banking is not eligible"
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 0.004,
+          "label": "Octopus auto top-up earns basic 0.4% only"
+        }
+      ],
+      "feeNote": "HSBC fee schedule via MoneyHero: 1.95% foreign currency; 1% on HKD transactions outside HK or with non-HK merchants."
     },
     {
       "id": "citi-pm",
@@ -106,30 +258,77 @@
       "hkdOverseasFee": 0.01,
       "earn": [
         {
-          "id": "pm-local", "kind": "base", "label": "Local HK$8 = 1 mile", "rate": 0.125,
-          "when": { "currency": ["hkd"], "region": ["hk"] },
-          "sources": ["https://www.citibank.com.hk/english/credit-cards/premiermiles-cards", "https://www.mrmiles.hk/citi-premiermiles/"]
+          "id": "pm-local",
+          "kind": "base",
+          "label": "Local HK$8 = 1 mile",
+          "rate": 0.125,
+          "when": {
+            "currency": [
+              "hkd"
+            ],
+            "region": [
+              "hk"
+            ]
+          },
+          "sources": [
+            "https://www.citibank.com.hk/english/credit-cards/premiermiles-cards",
+            "https://www.mrmiles.hk/citi-premiermiles/"
+          ]
         },
         {
-          "id": "pm-fx", "kind": "base", "label": "Foreign currency HK$4 = 1 mile", "rate": 0.25,
-          "when": { "currency": ["fx"] },
-          "sources": ["https://www.citibank.com.hk/english/credit-cards/premiermiles-cards"],
+          "id": "pm-fx",
+          "kind": "base",
+          "label": "Foreign currency HK$4 = 1 mile",
+          "rate": 0.25,
+          "when": {
+            "currency": [
+              "fx"
+            ]
+          },
+          "sources": [
+            "https://www.citibank.com.hk/english/credit-cards/premiermiles-cards"
+          ],
           "note": "Overseas and online foreign currency spend."
         },
         {
-          "id": "pm-fx-tier", "kind": "bonus",
+          "id": "pm-fx-tier",
+          "kind": "bonus",
           "label": "Statement ≥ HK$20,000: foreign currency HK$3 = 1 mile",
           "rate": 0.083333,
-          "when": { "currency": ["fx"], "minStatementSpend": 20000 },
-          "sources": ["https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/"],
+          "when": {
+            "currency": [
+              "fx"
+            ],
+            "minStatementSpend": 20000
+          },
+          "sources": [
+            "https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/"
+          ],
           "note": "Needs HK$20,000 of eligible spend (local and overseas) in the same statement cycle."
         }
       ],
       "exclude": [
-        { "payment": ["billpay"], "rate": 0, "label": "Online bill payments are not eligible" },
-        { "payment": ["octopus"], "rate": 0, "label": "Octopus top-up: treated as no points (not confirmed in Citi's terms)" },
-        { "regionCurrency": "overseas-hkd", "rate": 0, "label": "Paying in HKD at an overseas merchant earns no points (and a 1% fee)" }
-      ]
+        {
+          "payment": [
+            "billpay"
+          ],
+          "rate": 0,
+          "label": "Online bill payments are not eligible"
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 0,
+          "label": "Octopus top-up: treated as no points (not confirmed in Citi's terms)"
+        },
+        {
+          "regionCurrency": "overseas-hkd",
+          "rate": 0,
+          "label": "Paying in HKD at an overseas merchant earns no points (and a 1% fee)"
+        }
+      ],
+      "feeNote": "Citi: 1.95% foreign currency and 1% cross-border HKD fee (MoneySmart fee table for Citi cards); PremierMiles assumed the same."
     },
     {
       "id": "hs-cuhk",
@@ -141,26 +340,74 @@
       "hkdOverseasFee": 0.01,
       "earn": [
         {
-          "id": "cuhk-base", "kind": "base", "label": "Basic 0.4% +FUN Dollars", "rate": 0.004,
+          "id": "cuhk-base",
+          "kind": "base",
+          "label": "Basic 0.4% +FUN Dollars",
+          "rate": 0.004,
           "when": {},
-          "sources": ["https://www.mrmiles.hk/hang-seng-student/"]
+          "sources": [
+            "https://www.mrmiles.hk/hang-seng-student/"
+          ]
         },
         {
-          "id": "cuhk-tuition", "kind": "bonus",
+          "id": "cuhk-tuition",
+          "kind": "bonus",
           "label": "Tuition / exam fees / bookstores 2.4%",
           "rate": 0.02,
-          "when": { "category": ["tuition"] },
-          "cap": { "spend": 10000, "per": "promo", "pool": "cuhk-tuition" },
-          "valid": { "to": "2026-12-31" },
+          "when": {
+            "category": [
+              "tuition"
+            ]
+          },
+          "cap": {
+            "spend": 10000,
+            "per": "promo",
+            "pool": "cuhk-tuition"
+          },
+          "valid": {
+            "to": "2026-12-31"
+          },
           "needsRegistration": true,
-          "sources": ["https://www.mrmiles.hk/hang-seng-student/", "https://cms.hangseng.com/cms/emkt/pmo/grp06/p16/eng/index.html"],
+          "sources": [
+            "https://www.mrmiles.hk/hang-seng-student/",
+            "https://cms.hangseng.com/cms/emkt/pmo/grp06/p16/eng/index.html"
+          ],
           "note": "Extra capped at $200 +FUN Dollars (= HK$10,000 spend). One-time registration at hangseng.com/aupromo."
         }
       ],
       "exclude": [
-        { "payment": ["ewallet_topup", "octopus"], "rate": 0, "label": "E-wallet and Octopus top-ups earn no +FUN Dollars" },
-        { "payment": ["billpay"], "rate": 0, "label": "Bills paid through Hang Seng e-Banking earn nothing" }
-      ]
+        {
+          "payment": [
+            "ewallet_topup",
+            "octopus"
+          ],
+          "rate": 0,
+          "label": "E-wallet and Octopus top-ups earn no +FUN Dollars"
+        },
+        {
+          "payment": [
+            "billpay"
+          ],
+          "rate": 0,
+          "label": "Bills paid through Hang Seng e-Banking earn nothing"
+        }
+      ],
+      "feeNote": "Hang Seng fee schedule via MoneyHero: 1.95% foreign currency for ordinary cards; 1% levy on HKD transactions with overseas / non-HK-registered merchants."
     }
-  ]
+  ],
+  "fees": {
+    "dccMarkup": 0.03,
+    "dccNote": "DCC (letting an overseas merchant charge you in HKD) adds the merchant's conversion markup, typically 1.5%–4% (HKMA), plus the card's 1% cross-border fee. 3% is used unless you change it.",
+    "networkSpread": {
+      "Visa": {},
+      "Mastercard": {}
+    },
+    "networkNote": "Visa and Mastercard each convert at their own daily rate. Mastercard is usually a little better, but it varies by currency and day. Spreads are the network rate's markup over the mid-market rate, per currency; 0 until measured.",
+    "sources": [
+      "https://www.hkma.gov.hk/chi/news-and-media/insight/2015/12/20151210/",
+      "https://www.moneyhero.com.hk/zh/credit-card/blog/旅行簽賬-debit-card-credit-card-手續費-回贈",
+      "https://www.moneysmart.hk/zh-hk/credit-cards/dcc-cbf-ms",
+      "https://www.nerdwallet.com/article/credit-cards/currency-conversion-rates-study"
+    ]
+  }
 }

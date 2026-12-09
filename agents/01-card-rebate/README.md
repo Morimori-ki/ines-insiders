@@ -8,7 +8,7 @@ Tells me which of my credit cards to use for a purchase so I get the most back, 
 
 | Job | How |
 |---|---|
-| Rank cards for a purchase | `src/engine.js` scores each card in the wallet: base rate, bonuses (non-stacking groups), caps left, expiry, exclusions, then subtracts FX (1.95%) or HKD-abroad (1%) fees. Miles are valued at a mile value I set. |
+| Rank cards for a purchase | `src/engine.js` scores each card in the wallet: base rate, bonuses (non-stacking groups), caps left, expiry, exclusions, then subtracts every fee line: the card's foreign-currency fee (1.95% on all four cards), the Visa or Mastercard exchange-rate spread for that currency, or for HKD charged abroad the 1% cross-border fee plus the DCC markup (~3%, editable). Miles are valued at a mile value I set. At an overseas till it also shows how much paying in local currency saves versus accepting HKD. |
 | Remember my cards and spending | The page saves the wallet, settings and every purchase privately in its own database. Statements (PDF or CSV) can be imported and replace hand-logged entries. |
 | Track caps | Caps are worked out by replaying the spend log, per pool and period (calendar month, year, statement cycle, offer). |
 | Seasonal offers | `data/promos.json` lists each offer's period, phases, registration, and spend requirements. The page shows registration status, progress, the weekly pace needed, and alerts. |
@@ -31,7 +31,8 @@ HSBC Red · HSBC Visa Signature (RYC 5X on 賞世界) · Citi PremierMiles · Ha
 
 | Version | Best-card accuracy | Checks passed | Notes |
 |---|---|---|---|
-| 2026-12-09 | 22/22 | 95/95 | First version. Known gaps below. |
+| 2026-12-09 | 22/22 | 95/95 | First version. |
+| 2026-12-09 (b) | 26/26 | 114/114 | Fees itemised; DCC; Visa vs Mastercard exchange-rate spreads. |
 
 ## Known gaps
 
@@ -39,6 +40,8 @@ HSBC Red · HSBC Visa Signature (RYC 5X on 賞世界) · Citi PremierMiles · Ha
 - Red's online/merchant offers end 31 Dec 2026; 2027 terms unknown.
 - Siu C flymiles has not been located yet, so cross-checking uses Mr Miles, bank pages and MoneyHero/MoneySmart.
 - FX conversion in "Describe it" uses Claude's estimate of the rate.
+- Visa and Mastercard spreads default to 0 until measured (twice-weekly task) or set by hand; neither network offers a free rates feed.
+- The DCC markup is a typical figure (HKMA: about 1.5%–4%); the real one is set by the merchant's provider.
 
 ## Build the page
 

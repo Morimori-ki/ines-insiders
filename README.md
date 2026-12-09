@@ -22,5 +22,5 @@ Only made-up sample data is committed. Real email, journal, spending and TfL dat
 
 | # | Agent | Status | Eval score | Cost per task |
 |---|---|---|---|---|
-| 1 | [Card rebate (HK)](agents/01-card-rebate/) | Live | 22/22 best card · 95/95 checks | — |
+| 1 | [Card rebate (HK)](agents/01-card-rebate/) | Live | 26/26 best card · 114/114 checks | — |
 | 2-10 | To be added | | | |

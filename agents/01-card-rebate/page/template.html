@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which Card</title>
-<meta name="claude:search" content="A Hong Kong credit card rebate picker: type a purchase and it ranks the cards in your wallet by net rebate after fees, with monthly and yearly caps tracked from your spend log. It also tracks seasonal bank offers, registration reminders and progress toward spend thresholds. Looks like a ruled planning-office ledger in stone, black and brick red.">
+<meta name="claude:search" content="A Hong Kong credit card rebate picker: type a purchase and it ranks the cards in your wallet by net rebate after foreign-currency fees, DCC and Visa or Mastercard exchange rates, with monthly and yearly caps tracked from your spend log. It also tracks seasonal bank offers, registration reminders and progress toward spend thresholds. Looks like a ruled planning-office ledger in stone, black and brick red.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +48,8 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .why{grid-column:1/-1;font-size:13px;color:var(--mute)}
 .warn{color:var(--warn);font-size:13px}
 .hint{font-size:13px;color:var(--ok)}
+.fees{font-size:13px;color:var(--mute);margin:4px 0 0}
+.settle{margin:0 0 14px;padding:10px 12px;border-left:4px solid var(--brick);background:light-dark(#f6f1ea,#2a2622);font-size:15px}
 .empty{padding:28px 0;color:var(--mute)}
 @media(max-width:760px){.ask{grid-template-columns:1fr}.form{border-right:0;border-bottom:1px solid var(--rule)}}
 </style>
@@ -67,7 +69,8 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
         <div><label for="fAmt">Amount in HK$</label><input id="fAmt" class="amt num" inputmode="decimal" value="1000"></div>
         <div><label for="fDate">Date</label><input id="fDate" type="date"></div>
       </div>
-      <div><label>Charged in</label><div class="seg" data-k="currency"><button type="button" data-v="hkd">HKD</button><button type="button" data-v="fx">Foreign currency</button></div></div>
+      <div><label>Charged in</label><div class="seg" data-k="currency"><button type="button" data-v="hkd">HKD</button><button type="button" data-v="fx">Foreign currency</button><button type="button" data-v="dcc" title="An overseas till or site offers to charge you in HKD (dynamic currency conversion)">HKD abroad (DCC)</button></div></div>
+      <div id="fxRow" hidden><label for="fFx">Currency</label><select id="fFx"><option value="JPY">JPY Japanese yen</option><option value="CNY">CNY Renminbi</option><option value="KRW">KRW Korean won</option><option value="TWD">TWD Taiwan dollar</option><option value="THB">THB Thai baht</option><option value="MOP">MOP Macau pataca</option><option value="SGD">SGD Singapore dollar</option><option value="USD">USD US dollar</option><option value="EUR">EUR Euro</option><option value="GBP">GBP Pound</option><option value="AUD">AUD Australian dollar</option><option value="">Other</option></select></div>
       <div><label>Merchant is</label><div class="seg" data-k="region"><button type="button" data-v="hk">In Hong Kong</button><button type="button" data-v="overseas">Overseas / China / Macau</button></div></div>
       <div><label>Channel</label><div class="seg" data-k="channel"><button type="button" data-v="instore">In store</button><button type="button" data-v="online">Online</button></div></div>
       <div><label>Category</label><div class="chips" data-k="category">
@@ -140,6 +143,9 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
       <h3>How to value rewards</h3>
       <div><label for="sMile">Value of 1 Asia Mile (HK$)</label><input id="sMile" class="num" inputmode="decimal" value="0.10"></div>
       <div><label for="sStmt">Citi PremierMiles statement starts on day</label><input id="sStmt" class="num" inputmode="numeric" value="1"></div>
+      <div><label for="sDcc">DCC markup when you accept HKD abroad (%)</label><input id="sDcc" class="num" inputmode="decimal" value="3"></div>
+      <div class="row2"><div><label for="sVisa">Visa rate vs market (%)</label><input id="sVisa" class="num" inputmode="decimal" value="0"></div><div><label for="sMc">Mastercard rate vs market (%)</label><input id="sMc" class="num" inputmode="decimal" value="0"></div></div>
+      <p class="small mute" id="fxInfo">Applies to every foreign currency unless a measured rate for that currency is available. Your cards: Visa Signature and CUHK card are Visa; Red and PremierMiles are Mastercard.</p>
       <p class="small mute">HSBC RewardCash counts as HK$1 or 10 miles, whichever is worth more at your mile value. +FUN Dollars count as HK$1.</p>
     </div>
   </div>
@@ -167,6 +173,12 @@ const E = window.CardEngine;
 let RULES = JSON.parse($("#rulesData").textContent);
 let PROMOS = JSON.parse($("#promosData").textContent);
 let FLAGS = [];
+let FXRATES = null; // {date, spreads:{Visa:{JPY:0.004}, Mastercard:{...}}, source}
+function effSettings() {
+  const ns = {};
+  for (const net of ["Visa", "Mastercard"]) ns[net] = Object.assign({}, (FXRATES && FXRATES.spreads && FXRATES.spreads[net]) || {}, ((profile.settings.networkSpread || {})[net]) || {});
+  return Object.assign({}, profile.settings, { networkSpread: ns });
+}
 const ALLCARDS = () => RULES.cards.map((c) => c.id);
 const cardName = (id) => (RULES.cards.find((c) => c.id === id) || { name: id }).name;
 
@@ -183,14 +195,14 @@ function syncSegs() {
 document.querySelectorAll("[data-k]").forEach((g) => g.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-v]"); if (!b) return;
   state[g.dataset.k] = b.dataset.v;
-  if (g.dataset.k === "currency" && b.dataset.v === "fx") state.region = "overseas";
+  if (g.dataset.k === "currency" && b.dataset.v !== "hkd") state.region = "overseas";
   syncSegs(); render();
 }));
-["#fAmt", "#fDate", "#fMerchant", "#fPay"].forEach((s) => $(s).addEventListener("input", render));
+["#fAmt", "#fDate", "#fMerchant", "#fPay", "#fFx"].forEach((s) => $(s).addEventListener("input", render));
 $("#askForm").addEventListener("submit", (e) => e.preventDefault());
 
 function purchase() {
-  return Object.assign({}, state, { amount: Math.max(0, parseFloat(String($("#fAmt").value).replace(/[^0-9.]/g, "")) || 0), date: $("#fDate").value || today(), merchant: $("#fMerchant").value.trim(), payment: $("#fPay").value });
+  return Object.assign({}, state, { amount: Math.max(0, parseFloat(String($("#fAmt").value).replace(/[^0-9.]/g, "")) || 0), date: $("#fDate").value || today(), merchant: $("#fMerchant").value.trim(), payment: $("#fPay").value, fxCurrency: state.currency === "fx" ? $("#fFx").value || undefined : undefined });
 }
 
 function renderLedger() {
@@ -198,15 +210,21 @@ function renderLedger() {
   const L = $("#ledger");
   if (!p.amount) { L.innerHTML = '<p class="empty">Enter an amount to rank your cards.</p>'; return; }
   if (!profile.wallet.length) { L.innerHTML = '<p class="empty">Tick the cards you hold under Wallet and settings.</p>'; return; }
-  const res = E.recommend(RULES, p, profile.wallet, txs, profile.settings);
+  $("#fxRow").hidden = state.currency !== "fx";
+  const S = effSettings();
+  const res = E.recommend(RULES, p, profile.wallet, txs, S);
+  const sc = E.settlementChoice(RULES, p, profile.wallet, txs, S);
   const w = res[0];
   const pct = (r) => (r.netRate * 100).toFixed(2) + "%";
   const unitTxt = (r) => r.unit === "MILE" ? Math.round(r.units).toLocaleString() + " miles" : r.unit === "RC" ? "$" + r.units + " RewardCash" : "$" + r.units + " +FUN Dollars";
   const hints = (r) => E.promoHints(PROMOS, p, r.card, profile.registrations).map((h) => '<div class="hint">Counts toward: ' + esc(h.label) + (h.registered ? "" : " (register first)") + "</div>").join("");
+  const feeTxt = (r) => r.feeLines.length ? '<p class="fees">Fees: ' + r.feeLines.map((f) => esc(f.label) + " " + money(f.amount)).join(" · ") + "</p>" : "";
   const lines = (r) => r.lines.map((l) => esc(l.label) + (l.spend !== p.amount ? " on " + money(l.spend) : "")).join(" + ");
-  let html = '<div class="win"><p class="small mute" style="margin:0">Use</p><div class="n">' + esc(w.name) + '</div><div class="v num">' + money(w.net) + '</div><p class="small" style="margin:6px 0 0">' + esc(unitTxt(w)) + (w.fee ? " − " + money(w.fee) + " fee" : "") + " · " + pct(w) + " net</p>" +
+  let html = "";
+  if (sc && sc.saving > 0) html += '<div class="settle">' + (p.currency === "dcc" ? "<strong>Say no to HKD.</strong> Paying in the local currency with " + esc(sc.local.name) + " comes out " + money(sc.saving) + " better than accepting HKD at the till." : "If the till offers HKD, <strong>decline it</strong>: accepting HKD would cost you about " + money(sc.saving) + " more on this purchase.") + "</div>";
+  html += '<div class="win"><p class="small mute" style="margin:0">Use</p><div class="n">' + esc(w.name) + '</div><div class="v num">' + money(w.net) + '</div><p class="small" style="margin:6px 0 0">' + esc(unitTxt(w)) + (w.fee ? " − " + money(w.fee) + " fees" : "") + " · " + pct(w) + " net · " + esc(w.network) + "</p>" + feeTxt(w) +
     '<p class="why" style="margin:6px 0 0">' + lines(w) + "</p>" + w.warnings.map((x) => '<div class="warn">' + esc(x) + "</div>").join("") + w.notes.map((x) => '<div class="small mute">' + esc(x) + "</div>").join("") + hints(w) + "</div>";
-  html += res.slice(1).map((r) => '<div class="line"><div><strong>' + esc(r.name) + '</strong> <span class="small mute">' + esc(unitTxt(r)) + (r.fee ? " − " + money(r.fee) + " fee" : "") + '</span></div><div class="net num">' + money(r.net) + '</div><div class="why">' + lines(r) + " · " + pct(r) + "</div>" + r.warnings.map((x) => '<div class="why warn">' + esc(x) + "</div>").join("") + "</div>").join("");
+  html += res.slice(1).map((r) => '<div class="line"><div><strong>' + esc(r.name) + '</strong> <span class="small mute">' + esc(r.network) + " · " + esc(unitTxt(r)) + (r.fee ? " − " + money(r.fee) + " fees" : "") + '</span></div><div class="net num">' + money(r.net) + '</div><div class="why">' + lines(r) + " · " + pct(r) + "</div>" + (r.feeLines.length ? '<div class="why">Fees: ' + r.feeLines.map((f) => esc(f.label) + " " + money(f.amount)).join(" · ") + "</div>" : "") + r.warnings.map((x) => '<div class="why warn">' + esc(x) + "</div>").join("") + "</div>").join("");
   L.innerHTML = html;
   const sel = $("#logCard"), cur = sel.value;
   sel.innerHTML = res.map((r) => '<option value="' + esc(r.card) + '">' + esc(r.name) + "</option>").join("");
@@ -216,7 +234,7 @@ $("#logCard").addEventListener("change", (e) => (e.target.dataset.touched = "1")
 
 function renderCaps() {
   const d = $("#fDate").value || today();
-  const caps = E.capStatus(RULES, profile.wallet, txs, profile.settings, d).filter((c) => c.active);
+  const caps = E.capStatus(RULES, profile.wallet, txs, effSettings(), d).filter((c) => c.active);
   const perTxt = { month: "this month", year: "this year", promo: "for the offer", statement: "this statement" };
   $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="panel meter"><div class="small mute">' + esc(c.name) + '</div><strong>' + esc(c.label) + '</strong><div class="bar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small" style="font-variant-numeric:tabular-nums">' + money(c.left) + " left of " + money(c.cap) + " " + (perTxt[c.per] || "") + (c.validTo ? " · offer ends " + esc(c.validTo) : "") + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards on this date.</p>';
 }
@@ -242,7 +260,7 @@ $("#offers").addEventListener("click", (e) => {
   if (b.dataset.unreg) { const r = Object.assign({}, profile.registrations); delete r[b.dataset.unreg]; profile.registrations = r; saveProfile(); render(); }
 });
 
-const typeTxt = (t) => [t.currency === "fx" ? "foreign" : "", t.region === "overseas" ? "overseas" : "", t.channel === "online" ? "online" : "", t.category && t.category !== "other" ? t.category : "", t.payment && t.payment !== "card" ? t.payment : ""].filter(Boolean).join(", ") || "local";
+const typeTxt = (t) => [t.currency === "fx" ? "foreign" + (t.fxCurrency ? " " + t.fxCurrency : "") : t.currency === "dcc" ? "HKD abroad (DCC)" : "", t.region === "overseas" ? "overseas" : "", t.channel === "online" ? "online" : "", t.category && t.category !== "other" ? t.category : "", t.payment && t.payment !== "card" ? t.payment : ""].filter(Boolean).join(", ") || "local";
 function renderTx() {
   const rows = [...txs].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 200);
   $("#txTable tbody").innerHTML = rows.length ? rows.map((t) => '<tr><td class="num">' + esc(t.date) + "</td><td>" + esc(t.merchant || "—") + (t.source === "statement" ? ' <span class="small mute">statement</span>' : "") + "</td><td>" + esc(cardName(t.card)) + "</td><td>" + esc(typeTxt(t)) + '</td><td class="r num">' + money(t.amount) + '</td><td class="r"><button type="button" class="ghost" data-del="' + esc(t.id) + '" aria-label="Delete">Delete</button></td></tr>').join("") : '<tr><td colspan="6" class="mute">Nothing logged yet. Log purchases as you go, or import a statement.</td></tr>';
@@ -253,9 +271,15 @@ function renderWallet() {
   $("#walletList").innerHTML = RULES.cards.map((c) => '<label class="cardrow" style="color:var(--ink);font-size:16px;margin:0"><input type="checkbox" data-card="' + esc(c.id) + '"' + (profile.wallet.includes(c.id) ? " checked" : "") + "> " + esc(c.name) + ' <span class="small mute">' + esc(c.network) + "</span></label>").join("");
   $("#sMile").value = profile.settings.mileValue ?? 0.1;
   $("#sStmt").value = (profile.settings.statementDay || {})["citi-pm"] ?? 1;
+  $("#sDcc").value = ((profile.settings.dccMarkup ?? (RULES.fees || {}).dccMarkup ?? 0.03) * 100).toFixed(1);
+  const ns = profile.settings.networkSpread || {};
+  $("#sVisa").value = (((ns.Visa || {})["*"] || 0) * 100).toFixed(2);
+  $("#sMc").value = (((ns.Mastercard || {})["*"] || 0) * 100).toFixed(2);
 }
 $("#walletList").addEventListener("change", (e) => { const c = e.target.dataset.card; if (!c) return; profile.wallet = e.target.checked ? [...new Set([...profile.wallet, c])] : profile.wallet.filter((x) => x !== c); saveProfile(); render(); });
 $("#sMile").addEventListener("change", () => { const v = parseFloat($("#sMile").value); if (v >= 0 && v < 1) { profile.settings = Object.assign({}, profile.settings, { mileValue: v }); saveProfile(); render(); } });
+$("#sDcc").addEventListener("change", () => { const v = parseFloat($("#sDcc").value); if (v >= 0 && v <= 20) { profile.settings = Object.assign({}, profile.settings, { dccMarkup: v / 100 }); saveProfile(); render(); } });
+for (const [id, net] of [["#sVisa", "Visa"], ["#sMc", "Mastercard"]]) $(id).addEventListener("change", () => { const v = parseFloat($(id).value); if (v >= -5 && v <= 10) { const ns = JSON.parse(JSON.stringify(profile.settings.networkSpread || {})); ns[net] = Object.assign({}, ns[net], { "*": v / 100 }); profile.settings = Object.assign({}, profile.settings, { networkSpread: ns }); saveProfile(); render(); } });
 $("#sStmt").addEventListener("change", () => { const v = parseInt($("#sStmt").value, 10); if (v >= 1 && v <= 28) { profile.settings = Object.assign({}, profile.settings, { statementDay: { "citi-pm": v } }); saveProfile(); render(); } });
 
 function renderFlags() {
@@ -300,13 +324,14 @@ $("#logBtn").addEventListener("click", () => {
   db.collection("me/profile/tx").onSnapshot((s) => { txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); gotTx = true; render(); done(); }, (e) => { $("#saveState").textContent = "Could not load your log: " + (e.message || e); });
   db.doc("config/rules").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.rules && d.rules.version >= RULES.version) { RULES = JSON.parse(JSON.stringify(d.rules)); renderWallet(); renderFlags(); render(); } } }, () => {});
   db.doc("config/promos").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.promos && d.promos.version >= PROMOS.version) { PROMOS = JSON.parse(JSON.stringify(d.promos)); renderFlags(); render(); } } }, () => {});
+  db.doc("config/fxrates").onSnapshot((s) => { if (s.exists) { FXRATES = JSON.parse(JSON.stringify(s.data())); $("#fxInfo").textContent = "Measured network rates from " + (FXRATES.date || "?") + " are used per currency where available; your % applies to other currencies. Visa Signature and CUHK card are Visa; Red and PremierMiles are Mastercard."; render(); } }, () => {});
   db.doc("config/flags").onSnapshot((s) => { if (s.exists) { FLAGS = (s.data().items || []).map((x) => ({ text: x.text, about: x.about })); renderFlags(); } }, () => {});
 })();
 
 // ---------- Claude: describe a purchase, read a statement ----------
 let sample = null;
 claude.use("sample").then((s) => { sample = s; if (!s) { $("#parseBtn").hidden = true; } }).catch(() => { $("#parseBtn").hidden = true; });
-const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd" or "fx" = charged in a foreign currency), region ("hk" or "overseas" incl. mainland China and Macau), channel ("instore" or "online"), category (one of dining, supermarket, shopping, travel, tuition, bills, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
+const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd", "fx" = charged in a foreign currency, or "dcc" = an overseas merchant charged in HKD), fxCurrency (ISO code like JPY if fx), region ("hk" or "overseas" incl. mainland China and Macau), channel ("instore" or "online"), category (one of dining, supermarket, shopping, travel, tuition, bills, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
 $("#parseBtn").addEventListener("click", async () => {
   const text = $("#fText").value.trim(); if (!text || !sample) return;
   const m = $("#parseMsg"); m.hidden = false; m.textContent = "Reading…";
@@ -315,6 +340,7 @@ $("#parseBtn").addEventListener("click", async () => {
     if (r.amount) $("#fAmt").value = Math.round(r.amount * 100) / 100;
     if (r.merchant) $("#fMerchant").value = String(r.merchant).slice(0, 80);
     for (const k of ["currency", "region", "channel", "category"]) if (r[k] && document.querySelector('[data-k="' + k + '"] [data-v="' + CSS.escape(r[k]) + '"]')) state[k] = r[k];
+    if (r.fxCurrency && [...$("#fFx").options].some((o) => o.value === r.fxCurrency)) $("#fFx").value = r.fxCurrency;
     if (r.payment && [...$("#fPay").options].some((o) => o.value === r.payment)) $("#fPay").value = r.payment;
     syncSegs(); render(); m.textContent = "Filled from your description. Check the amount: foreign currency is converted at an estimated rate.";
   } catch (e) { m.textContent = e.code === "not_granted" ? "Claude is not available on this page." : "Could not read that. Fill the form instead."; }
@@ -347,7 +373,7 @@ $("#stmtFile").addEventListener("change", async (e) => {
     const r = await sample.json("This is a Hong Kong credit card statement. List every purchase (skip payments received, fees, interest, rebates credited). For each give date (YYYY-MM-DD), amount (the HKD amount posted; refunds negative), and " + FIELDS + " Also give card: which of these the statement is for, if you can tell: " + RULES.cards.map((c) => c.id + " = " + c.name).join(", ") + ". Reply with JSON {\"card\": string|null, \"items\": [...]}.\n\nStatement text:\n" + text, { modelTier: "default" });
     const items = (r.items || []).filter((x) => x && x.date && typeof x.amount === "number");
     const guess = ALLCARDS().includes(r.card) ? r.card : profile.wallet[0];
-    pending = items.map((x) => ({ date: String(x.date).slice(0, 10), amount: Math.round(x.amount * 100) / 100, currency: x.currency === "fx" ? "fx" : "hkd", region: x.region === "overseas" ? "overseas" : "hk", channel: x.channel === "online" ? "online" : "instore", category: x.category || "other", merchant: String(x.merchant || "").slice(0, 80), payment: x.payment || "card" }));
+    pending = items.map((x) => ({ date: String(x.date).slice(0, 10), amount: Math.round(x.amount * 100) / 100, currency: ["fx", "dcc"].includes(x.currency) ? x.currency : "hkd", region: x.region === "overseas" ? "overseas" : "hk", channel: x.channel === "online" ? "online" : "instore", category: x.category || "other", merchant: String(x.merchant || "").slice(0, 80), payment: x.payment || "card" }));
     const dup = (t, card) => txs.find((y) => y.card === card && Math.abs(y.amount - t.amount) < 0.01 && Math.abs(Date.parse(y.date) - Date.parse(t.date)) <= 3 * 86400000);
     const draw = () => {
       const card = $("#impCard") ? $("#impCard").value : guess;

@@ -38,6 +38,11 @@ for (const c of set.cases) {
     check(c.id, "warning " + card, by[card] && by[card].warnings.some((w) => w.includes(text)), JSON.stringify(by[card] && by[card].warnings));
   }
   for (const card of x.absent || []) check(c.id, "absent " + card, !by[card]);
+  if (x.settlement) {
+    const sc = E.settlementChoice(rules, c.purchase, c.wallet || set.wallet, c.history || [], settings);
+    check(c.id, "settlement better", sc && sc.better === x.settlement.better, JSON.stringify(sc));
+    check(c.id, "settlement saving", sc && Math.abs(sc.saving - x.settlement.saving) <= TOL, JSON.stringify(sc));
+  }
 }
 
 for (const c of set.promoCases) {
