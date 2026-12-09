@@ -24,7 +24,7 @@ const head = [
 ].join("\n");
 html = html.replace("</head>", head + "\n</head>");
 html = html.replace(/<meta name="viewport"[^>]*>/, '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">');
-const runtime = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>\n<script src="config.js"></script>\n<script>' +
+const runtime = '<script src="vendor/supabase.js"></script>\n<script src="config.js"></script>\n<script>' +
   fs.readFileSync(path.join(app, "host.js"), "utf8").replace(/<\/script/gi, "<\\/script") + "</script>\n";
 const at = html.indexOf('<script type="application/json" id="rulesData">');
 if (at < 0) throw new Error("page layout changed: rulesData script not found");
@@ -35,6 +35,8 @@ fs.writeFileSync(path.join(out, "index.html"), html);
 const build = new Date().toISOString().replace(/\D/g, "").slice(0, 12);
 fs.writeFileSync(path.join(out, "sw.js"), fs.readFileSync(path.join(app, "sw.js"), "utf8").replace("__BUILD__", build));
 for (const f of ["manifest.webmanifest", "config.js"]) fs.copyFileSync(path.join(app, f), path.join(out, f));
+fs.mkdirSync(path.join(out, "vendor"), { recursive: true });
+for (const f of fs.readdirSync(path.join(app, "vendor"))) fs.copyFileSync(path.join(app, "vendor", f), path.join(out, "vendor", f));
 for (const f of fs.readdirSync(path.join(app, "icons"))) fs.copyFileSync(path.join(app, "icons", f), path.join(out, "icons", f));
 fs.writeFileSync(path.join(root, "docs", ".nojekyll"), "");
 console.log("Built docs/cash-rebate/ (" + html.length + " bytes, build " + build + ")");

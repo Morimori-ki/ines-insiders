@@ -151,6 +151,7 @@
   const hideGate = () => { const g = document.getElementById("crGate"); if (g) g.hidden = true; };
 
   async function boot() {
+    if (CFG.supabaseUrl && !window.supabase && ls.get(K_MODE) !== "local") { startLocal(); return status("Sync couldn't start (the sync library didn't load). Purchases are saved on this device for now; reopen the app to try again."); }
     if (!hasCloud || ls.get(K_MODE) === "local") return startLocal();
     const { data } = await sb.auth.getSession();
     if (data.session) return startCloud(data.session.user);
@@ -162,7 +163,7 @@
   addEventListener("offline", () => status());
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 
-  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
 
   // Android / Chrome: offer a one-tap "Install app" button when the browser allows it.
   let installEvt = null;
