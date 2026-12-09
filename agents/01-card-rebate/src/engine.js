@@ -496,7 +496,7 @@
     }
     for (const w of promos.watch || []) {
       const d = daysBetween(date, w.date);
-      if (d >= -7 && d <= 30) out.push({ id: w.id, watch: true, title: w.label, date: w.date, alerts: [{ level: d <= 0 ? "urgent" : "info", text: w.label }] });
+      if (d >= -7 && d <= 30) out.push({ id: w.id, watch: true, cards: w.cards || null, title: w.label, date: w.date, alerts: [{ level: d <= 0 ? "urgent" : "info", text: w.label }] });
     }
     return out;
   }

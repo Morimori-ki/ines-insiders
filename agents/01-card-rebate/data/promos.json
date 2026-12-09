@@ -733,17 +733,27 @@
     {
       "id": "red-2027",
       "date": "2027-01-01",
-      "label": "HSBC Red 4% online / 8% merchant terms end 31 Dec 2026. Check the 2027 terms."
+      "label": "HSBC Red 4% online / 8% merchant terms end 31 Dec 2026. Check the 2027 terms.",
+      "cards": [
+        "hsbc-red"
+      ]
     },
     {
       "id": "ryc-2027-open",
       "date": "2027-01-01",
-      "label": "Register Red Hot Rewards of Your Choice 2027 in Reward+ today (5X on 賞世界) if you did not re-register by 6 Dec."
+      "label": "Register Red Hot Rewards of Your Choice 2027 in Reward+ today (5X on 賞世界) if you did not re-register by 6 Dec.",
+      "cards": [
+        "hsbc-vs"
+      ]
     },
     {
       "id": "hsbc-china-dining",
       "date": "2026-12-31",
-      "label": "HSBC mainland China dining extra 3% (HK$1,200+ mainland spend a month, max $80) ends today; register first in Reward+ if you're in the mainland."
+      "label": "HSBC mainland China dining extra 3% (HK$1,200+ mainland spend a month, max $80) ends today; register first in Reward+ if you're in the mainland.",
+      "cards": [
+        "hsbc-red",
+        "hsbc-vs"
+      ]
     }
   ],
   "merchantOffers": [
