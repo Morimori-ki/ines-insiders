@@ -1,0 +1,142 @@
+{
+  "_note": "Ines' rules for the Uniqlo HK offers playbook. Add a rule by editing this file (see CLAUDE.md, 'Adding a rule'), then add a check to evals/test_sets/uniqlo-offers/cases.json. Free-text notes go in 'notes'; the agent reads them on every run.",
+  "version": "2026-12-09",
+  "profile": {
+    "size": "XS",
+    "sizeCode": "SMA002",
+    "shop": "Uniqlo Hong Kong online store (uniqlo.com.hk)",
+    "ukTrip": null
+  },
+  "fetch": {
+    "sizeCode": "SMA002",
+    "sections": [
+      {
+        "id": "limited",
+        "categoryCode": "limitedoffers-women",
+        "label": "Limited offer (期間限定)"
+      },
+      {
+        "id": "sale",
+        "categoryCode": "sale-women",
+        "label": "Sale (減價商品)"
+      }
+    ],
+    "keepCategories": "^all-(women|unisex)-.*(outerwear|down|pufftech|padded|coat|heattech|fleece|knitwear|cashmere|merino|lambswool|wool|warm|sweat|tshirts|airism|uv|linen|flannel|shirts|bottoms|dresses|innerwear|accessories|loungewear)"
+  },
+  "warmth": {
+    "_note": "First matching rule wins. 'match' is a regex; 'on' says where it is tried: 'name' (English name), 'categories' (Uniqlo's category codes) or 'any' (both, the default). Levels: 4 very warm, 3 warm, 2 mild, 1 light.",
+    "rules": [
+      {
+        "level": 2,
+        "label": "mild",
+        "on": "name",
+        "match": "(merino|cashmere|wool|sweater|cardigan|knit)[^|]*short sleeve"
+      },
+      {
+        "level": 1,
+        "label": "light",
+        "on": "name",
+        "match": "short sleeve|sleeveless|\\bshorts\\b|skort|bra top|\\bbra\\b|sandal"
+      },
+      {
+        "level": 1,
+        "label": "light",
+        "match": "uv ?protection|uvprotection|airism|linen|dry-ex|dry pique"
+      },
+      {
+        "level": 4,
+        "label": "very warm",
+        "match": "\\bdown\\b|-down|pufftech|padded|puffer|\\bcoat\\b|-coats?\\b|ultra warm|ultrawarm|blocktech"
+      },
+      {
+        "level": 3,
+        "label": "warm",
+        "match": "fleece|cashmere|merino|lambswool|\\bwool\\b|souffle|heattech|warm ?pants|warmpants|flannel|sweat|knit|sweater|cardigan|boa|corduroy"
+      },
+      {
+        "level": 1,
+        "label": "light",
+        "on": "categories",
+        "match": "-shortsleeve|-sleeveless|bratops"
+      },
+      {
+        "level": 2,
+        "label": "mild",
+        "match": "blouson|parka|jacket|long sleeve|longsleeve|shirt|jeans|pants|trousers|skirt|dress|t-shirt"
+      }
+    ],
+    "default": 2
+  },
+  "hkWeather": {
+    "_note": "Which warmth levels suit Hong Kong for the next 'days' days, from the coldest forecast minimum (°C). First band whose 'minAtMost' is >= that minimum wins.",
+    "days": 7,
+    "bands": [
+      {
+        "minAtMost": 12,
+        "levels": [
+          3,
+          4
+        ],
+        "say": "cold: warm layers and a proper coat"
+      },
+      {
+        "minAtMost": 17,
+        "levels": [
+          2,
+          3
+        ],
+        "say": "cool: knits, fleece, flannel, HEATTECH"
+      },
+      {
+        "minAtMost": 22,
+        "levels": [
+          2
+        ],
+        "say": "mild: long sleeves and light layers"
+      },
+      {
+        "minAtMost": 99,
+        "levels": [
+          1,
+          2
+        ],
+        "say": "warm: light, breathable pieces"
+      }
+    ]
+  },
+  "ukWinter": {
+    "_note": "Pieces worth bringing back for a UK winter (London December to February is about 2 to 9°C).",
+    "levels": [
+      3,
+      4
+    ],
+    "alwaysInclude": "heattech|warm ?pants|warmpants|cashmere|merino|fleece|\\bdown\\b|pufftech",
+    "never": "short ?sleeve|sleeveless|airism|uv ?protection|uvprotection|linen"
+  },
+  "offers": {
+    "sections": [
+      "limited",
+      "sale"
+    ],
+    "minDiscountPct": 0,
+    "excludeLabels": [],
+    "flagLabels": {
+      "SELECTED STORES ONLY": "selected stores only",
+      "ONLINE STORE ONLY": "online only",
+      "FLAGSHIP ONLY": "flagship stores only"
+    }
+  },
+  "exclude": {
+    "_note": "Regexes on the English name or a category code. Anything matching is never notified.",
+    "match": []
+  },
+  "notify": {
+    "_note": "An item is sent when it matches (offer + her size + suits HK now or a UK winter) and is new or cheaper than when last seen. 'max' caps each message; the rest are counted.",
+    "max": 10,
+    "lowStockAt": 5,
+    "endingSoonDays": 2,
+    "includeHk": true,
+    "includeUk": true
+  },
+  "notes": []
+}

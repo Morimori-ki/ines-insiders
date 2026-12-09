@@ -1,0 +1,35 @@
+{
+ "_note": "SAMPLE: shaped like a real uniqloFetch result on 9 Dec 2026 (items taken from that day's women's sale and limited offers, trimmed to 12). The weather after 11 Dec is invented.",
+ "fetchedAt": "2026-12-09T06:40:00Z",
+ "sizeCode": "SMA002",
+ "weather": {
+  "source": "Hong Kong Observatory",
+  "now": { "tempC": 23, "at": "2026-12-09T14:02:00+08:00" },
+  "forecast": [
+   { "date": "2026-12-10", "minC": 16, "maxC": 21, "text": "Becoming appreciably cooler. Cloudy with a few rain patches." },
+   { "date": "2026-12-11", "minC": 16, "maxC": 19, "text": "Cool. Cloudy with rain." },
+   { "date": "2026-12-12", "minC": 17, "maxC": 20, "text": "Cloudy with one or two rain patches." },
+   { "date": "2026-12-13", "minC": 17, "maxC": 21, "text": "Mainly cloudy." },
+   { "date": "2026-12-14", "minC": 17, "maxC": 22, "text": "Mainly cloudy. Cool in the morning." },
+   { "date": "2026-12-15", "minC": 18, "maxC": 22, "text": "Sunny periods." },
+   { "date": "2026-12-16", "minC": 18, "maxC": 23, "text": "Sunny periods." },
+   { "date": "2026-12-17", "minC": 15, "maxC": 20, "text": "Cool." },
+   { "date": "2026-12-18", "minC": 14, "maxC": 19, "text": "Cool and dry." }
+  ]
+ },
+ "items": [
+  { "productCode": "u0000000056855", "code": "489429", "name": "SEAMLESS DOWN PARKA", "gender": "女裝", "sections": ["limited"], "label": "time_doptimal", "price": 599, "was": 799, "offerEnds": "2026-12-10", "season": "2026 Winter", "categories": ["all-women-outerwear", "all-women-outerwear-down", "all-women-outerwear-down-parkas"] },
+  { "productCode": "u0000000054207", "code": "478965", "name": "HEATTECH ULTRA WARM CREW NECK T-SHIRT 485843 / 469756 /", "gender": "女裝", "sections": ["limited"], "label": "time_doptimal", "price": 149, "was": 199, "offerEnds": "2026-12-10", "season": "2025 Winter", "categories": ["all-women-innerwear-heattech", "all-women-heattech-ultrawarm"] },
+  { "productCode": "u0000000056581", "code": "486593", "name": "FLANNEL LONG SLEEVE SHIRT", "gender": "男裝", "sections": ["limited"], "label": "time_doptimal", "price": 149, "was": 199, "offerEnds": "2026-12-10", "season": "2026 Winter", "categories": ["all-women-shirts-polo-shirts-unisex", "all-women-tops-shirts-unisex"] },
+  { "productCode": "u0000000057683", "code": "491509", "name": "EZY WIDE STRAIGHT JEANS (INSEAM 73-77cm) 482281 / 490995 /", "gender": "女裝", "sections": ["limited"], "label": "time_doptimal", "price": 249, "was": 299, "offerEnds": "2026-12-10", "season": "2027 Spring", "categories": ["all-women-bottoms-jeans", "all-women-bottoms-widepants"] },
+  { "productCode": "u0000000056643", "code": "487408", "name": "PUFFTECH JACKET", "gender": "女裝", "sections": ["sale"], "label": "concessional_rate", "price": 399, "was": 449, "offerEnds": null, "season": "2026 Winter", "categories": ["all-women-outerwear", "all-women-outerwear-pufftech"] },
+  { "productCode": "u0000000056724", "code": "485303", "name": "MERINO CREW NECK SWEATER", "gender": "女裝", "sections": ["sale"], "label": "concessional_rate", "price": 149, "was": 199, "offerEnds": null, "season": "2026 Winter", "categories": ["all-women-tops-knitwear-merino", "all-women-tops-knitwear"] },
+  { "productCode": "u0000000057546", "code": "485318", "name": "CASHMERE CREW NECK SWEATER 479160 /", "gender": "女裝", "sections": ["sale"], "label": "concessional_rate", "price": 599, "was": 699, "offerEnds": null, "season": "2026 Winter", "categories": ["all-women-tops-knitwear-cashmere", "all-women-tops-knitwear"] },
+  { "productCode": "u0000000056029", "code": "485306", "name": "MERINO CREW NECK SWEATER SHORT SLEEVE", "gender": "女裝", "sections": ["sale"], "label": "concessional_rate", "price": 99, "was": 149, "offerEnds": null, "season": "2026 Winter", "categories": ["all-women-tops-tshirts-shortsleeve", "all-women-tops-knitwear-merino"] },
+  { "productCode": "u0000000057647", "code": "487400", "name": "POCKETABLE UV PROTECTION PARKA 485671 /", "gender": "女裝", "sections": ["sale"], "label": "concessional_rate", "price": 199, "was": 299, "offerEnds": null, "season": "2027 Spring", "categories": ["all-women-outerwear-casual-uvprotection", "all-women-uvprotection"] },
+  { "productCode": "u0000000057449", "code": "483457", "name": "AIRism COTTON T-SHIRT", "gender": "女裝", "sections": ["sale"], "label": "concessional_rate", "price": 79, "was": 99, "offerEnds": null, "season": "2027 Summer", "categories": ["all-women-tops-tshirts-shortsleeve", "all-women-airism"] },
+  { "productCode": "u0000000057006", "code": "487931", "name": "FLUFFY CASHMERE RELAXED V NECK SWEATER", "gender": "女裝", "sections": ["sale"], "label": "SELECTED STORES ONLY", "price": 699, "was": 799, "offerEnds": null, "season": "2026 Winter", "categories": ["all-women-tops-knitwear-cashmere"] },
+  { "productCode": "u0000000057109", "code": "488562", "name": "PADDED SHORT JACKET", "gender": "女裝", "sections": ["sale"], "label": "SELECTED STORES ONLY", "price": 299, "was": 499, "offerEnds": null, "season": "2026 Winter", "categories": ["all-women-outerwear", "all-women-outerwear-casual-blousons"] }
+ ],
+ "errors": []
+}

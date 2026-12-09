@@ -1,0 +1,117 @@
+{
+  "_note": "Hand-worked expected answers for the Uniqlo HK offers playbook. Rules are data/rules.json as of 2026-12-09. Every rule change adds or updates a case here.",
+
+  "warmth": [
+    { "name": "SEAMLESS DOWN PARKA", "categories": ["all-women-outerwear-down-parkas"], "level": 4 },
+    { "name": "PUFFTECH JACKET", "categories": ["all-women-outerwear-pufftech"], "level": 4 },
+    { "name": "PADDED SHORT JACKET", "categories": ["all-women-outerwear-casual-blousons"], "level": 4 },
+    { "name": "DUFFLE COAT", "categories": ["all-women-outerwear-coats"], "level": 4 },
+    { "name": "HEATTECH ULTRA WARM CREW NECK T-SHIRT", "categories": ["all-women-innerwear-heattech-ultrawarm"], "level": 4 },
+    { "name": "HEATTECH CREW NECK T-SHIRT", "categories": ["all-women-innerwear-heattech"], "level": 3 },
+    { "name": "FLEECE LINED STAND BLOUSON", "categories": ["all-women-tops-fleece-outerwear"], "level": 3 },
+    { "name": "CASHMERE CREW NECK SWEATER", "categories": ["all-women-tops-knitwear-cashmere"], "level": 3 },
+    { "name": "FLUFFY CASHMERE VEST", "categories": ["all-women-tops-knitwear-shortsleeve", "all-women-tops-knitwear-cashmere"], "level": 3, "why": "a vest has a short-sleeve category but cashmere comes first" },
+    { "name": "FLANNEL LONG SLEEVE SHIRT", "categories": ["all-women-tops-shirts-unisex"], "level": 3 },
+    { "name": "MERINO CREW NECK SWEATER SHORT SLEEVE", "categories": ["all-women-tops-tshirts-shortsleeve", "all-women-tops-knitwear-merino"], "level": 2, "why": "short-sleeve knit: mild, not light" },
+    { "name": "EZY WIDE STRAIGHT JEANS (INSEAM 73-77cm)", "categories": ["all-women-bottoms-jeans"], "level": 2 },
+    { "name": "DENIM TRUCKER JACKET", "categories": ["all-women-outerwear-casual"], "level": 2 },
+    { "name": "MINI T-SHIRT LONG SLEEVE", "categories": ["all-women-tops-tshirts-longsleeve", "all-women-tops-tshirts-cropped"], "level": 2, "why": "'mini' is the cut, not the sleeve" },
+    { "name": "MINI T-SHIRT", "categories": ["all-women-tops-tshirts-shortsleeve"], "level": 1 },
+    { "name": "DRY PIQUE POLO SHIRT", "categories": ["all-women-shirts-polo-polo-shortsleeve"], "level": 1 },
+    { "name": "POCKETABLE UV PROTECTION PARKA", "categories": ["all-women-outerwear-casual-uvprotection"], "level": 1, "why": "UV comes before 'parka'" },
+    { "name": "U AIRism COTTON LONG SLEEVE CREW NECK T-SHIRT", "categories": ["all-women-tops-tshirts"], "level": 1 },
+    { "name": "RACER BACK BRA TOP", "categories": ["all-women-innerwear-bratops"], "level": 1 },
+    { "name": "RAYON BLOUSE", "categories": ["all-women-shirts-polo-shirts-blouses"], "level": 2, "why": "no rule matches 'blouse' on the name, 'shirts' in the category does" }
+  ],
+
+  "hkNeed": [
+    { "id": "cool week", "today": "2026-12-09", "now": 23, "forecast": [[16, 21], [16, 19], [18, 22], [20, 24], [17, 22], [17, 20], [17, 21], [17, 21], [17, 21]], "expect": { "minC": 16, "maxC": 24, "days": 7, "levels": [2, 3] } },
+    { "id": "cold snap on day 6", "today": "2027-01-10", "now": 15, "forecast": [[14, 18], [13, 17], [13, 16], [12, 15], [11, 14], [9, 13], [10, 15], [12, 17], [13, 18]], "expect": { "minC": 9, "maxC": 18, "days": 7, "levels": [3, 4] } },
+    { "id": "cold now, mild forecast", "today": "2027-01-20", "now": 11, "forecast": [[18, 22], [19, 23], [19, 24], [20, 24], [20, 25], [19, 24], [18, 23]], "expect": { "minC": 11, "maxC": 25, "days": 7, "levels": [3, 4] } },
+    { "id": "mild spring", "today": "2027-03-20", "now": 22, "forecast": [[19, 24], [20, 25], [20, 26], [21, 26], [21, 27], [20, 25], [19, 24]], "expect": { "minC": 19, "maxC": 27, "days": 7, "levels": [2] } },
+    { "id": "summer", "today": "2027-07-01", "now": 29, "forecast": [[27, 32], [27, 33], [28, 33], [27, 32], [27, 31], [26, 31], [27, 32]], "expect": { "minC": 26, "maxC": 33, "days": 7, "levels": [1, 2] } },
+    { "id": "boundary 17 is cool", "today": "2027-02-01", "now": 18, "forecast": [[17, 20], [18, 21], [19, 22]], "expect": { "minC": 17, "maxC": 22, "days": 3, "levels": [2, 3] } },
+    { "id": "no forecast", "today": "2027-02-01", "now": 18, "forecast": [], "expect": null }
+  ],
+
+  "assess": {
+    "today": "2026-12-09",
+    "weather": "cool week",
+    "cases": [
+      { "id": "limited, ends tomorrow", "item": { "productCode": "p1", "name": "FLANNEL LONG SLEEVE SHIRT", "sections": ["limited"], "label": "time_doptimal", "price": 149, "was": 199, "offerEnds": "2026-12-10", "categories": [] }, "stock": { "p1": { "colours": ["09 黑色"], "stock": 20 } },
+        "expect": { "match": true, "offer": "limited", "discountPct": 25, "saving": 50, "fitsHk": true, "fitsUk": true, "endingSoon": true, "flags": ["ends tomorrow"] } },
+      { "id": "ends today", "item": { "productCode": "p2", "name": "FLANNEL LONG SLEEVE SHIRT", "sections": ["limited"], "label": "time_doptimal", "price": 149, "was": 199, "offerEnds": "2026-12-09", "categories": [] },
+        "expect": { "match": true, "flags": ["ends today"] } },
+      { "id": "ends in 2 days", "item": { "productCode": "p3", "name": "FLANNEL LONG SLEEVE SHIRT", "sections": ["limited"], "label": "time_doptimal", "price": 149, "was": 199, "offerEnds": "2026-12-11", "categories": [] },
+        "expect": { "match": true, "flags": ["ends in 2 days"] } },
+      { "id": "ends in 3 days: not flagged", "item": { "productCode": "p3b", "name": "FLANNEL LONG SLEEVE SHIRT", "sections": ["limited"], "label": "time_doptimal", "price": 149, "was": 199, "offerEnds": "2026-12-12", "categories": [] },
+        "expect": { "match": true, "endingSoon": false, "flags": [] } },
+      { "id": "offer already ended", "item": { "productCode": "p4", "name": "FLANNEL LONG SLEEVE SHIRT", "sections": ["limited"], "label": "time_doptimal", "price": 149, "was": 199, "offerEnds": "2026-12-08", "categories": [] },
+        "expect": { "match": false, "why": ["offer ended"] } },
+      { "id": "sold out in XS after the stock check", "item": { "productCode": "p5", "name": "MERINO CREW NECK SWEATER", "sections": ["sale"], "label": "concessional_rate", "price": 149, "was": 199, "offerEnds": null, "categories": [] }, "stock": { "p5": { "colours": [], "stock": 0 } },
+        "expect": { "match": false, "why": ["sold out in her size"] } },
+      { "id": "low stock flagged", "item": { "productCode": "p6", "name": "SEAMLESS DOWN PARKA", "sections": ["limited"], "label": "time_doptimal", "price": 599, "was": 799, "offerEnds": "2026-12-20", "categories": [] }, "stock": { "p6": { "colours": ["57 橄欖色"], "stock": 3 } },
+        "expect": { "match": true, "fitsHk": false, "fitsUk": true, "flags": ["only 3 left in XS"] } },
+      { "id": "5 left is low, 6 is not", "item": { "productCode": "p6b", "name": "SEAMLESS DOWN PARKA", "sections": ["sale"], "label": "concessional_rate", "price": 599, "was": 799, "offerEnds": null, "categories": [] }, "stock": { "p6b": { "colours": ["09 黑色"], "stock": 6 } },
+        "expect": { "match": true, "flags": [] } },
+      { "id": "stock check failed: trust the size filter", "item": { "productCode": "p7", "name": "MERINO CREW NECK SWEATER", "sections": ["sale"], "label": "concessional_rate", "price": 149, "was": 199, "offerEnds": null, "categories": [] }, "stock": { "p7": { "error": "network" } },
+        "expect": { "match": true } },
+      { "id": "short-sleeve AIRism: suits neither in a cool week", "item": { "productCode": "p8", "name": "AIRism COTTON T-SHIRT", "sections": ["sale"], "label": "concessional_rate", "price": 79, "was": 99, "offerEnds": null, "categories": ["all-women-tops-tshirts-shortsleeve"] },
+        "expect": { "match": false, "fitsHk": false, "fitsUk": false } },
+      { "id": "short-sleeve merino: HK yes, UK no", "item": { "productCode": "p9", "name": "MERINO CREW NECK SWEATER SHORT SLEEVE", "sections": ["sale"], "label": "concessional_rate", "price": 99, "was": 149, "offerEnds": null, "categories": [] },
+        "expect": { "match": true, "fitsHk": true, "fitsUk": false, "discountPct": 34 } },
+      { "id": "selected stores only is flagged", "item": { "productCode": "p10", "name": "PADDED SHORT JACKET", "sections": ["sale"], "label": "SELECTED STORES ONLY", "price": 299, "was": 499, "offerEnds": null, "categories": [] },
+        "expect": { "match": true, "discountPct": 40, "flags": ["selected stores only"] } },
+      { "id": "not in an offer section", "item": { "productCode": "p11", "name": "FLANNEL LONG SLEEVE SHIRT", "sections": ["new"], "label": "", "price": 199, "was": 199, "offerEnds": null, "categories": [] },
+        "expect": { "match": false, "why": ["not on offer"] } },
+      { "id": "both sections: counted as limited", "item": { "productCode": "p12", "name": "HEATTECH CREW NECK T-SHIRT", "sections": ["sale", "limited"], "label": "time_doptimal", "price": 79, "was": 99, "offerEnds": "2026-12-20", "categories": [] },
+        "expect": { "match": true, "offer": "limited", "discountPct": 20 } }
+    ]
+  },
+
+  "rulesChanges": [
+    { "id": "exclude rule", "patch": { "exclude": { "match": ["jeans"] } }, "item": { "productCode": "r1", "name": "EZY JEANS", "sections": ["sale"], "label": "concessional_rate", "price": 249, "was": 299, "offerEnds": null, "categories": [] }, "expect": { "match": false, "why": ["excluded by rule"] } },
+    { "id": "minimum discount 30%", "patch": { "offers": { "minDiscountPct": 30 } }, "item": { "productCode": "r2", "name": "FLANNEL LONG SLEEVE SHIRT", "sections": ["sale"], "label": "concessional_rate", "price": 149, "was": 199, "offerEnds": null, "categories": [] }, "expect": { "match": false, "why": ["discount below 30%"] } },
+    { "id": "UK only (Hong Kong off)", "patch": { "notify": { "includeHk": false } }, "item": { "productCode": "r3", "name": "EZY JEANS", "sections": ["sale"], "label": "concessional_rate", "price": 249, "was": 299, "offerEnds": null, "categories": [] }, "expect": { "match": false } },
+    { "id": "exclude a label", "patch": { "offers": { "excludeLabels": ["SELECTED STORES ONLY"] } }, "item": { "productCode": "r4", "name": "PADDED SHORT JACKET", "sections": ["sale"], "label": "SELECTED STORES ONLY", "price": 299, "was": 499, "offerEnds": null, "categories": [] }, "expect": { "match": false, "why": ["label SELECTED STORES ONLY excluded"] } }
+  ],
+
+  "change": [
+    { "id": "never told", "price": 149, "seen": {}, "expect": "new" },
+    { "id": "told at the same price", "price": 149, "seen": { "price": 149, "at": "2026-12-01" }, "expect": null },
+    { "id": "cheaper now", "price": 99, "seen": { "price": 149, "at": "2026-12-01" }, "expect": "cheaper" },
+    { "id": "dearer now", "price": 199, "seen": { "price": 149, "at": "2026-12-01" }, "expect": null }
+  ],
+
+  "digestSample": {
+    "_note": "On data/sample_fetched.json, 9 Dec 2026, nothing seen before.",
+    "today": "2026-12-09",
+    "expect": {
+      "listed": 12, "matches": 10, "sent": 10,
+      "order": ["u0000000054207", "u0000000056581", "u0000000056855", "u0000000057683", "u0000000057109", "u0000000056029", "u0000000056724", "u0000000057546", "u0000000057006", "u0000000056643"],
+      "notMatched": ["u0000000057647", "u0000000057449"],
+      "messageHas": ["Hong Kong: 16–23°C over the next 7 days", "**Wear now and take to the UK**", "**For Hong Kong now**", "**For the UK winter**", "[Seamless down parka](", "HK$599 (was HK$799, −25%) · limited offer to 10 Dec · ends tomorrow", "HK$299 (was HK$499, −40%) · sale · selected stores only"],
+      "secondRunSends": 0,
+      "secondRunMessageHas": "Nothing new in XS since last time (10 matching offers still on)."
+    }
+  },
+
+  "grouping": {
+    "_note": "Three colourways of one style at one price, plus one at another price → two lines; marks cover all four products; max 1 → 1 line, 1 more, and all four still recorded so tomorrow does not repeat them.",
+    "items": [
+      { "productCode": "g1", "code": "486599", "name": "FLANNEL CHECKED LONG SLEEVE SHIRT", "sections": ["limited"], "label": "time_doptimal", "price": 149, "was": 199, "offerEnds": "2026-12-10", "categories": [] },
+      { "productCode": "g2", "code": "486595", "name": "FLANNEL CHECKED LONG SLEEVE SHIRT", "sections": ["limited"], "label": "time_doptimal", "price": 149, "was": 199, "offerEnds": "2026-12-10", "categories": [] },
+      { "productCode": "g3", "code": "486597", "name": "FLANNEL CHECKED LONG SLEEVE SHIRT", "sections": ["limited"], "label": "time_doptimal", "price": 149, "was": 199, "offerEnds": "2026-12-10", "categories": [] },
+      { "productCode": "g4", "code": "489406", "name": "FLANNEL CHECKED LONG SLEEVE SHIRT", "sections": ["sale"], "label": "concessional_rate", "price": 99, "was": 199, "offerEnds": null, "categories": [] }
+    ],
+    "stock": { "g1": { "colours": ["46 黃色"], "stock": 3 }, "g2": { "colours": ["26 橘色"], "stock": 27 }, "g3": { "colours": ["486597 / 19 酒紅色"], "stock": 15 } },
+    "expect": { "lines": 2, "first": ["g1", "g2", "g3"], "firstColours": "XS: yellow, orange, wine", "firstHas": "(3 colourways)", "noLowFlagOnGroup": true, "marks": ["g1", "g2", "g3", "g4"], "maxOneMore": 1, "maxOneMarks": ["g1", "g2", "g3", "g4"] }
+  },
+
+  "mergeSeen": {
+    "today": "2026-12-09",
+    "seen": { "old": { "price": 1, "at": "2026-10-09" }, "edge": { "price": 1, "at": "2026-10-10" }, "keep": { "price": 1, "at": "2026-12-01" } },
+    "marks": { "new": { "price": 2, "at": "2026-12-09" }, "keep": { "price": 0.5, "at": "2026-12-09" } },
+    "expect": { "keys": ["edge", "keep", "new"], "keepPrice": 0.5 }
+  }
+}
