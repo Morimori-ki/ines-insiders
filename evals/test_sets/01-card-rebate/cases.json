@@ -570,6 +570,20 @@
      "hsbc-red": -20.5
     }
    }
+  },
+  {
+   "id": "tuition-rounding",
+   "why": "Hang Seng drops fractions of a +FUN Dollar on the tuition bonus, per transaction",
+   "purchase": {
+    "date": "2026-12-09",
+    "amount": 1230,
+    "category": "tuition"
+   },
+   "expect": {
+    "net": {
+     "hs-cuhk": 28.92
+    }
+   }
   }
  ],
  "promoCases": [

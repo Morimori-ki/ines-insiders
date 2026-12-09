@@ -270,7 +270,14 @@ function renderLedger() {
   const w = res[0];
   const pctOf = (r) => Math.abs(r.netRate * 100).toFixed(2) + "%";
   const rewardTxt = (r) => r.unit === "MILE" ? Math.round(r.units).toLocaleString() + " Asia Miles" : r.unit === "RC" ? "$" + r.units.toFixed(2) + " RewardCash" : "$" + r.units.toFixed(2) + " +FUN Dollars";
-  const worthTxt = (r) => r.unit === "MILE" ? "valued at HK$" + mv + " a mile" : r.unit === "RC" && 10 * mv > 1 ? "worth more as miles: 10 miles per $1" : "worth HK$1 each";
+  const worthTxt = (r) => {
+    if (!r.units) return "nothing earned";
+    const per = p.amount / r.units; // HK$ spent per unit earned
+    const earnTxt = (r.units / p.amount * 100).toFixed(2).replace(/\.?0+$/, "") + "% of HK$" + Math.round(p.amount).toLocaleString();
+    if (r.unit === "MILE") return "HK$" + per.toFixed(2) + " spent per mile; each mile valued at HK$" + mv.toFixed(2);
+    if (r.unit === "RC") return earnTxt + "; $1 RC = " + (10 * mv > 1 ? "10 miles, worth HK$" + (10 * mv).toFixed(2) : "HK$1 off your bill");
+    return earnTxt + "; $1 +FUN Dollar = HK$1 at +FUN merchants";
+  };
   const verdict = (r) => r.net >= 0 ? "You earn" : "You lose";
   const breakdown = (r) =>
     '<table class="bd"><tbody>' +

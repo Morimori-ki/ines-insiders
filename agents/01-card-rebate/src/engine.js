@@ -135,7 +135,9 @@
           capLeft = Math.max(0, r.cap.spend - used);
           eligible = Math.min(p.amount, capLeft);
         }
-        const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: eligible * r.rate, poolKey, capLeft, cap: r.cap };
+        // Some banks credit bonuses per transaction in whole units, dropping the fraction.
+        const u = r.roundDown ? Math.floor(eligible * r.rate) : eligible * r.rate;
+        const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolKey, capLeft, cap: r.cap };
         if (r.capUnknown) warnings.push(r.label + ": HSBC does not publish a cap. Check your statement.");
         if (r.needsRegistration) notes.push(r.label + " needs registration.");
         const g = r.group || r.id;
