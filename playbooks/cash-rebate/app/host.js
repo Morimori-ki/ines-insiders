@@ -163,4 +163,15 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+
+  // Android / Chrome: offer a one-tap "Install app" button when the browser allows it.
+  let installEvt = null;
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault(); installEvt = e;
+    if (document.getElementById("crInstall")) return;
+    const b = document.createElement("button"); b.id = "crInstall"; b.type = "button"; b.className = "primary"; b.textContent = "Install app";
+    b.onclick = async () => { b.remove(); installEvt.prompt(); try { await installEvt.userChoice; } catch (_) {} installEvt = null; };
+    document.body.appendChild(b);
+  });
+  addEventListener("appinstalled", () => { const b = document.getElementById("crInstall"); if (b) b.remove(); });
 })();
