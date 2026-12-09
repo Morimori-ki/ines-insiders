@@ -8,6 +8,7 @@
 |---|---|---|
 | Which credit card to use, a purchase to log, card caps, HSBC / Citi / Hang Seng offers and registrations, a card statement, rebates or miles | **Cash rebate** | `playbooks/cash-rebate/CLAUDE.md` |
 | Spending and budget: logging a spend (card, cash, Octopus, FPS…), a receipt photo, where money went, monthly totals, budgets, anything unusual | **Finance** | `playbooks/finance/CLAUDE.md` |
+| Uniqlo Hong Kong deals: sale and limited offers in her size (XS), what suits the Hong Kong weather, winter clothes to take back to the UK | **Uniqlo HK offers** | `playbooks/uniqlo-offers/CLAUDE.md` |
 | Grocery deals, shopping plan, which shops | **Groceries** *(planned, not built)* | Project doc `claude/grocery-agent-brief.md`; the morning brief already covers grocery deals |
 | Anything else | No playbook yet | Answer normally. If it will recur, suggest it as a new playbook. |
 
@@ -46,4 +47,5 @@ Create `playbooks/<name>/` with its `CLAUDE.md` (the jobs it handles and how to 
 |---|---|---|---|
 | `playbooks/cash-rebate` | Best card per purchase after fees; caps; seasonal and single-shop offers; registration tracking; statement checks (Hong Kong) | [Cash Rebate](https://claude.ai/artifact/BU4NBoQKwWFAknFNTW82yQ) | Live |
 | `playbooks/finance` | Spending log (typed, receipt photos, Cash Rebate, statements), monthly totals in HK$ and £, budgets with alerts, repeating payments, unusual spending | [Finance](https://claude.ai/artifact/FNXrAFxnL4fSBnch6YLYH8) | Live |
+| `playbooks/uniqlo-offers` | New Uniqlo HK sale and limited-offer items in XS, judged against the Hong Kong forecast and a UK winter; note every 3 days, only what's new | — (message) | Live |
 | `playbooks/groceries` | Grocery deals and shopping plan | — | Planned |
