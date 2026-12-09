@@ -53,3 +53,6 @@ HSBC Red · HSBC Visa Signature (RYC 5X on 賞世界) · Citi PremierMiles · Ha
 ```
 node agents/01-card-rebate/page/build.js   # → page/dist/index.html (engine + data inlined)
 ```
+
+## Independent review (9 Dec 2026)
+Two separate reviewers checked terms and calculations. See `evals/independent/RESPONSE.md` for the findings, the fixes and what is still open.

@@ -5,7 +5,7 @@
  *                channel:"instore"|"online", category:"dining"|"supermarket"|"tuition"|..., merchant:"Wellcome",
  *                payment:"card"|"applepay"|"ewallet"|"ewallet_topup"|"octopus"|"billpay" }
  * History:     earlier purchases with a `card` field, used to work out how much of each cap is left.
- * Settings:    { mileValue: 0.10, statementDay: { "citi-pm": 1 } }
+ * Settings:    { mileValue: 0.10, statementDay: { "citi-pm": 25 } }  (statement date; 0 or unset = calendar month)
  *
  * Every result explains itself: which rules applied, how much of each cap was used and what is unknown.
  * Works in the browser (window.CardEngine) and in Node (module.exports).
@@ -24,6 +24,18 @@
     return !list || list.includes(value);
   }
 
+  // "cosme" must not match "Cosmed": a key matches only when it is not glued to other letters.
+  function merchantHit(merchant, keys) {
+    const m = (merchant || "").toLowerCase();
+    if (!m) return false;
+    return keys.some((k) => {
+      const key = k.toLowerCase();
+      if (/[^\x00-\x7f]/.test(key)) return m.includes(key); // Chinese names: plain contains
+      const esc = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp("(^|[^a-z])" + esc + "([^a-z]|$)").test(m);
+    });
+  }
+
   function matches(when, p, ctx) {
     if (!when) return true;
     if (when.any) return when.any.some((w) => matches(w, p, ctx));
@@ -31,10 +43,10 @@
     if (!inList(when.currency, p.currency)) return false;
     if (!inList(when.channel, p.channel)) return false;
     if (!inList(when.category, p.category)) return false;
-    if (when.merchant) {
-      const m = (p.merchant || "").toLowerCase();
-      if (!m || !when.merchant.some((k) => m.includes(k.toLowerCase()))) return false;
-    }
+    if (when.merchant && !merchantHit(p.merchant, when.merchant)) return false;
+    if (when.fxCurrency && !(p.currency === "fx" && when.fxCurrency.includes(p.fxCurrency))) return false;
+    if (when.notFxCurrency && p.fxCurrency && when.notFxCurrency.includes(p.fxCurrency)) return false;
+    if (when.payment && !when.payment.includes(p.payment)) return false;
     if (when.minStatementSpend && (ctx.statementSpend || 0) + p.amount < when.minStatementSpend) return false;
     return true;
   }
@@ -43,11 +55,13 @@
     const d = DAY(date);
     if (per === "year") return d.slice(0, 4);
     if (per === "promo") return "promo";
+    if (per === "half") return d.slice(0, 4) + (Number(d.slice(5, 7)) <= 6 ? "-H1" : "-H2");
     if (per === "statement") {
-      const sd = statementDay || 1;
+      // statementDay = the statement date (cycle closes on that day). Not set = calendar month.
+      if (!statementDay || statementDay >= 31) return d.slice(0, 7);
       let [y, m, day] = d.split("-").map(Number);
-      if (day < sd) { m -= 1; if (m === 0) { m = 12; y -= 1; } }
-      return y + "-" + String(m).padStart(2, "0") + "@" + sd;
+      if (day > statementDay) { m += 1; if (m === 13) { m = 1; y += 1; } }
+      return y + "-" + String(m).padStart(2, "0") + "@" + statementDay;
     }
     return d.slice(0, 7); // calendar month
   }
@@ -59,6 +73,8 @@
 
   function findExclusion(card, p) {
     for (const ex of card.exclude || []) {
+      if (ex.exceptCategory && ex.exceptCategory.includes(p.category)) continue;
+      if (ex.category && ex.category.includes(p.category)) return ex;
       if (ex.payment && ex.payment.includes(p.payment)) return ex;
       if (ex.regionCurrency === "overseas-hkd" && p.region === "overseas" && p.currency === "hkd") return ex;
     }
@@ -79,7 +95,8 @@
       if (s) lines.push({ label: card.network + " exchange rate vs market " + pctTxt(s) + (p.fxCurrency ? " (" + p.fxCurrency + ")" : ""), amount: p.amount * s });
     } else if (p.currency === "dcc") {
       const m = settings.dccMarkup ?? f.dccMarkup ?? 0.03;
-      lines.push({ label: "DCC conversion markup ~" + pctTxt(m), amount: p.amount * m });
+      // The HKD amount charged already includes the merchant's markup: cost vs paying in local currency.
+      lines.push({ label: "DCC conversion markup ~" + pctTxt(m), amount: p.amount - p.amount / (1 + m) });
       lines.push({ label: "Cross-border HKD fee " + pctTxt(card.hkdOverseasFee || 0), amount: p.amount * (card.hkdOverseasFee || 0) });
     } else if (p.region === "overseas") {
       lines.push({ label: "Cross-border HKD fee " + pctTxt(card.hkdOverseasFee || 0), amount: p.amount * (card.hkdOverseasFee || 0) });
@@ -126,14 +143,20 @@
             warnings.push(r.label + " ended on " + r.valid.to + ": the next terms are not published yet.");
           continue; // not started yet, or replaced by a newer rule: nothing to say
         }
+        if (r.registration) {
+          const reg = ((settings.registrations || {})[r.registration]);
+          if (!reg || reg > date) { notes.push(r.label + ": not counted — you haven't registered (" + (r.registerWhere || "with the bank") + ")."); continue; }
+        }
         let eligible = p.amount;
+        // A statement-spend tier pays on all qualifying spend in the cycle once reached: crossing it lifts earlier spend too.
+        if (r.when && r.when.minStatementSpend && (ctx.statementSpend || 0) < r.when.minStatementSpend) eligible = p.amount + (ctx.statementFx || 0);
         let poolKey = null;
         let capLeft = null;
         if (r.cap) {
           poolKey = r.cap.pool + ":" + periodKey(date, r.cap.per, (settings.statementDay || {})[card.id]);
           const used = ctx.used[poolKey] || 0;
           capLeft = Math.max(0, r.cap.spend - used);
-          eligible = Math.min(p.amount, capLeft);
+          eligible = Math.min(eligible, capLeft);
         }
         // Some banks credit bonuses per transaction in whole units, dropping the fraction.
         const u = r.roundDown ? Math.floor(eligible * r.rate) : eligible * r.rate;
@@ -147,7 +170,7 @@
         units += c.units;
         lines.push(c);
         if (c.poolKey) allocations.push({ poolKey: c.poolKey, spend: c.spend });
-        if (c.cap && c.spend < p.amount) {
+        if (c.cap && c.spend < p.amount && !(card.earn.find((e) => e.id === c.id) || {}).when?.minStatementSpend) {
           warnings.push(c.label + ": only HK$" + round2(c.spend) + " of this purchase is under the cap; the rest earns the basic rate.");
         }
       }
@@ -156,7 +179,8 @@
     // What the bank actually credits for this purchase (whole units, carry-over, rounding).
     const cr = creditFor(card, lines, ctx.acc || {});
 
-    const value = units * unitValue(rules, card.unit, mileValue);
+    const valueUnits = card.crediting && card.crediting.basis === "floor" ? cr.credited : units;
+    const value = valueUnits * unitValue(rules, card.unit, mileValue);
     const feeLines = feesFor(rules, card, p0, settings);
     const fee = feeLines.reduce((s, l) => s + l.amount, 0);
     const net = value - fee;
@@ -239,10 +263,11 @@
       if (upTo && DAY(t.date) > upTo) continue;
       const card = cards[t.card];
       const sKey = card.id + ":" + periodKey(t.date, "statement", (settings.statementDay || {})[card.id]);
-      const r = evaluateCard(rules, card, t, { used, acc, statementSpend: statement[sKey] || 0, settings });
+      const r = evaluateCard(rules, card, t, { used, acc, statementSpend: statement[sKey] || 0, statementFx: statement[sKey + ":fx"] || 0, settings });
       for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
       applyAcc(acc, r.accUpdates);
       if (!findExclusion(card, t) || t.payment === "ewallet_topup") statement[sKey] = (statement[sKey] || 0) + t.amount;
+      if (!findExclusion(card, t) && t.currency === "fx") statement[sKey + ":fx"] = (statement[sKey + ":fx"] || 0) + t.amount;
     }
     return { used, statement, acc };
   }
@@ -258,7 +283,7 @@
       .filter((c) => !wallet || wallet.includes(c.id))
       .map((c) => {
         const sKey = c.id + ":" + periodKey(p.date, "statement", (settings.statementDay || {})[c.id]);
-        return evaluateCard(rules, c, p, { used, acc, statementSpend: statement[sKey] || 0, settings });
+        return evaluateCard(rules, c, p, { used, acc, statementSpend: statement[sKey] || 0, statementFx: statement[sKey + ":fx"] || 0, settings });
       });
     applyMerchantOffers(rules, settings.promos, results, p, history, settings.registrations, settings.mileValue ?? 0.1);
     results.sort((a, b) => b.net - a.net || b.value - a.value);
@@ -281,8 +306,7 @@
   // a threshold, optional weekend extra), tieredCumulative (% by total-spend tier, capped), instantDiscount (HK$ off).
   function merchantOfferFor(mo, card, p, history, regDate) {
     const date = DAY(p.date);
-    const m = (p.merchant || "").toLowerCase();
-    if (!m || !mo.merchant.some((k) => m.includes(k.toLowerCase()))) return null;
+    if (!merchantHit(p.merchant, mo.merchant)) return null;
     if (!mo.cards.includes(card.id)) return null;
     if (date < mo.period.from || date > mo.period.to) return null;
     if (["ewallet", "ewallet_topup", "octopus", "billpay"].includes(p.payment)) return null;
@@ -291,7 +315,7 @@
     const registered = !reg.required || !!regDate;
     const since = reg.required && reg.beforeSpend ? (regDate || date) : mo.period.from;
     const prior = (history || []).map(norm).filter((t) => mo.cards.includes(t.card) && DAY(t.date) >= mo.period.from && DAY(t.date) >= since && DAY(t.date) <= date && t !== p &&
-      t.merchant && mo.merchant.some((k) => t.merchant.toLowerCase().includes(k.toLowerCase())) && !["ewallet", "ewallet_topup", "octopus", "billpay"].includes(t.payment) && (!mo.minTxn || t.amount >= mo.minTxn));
+      merchantHit(t.merchant, mo.merchant) && !["ewallet", "ewallet_topup", "octopus", "billpay"].includes(t.payment) && (!mo.minTxn || t.amount >= mo.minTxn));
     const out = { id: mo.id, title: mo.title, unit: mo.unit, units: 0, hkd: 0, registered, hint: null, credit: mo.credit || null };
     if (mo.minTxn && p.amount < mo.minTxn) { out.hint = "Purchases under HK$" + mo.minTxn + " don't count for " + mo.title + "."; return out; }
 
@@ -349,6 +373,10 @@
         const v = o.hkd + o.units * (mo.unit === "HKD" ? 1 : unitValue(rules, mo.unit, mileValue));
         if (!v) continue;
         if (o.units) { r.units = round2(r.units + o.units); r.unitsExact += o.units; }
+        if (o.hkd && p.amount) { // rewards accrue on the amount paid after the discount
+          const k = (p.amount - o.hkd) / p.amount, cut = r.value * (1 - k);
+          r.units = round2(r.units * k); r.unitsExact *= k; r.value = round2(r.value - cut); r.net = round2(r.net - cut);
+        }
         r.value = round2(r.value + v); r.net = round2(r.net + v);
         r.netRate = p.amount ? r.net / p.amount : 0;
         r.lines.push({ id: "mo:" + mo.id, label: mo.title + (o.hkd ? " (HK$ off at the till)" : ""), units: o.units, hkd: o.hkd, spend: p.amount, merchantOffer: true, credit: o.credit });
@@ -368,10 +396,11 @@
     for (const t of sorted) {
       const c = cards[t.card];
       const sKey = c.id + ":" + periodKey(t.date, "statement", (settings.statementDay || {})[c.id]);
-      const r = evaluateCard(rules, c, t, { used, acc, statementSpend: statement[sKey] || 0, settings });
+      const r = evaluateCard(rules, c, t, { used, acc, statementSpend: statement[sKey] || 0, statementFx: statement[sKey + ":fx"] || 0, settings });
       for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
       applyAcc(acc, r.accUpdates);
       if (!findExclusion(c, t) || t.payment === "ewallet_topup") statement[sKey] = (statement[sKey] || 0) + t.amount;
+      if (!findExclusion(c, t) && t.currency === "fx") statement[sKey + ":fx"] = (statement[sKey + ":fx"] || 0) + t.amount;
       if (t.card === cardId && DAY(t.date) >= from) {
         out.exact += r.unitsExact; out.credited += r.credited; out.count++;
         for (const l of r.creditedLines) { const rule = c.earn.find((e) => e.id === l.id); if (rule && rule.kind === "base") out.basic += l.credited ?? 0; }

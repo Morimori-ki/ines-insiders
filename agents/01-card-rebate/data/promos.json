@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-09c",
+  "version": "2026-12-09d",
   "verifiedOn": "2026-12-09c",
   "notes": [
     "Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.",
@@ -15,7 +15,7 @@
         "hsbc-vs"
       ],
       "period": {
-        "from": "2026-11-23",
+        "from": "2027-01-01",
         "to": "2027-12-31"
       },
       "register": {
@@ -213,7 +213,7 @@
       ],
       "flags": [
         "HSBC's own T&C PDF blocks automated reading, so this offer is confirmed by three independent sites quoting the T&C (Mr Miles, HongKongCard, FlyForMiles), not by HSBC's page directly. Check it in Reward+ before relying on it.",
-        "Red is not named in the tax tiers; pay the tax with the Visa Signature to be safe."
+        "Red is eligible (named in the terms' card list, per Mr Miles). Extra $300 RC if HK$300,000+ tax is paid with an HSBC Visa card."
       ]
     },
     {
@@ -252,6 +252,30 @@
         "url": "https://cms.hangseng.com/cms/emkt/pmo/grp05/p52/eng/index.html"
       },
       "requirements": [
+        {
+          "id": "r1-6k",
+          "label": "Reward 1: HK$6,000 in the phase → $100 +FUN Dollars (probable for non-Visa cards; Mr Miles reads it as Visa-only)",
+          "target": 6000,
+          "per": "phase",
+          "minTxn": 500,
+          "cards": [
+            "hs-cuhk"
+          ],
+          "excludePayment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus",
+            "billpay",
+            "tax"
+          ],
+          "excludeCategory": [
+            "tuition"
+          ],
+          "reward": {
+            "units": 100,
+            "unit": "FUN"
+          }
+        },
         {
           "id": "r1-12k",
           "label": "Reward 1: HK$12,000 in the phase → $200 +FUN Dollars (non-Visa cards)",
@@ -323,18 +347,15 @@
         "to": "2026-12-31"
       },
       "register": {
-        "required": true,
-        "where": "hangseng.com/aupromo (one time)",
-        "by": "2026-12-31",
-        "beforeSpend": true,
-        "url": "https://cms.hangseng.com/cms/emkt/pmo/grp06/p16/eng/index.html"
+        "required": false,
+        "note": "The 2026 terms mention no registration"
       },
       "requirements": [
         {
           "id": "tuition",
-          "label": "Extra 2% on up to HK$10,000 of tuition (max $200 +FUN Dollars)",
+          "label": "Extra 2% on up to HK$10,000 of tuition per half-year (max $200 +FUN Dollars each, $400 a year). e-Banking bill payment counts",
           "target": 10000,
-          "per": "period",
+          "per": "phase",
           "cards": [
             "hs-cuhk"
           ],
@@ -356,12 +377,12 @@
       ],
       "phases": [
         {
-          "id": "p1",
+          "id": "h1",
           "from": "2026-01-01",
           "to": "2026-06-30"
         },
         {
-          "id": "p2",
+          "id": "h2",
           "from": "2026-07-01",
           "to": "2026-12-31"
         }
@@ -417,7 +438,7 @@
       "requirements": [
         {
           "id": "payall50k",
-          "label": "HK$50,000 of Citi PayAll payments → extra cash rebate (up to 1%, max HK$3,500)",
+          "label": "HK$50,000 of Citi PayAll payments: entry level only. The full 1% (max HK$3,500) needs HK$300,000; the lower-tier rate isn't published and is probably below the PayAll fee",
           "target": 50000,
           "per": "period",
           "cards": [
@@ -446,6 +467,11 @@
       "id": "ryc-2027-open",
       "date": "2027-01-01",
       "label": "Register Red Hot Rewards of Your Choice 2027 in Reward+ today (5X on 賞世界) if you did not re-register by 6 Dec."
+    },
+    {
+      "id": "hsbc-china-dining",
+      "date": "2026-12-31",
+      "label": "HSBC mainland China dining extra 3% (HK$1,200+ mainland spend a month, max $80) ends today; register first in Reward+ if you're in the mainland."
     }
   ],
   "merchantOffers": [
@@ -520,8 +546,8 @@
       "unit": "RC",
       "unconfirmed": true,
       "period": {
-        "from": "2026-01-01",
-        "to": "2026-12-31"
+        "from": "2026-03-01",
+        "to": "2026-05-31"
       },
       "register": {
         "required": true,
@@ -531,14 +557,14 @@
       "type": "perTxnTier",
       "tiers": [
         {
-          "id": "t3k",
-          "min": 3000,
-          "max": 6499.99,
-          "units": 180
+          "id": "t35k",
+          "min": 3500,
+          "max": 6999.99,
+          "units": 150
         },
         {
-          "id": "t65k",
-          "min": 6500,
+          "id": "t7k",
+          "min": 7000,
           "units": 400
         }
       ],
@@ -547,7 +573,7 @@
         "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-shopping-special/mega-promotion/fortress/"
       ],
       "flags": [
-        "HSBC's offers page no longer lists a Fortress offer. A cached copy showed HK$3,000–6,499 → $180 RC and HK$6,500+ → $400 RC (max $400), but the dates and eligible cards could not be confirmed, so it is NOT counted in rankings. Send the link or a screenshot of where you saw it and it will be switched on."
+        "No live HSBC Fortress offer on 9 Dec 2026. HSBC's last one ran 1 Mar–31 May 2026 (single purchase HK$3,500–6,999 → $150 RC; HK$7,000+ → $400 RC; cap $400). Kept off until HSBC publishes a new one."
       ]
     },
     {
@@ -647,7 +673,8 @@
       ],
       "flags": [
         "Confirmed by Mr Miles only; HSBC's T&C page not read yet.",
-        "Broadway spending does not count toward HSBC Winter Delight."
+        "Broadway spending does not count toward HSBC Winter Delight.",
+        "The first tier's cap is $120 in HSBC's table but $100 in the terms text; only selected cardholders qualify."
       ]
     },
     {
@@ -692,6 +719,47 @@
       ],
       "flags": [
         "Limited quantity, while stocks last: ask staff before paying. Physical card, Apple Pay or Google Pay only; Xiaomi online store excluded. Higher discounts apply if you use merchant interest-free instalments."
+      ]
+    },
+    {
+      "id": "hsbc-sogo-2026",
+      "bank": "HSBC",
+      "title": "HSBC × SOGO (崇光)",
+      "merchant": [
+        "sogo",
+        "崇光"
+      ],
+      "cards": [
+        "hsbc-red",
+        "hsbc-vs"
+      ],
+      "unit": "RC",
+      "period": {
+        "from": "2026-10-23",
+        "to": "2027-01-03"
+      },
+      "register": {
+        "required": true,
+        "where": "HSBC Reward+ app",
+        "by": "2027-01-03",
+        "beforeSpend": true,
+        "url": "https://www.redhotoffers.hsbc.com.hk/en/latest-offers/red-hot-shopping-special/sogo/"
+      },
+      "type": "pctThreshold",
+      "minTxn": 500,
+      "threshold": 3500,
+      "rate": 0.06,
+      "capUnits": 700,
+      "excludePayment": [
+        "ewallet",
+        "ewallet_topup"
+      ],
+      "credit": "Extra 6% once your SOGO spend reaches HK$3,500 (HKD purchases of HK$500+ each; no instalments or e-wallets).",
+      "sources": [
+        "https://www.redhotoffers.hsbc.com.hk/en/latest-offers/red-hot-shopping-special/sogo/"
+      ],
+      "flags": [
+        "Which HSBC cards qualify isn't shown on the offer page; Red and Visa Signature assumed."
       ]
     }
   ]

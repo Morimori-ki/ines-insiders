@@ -92,7 +92,7 @@ details.other{border-bottom:1px solid var(--line)}details.other>summary{cursor:p
       <div><label>Merchant is</label><div class="seg" data-k="region"><button type="button" data-v="hk">In Hong Kong</button><button type="button" data-v="overseas">Overseas / China / Macau</button></div></div>
       <div><label>Channel</label><div class="seg" data-k="channel"><button type="button" data-v="instore">In store</button><button type="button" data-v="online">Online</button></div></div>
       <div><label>Category</label><div class="chips" data-k="category">
-        <button type="button" data-v="dining">Dining</button><button type="button" data-v="supermarket">Supermarket</button><button type="button" data-v="shopping">Shopping</button><button type="button" data-v="travel">Travel</button><button type="button" data-v="tuition">Tuition</button><button type="button" data-v="bills">Bills</button><button type="button" data-v="tax">Tax</button><button type="button" data-v="other">Other</button></div></div>
+        <button type="button" data-v="dining">Dining</button><button type="button" data-v="supermarket">Supermarket</button><button type="button" data-v="shopping">Shopping</button><button type="button" data-v="travel">Travel</button><button type="button" data-v="tuition">Tuition</button><button type="button" data-v="bills">Bills</button><button type="button" data-v="insurance">Insurance</button><button type="button" data-v="tax">Tax</button><button type="button" data-v="other">Other</button></div></div>
       <div class="row2">
         <div><label for="fMerchant">Merchant</label><input id="fMerchant" placeholder="Sushiro, HKTVmall…"></div>
         <div><label for="fPay">Paid by</label><select id="fPay">
@@ -161,7 +161,7 @@ h2.sp{margin-top:48px}
   <h2 class="sp">How rewards are valued</h2>
   <div class="set" style="margin-top:14px">
     <div class="row2"><div><label for="sMile">1 Asia Mile is worth (HK$)</label><input id="sMile" class="num" inputmode="decimal" value="0.10"></div>
-    <div><label for="sStmt">Citi statement starts on day</label><input id="sStmt" class="num" inputmode="numeric" value="1"></div></div>
+    <div><label for="sStmt">Citi statement date (day of month)</label><input id="sStmt" class="num" inputmode="numeric" placeholder="month end"></div></div>
     <div class="row2"><div><label for="sVisa">Visa rate vs market (%)</label><input id="sVisa" class="num" inputmode="decimal" value="0"></div><div><label for="sMc">Mastercard rate vs market (%)</label><input id="sMc" class="num" inputmode="decimal" value="0"></div></div>
     <div><label for="sDcc">DCC markup if you accept HKD abroad (%)</label><input id="sDcc" class="num" inputmode="decimal" value="3"></div>
     <p class="small mute" id="fxInfo">Network rates apply to every foreign currency unless a measured rate is available.</p>
@@ -191,15 +191,22 @@ let RULES = JSON.parse($("#rulesData").textContent);
 let PROMOS = JSON.parse($("#promosData").textContent);
 let FLAGS = [];
 let FXRATES = null; // {date, spreads:{Visa:{JPY:0.004}, Mastercard:{...}}, source}
+// Statement date = the day the cycle closes (0 = calendar month). Older profiles stored the day a cycle starts.
+function citiClose() {
+  const st = profile.settings || {};
+  if (st.citiStatementDate !== undefined) return st.citiStatementDate || 0;
+  const start = (st.statementDay || {})["citi-pm"];
+  return start && start > 1 ? start - 1 : 0;
+}
 function effSettings() {
   const ns = {};
   for (const net of ["Visa", "Mastercard"]) ns[net] = Object.assign({}, (FXRATES && FXRATES.spreads && FXRATES.spreads[net]) || {}, ((profile.settings.networkSpread || {})[net]) || {});
-  return Object.assign({}, profile.settings, { networkSpread: ns, promos: PROMOS, registrations: profile.registrations });
+  return Object.assign({}, profile.settings, { statementDay: { "citi-pm": citiClose() }, networkSpread: ns, promos: PROMOS, registrations: profile.registrations });
 }
 const ALLCARDS = () => RULES.cards.map((c) => c.id);
 const cardName = (id) => (RULES.cards.find((c) => c.id === id) || { name: id }).name;
 
-let profile = { wallet: ALLCARDS(), settings: { mileValue: 0.1, statementDay: { "citi-pm": 1 } }, registrations: {} };
+let profile = { wallet: ALLCARDS(), settings: { mileValue: 0.1 }, registrations: {} };
 let txs = []; // {id, date, amount, currency, region, channel, category, merchant, payment, card, source}
 let db = null, profVersion = false;
 const state = { currency: "hkd", region: "hk", channel: "instore", category: "other" };
@@ -449,7 +456,7 @@ $("#txTable").addEventListener("click", (e) => { const b = e.target.closest("[da
 function renderWallet() {
   $("#walletList").innerHTML = RULES.cards.map((c) => '<label class="cardrow"><input type="checkbox" data-card="' + esc(c.id) + '"' + (profile.wallet.includes(c.id) ? " checked" : "") + "> " + esc(c.name) + ' <span class="small mute">' + esc(c.issuer) + " · " + esc(c.network) + "</span></label>").join("");
   $("#sMile").value = profile.settings.mileValue ?? 0.1;
-  $("#sStmt").value = (profile.settings.statementDay || {})["citi-pm"] ?? 1;
+  $("#sStmt").value = citiClose() || "";
   $("#sDcc").value = ((profile.settings.dccMarkup ?? (RULES.fees || {}).dccMarkup ?? 0.03) * 100).toFixed(1);
   const ns = profile.settings.networkSpread || {};
   $("#sVisa").value = (((ns.Visa || {})["*"] || 0) * 100).toFixed(2);
@@ -459,7 +466,7 @@ $("#walletList").addEventListener("change", (e) => { const c = e.target.dataset.
 $("#sMile").addEventListener("change", () => { const v = parseFloat($("#sMile").value); if (v >= 0 && v < 1) { profile.settings = Object.assign({}, profile.settings, { mileValue: v }); saveProfile(); render(); } });
 $("#sDcc").addEventListener("change", () => { const v = parseFloat($("#sDcc").value); if (v >= 0 && v <= 20) { profile.settings = Object.assign({}, profile.settings, { dccMarkup: v / 100 }); saveProfile(); render(); } });
 for (const [id, net] of [["#sVisa", "Visa"], ["#sMc", "Mastercard"]]) $(id).addEventListener("change", () => { const v = parseFloat($(id).value); if (v >= -5 && v <= 10) { const ns = JSON.parse(JSON.stringify(profile.settings.networkSpread || {})); ns[net] = Object.assign({}, ns[net], { "*": v / 100 }); profile.settings = Object.assign({}, profile.settings, { networkSpread: ns }); saveProfile(); render(); } });
-$("#sStmt").addEventListener("change", () => { const v = parseInt($("#sStmt").value, 10); if (v >= 1 && v <= 28) { profile.settings = Object.assign({}, profile.settings, { statementDay: { "citi-pm": v } }); saveProfile(); render(); } });
+$("#sStmt").addEventListener("change", () => { const raw = $("#sStmt").value.trim(), v = parseInt(raw, 10); if (raw === "" || (v >= 1 && v <= 31)) { const st = Object.assign({}, profile.settings); delete st.statementDay; st.citiStatementDate = raw === "" || v >= 31 ? 0 : v; profile.settings = st; saveProfile(); render(); } });
 
 function renderFlags() {
   const all = [...FLAGS, ...PROMOS.promos.flatMap((p) => (p.flags || []).map((f) => ({ text: f, about: p.title })))];
@@ -495,7 +502,7 @@ async function delTx(id) {
   if (!db) { clearTimeout(timer); $("#saveState").textContent = "Saving is unavailable here (signed out?). The picker still works."; return; }
   let gotProfile = false, gotTx = false;
   const done = () => { if (gotProfile && gotTx) { clearTimeout(timer); $("#saveState").textContent = txs.length + " purchases logged. Saved privately to this page."; } };
-  db.doc("me/profile").onSnapshot((s) => { if (s.exists) { const d = s.data(); profile = { wallet: d.wallet ? [...d.wallet] : ALLCARDS(), settings: Object.assign({ mileValue: 0.1, statementDay: { "citi-pm": 1 } }, d.settings || {}), registrations: Object.assign({}, d.registrations || {}) }; } gotProfile = true; renderWallet(); render(); done(); }, (e) => { $("#saveState").textContent = "Could not load settings: " + (e.message || e); });
+  db.doc("me/profile").onSnapshot((s) => { if (s.exists) { const d = s.data(); profile = { wallet: d.wallet ? [...d.wallet] : ALLCARDS(), settings: Object.assign({ mileValue: 0.1 }, d.settings || {}), registrations: Object.assign({}, d.registrations || {}) }; } gotProfile = true; renderWallet(); render(); done(); }, (e) => { $("#saveState").textContent = "Could not load settings: " + (e.message || e); });
   db.collection("me/profile/recon").onSnapshot((s) => { recons = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); renderRecons(); }, () => {});
   db.collection("me/profile/tx").onSnapshot((s) => { txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); gotTx = true; render(); done(); }, (e) => { $("#saveState").textContent = "Could not load your log: " + (e.message || e); });
   db.doc("config/rules").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.rules && d.rules.version >= RULES.version) { RULES = JSON.parse(JSON.stringify(d.rules)); renderWallet(); renderFlags(); render(); } } }, () => {});
@@ -507,7 +514,7 @@ async function delTx(id) {
 // ---------- Claude: describe a purchase, read a statement ----------
 let sample = null;
 claude.use("sample").then((s) => { sample = s; if (!s) $("#parseBtn").hidden = true; }).catch(() => { $("#parseBtn").hidden = true; });
-const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd", "fx" = charged in a foreign currency, or "dcc" = an overseas merchant charged in HKD), fxCurrency (ISO code like JPY if fx), region ("hk" or "overseas" incl. mainland China and Macau), channel ("instore" or "online"), category (one of dining, supermarket, shopping, travel, tuition, bills, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
+const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd", "fx" = charged in a foreign currency, or "dcc" = an overseas merchant charged in HKD), fxCurrency (ISO code like JPY if fx), region ("hk" or "overseas" incl. mainland China and Macau), channel ("instore" or "online"), category (one of dining, supermarket, shopping, travel, tuition, bills, insurance, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
 $("#askForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const text = $("#fText").value.trim(); const m = $("#parseMsg");

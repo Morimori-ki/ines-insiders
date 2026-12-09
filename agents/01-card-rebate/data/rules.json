@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-09c",
+  "version": "2026-12-09d",
   "verifiedOn": "2026-12-09c",
   "market": "HK",
   "notes": [
@@ -76,26 +76,26 @@
           "id": "red-merchants",
           "kind": "bonus",
           "group": "red-bonus",
-          "label": "Designated merchants 8% (first HK$1,250 a calendar month)",
+          "label": "Designated merchants 8% (Hong Kong stores; first HK$1,250 a calendar month)",
           "rate": 0.076,
           "when": {
+            "region": [
+              "hk"
+            ],
             "merchant": [
               "sushiro",
               "壽司郎",
               "tamjai",
               "譚仔",
+              "譚仔三哥",
               "bakehouse",
               "decathlon",
               "namco",
               "taito",
               "sephora",
               "@cosme",
-              "cosme",
-              "3coins",
-              "familymart japan",
-              "suica",
-              "olive young",
-              "tmoney"
+              "cosme store",
+              "3coins"
             ]
           },
           "cap": {
@@ -110,9 +110,57 @@
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
           ],
           "note": "HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney."
+        },
+        {
+          "id": "red-merchants-overseas",
+          "kind": "bonus",
+          "group": "red-bonus",
+          "label": "Designated merchants 8% (Japan / Korea; shares the HK$1,250 monthly cap)",
+          "rate": 0.076,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "merchant": [
+              "familymart",
+              "ファミリーマート",
+              "全家",
+              "suica",
+              "olive young",
+              "tmoney",
+              "t-money"
+            ]
+          },
+          "cap": {
+            "spend": 1250,
+            "per": "month",
+            "pool": "red-merchants"
+          },
+          "valid": {
+            "to": "2026-12-31"
+          },
+          "sources": [
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
+          ],
+          "note": "Overseas list from 15 Jul 2026: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. Only Japan/Korea outlets count."
         }
       ],
       "exclude": [
+        {
+          "category": [
+            "tax"
+          ],
+          "rate": 0,
+          "label": "Tax payments earn nothing (HSBC terms 7(d)(i))"
+        },
+        {
+          "category": [
+            "bills",
+            "insurance"
+          ],
+          "rate": 0.004,
+          "label": "Bills, utilities and insurance earn basic 0.4% only"
+        },
         {
           "payment": [
             "ewallet",
@@ -224,12 +272,14 @@
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
             "https://www.flyasia.co/2026/hsbc-%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E/"
           ],
-          "note": "2027 needs a new registration: 2026 registrants had to re-register 23 Nov–6 Dec 2026 in Reward+; otherwise register from 1 Jan 2027 (by 31 Oct 2027), effective within 3 working days. Earns nothing extra until registered."
+          "note": "2027 needs a new registration: 2026 registrants had to re-register 23 Nov–6 Dec 2026 in Reward+; otherwise register from 1 Jan 2027 (by 31 Oct 2027), effective within 3 working days. Earns nothing extra until registered.",
+          "registration": "hsbc-ryc-2027",
+          "registerWhere": "HSBC Reward+ app"
         },
         {
           "id": "vs-extra-3x",
           "kind": "bonus",
-          "label": "Visa Signature extra 3X (+1.2%) in RYC categories",
+          "label": "Visa Signature extra 3X (+1.2%): overseas, HK dining and RYC designated merchants",
           "rate": 0.012,
           "when": {
             "any": [
@@ -248,18 +298,202 @@
                 "category": [
                   "dining"
                 ]
+              },
+              {
+                "region": [
+                  "hk"
+                ],
+                "merchant": [
+                  "759",
+                  "阿信屋",
+                  "big c",
+                  "don don donki",
+                  "donki",
+                  "驚安",
+                  "大生",
+                  "新鮮生活",
+                  "greenprice",
+                  "parknshop",
+                  "百佳",
+                  "fusion",
+                  "taste",
+                  "great food hall",
+                  "gourmet",
+                  "food le parc",
+                  "多來買",
+                  "at.home",
+                  "生活提案",
+                  "生活工房",
+                  "jhc",
+                  "真好城",
+                  "keychain",
+                  "蓆夢思",
+                  "歐化",
+                  "broadway",
+                  "百老滙",
+                  "bruno",
+                  "中原電器",
+                  "fortress",
+                  "豐澤",
+                  "j select",
+                  "price.com",
+                  "蘇寧",
+                  "suning",
+                  "偉明",
+                  "yoho",
+                  "友和",
+                  "csl",
+                  "3hk",
+                  "3香港",
+                  "smartone",
+                  "hkt",
+                  "now tv",
+                  "club sim",
+                  "網上行",
+                  "netvigator",
+                  "aeon",
+                  "apita",
+                  "中藝",
+                  "citistore",
+                  "千色",
+                  "city'super",
+                  "citysuper",
+                  "hktvmall",
+                  "harvey nichols",
+                  "log-on",
+                  "marks & spencer",
+                  "m&s",
+                  "mono mono",
+                  "sincere",
+                  "先施",
+                  "sogo",
+                  "崇光",
+                  "uny",
+                  "wing on",
+                  "永安",
+                  "yata",
+                  "一田",
+                  "中華書局",
+                  "eslite",
+                  "誠品",
+                  "三聯",
+                  "joint publishing",
+                  "商務印書館",
+                  "commercial press",
+                  "agnes b",
+                  "birkenstock",
+                  "brooks brothers",
+                  "club monaco",
+                  "columbia",
+                  "crocs",
+                  "decathlon",
+                  "ecco",
+                  "go wild",
+                  "gu",
+                  "眼鏡88",
+                  "rockport",
+                  "skechers",
+                  "teva",
+                  "theory",
+                  "ugg",
+                  "zalora",
+                  "zoff",
+                  "@cosme store",
+                  "beauty avenue",
+                  "guerlain",
+                  "ipsa",
+                  "joyce beauty",
+                  "nars",
+                  "sasa",
+                  "莎莎",
+                  "serge lutens",
+                  "shiseido",
+                  "sulwhasoo",
+                  "雪花秀",
+                  "南北行",
+                  "osim",
+                  "oto",
+                  "維特健靈",
+                  "位元堂",
+                  "watsons",
+                  "屈臣氏",
+                  "casetify",
+                  "royce",
+                  "pure",
+                  "snap fitness",
+                  "square fitness",
+                  "cgv",
+                  "emperor cinemas",
+                  "英皇戲院",
+                  "mcl",
+                  "movie town",
+                  "star cinema",
+                  "k11 art house",
+                  "cityline",
+                  "購票通",
+                  "hk ticketing",
+                  "快達票",
+                  "kkbox",
+                  "kktix",
+                  "moov",
+                  "neway",
+                  "通利",
+                  "tom lee",
+                  "hutchgo",
+                  "kkday",
+                  "klook",
+                  "trip.com",
+                  "新華旅遊",
+                  "永安旅遊",
+                  "油麻地旅遊",
+                  "citybus",
+                  "城巴",
+                  "esso",
+                  "caltex",
+                  "加德士",
+                  "tram",
+                  "電車",
+                  "kmb",
+                  "九巴",
+                  "mtr",
+                  "港鐵",
+                  "shell",
+                  "sinopec",
+                  "tesla",
+                  "autotoll",
+                  "易通行"
+                ]
               }
             ]
           },
-          "capUnknown": true,
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/visa-signature/",
             "https://www.mrmiles.hk/hsbc-visa-signature/"
           ],
-          "note": "Automatic, no registration. HSBC does not publish a cap on its card page. Also applies at RYC designated merchants (supermarkets, shopping, entertainment lists), which this engine does not list yet."
+          "note": "Cap HK$100,000 a year comes from HSBC's 2024 Visa Signature terms; no 2026/27 edition found. Hong Kong branches only; department-store counters, banquets and hotel restaurants don't count. 2027 newcomers (Samsung, Jakewell, pet shops, gyms, wellness) not yet listed.",
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "vs-3x"
+          }
         }
       ],
       "exclude": [
+        {
+          "category": [
+            "tax"
+          ],
+          "rate": 0,
+          "label": "Tax payments earn nothing (HSBC terms 7(d)(i))"
+        },
+        {
+          "category": [
+            "bills",
+            "insurance"
+          ],
+          "rate": 0.004,
+          "label": "Bills, utilities and insurance earn basic 0.4% only"
+        },
         {
           "payment": [
             "ewallet",
@@ -271,8 +505,8 @@
           "payment": [
             "billpay"
           ],
-          "rate": 0,
-          "label": "Bill payment through HSBC banking is not eligible"
+          "rate": 0.004,
+          "label": "Bill payment through HSBC banking earns basic 0.4% only"
         },
         {
           "payment": [
@@ -319,6 +553,24 @@
           ]
         },
         {
+          "id": "pm-cny-mop",
+          "kind": "base",
+          "label": "RMB / MOP spend HK$8 = 1 mile (not counted as foreign currency)",
+          "rate": 0.125,
+          "when": {
+            "currency": [
+              "fx"
+            ],
+            "fxCurrency": [
+              "CNY",
+              "MOP"
+            ]
+          },
+          "sources": [
+            "https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/"
+          ]
+        },
+        {
           "id": "pm-fx",
           "kind": "base",
           "label": "Foreign currency HK$4 = 1 mile",
@@ -326,6 +578,10 @@
           "when": {
             "currency": [
               "fx"
+            ],
+            "notFxCurrency": [
+              "CNY",
+              "MOP"
             ]
           },
           "sources": [
@@ -342,15 +598,35 @@
             "currency": [
               "fx"
             ],
-            "minStatementSpend": 20000
+            "minStatementSpend": 20000,
+            "notFxCurrency": [
+              "CNY",
+              "MOP"
+            ]
           },
           "sources": [
             "https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/"
           ],
-          "note": "Needs HK$20,000 of eligible spend (local and overseas) in the same statement cycle."
+          "note": "Once the statement reaches HK$20,000 of eligible spend, all foreign-currency spend in that statement earns HK$3 = 1 mile (earlier purchases are lifted too)."
         }
       ],
       "exclude": [
+        {
+          "category": [
+            "tax",
+            "bills",
+            "insurance"
+          ],
+          "rate": 0,
+          "label": "Tax (IRD), bills, utilities and insurance earn no miles"
+        },
+        {
+          "payment": [
+            "ewallet_topup"
+          ],
+          "rate": 0,
+          "label": "E-wallet top-ups: not confirmed in Citi's terms, treated as no miles"
+        },
         {
           "payment": [
             "billpay"
@@ -404,7 +680,7 @@
         {
           "id": "cuhk-tuition",
           "kind": "bonus",
-          "label": "Tuition / exam fees / bookstores 2.4%",
+          "label": "Tuition / exam fees / bookstores 2.4% (extra capped at $200 per half-year)",
           "rate": 0.02,
           "when": {
             "category": [
@@ -413,13 +689,13 @@
           },
           "cap": {
             "spend": 10000,
-            "per": "promo",
+            "per": "half",
             "pool": "cuhk-tuition"
           },
           "valid": {
             "to": "2026-12-31"
           },
-          "needsRegistration": true,
+          "needsRegistration": false,
           "sources": [
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
@@ -429,6 +705,15 @@
         }
       ],
       "exclude": [
+        {
+          "category": [
+            "tax",
+            "bills",
+            "insurance"
+          ],
+          "rate": 0,
+          "label": "Tax, bills and insurance earn no +FUN Dollars"
+        },
         {
           "payment": [
             "ewallet_topup",
@@ -442,7 +727,10 @@
             "billpay"
           ],
           "rate": 0,
-          "label": "Bills paid through Hang Seng e-Banking earn nothing"
+          "label": "Bills paid through Hang Seng e-Banking earn nothing",
+          "exceptCategory": [
+            "tuition"
+          ]
         }
       ],
       "feeNote": "Hang Seng fee schedule via MoneyHero: 1.95% foreign currency for ordinary cards; 1% levy on HKD transactions with overseas / non-HK-registered merchants.",
