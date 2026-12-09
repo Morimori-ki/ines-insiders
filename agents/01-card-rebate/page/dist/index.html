@@ -4,80 +4,83 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which Card</title>
-<meta name="claude:search" content="A Hong Kong credit card rebate picker: type a purchase and it ranks the cards in your wallet by net rebate after foreign-currency fees, DCC and Visa or Mastercard exchange rates, with monthly and yearly caps tracked from your spend log. It also tracks seasonal bank offers, registration reminders and progress toward spend thresholds. Looks like a ruled planning-office ledger in stone, black and brick red.">
+<meta name="claude:search" content="A Hong Kong credit card picker in a clean search-engine style: type what you are paying for in one box and it shows which card in your wallet earns the most after foreign-currency fees, DCC and Visa or Mastercard rates. Tabs track seasonal bank offers and registration, caps and spending, and your wallet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, exact, a ledger clerk who tells you which card to hand over.
-   IDEA: a planning office ruled ledger; the verdict written in the margin.
-   PICTURE: the purchase form with the ranked card ledger beside it, the winner set large.
-   COLOUR and TYPE: stone ground, black ink, brick red for the verdict; Schibsted Grotesk.
-   LAYOUT: tool first; caps, seasonal offers, spend log, wallet as ruled bands below. */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211f1c);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#5b5750,#a8a198);--rule:light-dark(#cfcac2,#3a3631);--brick:light-dark(#c8371e,#ef6a4f);--ok:light-dark(#1f6b3a,#6fcf8f);--warn:light-dark(#8a5a00,#f0c062)}
+/* VOICE: plain and quiet, like a search results page: answer first, everything else one tap away.
+   IDEA: a search engine for "which card": one rounded box, one answer card.
+   PICTURE: the search box and the answer card, centred.
+   COLOUR and TYPE: white, grey text, one blue accent; Roboto.
+   LAYOUT: top tabs; single 680px column; details behind expanders. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f1f1f);--ink:light-dark(#1f1f1f,#e3e3e3);--mute:light-dark(#5f6368,#9aa0a6);--line:light-dark(#dadce0,#3c4043);--soft:light-dark(#f1f3f4,#2a2a2a);--blue:light-dark(#1a73e8,#8ab4f8);--green:light-dark(#188038,#81c995);--red:light-dark(#d93025,#f28b82);--amber:light-dark(#b06000,#fdd663);--onblue:light-dark(#fff,#062e6f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(32px,5vw,46px);font-weight:700}h2{font-size:26px;font-weight:700}h3{font-size:17px}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.panel{background:var(--panel);border:1px solid var(--rule)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.2}h2{font-size:22px}h3{font-size:16px;font-weight:500}
 .mute{color:var(--mute)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 button,input,select{font:inherit;font-size:16px;color:inherit}
-button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--panel);cursor:pointer}button.primary{background:var(--ink);color:var(--bg)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
-input,select{min-height:44px;padding:8px 10px;border:1px solid var(--rule);background:var(--panel);width:100%}
+button{min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:20px;background:var(--bg);cursor:pointer}button:hover{background:var(--soft)}
+button.primary{background:var(--blue);color:var(--onblue);border-color:var(--blue)}button.primary:hover{filter:brightness(1.05)}
+input,select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .scroll{overflow-x:auto}
+.col{max-width:680px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
-.ask{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0}
-.form{padding:20px;border-right:1px solid var(--rule);display:grid;gap:14px;align-content:start}
-.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.seg{display:flex;border:1px solid var(--rule)}.seg button{flex:1;border:0;border-right:1px solid var(--rule);min-height:42px;padding:0 6px;background:transparent}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:0 10px;border-color:var(--rule);font-size:14px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.amt{font-size:22px;font-weight:700}
-.ask-l{font-size:15px;color:var(--ink);font-weight:500}
-.say{display:flex;gap:8px}.say input{font-size:20px;min-height:56px;padding:10px 14px;border:2px solid var(--ink)}.say button{min-height:56px}
-.sum{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}.sum button{min-height:34px;padding:0 10px;font-size:14px;border:1px solid var(--rule);background:var(--bg)}.sum button.k{border-color:var(--ink);font-weight:700}.sum button.q{border-style:dashed;color:var(--mute)}
-#det summary{min-height:36px;display:flex;align-items:center;color:var(--mute)}.detgrid{display:grid;gap:14px;padding-top:8px}
-.logrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.logrow select{width:auto;min-width:0}
-.undo{background:none;border:0;min-height:0;padding:0;text-decoration:underline;color:inherit;cursor:pointer;font-size:inherit}
-.ledger{padding:20px;display:grid;gap:0;align-content:start}
-.win{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:4px}
-.win .v{font-size:clamp(40px,7vw,64px);font-weight:700;color:var(--brick);line-height:1}
-.win .n{font-size:22px;font-weight:700}
-.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--rule)}
-.line .net{font-weight:700;text-align:right}
-.why{grid-column:1/-1;font-size:13px;color:var(--mute)}
-.warn{color:var(--warn);font-size:13px}
-.hint{font-size:13px;color:var(--ok)}
-.fees{font-size:13px;color:var(--mute);margin:4px 0 0}
-.earn{margin:6px 0 10px;font-size:18px}.earn .v{font-size:clamp(40px,7vw,60px);font-weight:700;color:var(--brick);line-height:1;display:block}
-.bd{width:100%;border-collapse:collapse;font-size:14px}.bd td{padding:6px 0;border-bottom:1px solid var(--rule)}.bd td.r{text-align:right;padding-left:12px}.bd tr.tot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:700}
-.tip{font-size:14px;margin:10px 0 0;padding:8px 10px;border-left:3px solid var(--brick)}
-details.more{margin-top:8px}details.more summary{list-style:none;color:var(--mute);text-decoration:underline;text-underline-offset:3px}details.more summary::-webkit-details-marker{display:none}details.more summary::before{content:"▸ ";text-decoration:none;display:inline-block;margin-right:4px}details.more[open] summary::before{content:"▾ "}details.more summary,details.other summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-size:14px}details.more ul{margin:4px 0 8px;padding-left:18px;font-size:13px}details.more li{margin:3px 0}
-details.other{border-bottom:1px solid var(--rule)}details.other summary{justify-content:space-between;gap:12px;font-size:16px;min-height:48px;list-style:none}details.other summary::-webkit-details-marker{display:none}details.other summary span:first-child::before{content:"▸ ";color:var(--mute)}details.other[open] summary span:first-child::before{content:"▾ "}details.other[open]{padding-bottom:10px}.neg{color:var(--mute)}
-.settle{margin:0 0 14px;padding:10px 12px;border-left:4px solid var(--brick);background:light-dark(#f6f1ea,#2a2622);font-size:15px}
-.empty{padding:28px 0;color:var(--mute)}
-@media(max-width:760px){.ask{grid-template-columns:1fr}.form{border-right:0;border-bottom:1px solid var(--rule)}}
+.bar{display:flex;align-items:center;gap:24px;padding:10px max(16px,calc(50% - 340px)) 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font-size:20px;font-weight:500;white-space:nowrap}.logo b{color:var(--blue);font-weight:500}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.tabs a{flex:none;padding:12px 12px;color:var(--mute);text-decoration:none;font-size:14px;border-bottom:3px solid transparent}.tabs a[aria-current=page]{color:var(--blue);border-bottom-color:var(--blue)}
+.tabs .badge{display:inline-block;min-width:18px;height:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center}
+.view{padding:28px 0 64px}.view[hidden]{display:none}
+@media(max-width:520px){.bar{gap:8px;flex-wrap:wrap;padding-top:8px}.logo{font-size:18px}}
 </style>
-<div class="band"><div class="wrap">
-  <div class="top">
-    <h1>Which card for this?</h1>
-    <p class="mute small" id="rulesInfo">Rules checked 9 Dec 2026</p>
-  </div>
-  <div class="panel ask">
-    <form class="form" id="askForm" autocomplete="off">
-      <div>
-        <label for="fText" class="ask-l">What are you paying for?</label>
-        <div class="say"><input id="fText" enterkeyhint="go" placeholder="¥12,000 dinner in Osaka · HK$800 Wellcome · Agoda 2,400"><button type="submit" class="primary" id="parseBtn" title="Have Claude double-check the details">Check</button></div>
-        <div class="sum" id="sum" aria-live="polite"></div>
-        <p class="small mute" id="parseMsg"></p>
-      </div>
-      <details id="det"><summary class="small">Edit details</summary><div class="detgrid">
+<header class="bar">
+  <div class="logo"><b>Which</b> Card</div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#pay" data-tab="pay">Pay</a><a href="#offers" data-tab="offers">Offers <span class="badge" id="offerBadge" hidden></span></a><a href="#spending" data-tab="spending">Spending</a><a href="#wallet" data-tab="wallet">Wallet</a>
+  </nav>
+</header>
+
+<style>
+.say{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:28px;padding:4px 6px 4px 18px;box-shadow:0 1px 6px light-dark(rgba(32,33,36,.18),rgba(0,0,0,.5))}
+.say:focus-within{box-shadow:0 1px 8px light-dark(rgba(32,33,36,.28),rgba(0,0,0,.6))}
+.say svg{flex:none;color:var(--mute)}.say input{border:0;outline:0;padding:10px 0;min-height:48px;font-size:18px;background:transparent}.say input:focus-visible{outline:0}
+.say button{border:0;min-height:40px;padding:0 16px;color:var(--blue);font-weight:500}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}.sum button{min-height:32px;padding:0 12px;font-size:13px;border-radius:16px;background:var(--soft);border:0;color:var(--ink)}.sum button.q{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+#parseMsg{margin:8px 0 0}#parseMsg:empty{display:none}
+.undo{background:none;border:0;min-height:0;padding:0;color:var(--blue);cursor:pointer;font-size:inherit}
+#det{margin-top:4px}#det summary{cursor:pointer;font-size:13px;color:var(--mute);min-height:32px;display:inline-flex;align-items:center}
+.detgrid{display:grid;gap:14px;padding:14px 0 6px}.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button,.chips button{min-height:34px;padding:0 14px;font-size:14px;border-radius:17px}.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:light-dark(#e8f0fe,#394457);border-color:transparent;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.amt{font-weight:500}
+.empty{color:var(--mute);text-align:center;padding:36px 0 0;font-size:15px}
+.ans{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:20px}
+.ans .use{font-size:13px;color:var(--mute)}.ans .n{font-size:20px;margin-top:2px}
+.earn{margin:14px 0 6px;color:var(--mute);font-size:14px}.earn .v{display:block;font-size:44px;line-height:1.1;color:var(--green);font-weight:400}.earn .v.neg{color:var(--red)}
+.bd{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.bd td{padding:7px 0;border-bottom:1px solid var(--line)}.bd td.r{text-align:right;padding-left:12px}.bd tr.tot td{border-bottom:0;font-weight:500}
+.tip{font-size:14px;margin:14px 0 0;padding:10px 12px;border-radius:8px;background:light-dark(#fef7e0,#3a3320)}
+details.more{margin-top:10px}details.more summary{cursor:pointer;list-style:none;color:var(--blue);font-size:14px;min-height:32px;display:flex;align-items:center}details.more summary::-webkit-details-marker{display:none}details.more summary::after{content:"⌄";margin-left:6px}details.more[open] summary::after{content:"⌃"}
+details.more ul{margin:2px 0 8px;padding-left:18px;font-size:13px;color:var(--mute)}details.more li{margin:4px 0}
+.warn{color:var(--amber)}.hint{font-size:13px;color:var(--green)}
+.logrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.logrow select{width:auto;border-radius:20px;min-height:40px}
+.others{margin-top:18px}.others>p{font-size:13px;color:var(--mute);margin:0 0 4px}
+details.other{border-bottom:1px solid var(--line)}details.other summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:48px;align-items:center}details.other summary::-webkit-details-marker{display:none}details.other[open]{padding-bottom:12px}.neg{color:var(--mute)}
+</style>
+<main>
+<section class="view" id="v-pay" data-view="pay"><div class="col">
+  <form id="askForm" autocomplete="off" role="search">
+    <label for="fText" class="sr" style="position:absolute;left:-9999px">What are you paying for?</label>
+    <div class="say"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><input id="fText" enterkeyhint="go" placeholder="What are you paying for?"><button type="submit" id="parseBtn" title="Have Claude double-check">Check</button></div>
+    <div class="sum" id="sum" aria-live="polite"></div>
+    <p class="small mute" id="parseMsg"></p>
+    <details id="det"><summary>Edit details</summary><div class="detgrid">
       <div class="row2">
         <div><label for="fAmt">Amount in HK$</label><input id="fAmt" class="amt num" inputmode="decimal" value="" placeholder="0"></div>
         <div><label for="fDate">Date</label><input id="fDate" type="date"></div>
@@ -93,84 +96,75 @@ details.other{border-bottom:1px solid var(--rule)}details.other summary{justify-
         <div><label for="fPay">Paid by</label><select id="fPay">
           <option value="card">Card / Apple Pay / Google Pay</option><option value="ewallet">Alipay, WeChat Pay, PayMe (paying)</option><option value="ewallet_topup">E-wallet top-up</option><option value="octopus">Octopus auto top-up</option><option value="billpay">Bank bill payment</option></select></div>
       </div>
-      </div></details>
-    </form>
-    <div class="ledger" id="ledger" aria-live="polite"></div>
-  </div>
-</div></div>
+</div></details>
+  </form>
+  <div id="ledger" aria-live="polite"></div>
+</div></section>
 
 <style>
-.meters{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.meter{padding:14px 16px}.bar{height:10px;background:var(--rule);margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ink)}.bar i.full{background:var(--brick)}
+.offer{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.offer header{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:baseline}
+.tag{font-size:12px;padding:3px 10px;border-radius:12px;background:var(--soft);white-space:nowrap}.tag.urgent{background:light-dark(#fce8e6,#4a2523);color:var(--red)}.tag.ok{background:light-dark(#e6f4ea,#1f3a27);color:var(--green)}
+.req{padding:10px 0 0}.pbar{height:6px;border-radius:3px;background:var(--soft);margin:6px 0 4px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--blue);border-radius:3px}.pbar i.full{background:var(--green)}
+.alert{font-size:14px;margin:10px 0 0;color:var(--red)}.alert.info{color:var(--mute)}
+.flag{font-size:13px;color:var(--amber);margin:8px 0 0}
+.regrow{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:12px}.regrow input{width:auto}.regrow label{margin:0 0 4px}
+.offer details summary{cursor:pointer;font-size:13px;color:var(--blue);min-height:32px;display:flex;align-items:center}
+.intro{color:var(--mute);font-size:14px;margin:0 0 18px}
+.offer h3{font-size:17px;margin-top:2px}.act{margin:10px 0 0;font-size:14px}.rq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;font-size:14px}
+details.od{margin-top:10px}details.od summary{cursor:pointer;font-size:14px;color:var(--blue);min-height:32px;display:flex;align-items:center}details.od ul{margin:4px 0;padding-left:18px;font-size:13px;color:var(--mute)}details.od li{margin:4px 0;overflow-wrap:anywhere}
+.regnow{margin-top:12px}
 </style>
-<div class="band" style="padding-top:0"><div class="wrap">
-  <h2>Caps left</h2>
-  <p class="mute small" id="capsNote">From your spend log. Caps reset on the dates shown.</p>
-  <div class="meters" id="caps"></div>
-</div></div>
-
-<style>
-.offers{display:grid;gap:14px}
-.offer{padding:18px}.offer header{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:10px}
-.tag{font-size:13px;border:1px solid var(--rule);padding:2px 8px;white-space:nowrap}.tag.urgent{border-color:var(--brick);color:var(--brick)}.tag.ok{border-color:var(--ok);color:var(--ok)}
-.req{padding:8px 0;border-bottom:1px solid var(--rule)}.req:last-of-type{border-bottom:0}
-.alert{font-size:14px;padding:6px 10px;margin:4px 0;border-left:3px solid var(--warn)}.alert.urgent{border-left-color:var(--brick)}
-.flag{font-size:13px;color:var(--warn)}
-.regrow{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:10px}.regrow input{width:auto}
-details summary{cursor:pointer;min-height:32px}
-</style>
-<div class="band" style="padding-top:0"><div class="wrap">
+<section class="view" id="v-offers" data-view="offers" hidden><div class="col">
   <h2>Seasonal offers</h2>
-  <p class="mute small">Register before you spend. Progress counts only purchases logged on or after the date you registered.</p>
-  <div class="offers" id="offers"></div>
-</div></div>
+  <p class="intro">Register before you spend: progress only counts purchases logged on or after the date you registered.</p>
+  <div id="offers"></div>
+</div></section>
 
 <style>
-table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:500}td.r,th.r{text-align:right}
-.logbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.drop{border:1px dashed var(--mute);padding:14px;margin:12px 0}
-.ghost{border-color:var(--rule)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.meter{padding:14px 0;border-bottom:1px solid var(--line)}.meter strong{font-weight:500}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}th{font-size:12px;color:var(--mute);font-weight:500}td.r,th.r{text-align:right}
+td button{min-height:32px;padding:0 10px;font-size:13px}
+.file{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:20px;cursor:pointer;color:var(--blue);font-size:14px;margin:0}
+.drop{border:1px dashed var(--line);border-radius:12px;padding:14px;margin:12px 0}
+h2.sp{margin-top:36px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.stack td.emp{padding-inline-start:0}.stack td.emp::before{display:none}}
 </style>
-<div class="band" style="padding-top:0"><div class="wrap">
-  <h2>Spend log</h2>
-  <p class="mute small" id="saveState">Connecting to your saved data…</p>
-  <p class="small mute">Log purchases from the card picker above (the Log button under the recommended card), or import a statement.</p>
-  <div class="logbar">
-    <label class="ghost" style="margin:0;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);padding:0 12px;min-height:44px;cursor:pointer">Import a statement<input type="file" id="stmtFile" accept=".pdf,.csv,.txt" style="display:none"></label>
-  </div>
-  <div id="importBox" hidden class="panel drop"></div>
-  <div class="panel scroll"><table class="stack" id="txTable"><thead><tr><th>Date</th><th>Merchant</th><th>Card</th><th>Type</th><th class="r">HK$</th><th></th></tr></thead><tbody></tbody></table></div>
-</div></div>
+<section class="view" id="v-spending" data-view="spending" hidden><div class="col">
+  <h2>Caps left</h2>
+  <p class="intro" id="capsNote">How much of each capped bonus is still available, from your spend log.</p>
+  <div id="caps"></div>
+  <h2 class="sp">Spend log</h2>
+  <p class="intro" id="saveState">Connecting to your saved data…</p>
+  <label class="file">Import a statement (PDF or CSV)<input type="file" id="stmtFile" accept=".pdf,.csv,.txt" style="display:none"></label>
+  <div id="importBox" hidden class="drop"></div>
+  <div class="scroll" style="margin-top:12px"><table class="stack" id="txTable"><thead><tr><th>Date</th><th>Merchant</th><th>Card</th><th>Type</th><th class="r">HK$</th><th></th></tr></thead><tbody></tbody></table></div>
+</div></section>
 
 <style>
-.wallet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.wallet .panel{padding:18px}
-.cardrow{display:flex;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--rule)}.cardrow input{width:22px;height:22px;min-height:0}
-@media(max-width:760px){.wallet{grid-template-columns:1fr}}
+.cardrow{display:flex;gap:12px;align-items:center;min-height:52px;border-bottom:1px solid var(--line);color:var(--ink);font-size:16px;margin:0;cursor:pointer}.cardrow input{width:20px;height:20px;min-height:0;accent-color:var(--blue)}
+.set{display:grid;gap:14px}
+.src li{margin:8px 0;font-size:14px}
 </style>
-<div class="band" style="padding-top:0"><div class="wrap">
-  <h2>Wallet and settings</h2>
-  <div class="wallet" style="margin-top:14px">
-    <div class="panel"><h3>Cards you hold</h3><div id="walletList"></div></div>
-    <div class="panel" style="display:grid;gap:12px;align-content:start">
-      <h3>How to value rewards</h3>
-      <div><label for="sMile">Value of 1 Asia Mile (HK$)</label><input id="sMile" class="num" inputmode="decimal" value="0.10"></div>
-      <div><label for="sStmt">Citi PremierMiles statement starts on day</label><input id="sStmt" class="num" inputmode="numeric" value="1"></div>
-      <div><label for="sDcc">DCC markup when you accept HKD abroad (%)</label><input id="sDcc" class="num" inputmode="decimal" value="3"></div>
-      <div class="row2"><div><label for="sVisa">Visa rate vs market (%)</label><input id="sVisa" class="num" inputmode="decimal" value="0"></div><div><label for="sMc">Mastercard rate vs market (%)</label><input id="sMc" class="num" inputmode="decimal" value="0"></div></div>
-      <p class="small mute" id="fxInfo">Applies to every foreign currency unless a measured rate for that currency is available. Your cards: Visa Signature and CUHK card are Visa; Red and PremierMiles are Mastercard.</p>
-      <p class="small mute">HSBC RewardCash counts as HK$1 or 10 miles, whichever is worth more at your mile value. +FUN Dollars count as HK$1.</p>
-    </div>
+<section class="view" id="v-wallet" data-view="wallet" hidden><div class="col">
+  <h2>Your cards</h2>
+  <div id="walletList" style="margin-top:8px"></div>
+  <h2 class="sp">How rewards are valued</h2>
+  <div class="set" style="margin-top:14px">
+    <div class="row2"><div><label for="sMile">1 Asia Mile is worth (HK$)</label><input id="sMile" class="num" inputmode="decimal" value="0.10"></div>
+    <div><label for="sStmt">Citi statement starts on day</label><input id="sStmt" class="num" inputmode="numeric" value="1"></div></div>
+    <div class="row2"><div><label for="sVisa">Visa rate vs market (%)</label><input id="sVisa" class="num" inputmode="decimal" value="0"></div><div><label for="sMc">Mastercard rate vs market (%)</label><input id="sMc" class="num" inputmode="decimal" value="0"></div></div>
+    <div><label for="sDcc">DCC markup if you accept HKD abroad (%)</label><input id="sDcc" class="num" inputmode="decimal" value="3"></div>
+    <p class="small mute" id="fxInfo">Network rates apply to every foreign currency unless a measured rate is available.</p>
+    <p class="small mute">HSBC RewardCash counts as HK$1 or 10 miles, whichever is worth more. +FUN Dollars count as HK$1.</p>
   </div>
-</div></div>
-
-<style>.src li{margin:6px 0}</style>
-<div class="band" style="padding-top:0"><div class="wrap">
-  <h2>Source check</h2>
-  <p class="mute small">Offers are cross-checked between Mr Miles and Siu C flymiles, then against the bank's own terms. Anything that still disagrees or cannot be confirmed is listed here.</p>
+  <h2 class="sp">Source check</h2>
+  <p class="intro" style="margin-top:8px">Offers are cross-checked between Mr Miles, Siu C flymiles and the banks' own terms. Anything that still disagrees is listed here.</p>
   <ul class="src" id="flags"></ul>
+  <p class="small mute" id="rulesInfo"></p>
   <p class="small mute" id="rulesSrc"></p>
-</div></div>
+</div></section>
+</main>
 
 <script type="application/json" id="rulesData">{"version":"2026-12-09b","verifiedOn":"2026-12-09b","market":"HK","notes":["Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.","Caps are on spend (HK$), counted per pool and period. Pools can be shared across cards.","Rules in the same group do not stack: only the most valuable one applies to a purchase."],"units":{"RC":{"name":"HSBC RewardCash","cash":1,"miles":10,"note":"1 RC = HK$1 off a bill, or 10 Asia Miles (no conversion fee)"},"FUN":{"name":"Hang Seng +FUN Dollars","cash":1,"miles":0,"note":"1 +FUN Dollar = HK$1 at +FUN merchants"},"MILE":{"name":"Citi points as Asia Miles","cash":0,"miles":1,"note":"12 Citi points = 1 mile; Citi charges HK$200 per points transfer (not counted per purchase)"}},"cards":[{"id":"hsbc-red","name":"HSBC Red","issuer":"HSBC","network":"Mastercard","unit":"RC","fxFee":0.0195,"hkdOverseasFee":0.01,"earn":[{"id":"red-base","kind":"base","label":"Basic 0.4%","rate":0.004,"when":{},"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"]},{"id":"red-online","kind":"bonus","group":"red-bonus","label":"Online 4% (first HK$10,000 a calendar month)","rate":0.036,"when":{"channel":["online"]},"cap":{"spend":10000,"per":"month","pool":"red-online"},"valid":{"to":"2026-12-31"},"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/","https://www.mrmiles.hk/hsbc-red-mastercard/"],"note":"Online is decided by the merchant's transaction code. Bill payments, insurance, securities, rent and e-wallet transactions are excluded. 2027 terms not yet published."},{"id":"red-merchants","kind":"bonus","group":"red-bonus","label":"Designated merchants 8% (first HK$1,250 a calendar month)","rate":0.076,"when":{"merchant":["sushiro","壽司郎","tamjai","譚仔","bakehouse","decathlon","namco","taito","sephora","@cosme","cosme","3coins","familymart japan","suica","olive young","tmoney"]},"cap":{"spend":1250,"per":"month","pool":"red-merchants"},"valid":{"to":"2026-12-31"},"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"],"note":"HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney."}],"exclude":[{"payment":["ewallet","ewallet_topup"],"label":"E-wallet payments and top-ups (PayMe, Alipay, WeChat Pay) earn nothing"},{"payment":["billpay"],"rate":0.004,"label":"Bill payment through HSBC banking earns basic 0.4% only"},{"payment":["octopus"],"rate":0.004,"label":"Octopus auto top-up earns basic 0.4% only"}],"feeNote":"HSBC fee schedule via MoneyHero/MoneySmart: 1.95% foreign currency (includes the network fee); 1% on HKD transactions outside HK or with non-HK merchants."},{"id":"hsbc-vs","name":"HSBC Visa Signature","issuer":"HSBC","network":"Visa","unit":"RC","fxFee":0.0195,"hkdOverseasFee":0.01,"settings":{"rycAllocation":{"world":5}},"earn":[{"id":"vs-base","kind":"base","label":"Basic 0.4%","rate":0.004,"when":{},"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/"]},{"id":"vs-ryc-world","kind":"bonus","label":"Red Hot Rewards of Your Choice 2026: 賞世界 +5X (+2.0%)","rate":0.02,"when":{"region":["overseas"],"currency":["fx"]},"cap":{"spend":100000,"per":"year","pool":"hsbc-ryc"},"valid":{"from":"2026-01-01","to":"2026-12-31"},"needsRegistration":false,"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/","https://www.redhotoffers.hsbc.com.hk/media/100629193/TC_TC_2025_2026_RYC.pdf"],"note":"Ines registered 5X on 賞世界 for 2026. Cap: first HK$100,000 a calendar year across eligible HSBC cards (Red not eligible)."},{"id":"vs-ryc-world-2027","kind":"bonus","label":"Red Hot Rewards of Your Choice 2027: 賞世界 +5X (+2.0%), if registered","rate":0.02,"when":{"region":["overseas"],"currency":["fx"]},"cap":{"spend":100000,"per":"year","pool":"hsbc-ryc"},"valid":{"from":"2027-01-01","to":"2027-12-31"},"needsRegistration":true,"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/","https://www.flyasia.co/2026/hsbc-%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E/"],"note":"2027 needs a new registration: 2026 registrants had to re-register 23 Nov–6 Dec 2026 in Reward+; otherwise register from 1 Jan 2027 (by 31 Oct 2027), effective within 3 working days. Earns nothing extra until registered."},{"id":"vs-extra-3x","kind":"bonus","label":"Visa Signature extra 3X (+1.2%) in RYC categories","rate":0.012,"when":{"any":[{"region":["overseas"],"currency":["fx"]},{"region":["hk"],"category":["dining"]}]},"capUnknown":true,"sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/products/visa-signature/","https://www.mrmiles.hk/hsbc-visa-signature/"],"note":"Automatic, no registration. HSBC does not publish a cap on its card page. Also applies at RYC designated merchants (supermarkets, shopping, entertainment lists), which this engine does not list yet."}],"exclude":[{"payment":["ewallet","ewallet_topup"],"label":"E-wallet payments and top-ups earn nothing"},{"payment":["billpay"],"rate":0,"label":"Bill payment through HSBC banking is not eligible"},{"payment":["octopus"],"rate":0.004,"label":"Octopus auto top-up earns basic 0.4% only"}],"feeNote":"HSBC fee schedule via MoneyHero: 1.95% foreign currency; 1% on HKD transactions outside HK or with non-HK merchants."},{"id":"citi-pm","name":"Citi PremierMiles","issuer":"Citi","network":"Mastercard","unit":"MILE","fxFee":0.0195,"hkdOverseasFee":0.01,"earn":[{"id":"pm-local","kind":"base","label":"Local HK$8 = 1 mile","rate":0.125,"when":{"currency":["hkd"],"region":["hk"]},"sources":["https://www.citibank.com.hk/english/credit-cards/premiermiles-cards","https://www.mrmiles.hk/citi-premiermiles/"]},{"id":"pm-fx","kind":"base","label":"Foreign currency HK$4 = 1 mile","rate":0.25,"when":{"currency":["fx"]},"sources":["https://www.citibank.com.hk/english/credit-cards/premiermiles-cards"],"note":"Overseas and online foreign currency spend."},{"id":"pm-fx-tier","kind":"bonus","label":"Statement ≥ HK$20,000: foreign currency HK$3 = 1 mile","rate":0.083333,"when":{"currency":["fx"],"minStatementSpend":20000},"sources":["https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/"],"note":"Needs HK$20,000 of eligible spend (local and overseas) in the same statement cycle."}],"exclude":[{"payment":["billpay"],"rate":0,"label":"Online bill payments are not eligible"},{"payment":["octopus"],"rate":0,"label":"Octopus top-up: treated as no points (not confirmed in Citi's terms)"},{"regionCurrency":"overseas-hkd","rate":0,"label":"Paying in HKD at an overseas merchant earns no points (and a 1% fee)"}],"feeNote":"Citi: 1.95% foreign currency and 1% cross-border HKD fee (MoneySmart fee table for Citi cards); PremierMiles assumed the same."},{"id":"hs-cuhk","name":"Hang Seng CUHK card","issuer":"Hang Seng","network":"Mastercard","unit":"FUN","fxFee":0.0195,"hkdOverseasFee":0.01,"earn":[{"id":"cuhk-base","kind":"base","label":"Basic 0.4% +FUN Dollars","rate":0.004,"when":{},"sources":["https://www.mrmiles.hk/hang-seng-student/"]},{"id":"cuhk-tuition","kind":"bonus","label":"Tuition / exam fees / bookstores 2.4%","rate":0.02,"when":{"category":["tuition"]},"cap":{"spend":10000,"per":"promo","pool":"cuhk-tuition"},"valid":{"to":"2026-12-31"},"needsRegistration":true,"sources":["https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf","https://www.mrmiles.hk/hang-seng-student/"],"note":"2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per card account (whether per phase is not clear). One-time registration at hangseng.com/aupromo."}],"exclude":[{"payment":["ewallet_topup","octopus"],"rate":0,"label":"E-wallet and Octopus top-ups earn no +FUN Dollars"},{"payment":["billpay"],"rate":0,"label":"Bills paid through Hang Seng e-Banking earn nothing"}],"feeNote":"Hang Seng fee schedule via MoneyHero: 1.95% foreign currency for ordinary cards; 1% levy on HKD transactions with overseas / non-HK-registered merchants.","networkNote":"Hang Seng's university card pages say University/College Cards were upgraded from Platinum/Gold Mastercard to World Mastercard from 2 Nov 2026. MoneyHero still lists the CUHK card as Visa Platinum. Check the logo on your card."}],"fees":{"dccMarkup":0.03,"dccNote":"DCC (letting an overseas merchant charge you in HKD) adds the merchant's conversion markup, typically 1.5%–4% (HKMA), plus the card's 1% cross-border fee. 3% is used unless you change it.","networkSpread":{"Visa":{},"Mastercard":{}},"networkNote":"Visa and Mastercard each convert at their own daily rate. Mastercard is usually a little better, but it varies by currency and day. Spreads are the network rate's markup over the mid-market rate, per currency; 0 until measured.","sources":["https://www.hkma.gov.hk/chi/news-and-media/insight/2015/12/20151210/","https://www.moneyhero.com.hk/zh/credit-card/blog/旅行簽賬-debit-card-credit-card-手續費-回贈","https://www.moneysmart.hk/zh-hk/credit-cards/dcc-cbf-ms","https://www.nerdwallet.com/article/credit-cards/currency-conversion-rates-study"]}}</script>
 <script type="application/json" id="promosData">{"version":"2026-12-09b","verifiedOn":"2026-12-09b","notes":["Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.","Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.","flags lists anything sources disagree on or that could not be confirmed."],"promos":[{"id":"hsbc-ryc-2027","bank":"HSBC","title":"HSBC Red Hot Rewards of Your Choice 2027 (最紅自主獎賞): keep 5X on 賞世界","cards":["hsbc-vs"],"period":{"from":"2026-11-23","to":"2027-12-31"},"register":{"required":true,"where":"HSBC Reward+ app. Re-registration for 2026 registrants closed 6 Dec 2026; if you missed it, register from 1 Jan 2027","by":"2027-10-31","beforeSpend":true,"url":"https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/"},"requirements":[],"credit":"Extra 5X applies from 3 working days after registration, on the first HK$100,000 of 2027 spend in the chosen category.","sources":["https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/","https://www.flyasia.co/2026/hsbc-%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E/","https://www.moneyhero.com.hk/zh/credit-card/blog/%E8%B3%BA%E7%9B%A1%E7%8D%8E%E8%B3%9E%E9%8C%A2-hsbc%E5%8C%AF%E8%B1%90%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E%E6%94%BB%E7%95%A5"],"flags":["The 2026 allocation does not carry over to 2027. If you re-registered between 23 Nov and 6 Dec 2026, enter that date here. Otherwise register on 1 Jan 2027: Visa Signature overseas earns 1.6% instead of 3.6% until it takes effect."]},{"id":"hsbc-winter-2026","bank":"HSBC","title":"HSBC Red Hot Winter Delight (最紅冬日賞): local and overseas","cards":["hsbc-red","hsbc-vs"],"period":{"from":"2026-11-20","to":"2027-02-28"},"register":{"required":true,"where":"HSBC Reward+ app: 最紅冬日賞—本地及海外簽賬優惠","by":"2027-02-28","beforeSpend":true,"url":"https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/winter-delight/local-and-overseas/"},"requirements":[{"id":"t15k","label":"HK$15,000 eligible spend → extra 3% on in-store dining and overseas (max $150 RC)","target":15000,"per":"period","cards":["hsbc-red","hsbc-vs"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay"],"excludeMerchant":["sogo","broadway","百老滙","mannings","萬寧","gnc"],"reward":{"units":150,"unit":"RC"}},{"id":"t30k","label":"HK$30,000 eligible spend → extra 5% on in-store dining and overseas (max $300 RC)","target":30000,"per":"period","cards":["hsbc-red","hsbc-vs"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay"],"excludeMerchant":["sogo","broadway","百老滙","mannings","萬寧","gnc"],"reward":{"units":300,"unit":"RC"}},{"id":"visa58k","label":"HK$58,000 on an HSBC Visa card (your Visa Signature) → extra $500 RC","target":58000,"per":"period","cards":["hsbc-vs"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay"],"excludeMerchant":["sogo","broadway","百老滙","mannings","萬寧","gnc"],"reward":{"units":500,"unit":"RC"}}],"draw":"One lucky-draw entry for each eligible spend of HK$250 or more.","credit":"Extra RC credited by 31 May 2027.","sources":["https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/winter-delight/local-and-overseas/","https://www.mrmiles.hk/red-hot-winter/"],"flags":["Whether the 3%/5% applies only to spend above the threshold or to all dining/overseas spend in the period is not clear from the official page. The official T&C PDF could not be read; Mr Miles says spend caps are HK$5,000 (3%) and HK$6,000 (5%)."]},{"id":"hsbc-tax-2026","bank":"HSBC","title":"HSBC tax payment offer 2026/27","cards":["hsbc-red","hsbc-vs"],"period":{"from":"2026-11-20","to":"2027-02-28"},"register":{"required":true,"where":"HSBC HK Reward+ app: 最紅網上交稅獎賞","by":"2027-02-28","beforeSpend":true,"url":"https://www.hsbc.com.hk/content/dam/hsbc/hk/vam/pdf/26taxpayTnC_TC.pdf"},"requirements":[{"id":"retail15k","label":"HK$15,000 eligible retail spend (needed as well as the tax)","target":15000,"per":"period","cards":["hsbc-red","hsbc-vs"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay","tax"]},{"id":"tax30k","label":"HK$30,000+ tax paid by card through HSBC Online/Mobile Banking → $50 RC (HK$50k $100, HK$75k $150, HK$100k $300, HK$200k $400)","target":30000,"per":"period","cards":["hsbc-red","hsbc-vs"],"onlyCategory":["tax"],"reward":{"units":50,"unit":"RC"}}],"credit":"Extra RC credited by 31 May 2027.","sources":["https://www.hongkongcard.com/blogs/hk-tax-payment-credit-card-promo","https://www.mrmiles.hk/hsbc-tax/","https://flyformiles.hk/805/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1-%E4%BA%A4%E7%A8%85%E5%84%AA%E6%83%A0"],"flags":["HSBC's own T&C PDF blocks automated reading, so this offer is confirmed by three independent sites quoting the T&C (Mr Miles, HongKongCard, FlyForMiles), not by HSBC's page directly. Check it in Reward+ before relying on it.","Red is not named in the tax tiers; pay the tax with the Visa Signature to be safe."]},{"id":"hs-winter-2026","bank":"Hang Seng","title":"Hang Seng Winter Spending Rewards 2026/27 (冬日簽賬賞)","cards":["hs-cuhk"],"period":{"from":"2026-12-01","to":"2027-02-28"},"phases":[{"id":"p1","from":"2026-12-01","to":"2026-12-31"},{"id":"p2","from":"2027-01-01","to":"2027-01-31"},{"id":"p3","from":"2027-02-01","to":"2027-02-28"}],"register":{"required":true,"where":"Hang Seng app → +FUN Centre, or the online registration page (once, with the primary card)","by":"2027-02-28","beforeSpend":true,"url":"https://cms.hangseng.com/cms/emkt/pmo/grp05/p52/eng/index.html"},"requirements":[{"id":"r1-12k","label":"Reward 1: HK$12,000 in the phase → $200 +FUN Dollars (non-Visa cards)","target":12000,"per":"phase","minTxn":500,"cards":["hs-cuhk"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay","tax"],"excludeCategory":["tuition"],"reward":{"units":200,"unit":"FUN"}},{"id":"r3-60k","label":"Reward 3: HK$60,000 over the whole period → $600 +FUN Dollars (non-Visa cards)","target":60000,"per":"period","minTxn":500,"cards":["hs-cuhk"],"excludePayment":["ewallet","ewallet_topup","octopus","billpay","tax"],"excludeCategory":["tuition"],"reward":{"units":600,"unit":"FUN"}}],"credit":"Spend must post by 15 Mar 2027; +FUN Dollars credited by end of May 2027.","sources":["https://www.hangseng.com/cms/emkt/pmo/grp05/p52/chi/pdf/Winter%20Spending%20Rewards%20TnC%201126.pdf","https://www.mrmiles.hk/hangseng-winter/"],"flags":["Your CUHK card appears to be a Mastercard since 2 Nov 2026 (Hang Seng's university card pages), so the Visa-only parts (HK$6,000 tier, dining/online Reward 2, +$200 in Reward 3) are not tracked. If your card shows a Visa logo, tell me and they come back.","Sources disagree on the HK$12,000 tier: Mr Miles says $400 for Visa cards; the Hang Seng T&C table shows $200. For a non-Visa card both give $200."]},{"id":"hs-tuition-2026","bank":"Hang Seng","title":"Hang Seng affinity card: 2.4% on tuition, exam fees and bookstores","cards":["hs-cuhk"],"period":{"from":"2026-01-01","to":"2026-12-31"},"register":{"required":true,"where":"hangseng.com/aupromo (one time)","by":"2026-12-31","beforeSpend":true,"url":"https://cms.hangseng.com/cms/emkt/pmo/grp06/p16/eng/index.html"},"requirements":[{"id":"tuition","label":"Extra 2% on up to HK$10,000 of tuition (max $200 +FUN Dollars)","target":10000,"per":"period","cards":["hs-cuhk"],"onlyCategory":["tuition"],"reward":{"units":200,"unit":"FUN"}}],"sources":["https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf","https://www.mrmiles.hk/hang-seng-student/"],"flags":["Hang Seng's 2026 T&C confirms 1 Jan–31 Dec 2026 in two phases and a $200 +FUN Dollars maximum per card account; the snippet seen does not say whether that is per phase. The agent assumes $200 for the whole year (conservative)."],"phases":[{"id":"p1","from":"2026-01-01","to":"2026-06-30"},{"id":"p2","from":"2026-07-01","to":"2026-12-31"}]},{"id":"citi-wow-draw","bank":"Citi","title":"Citi 簽出驚喜大抽獎 WOW (Mastercard lucky draw)","cards":["citi-pm"],"period":{"from":"2026-11-02","to":"2027-01-31"},"register":{"required":true,"where":"citibank.hk/megadraw","by":"2027-01-31","beforeSpend":true,"url":"https://www.citibank.com.hk"},"requirements":[],"draw":"Spend a set amount on a Citi Mastercard to enter a draw (prizes near HK$1,000,000 in total). No guaranteed rebate.","sources":["https://www.moneyhero.com.hk/zh/credit-card/products/citi-premiermiles-card?tid=djw0wpjwzi","https://www.moneysmart.hk/zh-hk/credit-cards/citibank-premiermiles-card?utm_format=text"],"flags":["The spend amount per draw entry was not found in either source. Not confirmed on Citi's own site."]},{"id":"citi-payall-2026","bank":"Citi","title":"Citi PayAll tax and bills bonus","cards":["citi-pm"],"period":{"from":"2026-11-15","to":"2027-03-31"},"register":{"required":true,"where":"Citi Mobile App → Get More (first 20,000 registrants)","by":"2027-03-31","beforeSpend":true,"quota":20000,"url":"https://www.citibank.com.hk"},"requirements":[{"id":"payall50k","label":"HK$50,000 of Citi PayAll payments → extra cash rebate (up to 1%, max HK$3,500)","target":50000,"per":"period","cards":["citi-pm"],"onlyCategory":["payall"]}],"sources":["https://www.moneyhero.com.hk/zh/credit-card/products/citi-premiermiles-card?tid=djw0wpjwzi"],"flags":["You must pay the Citi PayAll service fee for transactions to count, so the net gain may be small. Tier table not confirmed on Citi's site."]}],"watch":[{"id":"red-2027","date":"2027-01-01","label":"HSBC Red 4% online / 8% merchant terms end 31 Dec 2026. Check the 2027 terms."},{"id":"ryc-2027-open","date":"2027-01-01","label":"Register Red Hot Rewards of Your Choice 2027 in Reward+ today (5X on 賞世界) if you did not re-register by 6 Dec."}]}</script>
@@ -686,6 +680,7 @@ const CATN = { dining: "Dining", supermarket: "Supermarket", shopping: "Shopping
 const PAYN = { card: "Card / Apple Pay", ewallet: "Alipay / WeChat / PayMe", ewallet_topup: "E-wallet top-up", octopus: "Octopus top-up", billpay: "Bank bill payment" };
 function renderSum() {
   const p = purchase(), box = $("#sum");
+  $("#det").hidden = !$("#fText").value.trim() && !p.amount;
   if (!$("#fText").value.trim() && !p.amount) { box.innerHTML = ""; return; }
   const tok = (f, txt, cls) => '<button type="button" data-edit="' + f + '" class="' + (cls || "") + '">' + esc(txt) + "</button>";
   const amtTxt = p.amount ? money(p.amount) : "Amount?";
@@ -715,7 +710,7 @@ function renderLedger() {
   const p = purchase();
   const L = $("#ledger");
   renderSum();
-  if (!p.amount) { L.innerHTML = '<p class="empty">Type what you\'re paying for and your cards are ranked here, best first.</p>'; return; }
+  if (!p.amount) { L.innerHTML = '<p class="empty">Try “¥12,000 dinner in Osaka” or “HK$800 Wellcome”.</p>'; return; }
   if (!profile.wallet.length) { L.innerHTML = '<p class="empty">Tick the cards you hold under Wallet and settings.</p>'; return; }
   $("#fxRow").hidden = state.currency !== "fx";
   const S = effSettings();
@@ -749,13 +744,13 @@ function renderLedger() {
       (o ? '<details class="more"><summary>Also counts toward ' + (o.match(/<strong>/g) || []).length + " seasonal offer(s)</summary><ul>" + o + "</ul></details>" : "");
   };
 
-  let html = '<div class="win"><p class="small mute" style="margin:0">Use</p><div class="n">' + esc(w.name) + '</div>' +
-    '<p class="earn">' + verdict(w) + ' <span class="v num">' + money(Math.abs(w.net)) + "</span></p>" + breakdown(w);
+  let html = '<div class="ans"><div class="use">Best card for this</div><div class="n">' + esc(w.name) + '</div>' +
+    '<p class="earn">' + verdict(w) + ' <span class="v num' + (w.net < 0 ? " neg" : "") + '">' + money(Math.abs(w.net)) + "</span></p>" + breakdown(w);
   if (sc && sc.saving > 0) html += '<p class="tip">' + (p.currency === "dcc" ? "Tip: pay in the local currency instead of HKD — about " + money(sc.saving) + " better." : "Tip: if the till offers to charge you in HKD, say no — it would cost about " + money(sc.saving) + " more.") + "</p>";
   html += more(w, false) +
     '<div class="logrow"><button type="button" class="primary" data-log="' + esc(w.card) + '">Paid with this card · Log it</button><select id="logOther" aria-label="Log with another card"><option value="">Used another card…</option>' + res.slice(1).map((r) => '<option value="' + esc(r.card) + '">' + esc(r.name) + "</option>").join("") + "</select></div></div>";
-  html += '<p class="small mute" style="margin:18px 0 4px">Your other cards</p>' + res.slice(1).map((r) =>
-    '<details class="other"><summary><span>' + esc(r.name) + '</span><span class="num ' + (r.net < 0 ? "neg" : "") + '">' + (r.net < 0 ? "lose " : "earn ") + money(Math.abs(r.net)) + "</span></summary>" + breakdown(r) + more(r, false) + "</details>").join("");
+  html += '<div class="others"><p>Your other cards</p>' + res.slice(1).map((r) =>
+    '<details class="other"><summary><span>' + esc(r.name) + '</span><span class="num ' + (r.net < 0 ? "neg" : "") + '">' + (r.net < 0 ? "lose " : "earn ") + money(Math.abs(r.net)) + "</span></summary>" + breakdown(r) + more(r, false) + "</details>").join("") + "</div>";
   L.innerHTML = html;
 }
 let lastLogged = null;
@@ -775,40 +770,52 @@ $("#ledger").addEventListener("change", (e) => { if (e.target.id === "logOther" 
 function renderCaps() {
   const d = $("#fDate").value || today();
   const caps = E.capStatus(RULES, profile.wallet, txs, effSettings(), d).filter((c) => c.active);
+  const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
+  const dt = (x) => { const [y, m, dd] = x.split("-").map(Number); return dd + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + " " + y; };
   const perTxt = { month: "this month", year: "this year", promo: "for the offer", statement: "this statement" };
-  $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="panel meter"><div class="small mute">' + esc(c.name) + '</div><strong>' + esc(c.label) + '</strong><div class="bar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small" style="font-variant-numeric:tabular-nums">' + money(c.left) + " left of " + money(c.cap) + " " + (perTxt[c.per] || "") + (c.validTo ? " · offer ends " + esc(c.validTo) : "") + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards on this date.</p>';
+  $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="meter"><div class="rq"><span><span class="small mute">' + esc(c.name) + "</span><br><strong>" + esc(c.label.replace(/\s*\(.*?\)/g, "")) + '</strong></span><span class="num">' + m0(c.left) + ' left</span></div><div class="pbar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small mute">' + m0(c.used) + " of " + m0(c.cap) + " used " + (perTxt[c.per] || "") + (c.validTo ? " · offer ends " + esc(dt(c.validTo)) : "") + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards today.</p>';
 }
 
 function renderOffers() {
   const d = today();
   const st = E.promoStatus(PROMOS, txs, profile.wallet, profile.registrations, d);
+  const todo = st.filter((o) => (o.alerts || []).some((a) => a.level === "urgent" || a.level === "todo")).length;
+  const bd = $("#offerBadge"); bd.hidden = !todo; bd.textContent = todo; bd.title = todo + " offer(s) need action";
+  const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
+  const dt = (x) => { const [y, m, dd] = x.split("-").map(Number); return dd + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + (y !== +d.slice(0, 4) ? " " + y : ""); };
+  const short = (t) => t.replace(/\s*\(.*?\)/g, "");
   $("#offers").innerHTML = st.map((o) => {
-    if (o.watch) return '<div class="panel offer"><header><h3>' + esc(o.title) + '</h3><span class="tag urgent">' + esc(o.date) + "</span></header></div>";
-    const regTag = o.registered ? '<span class="tag ok">Registered ' + esc(o.registered) + "</span>" : o.register.required ? '<span class="tag urgent">Not registered</span>' : "";
-    const reqs = o.requirements.map((r) => { const f = Math.min(100, (r.spent / r.target) * 100); return '<div class="req"><div>' + esc(r.label) + '</div><div class="bar"><i class="' + (r.done ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small" style="font-variant-numeric:tabular-nums">' + (r.done ? "Reached" : money(r.left) + " to go · about " + money(r.perWeek) + " a week") + " · " + money(r.spent) + " counted · window " + esc(r.window.from) + " to " + esc(r.window.to) + "</div></div>"; }).join("");
-    return '<div class="panel offer"><header><div><span class="small mute">' + esc(o.bank) + "</span><h3>" + esc(o.title) + '</h3></div><div style="display:flex;gap:6px;flex-wrap:wrap">' + regTag + '<span class="tag">' + esc(o.period.from) + " to " + esc(o.period.to) + "</span></div></header>" +
-      o.alerts.map((a) => '<div class="alert ' + (a.level === "urgent" ? "urgent" : "") + '">' + esc(a.text) + "</div>").join("") + reqs +
-      (o.draw ? '<p class="small">' + esc(o.draw) + "</p>" : "") + (o.credit ? '<p class="small mute">' + esc(o.credit) + "</p>" : "") +
-      o.flags.map((f) => '<p class="flag">⚑ ' + esc(f) + "</p>").join("") +
-      '<div class="regrow"><div><label for="reg-' + esc(o.id) + '">I registered on</label><input type="date" id="reg-' + esc(o.id) + '" value="' + esc(o.registered || "") + '"></div><button type="button" data-reg="' + esc(o.id) + '">Save</button>' + (o.registered ? '<button type="button" class="ghost" data-unreg="' + esc(o.id) + '">Clear</button>' : "") + "</div>" +
-      '<details><summary class="small">Sources</summary>' + o.sources.filter((s) => s.startsWith("https://")).map((s) => '<div class="small"><a href="' + esc(s) + '">' + esc(s) + "</a></div>").join("") + (o.register.url && o.register.url.startsWith("https://") ? '<div class="small">Register: <a href="' + esc(o.register.url) + '">' + esc(o.register.where) + "</a></div>" : "") + "</details></div>";
+    if (o.watch) return '<div class="offer"><header><h3>' + esc(o.title) + '</h3><span class="tag urgent">' + esc(dt(o.date)) + "</span></header></div>";
+    const status = o.registered ? '<span class="tag ok">Registered</span>' : o.register.required ? '<span class="tag urgent">Register</span>' : "";
+    const action = !o.registered && o.register.required
+      ? '<p class="act">Register in ' + esc(o.register.where.split(/[:.;]/)[0]) + (o.register.by ? " by " + esc(dt(o.register.by)) : "") + ', before you spend.</p>' : "";
+    const urgent = o.alerts.filter((a) => a.level === "urgent" && !/^Register/.test(a.text)).map((a) => '<p class="alert">' + esc(a.text) + "</p>").join("");
+    const reqs = o.requirements.map((r) => { const f = Math.min(100, (r.spent / r.target) * 100); return '<div class="req"><div class="rq"><span>' + esc(short(r.label)) + '</span><span class="num mute">' + (r.done ? "Done" : m0(r.left) + " to go") + '</span></div><div class="pbar"><i class="' + (r.done ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div>' + (!r.done && r.spent + r.left ? '<div class="small mute">About ' + m0(r.perWeek) + " a week until " + esc(dt(r.window.to)) + "</div>" : "") + "</div>"; }).join("");
+    const det = [o.register.where ? "Register: " + o.register.where + (o.register.beforeSpend ? ". Spend before registering does not count." : "") : "", o.draw || "", o.credit || "", ...o.requirements.map((r) => r.label)].filter(Boolean).map((x) => "<li>" + esc(x) + "</li>").join("") +
+      o.alerts.filter((a) => a.level === "info").map((a) => '<li>' + esc(a.text) + "</li>").join("") +
+      o.flags.map((f) => '<li class="flag">' + esc(f) + "</li>").join("") +
+      o.sources.filter((x) => x.startsWith("https://")).map((x) => '<li><a href="' + esc(x) + '">' + esc(x.replace(/^https:\/\/(www\.)?/, "").slice(0, 60)) + "</a></li>").join("");
+    return '<div class="offer"><header><div><div class="small mute">' + esc(o.bank) + " · " + esc(dt(o.period.from)) + " – " + esc(dt(o.period.to)) + '</div><h3>' + esc(short(o.title).replace(/^(HSBC|Hang Seng|Citi)\s+/, "")) + "</h3></div>" + status + "</header>" + action + urgent + reqs +
+      '<details class="od"><summary>Details' + (o.flags.length ? ' <span class="warn">· ' + o.flags.length + " to check</span>" : "") + '</summary><ul>' + det + '</ul><div class="regrow"><div><label for="reg-' + esc(o.id) + '">I registered on</label><input type="date" id="reg-' + esc(o.id) + '" value="' + esc(o.registered || "") + '"></div><button type="button" data-reg="' + esc(o.id) + '">Save</button>' + (o.registered ? '<button type="button" data-unreg="' + esc(o.id) + '">Clear</button>' : "") + "</div></details>" +
+      (!o.registered && o.register.required ? '<button type="button" class="primary regnow" data-regtoday="' + esc(o.id) + '">I registered today</button>' : "") + "</div>";
   }).join("") || '<p class="mute">No seasonal offers for your cards right now.</p>';
 }
 $("#offers").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.reg) { const v = $("#reg-" + CSS.escape(b.dataset.reg)).value; if (!v) return; profile.registrations = Object.assign({}, profile.registrations, { [b.dataset.reg]: v }); saveProfile(); render(); }
+  if (b.dataset.regtoday) { profile.registrations = Object.assign({}, profile.registrations, { [b.dataset.regtoday]: today() }); saveProfile(); render(); return; }
   if (b.dataset.unreg) { const r = Object.assign({}, profile.registrations); delete r[b.dataset.unreg]; profile.registrations = r; saveProfile(); render(); }
 });
 
 const typeTxt = (t) => [t.currency === "fx" ? "foreign" + (t.fxCurrency ? " " + t.fxCurrency : "") : t.currency === "dcc" ? "HKD abroad (DCC)" : "", t.region === "overseas" ? "overseas" : "", t.channel === "online" ? "online" : "", t.category && t.category !== "other" ? t.category : "", t.payment && t.payment !== "card" ? t.payment : ""].filter(Boolean).join(", ") || "local";
 function renderTx() {
   const rows = [...txs].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 200);
-  $("#txTable tbody").innerHTML = rows.length ? rows.map((t) => '<tr><td class="num">' + esc(t.date) + "</td><td>" + esc(t.merchant || t.note || "—") + (t.source === "statement" ? ' <span class="small mute">statement</span>' : "") + "</td><td>" + esc(cardName(t.card)) + "</td><td>" + esc(typeTxt(t)) + '</td><td class="r num">' + money(t.amount) + '</td><td class="r"><button type="button" class="ghost" data-del="' + esc(t.id) + '" aria-label="Delete">Delete</button></td></tr>').join("") : '<tr><td colspan="6" class="mute">Nothing logged yet. Log purchases as you go, or import a statement.</td></tr>';
+  $("#txTable tbody").innerHTML = rows.length ? rows.map((t) => '<tr><td class="num">' + esc(t.date) + "</td><td>" + esc(t.merchant || t.note || "—") + (t.source === "statement" ? ' <span class="small mute">statement</span>' : "") + "</td><td>" + esc(cardName(t.card)) + "</td><td>" + esc(typeTxt(t)) + '</td><td class="r num">' + money(t.amount) + '</td><td class="r"><button type="button" class="ghost" data-del="' + esc(t.id) + '" aria-label="Delete">Delete</button></td></tr>').join("") : '<tr><td colspan="6" class="mute emp">Nothing logged yet. Log purchases as you go, or import a statement.</td></tr>';
 }
 $("#txTable").addEventListener("click", (e) => { const b = e.target.closest("[data-del]"); if (b) delTx(b.dataset.del); });
 
 function renderWallet() {
-  $("#walletList").innerHTML = RULES.cards.map((c) => '<label class="cardrow" style="color:var(--ink);font-size:16px;margin:0"><input type="checkbox" data-card="' + esc(c.id) + '"' + (profile.wallet.includes(c.id) ? " checked" : "") + "> " + esc(c.name) + ' <span class="small mute">' + esc(c.network) + "</span></label>").join("");
+  $("#walletList").innerHTML = RULES.cards.map((c) => '<label class="cardrow"><input type="checkbox" data-card="' + esc(c.id) + '"' + (profile.wallet.includes(c.id) ? " checked" : "") + "> " + esc(c.name) + ' <span class="small mute">' + esc(c.issuer) + " · " + esc(c.network) + "</span></label>").join("");
   $("#sMile").value = profile.settings.mileValue ?? 0.1;
   $("#sStmt").value = (profile.settings.statementDay || {})["citi-pm"] ?? 1;
   $("#sDcc").value = ((profile.settings.dccMarkup ?? (RULES.fees || {}).dccMarkup ?? 0.03) * 100).toFixed(1);
@@ -825,7 +832,7 @@ $("#sStmt").addEventListener("change", () => { const v = parseInt($("#sStmt").va
 function renderFlags() {
   const all = [...FLAGS, ...PROMOS.promos.flatMap((p) => (p.flags || []).map((f) => ({ text: f, about: p.title })))];
   $("#flags").innerHTML = all.map((f) => "<li>" + (f.about ? "<strong>" + esc(f.about) + ":</strong> " : "") + esc(f.text) + "</li>").join("");
-  $("#rulesInfo").textContent = "Rules checked " + RULES.verifiedOn + " · offers checked " + PROMOS.verifiedOn;
+  $("#rulesInfo").textContent = "Card rules checked " + RULES.verifiedOn + ". Offers checked " + PROMOS.verifiedOn + ".";
   $("#rulesSrc").textContent = "Rules version " + RULES.version + ". Mile value and fees are estimates; bank terms decide what you are paid.";
 }
 
@@ -928,7 +935,16 @@ $("#stmtFile").addEventListener("change", async (e) => {
   } catch (err) { box.textContent = "Could not read that statement" + (err.code === "rate_limited" ? " (busy, try again in a minute)." : ". Try a CSV export, or log purchases by hand."); }
 });
 
-syncSegs(); renderWallet(); renderFlags(); render(); $("#fText").focus({ preventScroll: true });
+const TABS = ["pay", "offers", "spending", "wallet"];
+function route() {
+  const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "pay";
+  document.querySelectorAll("[data-view]").forEach((v) => (v.hidden = v.dataset.view !== t));
+  document.querySelectorAll("[data-tab]").forEach((a) => { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  scrollTo(0, 0);
+  if (t === "pay") $("#fText").focus({ preventScroll: true });
+}
+addEventListener("hashchange", route);
+syncSegs(); renderWallet(); renderFlags(); render(); route();
 }
 </script>
 </body>
