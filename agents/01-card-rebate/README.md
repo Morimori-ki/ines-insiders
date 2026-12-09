@@ -2,7 +2,7 @@
 
 Tells me which of my credit cards to use for a purchase so I get the most back, keeps track of monthly and yearly caps, and makes sure I register for seasonal bank offers and reach their spend targets.
 
-**Live page:** a private Claude page ("Which Card"). This folder holds its code, data and evals.
+**Live page:** a private Claude page ("Cash Rebate"). This folder holds its code, data and evals.
 
 ## What it does
 

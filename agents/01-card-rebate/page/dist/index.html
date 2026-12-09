@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Which Card</title>
-<meta name="claude:search" content="A clean, minimal Hong Kong credit card picker: type what you are paying for in one box and it shows which card in your wallet earns the most after foreign-currency fees, DCC and Visa or Mastercard rates. Tabs track seasonal bank offers and registration, caps and spending, and your wallet. Ink on white with one teal accent.">
+<title>Cash Rebate</title>
+<meta name="claude:search" content="Cash Rebate: a clean, minimal Hong Kong credit card picker: type what you are paying for in one box and it shows which card in your wallet earns the most after foreign-currency fees, DCC and Visa or Mastercard rates. Tabs track seasonal bank offers and registration, caps and spending, and your wallet. Ink on white with one teal accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -34,14 +34,14 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 
 <style>
 .bar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;max-width:640px;margin:0 auto;padding:22px 20px 0}
-.logo{font-size:15px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;white-space:nowrap}.mark{flex:none}
 .tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}.tabs a{flex:none;padding:4px 0;color:var(--mute);text-decoration:none;font-size:15px}.tabs a[aria-current=page]{color:var(--ink);font-weight:600}
 .tabs .badge{margin-left:5px;color:var(--blue);font-weight:600;font-size:13px}
 .view{padding:36px 0 72px}.view[hidden]{display:none}
 @media(max-width:520px){.bar{flex-direction:column;align-items:flex-start;gap:10px}}
 </style>
 <header class="bar">
-  <div class="logo">Which Card</div>
+  <div class="logo"><svg class="mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 9h15" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="16.5" r="5" fill="var(--blue)"/><path d="M15.6 16.4l1.4 1.4 2.6-2.8" fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cash rebate</div>
   <nav class="tabs" aria-label="Sections">
     <a href="#pay" data-tab="pay">Pay</a><a href="#offers" data-tab="offers">Offers <span class="badge" id="offerBadge" hidden></span></a><a href="#spending" data-tab="spending">Spending</a><a href="#wallet" data-tab="wallet">Wallet</a>
   </nav>
