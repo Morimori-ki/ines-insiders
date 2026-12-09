@@ -62,6 +62,18 @@ for (const c of set.promoCases) {
   }
 }
 
+let moBest = 0, moBestTotal = 0;
+for (const c of set.merchantCases || []) {
+  const settings = { mileValue: 0.1, promos, registrations: c.registrations || {} };
+  const res = E.recommend(rules, c.purchase, set.wallet, c.history || [], settings);
+  const by = Object.fromEntries(res.map((r) => [r.card, r]));
+  const x = c.expect;
+  if (x.best) { moBestTotal++; if (check(c.id, "best card", res[0].card === x.best, "got " + res[0].card + " (" + res[0].net + ")")) moBest++; }
+  if (x.bestNet !== undefined) { moBestTotal++; if (check(c.id, "best net", Math.abs(res[0].net - x.bestNet) <= TOL, "got " + res[0].net)) moBest++; }
+  for (const [card, v] of Object.entries(x.net || {})) check(c.id, "net " + card, by[card] && Math.abs(by[card].net - v) <= TOL, "want " + v + " got " + (by[card] && by[card].net));
+  for (const [card, v] of Object.entries(x.offerIfRegistered || {})) { const o = (by[card].merchantOffers || [])[0]; check(c.id, "if registered " + card, o && !o.registered && o.units === v, JSON.stringify(o)); }
+}
+
 let credOk = 0, credTotal = 0;
 for (const c of set.creditCases || []) {
   const r = E.predictCredited(rules, c.history, { mileValue: 0.1 }, c.card, c.from, c.to);
@@ -87,6 +99,7 @@ const summary = {
   rulesVersion: rules.version,
   cases: set.cases.length + set.promoCases.length,
   bestCardAccuracy: bestOk + "/" + bestTotal,
+  merchantOfferBest: moBest + "/" + moBestTotal,
   creditingChecks: credOk + "/" + credTotal,
   descriptionFieldsRead: fieldsOk + "/" + fieldsTotal,
   checksPassed: passed + "/" + checks,

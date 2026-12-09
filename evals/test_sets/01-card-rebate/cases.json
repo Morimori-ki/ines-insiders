@@ -897,5 +897,242 @@
     "exact": 0.4
    }
   }
+ ],
+ "merchantCases": [
+  {
+   "id": "hs-fortress-registered",
+   "why": "Registered Hang Seng × Fortress: HK$9,000 single purchase earns the HK$8,000 tier (+$200) on top of 0.4%",
+   "registrations": {
+    "hs-fortress-2026": "2026-11-05"
+   },
+   "purchase": {
+    "date": "2026-12-09",
+    "merchant": "Fortress 豐澤",
+    "category": "shopping",
+    "amount": 9000
+   },
+   "expect": {
+    "best": "hs-cuhk",
+    "net": {
+     "hs-cuhk": 236,
+     "citi-pm": 112.5,
+     "hsbc-red": 36
+    }
+   }
+  },
+  {
+   "id": "hs-fortress-not-registered",
+   "why": "Not registered: the +$200 is shown as 'if you register' but not counted",
+   "registrations": {},
+   "purchase": {
+    "date": "2026-12-09",
+    "merchant": "Fortress 豐澤",
+    "category": "shopping",
+    "amount": 9000
+   },
+   "expect": {
+    "best": "citi-pm",
+    "net": {
+     "hs-cuhk": 36
+    },
+    "offerIfRegistered": {
+     "hs-cuhk": 200
+    }
+   }
+  },
+  {
+   "id": "hs-fortress-tier-used",
+   "why": "Each tier once: the HK$8,000 tier was already used on 1 Dec",
+   "registrations": {
+    "hs-fortress-2026": "2026-11-05"
+   },
+   "history": [
+    {
+     "date": "2026-12-01",
+     "card": "hs-cuhk",
+     "amount": 8500,
+     "merchant": "Fortress"
+    }
+   ],
+   "purchase": {
+    "date": "2026-12-09",
+    "merchant": "Fortress 豐澤",
+    "category": "shopping",
+    "amount": 9000
+   },
+   "expect": {
+    "best": "citi-pm",
+    "net": {
+     "hs-cuhk": 36
+    }
+   }
+  },
+  {
+   "id": "hs-fortress-lower-tier-still-free",
+   "why": "HK$8,000 tier used, but the HK$4,000–7,999 tier is still available",
+   "registrations": {
+    "hs-fortress-2026": "2026-11-05"
+   },
+   "history": [
+    {
+     "date": "2026-12-01",
+     "card": "hs-cuhk",
+     "amount": 8500,
+     "merchant": "Fortress"
+    }
+   ],
+   "purchase": {
+    "date": "2026-12-09",
+    "merchant": "Fortress 豐澤",
+    "category": "shopping",
+    "amount": 5000
+   },
+   "expect": {
+    "best": "hs-cuhk",
+    "net": {
+     "hs-cuhk": 120,
+     "citi-pm": 62.5
+    }
+   }
+  },
+  {
+   "id": "mannings-friday",
+   "why": "HSBC's own example: HK$1,000 at Mannings on a Friday = $4 + $50 + $50 = $104 RC",
+   "registrations": {
+    "hsbc-mannings-2026": "2026-12-01"
+   },
+   "purchase": {
+    "date": "2026-12-11",
+    "amount": 1000,
+    "merchant": "Mannings 萬寧"
+   },
+   "expect": {
+    "bestNet": 104,
+    "net": {
+     "hsbc-red": 104,
+     "hsbc-vs": 104,
+     "citi-pm": 12.5
+    }
+   }
+  },
+  {
+   "id": "mannings-below-threshold",
+   "why": "HK$600 on a Monday is below the HK$1,000 total needed: no extra yet",
+   "registrations": {
+    "hsbc-mannings-2026": "2026-12-01"
+   },
+   "purchase": {
+    "date": "2026-12-07",
+    "amount": 600,
+    "merchant": "Mannings"
+   },
+   "expect": {
+    "best": "citi-pm",
+    "net": {
+     "hsbc-red": 2.4,
+     "citi-pm": 7.5
+    }
+   }
+  },
+  {
+   "id": "mannings-crossing-threshold",
+   "why": "Crossing HK$1,000 unlocks 5% on the whole HK$1,200, credited with this purchase: 2.4 + 60",
+   "registrations": {
+    "hsbc-mannings-2026": "2026-12-01"
+   },
+   "history": [
+    {
+     "date": "2026-12-02",
+     "card": "hsbc-red",
+     "amount": 600,
+     "merchant": "Mannings"
+    }
+   ],
+   "purchase": {
+    "date": "2026-12-07",
+    "amount": 600,
+    "merchant": "Mannings"
+   },
+   "expect": {
+    "net": {
+     "hsbc-red": 62.4
+    }
+   }
+  },
+  {
+   "id": "broadway-3500-tier",
+   "why": "HK$4,000 at Broadway reaches the 3% tier, capped at $120 RC; plus 0.4% basic",
+   "registrations": {
+    "hsbc-broadway-2026": "2026-12-01"
+   },
+   "purchase": {
+    "date": "2026-12-09",
+    "amount": 4000,
+    "merchant": "Broadway 百老滙",
+    "category": "shopping"
+   },
+   "expect": {
+    "bestNet": 136,
+    "net": {
+     "hsbc-red": 136,
+     "citi-pm": 50
+    }
+   }
+  },
+  {
+   "id": "xiaomi-instore",
+   "why": "HSBC × Xiaomi: HK$7,500 in store = HK$300 off at the till, no registration",
+   "registrations": {},
+   "purchase": {
+    "date": "2026-12-09",
+    "amount": 7500,
+    "merchant": "Xiaomi 小米"
+   },
+   "expect": {
+    "bestNet": 330,
+    "net": {
+     "hsbc-vs": 330,
+     "citi-pm": 93.75
+    }
+   }
+  },
+  {
+   "id": "xiaomi-online-excluded",
+   "why": "The Xiaomi discount is in-store only; online, Red's 4% wins",
+   "registrations": {},
+   "purchase": {
+    "date": "2026-12-09",
+    "amount": 7500,
+    "merchant": "Xiaomi online",
+    "channel": "online"
+   },
+   "expect": {
+    "best": "hsbc-red",
+    "net": {
+     "hsbc-red": 300,
+     "hsbc-vs": 30
+    }
+   }
+  },
+  {
+   "id": "hsbc-fortress-unconfirmed",
+   "why": "The unconfirmed HSBC × Fortress offer is not counted",
+   "registrations": {
+    "hsbc-fortress": "2026-12-01"
+   },
+   "purchase": {
+    "date": "2026-12-09",
+    "merchant": "Fortress 豐澤",
+    "category": "shopping",
+    "amount": 7000
+   },
+   "expect": {
+    "best": "citi-pm",
+    "net": {
+     "hsbc-red": 28,
+     "citi-pm": 87.5
+    }
+   }
+  }
  ]
 }

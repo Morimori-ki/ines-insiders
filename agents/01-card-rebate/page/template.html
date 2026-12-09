@@ -115,12 +115,15 @@ details.other{border-bottom:1px solid var(--line)}details.other>summary{cursor:p
 .intro{color:var(--mute);font-size:14px;margin:0 0 18px}
 .offer h3{font-size:17px;margin-top:2px}.act{margin:10px 0 0;font-size:14px}.rq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;font-size:14px}
 details.od{margin-top:10px}details.od summary{cursor:pointer;font-size:14px;color:var(--blue);min-height:32px;display:flex;align-items:center}details.od ul{margin:4px 0;padding-left:18px;font-size:13px;color:var(--mute)}details.od li{margin:4px 0;overflow-wrap:anywhere}
-.regnow{margin-top:12px}
+.regrow{margin-top:14px}
 </style>
 <section class="view" id="v-offers" data-view="offers" hidden><div class="col">
   <h2>Seasonal offers</h2>
   <p class="intro">Register before you spend: progress only counts purchases logged on or after the date you registered.</p>
   <div id="offers"></div>
+  <h2 class="sp">Merchant offers</h2>
+  <p class="intro">Deals at one shop. They change the card picked for you when you type that merchant.</p>
+  <div id="mOffers"></div>
 </div></section>
 
 <style>
@@ -191,7 +194,7 @@ let FXRATES = null; // {date, spreads:{Visa:{JPY:0.004}, Mastercard:{...}}, sour
 function effSettings() {
   const ns = {};
   for (const net of ["Visa", "Mastercard"]) ns[net] = Object.assign({}, (FXRATES && FXRATES.spreads && FXRATES.spreads[net]) || {}, ((profile.settings.networkSpread || {})[net]) || {});
-  return Object.assign({}, profile.settings, { networkSpread: ns });
+  return Object.assign({}, profile.settings, { networkSpread: ns, promos: PROMOS, registrations: profile.registrations });
 }
 const ALLCARDS = () => RULES.cards.map((c) => c.id);
 const cardName = (id) => (RULES.cards.find((c) => c.id === id) || { name: id }).name;
@@ -292,18 +295,25 @@ function renderLedger() {
   // What the app shows on the day: banks credit whole units per purchase.
   const roundNote = (r) => {
     if (!r.units) return "";
-    const diff = Math.abs(r.credited - r.units) > 0.004;
+    const moU = r.lines.filter((l) => l.merchantOffer).reduce((t, l) => t + (l.units || 0), 0);
+    const later = moU ? " The merchant offer's +" + shortUnits(moU, r.unit) + " is credited separately, later." : "";
+    const diff = Math.abs(r.credited - (r.units - moU)) > 0.004;
+    return roundNote0(r, diff).replace("</p>", later + "</p>");
+  };
+  const roundNote0 = (r, diff) => {
     if (r.unit === "RC") return '<p class="small mute rn">In the HSBC app this purchase should show <strong>$' + Math.round(r.credited) + " RewardCash</strong>" + (diff ? ". HSBC credits whole dollars per HK$250 and carries the leftover spending to your next purchase, so nothing is lost." : ".") + "</p>";
     if (r.unit === "FUN") return '<p class="small mute rn">In the Hang Seng app this should show <strong>$' + Math.round(r.credited) + " +FUN Dollars</strong>" + (diff ? ". Hang Seng drops fractions under $1." : ".") + "</p>";
     return '<p class="small mute rn">In the Citi app this should show <strong>' + Math.round(r.credited * 12).toLocaleString() + " points</strong> (rounded to whole points; 12 points = 1 mile).</p>";
   };
   const breakdown = (r) => {
-    const rows = r.lines.filter((l) => l.units > 0 || r.lines.length === 1).map((l) =>
-      '<tr><td>' + esc(lineName(l)) + (l.spend !== p.amount ? ' <span class="mute">(on ' + money(l.spend) + ")</span>" : "") + '</td><td class="r num">' + esc(shortUnits(l.units, r.unit)) + "</td></tr>").join("");
+    const rows = r.lines.filter((l) => !l.merchantOffer && (l.units > 0 || r.lines.length === 1)).map((l) =>
+      '<tr><td>' + esc(lineName(l)) + (l.spend !== p.amount ? ' <span class="mute">(on ' + money(l.spend) + ")</span>" : "") + '</td><td class="r num">' + esc(shortUnits(l.units, r.unit)) + "</td></tr>").join("") +
+      r.lines.filter((l) => l.merchantOffer && l.units).map((l) => '<tr><td>' + esc(l.label) + ' <span class="mute">(merchant offer' + (l.credit ? "; " + esc(l.credit.replace(/\.$/, "")) : "") + ')</span></td><td class="r num">' + esc(shortUnits(l.units, r.unit)) + "</td></tr>").join("");
     const total = '<tr class="sub"><td>You get <span class="mute">(' + esc(worthTxt(r)) + ')</span></td><td class="r num">' + esc(shortUnits(r.units, r.unit)) + (r.unit === "MILE" ? "" : "") + "</td></tr>";
     const fees = r.feeLines.map((f) => '<tr><td>' + esc(f.label.replace(/ ~?\d+(\.\d+)?%/, "")) + ' <span class="mute">(' + esc((f.label.match(/~?\d+(\.\d+)?%/) || [""])[0]) + ' of HK$' + p.amount.toLocaleString() + ', on your statement)</span></td><td class="r num">−' + money(f.amount) + "</td></tr>").join("");
     const net = '<tr class="tot"><td>Worth to you <span class="mute">(' + esc(shortUnits(r.units, r.unit)) + " = " + money(r.value) + (r.fee ? ", minus fees" : "") + ")</span></td><td class=\"r num\">" + money(r.net) + "</td></tr>";
-    return '<table class="bd"><tbody>' + rows + total + fees + net + "</tbody></table>";
+    const off = r.lines.filter((l) => l.merchantOffer && l.hkd).map((l) => '<tr><td>' + esc(l.label.replace(/ \(HK\$ off at the till\)/, "")) + ' <span class="mute">(discount at the till)</span></td><td class="r num">+' + money(l.hkd) + "</td></tr>").join("");
+    return '<table class="bd"><tbody>' + rows + total + fees + off + net + "</tbody></table>";
   };
   const how = (r) => {
     const parts = r.lines.map((l) => "<li>" + esc(l.label) + (l.spend !== p.amount ? " — on " + money(l.spend) + " of this purchase" : "") + "</li>").join("");
@@ -325,6 +335,11 @@ function renderLedger() {
   let html = '<div class="ans"><div class="use">Best card for this</div><div class="n">' + esc(w.name) + '</div>' +
     '<p class="earn">You get <span class="v num">' + esc(appUnits(w.units, w.unit)) + "</span>" +
     '<span class="sub2">' + (w.unit === "MILE" ? "= " + Math.round(w.units).toLocaleString() + " Asia Miles · " : "") + (w.fee ? "worth " + money(w.value) + ", minus " + money(w.fee) + " in fees = <strong>" + money(w.net) + "</strong>" : "worth <strong>" + money(w.value) + "</strong>") + "</span></p>" + roundNote(w) + breakdown(w);
+  const moNote = (r) => (r.merchantOffers || []).map((o) => !o.registered && (o.units || o.hkd) ? '<p class="tip">Register for <strong>' + esc(o.title) + "</strong> before paying and this card also gets " + (o.hkd ? money(o.hkd) + " off" : "+" + esc(shortUnits(o.units, r.unit))) + '. <a href="#offers">See Offers</a></p>' : o.hint ? '<p class="small mute rn">' + esc(o.hint) + "</p>" : "").join("");
+  html += moNote(w);
+  // a better deal on another card if you register for its merchant offer
+  const alt = res.slice(1).map((r) => ({ r, o: (r.merchantOffers || []).find((o) => !o.registered && (o.units || o.hkd)) })).filter((x) => x.o).map((x) => ({ ...x, v: x.r.net + (x.o.hkd || x.o.units * (x.r.unit === "MILE" ? mv : 1)) })).filter((x) => x.v > w.net).sort((a, b) => b.v - a.v)[0];
+  if (alt) html += '<p class="tip">Better if you register first: <strong>' + esc(alt.r.name) + "</strong> with " + esc(alt.o.title) + " would be worth about " + money(alt.v) + '. <a href="#offers">Register in Offers</a></p>';
   if (sc && sc.saving > 0) html += '<p class="tip">' + (p.currency === "dcc" ? "Tip: pay in the local currency instead of HKD — about " + money(sc.saving) + " better." : "Tip: if the till offers to charge you in HKD, say no — it would cost about " + money(sc.saving) + " more.") + "</p>";
   html += more(w, false) +
     '<div class="logrow"><button type="button" class="primary" data-log="' + esc(w.card) + '">Paid with this card · Log it</button><select id="logOther" aria-label="Log with another card"><option value="">Used another card…</option>' + res.slice(1).map((r) => '<option value="' + esc(r.card) + '">' + esc(r.name) + "</option>").join("") + "</select></div></div>";
@@ -375,16 +390,54 @@ function renderOffers() {
       o.flags.map((f) => '<li class="flag">' + esc(f) + "</li>").join("") +
       o.sources.filter((x) => x.startsWith("https://")).map((x) => '<li><a href="' + esc(x) + '">' + esc(x.replace(/^https:\/\/(www\.)?/, "").slice(0, 60)) + "</a></li>").join("");
     return '<div class="offer"><header><div><div class="small mute">' + esc(o.bank) + " · " + esc(dt(o.period.from)) + " – " + esc(dt(o.period.to)) + '</div><h3>' + esc(short(o.title).replace(/^(HSBC|Hang Seng|Citi)\s+/, "")) + "</h3></div>" + status + "</header>" + action + urgent + reqs +
-      '<details class="od"><summary>Details' + (o.flags.length ? ' <span class="warn">&nbsp;· ' + o.flags.length + " to check</span>" : "") + '</summary><ul>' + det + '</ul><div class="regrow"><div><label for="reg-' + esc(o.id) + '">I registered on</label><input type="date" id="reg-' + esc(o.id) + '" value="' + esc(o.registered || "") + '"></div><button type="button" data-reg="' + esc(o.id) + '">Save</button>' + (o.registered ? '<button type="button" data-unreg="' + esc(o.id) + '">Clear</button>' : "") + "</div></details>" +
-      (!o.registered && o.register.required ? '<button type="button" class="primary regnow" data-regtoday="' + esc(o.id) + '">I registered today</button>' : "") + "</div>";
+      '<details class="od"><summary>Details' + (o.flags.length ? ' <span class="warn">&nbsp;· ' + o.flags.length + " to check</span>" : "") + '</summary><ul>' + det + "</ul></details>" +
+      (o.register.required ? regRow(o.id, o.registered) : "") + "</div>";
   }).join("") || '<p class="mute">No seasonal offers for your cards right now.</p>';
+  renderMerchantOffers(dt, short);
 }
-$("#offers").addEventListener("click", (e) => {
+// "Registered on [date]" is always visible; "Today" fills it in one tap.
+function regRow(id, date) {
+  return '<div class="regrow"><div><label for="reg-' + esc(id) + '">Registered on</label><input type="date" id="reg-' + esc(id) + '" value="' + esc(date || "") + '" max="' + today() + '"></div>' +
+    (date ? '<button type="button" data-unreg="' + esc(id) + '">Not registered</button>' : '<button type="button" class="primary" data-regtoday="' + esc(id) + '">Today</button>') + "</div>";
+}
+function renderMerchantOffers(dt, short) {
+  const d = today();
+  const mos = (PROMOS.merchantOffers || []).filter((m) => d <= m.period.to && m.cards.some((c) => profile.wallet.includes(c)));
+  $("#mOffers").innerHTML = mos.map((m) => {
+    const reg = m.register || {};
+    const regd = profile.registrations[m.id];
+    const status = m.unconfirmed ? '<span class="tag">Not confirmed</span>' : regd ? '<span class="tag ok">Registered</span>' : reg.required ? '<span class="tag urgent">Register</span>' : '<span class="tag ok">No sign-up</span>';
+    const what = m.type === "perTxnTier" ? m.tiers.map((t) => "HK$" + t.min.toLocaleString() + (t.max ? "–" + Math.floor(t.max).toLocaleString() : "+") + " in one purchase → +" + t.units + (m.unit === "FUN" ? " +FUN" : " RC") + (t.network ? " (" + t.network + " only)" : "")).join("; ") + (m.eachTierOnce ? "; each tier once" : "")
+      : m.type === "instantDiscount" ? m.tiers.map((t) => "HK$" + t.min.toLocaleString() + "+ → HK$" + t.hkd + " off").join("; ")
+      : m.type === "pctThreshold" ? "+" + Math.round(m.rate * 100) + "% once you've spent HK$" + m.threshold.toLocaleString() + " in total (max " + m.capUnits + " RC)" + (m.weekend ? "; +" + Math.round(m.weekend.rate * 100) + "% more Fri–Sun (max " + m.weekend.capUnits + " RC)" : "") + (m.minTxn ? "; purchases of HK$" + m.minTxn + "+" : "")
+      : m.type === "tieredCumulative" ? m.tiers.map((t) => "HK$" + t.min.toLocaleString() + "+ total → " + Math.round(t.rate * 100) + "% (max " + t.capUnits + " RC)").join("; ") + (m.minTxn ? "; purchases of HK$" + m.minTxn + "+" : "") : "";
+    const det = [reg.where ? "Register: " + reg.where + (reg.beforeSpend ? ". Spend before registering does not count." : "") : "", m.credit || ""].filter(Boolean).map((x) => "<li>" + esc(x) + "</li>").join("") +
+      (m.flags || []).map((f) => '<li class="flag">' + esc(f) + "</li>").join("") +
+      (m.sources || []).filter((x) => x.startsWith("https://")).map((x) => '<li><a href="' + esc(x) + '">' + esc(x.replace(/^https:\/\/(www\.)?/, "").slice(0, 60)) + "</a></li>").join("");
+    return '<div class="offer"><header><div><div class="small mute">' + esc(m.bank) + (m.unconfirmed ? "" : " · " + esc(dt(m.period.from)) + " – " + esc(dt(m.period.to))) + "</div><h3>" + esc(m.title.replace(/^(HSBC|Hang Seng|Citi)\s+×?\s*/, "")) + "</h3></div>" + status + "</header>" +
+      '<p class="act">' + esc(what) + "</p>" +
+      '<details class="od"><summary>Details' + ((m.flags || []).length ? ' <span class="warn">&nbsp;· ' + m.flags.length + " to check</span>" : "") + '</summary><ul>' + det + "</ul></details>" +
+      (reg.required && !m.unconfirmed ? regRow(m.id, regd) : "") + "</div>";
+  }).join("") || '<p class="mute">No merchant offers for your cards right now.</p>';
+}
+function offerClick(e) {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.reg) { const v = $("#reg-" + CSS.escape(b.dataset.reg)).value; if (!v) return; profile.registrations = Object.assign({}, profile.registrations, { [b.dataset.reg]: v }); saveProfile(); render(); }
   if (b.dataset.regtoday) { profile.registrations = Object.assign({}, profile.registrations, { [b.dataset.regtoday]: today() }); saveProfile(); render(); return; }
   if (b.dataset.unreg) { const r = Object.assign({}, profile.registrations); delete r[b.dataset.unreg]; profile.registrations = r; saveProfile(); render(); }
-});
+}
+$("#offers").addEventListener("click", offerClick);
+$("#mOffers").addEventListener("click", offerClick);
+// picking a date saves it straight away
+function offerDate(e) {
+  const i = e.target.closest('input[type=date][id^="reg-"]'); if (!i) return;
+  const id = i.id.slice(4);
+  const r = Object.assign({}, profile.registrations);
+  if (i.value) r[id] = i.value; else delete r[id];
+  profile.registrations = r; saveProfile(); render();
+}
+$("#offers").addEventListener("change", offerDate);
+$("#mOffers").addEventListener("change", offerDate);
 
 const typeTxt = (t) => [t.currency === "fx" ? "foreign" + (t.fxCurrency ? " " + t.fxCurrency : "") : t.currency === "dcc" ? "HKD abroad (DCC)" : "", t.region === "overseas" ? "overseas" : "", t.channel === "online" ? "online" : "", t.category && t.category !== "other" ? t.category : "", t.payment && t.payment !== "card" ? t.payment : ""].filter(Boolean).join(", ") || "local";
 function renderTx() {
