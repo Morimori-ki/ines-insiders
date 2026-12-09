@@ -1,6 +1,6 @@
 # Uniqlo HK offers
 
-A daily note of new Uniqlo Hong Kong sale and limited-offer items that come in your size, suit this week's Hong Kong weather, or are worth bringing back for a UK winter.
+A note every 3 days of new Uniqlo Hong Kong sale and limited-offer items that come in your size, suit this week's Hong Kong weather, or are worth bringing back for a UK winter.
 
 ## Features
 

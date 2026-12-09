@@ -1,6 +1,6 @@
 # Uniqlo HK offers playbook
 
-Ines' Insiders follows this playbook when Ines asks about Uniqlo deals, sales or limited offers in Hong Kong, what to buy for the Hong Kong weather, or winter clothes to take back to the UK. It also runs every day as a scheduled check. Paying for a purchase stays with **Cash rebate** ("which card for Uniqlo?"); logging it stays with **Finance**.
+Ines' Insiders follows this playbook when Ines asks about Uniqlo deals, sales or limited offers in Hong Kong, what to buy for the Hong Kong weather, or winter clothes to take back to the UK. It also runs as a scheduled check every 3 days at about 08:00 Hong Kong time. Paying for a purchase stays with **Cash rebate** ("which card for Uniqlo?"); logging it stays with **Finance**.
 
 ## What it decides
 
@@ -31,17 +31,17 @@ Every rule lives in `data/rules.json` and is documented at the top of `src/engin
 
 ## Jobs
 
-### Daily check (scheduled, 10:13 Hong Kong time)
+### Scheduled check (every 3 days, 07:43 Hong Kong time, so the note is there by about 08:00)
 1. `node playbooks/uniqlo-offers/src/cli.js bundle --seen /mnt/project-files/ines-insiders/uniqlo-offers/seen.json > /tmp/uq-run.js`
 2. Read `/tmp/uq-run.js` and pass it, unchanged, as the code of one `browser_repl` call. (It opens its own tab, reads, closes the tab.)
 3. The output has the message between `=====MESSAGE=====` and `=====COUNTS=====`, then `MARKS {…}`.
-4. If `counts.sent` is 0: send nothing (Ines chose silent days). Still record the marks.
+4. If `counts.sent` is 0: send nothing (Ines chose silent runs). Still record the marks.
 5. Otherwise send a push notification ("Uniqlo HK: N new in XS, M end tomorrow") and post the message as is.
 6. After sending: `node playbooks/uniqlo-offers/src/cli.js mark /mnt/project-files/ines-insiders/uniqlo-offers/seen.json '<MARKS json>'`.
 7. A `(problems: …)` line: if the listing or the weather failed, say in one line what failed. A stock check that stopped early is fine (those items trust the XS filter).
 
 ### "Any Uniqlo deals?" / "more Uniqlo" / "show me everything"
-Same as the daily check, but with `bundle --all` (every current match, ignoring what was sent, up to 200 lines). Don't record marks for `--all`.
+Same as the scheduled check, but with `bundle --all` (every current match, ignoring what was sent, up to 200 lines). Don't record marks for `--all`.
 
 ### "Why didn't you tell me about X?"
 Ask for the link or the product number (six digits, e.g. 487408). Run a normal bundle and find it; or, offline, `cli.js why <fetched.json> <code>` prints each rule's verdict. If it isn't in the fetch, it isn't on offer online in XS today.

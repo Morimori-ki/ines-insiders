@@ -5,7 +5,7 @@
  * fail. In a real browser tab on that site, the site's own search API answers normally.
  * Everything here is read-only: no login, no cart, no favourites.
  *
- * Steps (see CLAUDE.md, "Daily check"):
+ * Steps (see CLAUDE.md, "Scheduled check"):
  *   1. let tab = await browser.tabs.create("https://www.uniqlo.com.hk/zh_HK/c/sale-women.html");
  *   2. Paste this file. Then:
  *        const F = await uniqloFetch(tab, CONFIG);  // CONFIG = rules.json → "fetch"

@@ -47,5 +47,5 @@ Create `playbooks/<name>/` with its `CLAUDE.md` (the jobs it handles and how to 
 |---|---|---|---|
 | `playbooks/cash-rebate` | Best card per purchase after fees; caps; seasonal and single-shop offers; registration tracking; statement checks (Hong Kong) | [Cash Rebate](https://claude.ai/artifact/BU4NBoQKwWFAknFNTW82yQ) | Live |
 | `playbooks/finance` | Spending log (typed, receipt photos, Cash Rebate, statements), monthly totals in HK$ and £, budgets with alerts, repeating payments, unusual spending | [Finance](https://claude.ai/artifact/FNXrAFxnL4fSBnch6YLYH8) | Live |
-| `playbooks/uniqlo-offers` | New Uniqlo HK sale and limited-offer items in XS, judged against the Hong Kong forecast and a UK winter; daily note, only what's new | — (message) | Live |
+| `playbooks/uniqlo-offers` | New Uniqlo HK sale and limited-offer items in XS, judged against the Hong Kong forecast and a UK winter; note every 3 days, only what's new | — (message) | Live |
 | `playbooks/groceries` | Grocery deals and shopping plan | — | Planned |
