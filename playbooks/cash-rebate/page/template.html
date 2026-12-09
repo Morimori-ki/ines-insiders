@@ -122,6 +122,7 @@ details.od{margin-top:10px}details.od summary{cursor:pointer;font-size:14px;colo
 .reg .no{color:var(--red);font-weight:600}.reg button{min-height:0;border:0;background:none;padding:0 0 0 8px;font-size:12px;color:var(--blue);cursor:pointer}
 .reg input{font-size:13px;padding:2px 4px;min-height:0;width:auto}
 .kind{font-size:12px;color:var(--mute)}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-size:16px}.btnlike:hover{background:var(--soft)}
 .cardtabs{flex-wrap:nowrap;overflow-x:auto;margin:4px 0 8px;padding-bottom:4px;scrollbar-width:none}.cardtabs button{flex:none;padding:0 10px;font-size:13px;min-height:32px}
 .youdo{margin:10px 0 0;font-size:14px;padding:8px 10px;background:var(--soft,#fff4e5);border-left:3px solid var(--red)}
 .flagh{font-size:13px;font-weight:600;margin:14px 0 4px;list-style:none}
@@ -179,6 +180,11 @@ h2.sp{margin-top:48px}
   <ul class="src" id="flags"></ul>
   <p class="small mute" id="rulesInfo"></p>
   <p class="small mute" id="rulesSrc"></p>
+  <h2 class="sp">Your data</h2>
+  <div id="account"></div>
+  <p class="small mute" style="margin-top:8px">A backup file holds your cards, settings, registrations, purchases and statement checks. Use it to move your data between this page and the Cash Rebate app.</p>
+  <div class="row2" style="margin-top:8px"><button type="button" id="bkExport">Export backup</button><label class="btnlike" for="bkFile">Import backup<input type="file" id="bkFile" accept="application/json,.json" hidden></label></div>
+  <p class="small mute" id="bkState"></p>
 </div></section>
 </main>
 
@@ -519,7 +525,7 @@ async function delTx(id) {
   try { db = await claude.use("db"); } catch (e) { db = null; }
   if (!db) { clearTimeout(timer); $("#saveState").textContent = "Saving is unavailable here (signed out?). The picker still works."; return; }
   let gotProfile = false, gotTx = false;
-  const done = () => { if (gotProfile && gotTx) { clearTimeout(timer); $("#saveState").textContent = txs.length + " purchases logged. Saved privately to this page."; } };
+  const done = () => { if (gotProfile && gotTx) { clearTimeout(timer); $("#saveState").textContent = txs.length + " purchases logged. " + (window.CR_SAVED_TEXT || "Saved privately to this page."); } };
   db.doc("me/profile").onSnapshot((s) => { if (s.exists) { const d = s.data(); profile = { wallet: d.wallet ? [...d.wallet] : ALLCARDS(), settings: Object.assign({ mileValue: 0.1 }, d.settings || {}), registrations: Object.assign({}, d.registrations || {}) }; } gotProfile = true; renderWallet(); render(); done(); }, (e) => { $("#saveState").textContent = "Could not load settings: " + (e.message || e); });
   db.collection("me/profile/recon").onSnapshot((s) => { recons = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); renderRecons(); }, () => {});
   db.collection("me/profile/tx").onSnapshot((s) => { txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); gotTx = true; render(); done(); }, (e) => { $("#saveState").textContent = "Could not load your log: " + (e.message || e); });
@@ -528,6 +534,37 @@ async function delTx(id) {
   db.doc("config/fxrates").onSnapshot((s) => { if (s.exists) { FXRATES = JSON.parse(JSON.stringify(s.data())); $("#fxInfo").textContent = "Measured network rates from " + (FXRATES.date || "?") + " are used per currency where available; your % applies to other currencies. Visa Signature and CUHK card are Visa; Red and PremierMiles are Mastercard."; render(); } }, () => {});
   db.doc("config/flags").onSnapshot((s) => { if (s.exists) { FLAGS = (s.data().items || []).map((x) => ({ text: x.text, about: x.about, who: x.who || "claude" })); renderFlags(); } }, () => {});
 })();
+
+// ---------- Backup: move data between the Claude page and the app ----------
+$("#bkExport").addEventListener("click", () => {
+  const b = { app: "cash-rebate", version: 1, exported: new Date().toISOString(), profile: { wallet: profile.wallet, settings: profile.settings, registrations: profile.registrations }, tx: txs, recon: recons };
+  const text = JSON.stringify(b, null, 1);
+  try {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = "cash-rebate-backup-" + today() + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    $("#bkState").textContent = "Backup saved: " + txs.length + " purchases.";
+  } catch (e) {
+    try { navigator.clipboard.writeText(text); $("#bkState").textContent = "Download blocked here, so the backup was copied to your clipboard instead."; } catch (_) { $("#bkState").textContent = "Couldn't export: " + (e.message || e); }
+  }
+});
+$("#bkFile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const b = JSON.parse(await f.text());
+    if (b.app !== "cash-rebate" || !b.profile) throw new Error("This isn't a Cash Rebate backup.");
+    const have = new Set(txs.map((t) => t.id));
+    const add = (b.tx || []).filter((t) => t.id && !have.has(t.id));
+    if (!confirm("Import " + add.length + " new purchases and replace your cards, settings and registrations with the backup's?")) return;
+    profile = { wallet: b.profile.wallet || ALLCARDS(), settings: Object.assign({ mileValue: 0.1 }, b.profile.settings || {}), registrations: Object.assign({}, b.profile.registrations || {}) };
+    await saveProfile();
+    for (const t of add) await addTx(Object.assign({}, t));
+    const rhave = new Set(recons.map((r) => r.id));
+    for (const r of (b.recon || []).filter((r) => r.id && !rhave.has(r.id))) { recons.push(r); if (db) try { await db.doc("me/profile/recon/" + r.id).set(r); } catch (_) {} }
+    renderWallet(); render(); renderRecons();
+    $("#bkState").textContent = "Imported " + add.length + " purchases" + ((b.tx || []).length - add.length ? " (" + ((b.tx || []).length - add.length) + " were already here)" : "") + ".";
+  } catch (err) { $("#bkState").textContent = "Couldn't import: " + (err.message || err); }
+  e.target.value = "";
+});
 
 // ---------- Claude: describe a purchase, read a statement ----------
 let sample = null;

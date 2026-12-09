@@ -24,7 +24,8 @@ When a request needs several playbooks (for example "can I afford this trip, and
 
 ## Data
 
-- Ines' real data (cards, purchases, registrations, statements) lives only in each playbook's private Claude page database. It is never committed here.
+- Ines' real data (cards, purchases, registrations, statements) lives only in each playbook's private Claude page database, or in her own Supabase project for a playbook's installable app (locked to her login by Row Level Security). It is never committed here.
+- Never ask for, store or commit a Supabase secret / service_role key. Only the public URL and publishable key go in an app's `config.js`.
 - Playbooks can read each other's data. For example, Finance can read the Cash rebate purchase log.
 - The repo holds code, rules, sample data and evals only.
 

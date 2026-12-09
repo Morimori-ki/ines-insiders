@@ -5,7 +5,8 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
 ## Her cards and data
 
 - **Cards:** HSBC Red (Mastercard) · HSBC Visa Signature (RYC 5X on 賞世界) · Citi PremierMiles (Mastercard) · Hang Seng CUHK card (Visa, confirmed by Ines on 9 Dec 2026).
-- **Her data** lives in the Cash Rebate page's database. The slug is `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`; read and write it with the artifact database tools.
+- **Two front ends, same screens:** the Claude page (below) and the installable app (`app/`, synced through Ines' own Supabase project, see `app/README.md`). Chat can't read the app's Supabase data yet; if she uses the app, ask her for a backup export (Wallet → Export backup).
+- **Her data** in the Claude page lives in the page's database. The slug is `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`; read and write it with the artifact database tools.
   - `me/profile`: `wallet`, `settings` (`mileValue`, `citiStatementDate`, `dccMarkup`, `networkSpread`) and `registrations` ({offer id: "YYYY-MM-DD"}).
   - `me/profile/tx/<id>`: one purchase, `{date, card, amount (HKD), currency: hkd|fx|dcc, fxCurrency, fxAmount, region: hk|overseas, channel: instore|online, category, merchant, payment: card|ewallet|ewallet_topup|octopus|billpay, source}`.
   - `me/profile/recon/<id>`: statement checks (predicted vs credited).
@@ -46,9 +47,9 @@ Check the bank's own offer page first, then Mr Miles and Siu C flymiles, then a 
 ```
 node evals/checks/cash_rebate.js              # must stay all-pass; add a hand-worked case for every rule change
 node evals/independent/run_blind.js           # independent blind set (disagreements are explained in evals/independent/RESPONSE.md)
-node playbooks/cash-rebate/page/build.js      # → page/dist/index.html
+node playbooks/cash-rebate/app/build.js       # → page/dist/index.html (Claude page) and docs/cash-rebate/ (app)
 ```
-Then republish `page/dist/index.html` to the slug above, and commit and push to the branch `agent/01-card-rebate` (PR #2).
+Then republish `page/dist/index.html` to the slug above (the app updates through GitHub Pages), and commit and push to the branch `agent/01-card-rebate` (PR #2).
 
 ## Scheduled work
 
