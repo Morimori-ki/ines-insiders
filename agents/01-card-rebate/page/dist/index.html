@@ -55,6 +55,11 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .warn{color:var(--warn);font-size:13px}
 .hint{font-size:13px;color:var(--ok)}
 .fees{font-size:13px;color:var(--mute);margin:4px 0 0}
+.earn{margin:6px 0 10px;font-size:18px}.earn .v{font-size:clamp(40px,7vw,60px);font-weight:700;color:var(--brick);line-height:1;display:block}
+.bd{width:100%;border-collapse:collapse;font-size:14px}.bd td{padding:6px 0;border-bottom:1px solid var(--rule)}.bd td.r{text-align:right;padding-left:12px}.bd tr.tot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:700}
+.tip{font-size:14px;margin:10px 0 0;padding:8px 10px;border-left:3px solid var(--brick)}
+details.more{margin-top:8px}details.more summary{list-style:none;color:var(--mute);text-decoration:underline;text-underline-offset:3px}details.more summary::-webkit-details-marker{display:none}details.more summary::before{content:"▸ ";text-decoration:none;display:inline-block;margin-right:4px}details.more[open] summary::before{content:"▾ "}details.more summary,details.other summary{cursor:pointer;min-height:36px;display:flex;align-items:center;font-size:14px}details.more ul{margin:4px 0 8px;padding-left:18px;font-size:13px}details.more li{margin:3px 0}
+details.other{border-bottom:1px solid var(--rule)}details.other summary{justify-content:space-between;gap:12px;font-size:16px;min-height:48px;list-style:none}details.other summary::-webkit-details-marker{display:none}details.other summary span:first-child::before{content:"▸ ";color:var(--mute)}details.other[open] summary span:first-child::before{content:"▾ "}details.other[open]{padding-bottom:10px}.neg{color:var(--mute)}
 .settle{margin:0 0 14px;padding:10px 12px;border-left:4px solid var(--brick);background:light-dark(#f6f1ea,#2a2622);font-size:15px}
 .empty{padding:28px 0;color:var(--mute)}
 @media(max-width:760px){.ask{grid-template-columns:1fr}.form{border-right:0;border-bottom:1px solid var(--rule)}}
@@ -70,7 +75,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
         <label for="fText" class="ask-l">What are you paying for?</label>
         <div class="say"><input id="fText" enterkeyhint="go" placeholder="¥12,000 dinner in Osaka · HK$800 Wellcome · Agoda 2,400"><button type="submit" class="primary" id="parseBtn" title="Have Claude double-check the details">Check</button></div>
         <div class="sum" id="sum" aria-live="polite"></div>
-        <p class="small mute" id="parseMsg">Type it the way you'd say it. Amount, currency, merchant, online or in store and category are read as you type; press Enter to have Claude double-check.</p>
+        <p class="small mute" id="parseMsg"></p>
       </div>
       <details id="det"><summary class="small">Edit details</summary><div class="detgrid">
       <div class="row2">
@@ -714,27 +719,43 @@ function renderLedger() {
   if (!profile.wallet.length) { L.innerHTML = '<p class="empty">Tick the cards you hold under Wallet and settings.</p>'; return; }
   $("#fxRow").hidden = state.currency !== "fx";
   const S = effSettings();
+  const mv = S.mileValue ?? 0.1;
   const res = E.recommend(RULES, p, profile.wallet, txs, S);
   const sc = E.settlementChoice(RULES, p, profile.wallet, txs, S);
   const w = res[0];
-  const pct = (r) => (r.netRate * 100).toFixed(2) + "%";
-  const unitTxt = (r) => r.unit === "MILE" ? Math.round(r.units).toLocaleString() + " miles" : r.unit === "RC" ? "$" + r.units + " RewardCash" : "$" + r.units + " +FUN Dollars";
-  const hints = (r) => {
-    const hs = E.promoHints(PROMOS, p, r.card, profile.registrations);
-    if (!hs.length) return "";
-    const by = {}; for (const h of hs) (by[h.promo] = by[h.promo] || { title: (PROMOS.promos.find((x) => x.id === h.promo) || {}).title || h.promo, reg: h.registered });
-    const list = Object.values(by);
-    const unreg = list.filter((x) => !x.reg);
-    return '<div class="hint">Also counts toward ' + list.length + " seasonal offer" + (list.length > 1 ? "s" : "") + ": " + list.map((x) => esc(x.title.replace(/\s*\(.*?\)/g, "").split(":")[0])).join(", ") + "." + (unreg.length ? ' <span class="warn">Not registered for ' + unreg.length + " — see Seasonal offers.</span>" : "") + "</div>";
+  const pctOf = (r) => Math.abs(r.netRate * 100).toFixed(2) + "%";
+  const rewardTxt = (r) => r.unit === "MILE" ? Math.round(r.units).toLocaleString() + " Asia Miles" : r.unit === "RC" ? "$" + r.units.toFixed(2) + " RewardCash" : "$" + r.units.toFixed(2) + " +FUN Dollars";
+  const worthTxt = (r) => r.unit === "MILE" ? "valued at HK$" + mv + " a mile" : r.unit === "RC" && 10 * mv > 1 ? "worth more as miles: 10 miles per $1" : "worth HK$1 each";
+  const verdict = (r) => r.net >= 0 ? "You earn" : "You lose";
+  const breakdown = (r) =>
+    '<table class="bd"><tbody>' +
+    '<tr><td>Reward: ' + esc(rewardTxt(r)) + ' <span class="mute">(' + esc(worthTxt(r)) + ')</span></td><td class="r num">' + money(r.value) + "</td></tr>" +
+    r.feeLines.map((f) => '<tr><td>' + esc(f.label.replace(/ \d+(\.\d+)?%/, "")) + ' <span class="mute">(' + esc((f.label.match(/~?\d+(\.\d+)?%/) || [""])[0]) + ' of HK$' + p.amount.toLocaleString() + ')</span></td><td class="r num">−' + money(f.amount) + "</td></tr>").join("") +
+    '<tr class="tot"><td>' + verdict(r) + ' <span class="mute">(' + pctOf(r) + " of what you pay)</span></td><td class=\"r num\">" + money(r.net) + "</td></tr></tbody></table>";
+  const how = (r) => {
+    const parts = r.lines.map((l) => "<li>" + esc(l.label) + (l.spend !== p.amount ? " — on " + money(l.spend) + " of this purchase" : "") + "</li>").join("");
+    const notes = [...r.warnings, ...r.notes].map((x) => "<li class=\"warn\">" + esc(x) + "</li>").join("");
+    const net = p.currency === "fx" ? "<li class=\"mute\">" + esc(r.name) + " is a " + esc(r.network) + " card: " + esc(r.network) + "'s exchange rate is used to convert the bill to HKD.</li>" : "";
+    return parts + notes + net;
   };
-  const feeTxt = (r) => r.feeLines.length ? '<p class="fees">Fees: ' + r.feeLines.map((f) => esc(f.label) + " " + money(f.amount)).join(" · ") + "</p>" : "";
-  const lines = (r) => r.lines.map((l) => esc(l.label) + (l.spend !== p.amount ? " on " + money(l.spend) : "")).join(" + ");
-  let html = "";
-  if (sc && sc.saving > 0) html += '<div class="settle">' + (p.currency === "dcc" ? "<strong>Say no to HKD.</strong> Paying in the local currency with " + esc(sc.local.name) + " comes out " + money(sc.saving) + " better than accepting HKD at the till." : "If the till offers HKD, <strong>decline it</strong>: accepting HKD would cost you about " + money(sc.saving) + " more on this purchase.") + "</div>";
-  html += '<div class="win"><p class="small mute" style="margin:0">Use</p><div class="n">' + esc(w.name) + '</div><div class="v num">' + money(w.net) + '</div><p class="small" style="margin:6px 0 0">' + esc(unitTxt(w)) + (w.fee ? " − " + money(w.fee) + " fees" : "") + " · " + pct(w) + " net · " + esc(w.network) + "</p>" + feeTxt(w) +
-    '<p class="why" style="margin:6px 0 0">' + lines(w) + "</p>" + w.warnings.map((x) => '<div class="warn">' + esc(x) + "</div>").join("") + w.notes.map((x) => '<div class="small mute">' + esc(x) + "</div>").join("") + hints(w) +
-    '<div class="logrow"><button type="button" class="primary" data-log="' + esc(w.card) + '">Paid with ' + esc(w.name) + ' · Log it</button><select id="logOther" aria-label="Log with another card"><option value="">Used another card…</option>' + res.slice(1).map((r) => '<option value="' + esc(r.card) + '">' + esc(r.name) + "</option>").join("") + "</select></div></div>";
-  html += res.slice(1).map((r) => '<div class="line"><div><strong>' + esc(r.name) + '</strong> <span class="small mute">' + esc(r.network) + " · " + esc(unitTxt(r)) + (r.fee ? " − " + money(r.fee) + " fees" : "") + '</span></div><div class="net num">' + money(r.net) + '</div><div class="why">' + lines(r) + " · " + pct(r) + "</div>" + (r.feeLines.length ? '<div class="why">Fees: ' + r.feeLines.map((f) => esc(f.label) + " " + money(f.amount)).join(" · ") + "</div>" : "") + r.warnings.map((x) => '<div class="why warn">' + esc(x) + "</div>").join("") + "</div>").join("");
+  const offers = (r) => {
+    const hs = E.promoHints(PROMOS, p, r.card, profile.registrations);
+    const by = {}; for (const h of hs) (by[h.promo] = by[h.promo] || { title: (PROMOS.promos.find((x) => x.id === h.promo) || {}).title || h.promo, reg: h.registered, reqs: [] }).reqs.push(h.label);
+    return Object.values(by).map((o) => "<li><strong>" + esc(o.title) + "</strong>" + (o.reg ? "" : ' <span class="warn">— not registered yet</span>') + "<ul>" + o.reqs.map((q) => "<li>" + esc(q) + "</li>").join("") + "</ul></li>").join("");
+  };
+  const more = (r, open) => {
+    const o = offers(r);
+    return '<details class="more"' + (open ? " open" : "") + '><summary>How this is worked out</summary><ul>' + how(r) + "</ul></details>" +
+      (o ? '<details class="more"><summary>Also counts toward ' + (o.match(/<strong>/g) || []).length + " seasonal offer(s)</summary><ul>" + o + "</ul></details>" : "");
+  };
+
+  let html = '<div class="win"><p class="small mute" style="margin:0">Use</p><div class="n">' + esc(w.name) + '</div>' +
+    '<p class="earn">' + verdict(w) + ' <span class="v num">' + money(Math.abs(w.net)) + "</span></p>" + breakdown(w);
+  if (sc && sc.saving > 0) html += '<p class="tip">' + (p.currency === "dcc" ? "Tip: pay in the local currency instead of HKD — about " + money(sc.saving) + " better." : "Tip: if the till offers to charge you in HKD, say no — it would cost about " + money(sc.saving) + " more.") + "</p>";
+  html += more(w, false) +
+    '<div class="logrow"><button type="button" class="primary" data-log="' + esc(w.card) + '">Paid with this card · Log it</button><select id="logOther" aria-label="Log with another card"><option value="">Used another card…</option>' + res.slice(1).map((r) => '<option value="' + esc(r.card) + '">' + esc(r.name) + "</option>").join("") + "</select></div></div>";
+  html += '<p class="small mute" style="margin:18px 0 4px">Your other cards</p>' + res.slice(1).map((r) =>
+    '<details class="other"><summary><span>' + esc(r.name) + '</span><span class="num ' + (r.net < 0 ? "neg" : "") + '">' + (r.net < 0 ? "lose " : "earn ") + money(Math.abs(r.net)) + "</span></summary>" + breakdown(r) + more(r, false) + "</details>").join("");
   L.innerHTML = html;
 }
 let lastLogged = null;
