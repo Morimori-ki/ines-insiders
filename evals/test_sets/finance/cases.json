@@ -1,0 +1,181 @@
+{
+  "_about": "Finance playbook checks. Every expected value was worked out by hand from the money rules in playbooks/finance/src/engine.js (header comment), not by running the engine. Sample data only.",
+  "parse": {
+    "today": "2026-12-09",
+    "fx": { "GBP": 10 },
+    "cases": [
+      { "text": "lunch 85 octopus", "expect": { "amount": 85, "currency": "HKD", "method": "octopus", "category": "dining", "kind": "spend" } },
+      { "text": "taxi 68 cash yesterday", "expect": { "date": "2026-12-08", "amount": 68, "method": "cash", "category": "transport" } },
+      { "text": "£12.50 Pret card 3 Dec", "expect": { "date": "2026-12-03", "currency": "GBP", "amount": 12.5, "hkd": 125, "method": "card", "category": "dining" } },
+      { "text": "FPS 15000 rent 1/12", "expect": { "date": "2026-12-01", "amount": 15000, "method": "fps", "category": "home" } },
+      { "text": "top up octopus 500 red", "expect": { "kind": "topup", "wallet": "octopus", "card": "hsbc-red", "amount": 500 } },
+      { "text": "refund Uniqlo 199", "expect": { "kind": "refund", "merchant": "Uniqlo", "category": "shopping", "amount": 199 } },
+      { "text": "ATM 2000", "expect": { "kind": "transfer", "wallet": "cash", "amount": 2000 } },
+      { "text": "Netflix 103 hsbc red", "expect": { "category": "subscriptions", "card": "hsbc-red", "method": "card", "amount": 103 } },
+      { "text": "晚飯 320 現金", "expect": { "category": "dining", "method": "cash", "amount": 320 } },
+      { "text": "coffee 38 2026-12-02", "expect": { "date": "2026-12-02", "amount": 38, "category": "dining" } },
+      { "text": "dinner in Osaka ¥8,000 citi", "expect": { "currency": "JPY", "amount": 8000, "card": "citi-pm", "category": "dining", "approx": true } },
+      { "text": "Wellcome 455", "expect": { "merchant": "Wellcome", "category": "groceries", "amount": 455 } },
+      { "text": "MTR 12.5", "expect": { "category": "transport", "amount": 12.5 } },
+      { "text": "dentist 800 visa signature", "expect": { "category": "health", "card": "hsbc-vs", "amount": 800 } },
+      { "text": "Nov 30 Sushiro 420", "expect": { "date": "2026-11-30", "category": "dining", "amount": 420 } },
+      { "text": "PayMe 150 bubble tea", "expect": { "method": "payme", "category": "dining", "amount": 150 } },
+      { "text": "electricity bill 640 CLP", "expect": { "category": "home", "amount": 640 } },
+      { "text": "Klook 1,250 Japan rail pass", "expect": { "currency": "HKD", "amount": 1250, "category": "travel" } },
+      { "text": "gym 500 fps", "expect": { "category": "health", "method": "fps", "amount": 500 } },
+      { "text": "insurance premium 1,800", "expect": { "category": "insurance", "amount": 1800 } },
+      { "text": "spotify 59", "expect": { "category": "subscriptions", "amount": 59 } },
+      { "text": "AlipayHK 增值 300 cuhk", "expect": { "kind": "topup", "wallet": "alipayhk", "card": "hangseng-cuhk", "amount": 300 } }
+    ]
+  },
+
+  "totals": {
+    "today": "2026-12-10",
+    "settings": { "fx": { "GBP": 10 } },
+    "tx": [
+      { "id": "a", "date": "2026-12-01", "amount": 100, "currency": "HKD", "hkd": 100, "kind": "spend", "category": "dining" },
+      { "id": "b", "date": "2026-12-02", "amount": 5, "currency": "GBP", "hkd": 50, "kind": "spend", "category": "dining" },
+      { "id": "c", "date": "2026-12-03", "amount": 30, "currency": "HKD", "hkd": 30, "kind": "refund", "category": "dining" },
+      { "id": "d", "date": "2026-12-04", "amount": 500, "currency": "HKD", "hkd": 500, "kind": "topup", "wallet": "octopus", "method": "card" },
+      { "id": "e", "date": "2026-12-05", "amount": 1000, "currency": "HKD", "hkd": 1000, "kind": "transfer", "wallet": "cash", "method": "bank" },
+      { "id": "f", "date": "2026-12-05", "amount": 200, "currency": "HKD", "hkd": 200, "kind": "spend", "category": "groceries", "method": "octopus" },
+      { "id": "g", "date": "2026-11-15", "amount": 400, "currency": "HKD", "hkd": 400, "kind": "spend", "category": "groceries" }
+    ],
+    "expect": {
+      "month": { "hkd": 320, "gbp": 32, "count": 4, "prevHkd": 400, "prevGbp": 40 },
+      "byCategory": { "dining": { "hkd": 120, "gbp": 12 }, "groceries": { "hkd": 200, "prevHkd": 400, "change": -200 } },
+      "byMethod": { "card": 120, "octopus": 200 },
+      "weekly": { "from": "2026-11-30", "to": "2026-12-06", "hkd": 320, "prevHkd": 0, "top": ["groceries", "dining"] },
+      "thisWeek": { "from": "2026-12-07", "to": "2026-12-10", "hkd": 0 }
+    }
+  },
+
+  "repeats": {
+    "today": "2026-12-10",
+    "settings": { "fx": { "GBP": 10 }, "repeats": [
+      { "id": "rent", "name": "Rent", "amount": 8000, "currency": "HKD", "category": "home", "method": "fps", "day": 1 },
+      { "id": "gym", "name": "Gym", "amount": 300, "currency": "HKD", "category": "health", "method": "card", "day": 15 }
+    ] },
+    "cases": [
+      { "id": "added when due", "extra": [], "expect": { "dec": 8320, "nov": 8700, "decHome": 8000, "decHealth": 0 } },
+      { "id": "logged rent covers the repeat", "extra": [ { "id": "h", "date": "2026-12-01", "amount": 8000, "currency": "HKD", "hkd": 8000, "kind": "spend", "category": "home", "method": "fps", "note": "rent" } ], "expect": { "dec": 8320, "nov": 8700, "decHome": 8000, "decHealth": 0 } },
+      { "id": "a 4% different amount still covers it", "extra": [ { "id": "h2", "date": "2026-12-02", "amount": 7700, "currency": "HKD", "hkd": 7700, "kind": "spend", "category": "home", "method": "fps", "merchant": "Rent Dec" } ], "expect": { "dec": 8020, "nov": 8700, "decHome": 7700, "decHealth": 0 } }
+    ]
+  },
+
+  "budgets": {
+    "settings": { "fx": { "GBP": 10 },
+      "budgets": { "total": 12000, "dining": 2500, "groceries": 1000, "home": 8000, "fun": 100, "transport": 500 },
+      "repeats": [ { "id": "rent", "name": "Rent", "amount": 8000, "currency": "HKD", "category": "home", "method": "fps", "day": 1 } ] },
+    "tx": [
+      { "id": "d1", "date": "2026-12-02", "amount": 300, "currency": "HKD", "hkd": 300, "kind": "spend", "category": "dining" },
+      { "id": "d2", "date": "2026-12-05", "amount": 300, "currency": "HKD", "hkd": 300, "kind": "spend", "category": "dining" },
+      { "id": "d3", "date": "2026-12-09", "amount": 400, "currency": "HKD", "hkd": 400, "kind": "spend", "category": "dining" },
+      { "id": "g1", "date": "2026-12-03", "amount": 900, "currency": "HKD", "hkd": 900, "kind": "spend", "category": "groceries" },
+      { "id": "f1", "date": "2026-12-06", "amount": 150, "currency": "HKD", "hkd": 150, "kind": "spend", "category": "fun" }
+    ],
+    "cases": [
+      { "id": "day 10", "today": "2026-12-10", "expect": {
+        "dining": { "spent": 1000, "pct": 40, "projected": 3100, "level": "pace" },
+        "groceries": { "spent": 900, "pct": 90, "level": "near", "left": 100 },
+        "home": { "spent": 8000, "pct": 100, "projected": 8000, "level": "near" },
+        "fun": { "spent": 150, "left": -50, "level": "over" },
+        "transport": { "spent": 0, "projected": 0, "level": "ok", "perDayLeft": 23.81 },
+        "total": { "spent": 10050, "pct": 83.75, "projected": 14355, "level": "near" } },
+        "alertOrder": ["fun", "home", "groceries", "total", "dining"] },
+      { "id": "before day 7 no pace alert", "today": "2026-12-05", "expect": { "dining": { "spent": 600, "level": "ok" } } }
+    ],
+    "monthlyShops": {
+      "today": "2026-12-10",
+      "budgets": { "subscriptions": 150 },
+      "tx": [
+        { "id": "n1", "date": "2026-10-04", "amount": 93, "hkd": 93, "currency": "HKD", "kind": "spend", "category": "subscriptions", "merchant": "Netflix" },
+        { "id": "n2", "date": "2026-11-03", "amount": 93, "hkd": 93, "currency": "HKD", "kind": "spend", "category": "subscriptions", "merchant": "Netflix" },
+        { "id": "n3", "date": "2026-12-03", "amount": 103, "hkd": 103, "currency": "HKD", "kind": "spend", "category": "subscriptions", "merchant": "Netflix" },
+        { "id": "p1", "date": "2026-10-09", "amount": 59, "hkd": 59, "currency": "HKD", "kind": "spend", "category": "subscriptions", "merchant": "Spotify" },
+        { "id": "p2", "date": "2026-11-08", "amount": 59, "hkd": 59, "currency": "HKD", "kind": "spend", "category": "subscriptions", "merchant": "Spotify" }
+      ],
+      "expect": { "spent": 103, "projected": 162, "level": "pace" }
+    }
+  },
+
+  "unusual": {
+    "today": "2026-12-10",
+    "settings": { "repeats": [ { "id": "sp", "name": "Spotify", "amount": 59, "currency": "HKD", "category": "subscriptions", "day": 8 } ] },
+    "tx": [
+      { "id": "w1", "date": "2026-12-06", "hkd": 455, "amount": 455, "currency": "HKD", "kind": "spend", "category": "groceries", "merchant": "Wellcome", "source": "cash-rebate" },
+      { "id": "w2", "date": "2026-12-06", "hkd": 455, "amount": 455, "currency": "HKD", "kind": "spend", "category": "groceries", "merchant": "Wellcome", "source": "chat" },
+      { "id": "m1", "date": "2026-12-07", "hkd": 12, "amount": 12, "currency": "HKD", "kind": "spend", "category": "transport", "merchant": "MTR", "method": "octopus", "source": "page" },
+      { "id": "m2", "date": "2026-12-07", "hkd": 12, "amount": 12, "currency": "HKD", "kind": "spend", "category": "transport", "merchant": "MTR", "method": "octopus", "source": "page" },
+      { "id": "c1", "date": "2026-12-08", "hkd": 999, "amount": 999, "currency": "HKD", "kind": "spend", "category": "fun", "merchant": "Cityline", "source": "page" },
+      { "id": "c2", "date": "2026-12-08", "hkd": 999, "amount": 999, "currency": "HKD", "kind": "spend", "category": "fun", "merchant": "Cityline", "source": "page" },
+      { "id": "n1", "date": "2026-09-03", "hkd": 93, "amount": 93, "currency": "HKD", "kind": "spend", "category": "subscriptions", "merchant": "Netflix" },
+      { "id": "n2", "date": "2026-10-03", "hkd": 93, "amount": 93, "currency": "HKD", "kind": "spend", "category": "subscriptions", "merchant": "Netflix" },
+      { "id": "n3", "date": "2026-11-03", "hkd": 93, "amount": 93, "currency": "HKD", "kind": "spend", "category": "subscriptions", "merchant": "Netflix" },
+      { "id": "n4", "date": "2026-12-03", "hkd": 103, "amount": 103, "currency": "HKD", "kind": "spend", "category": "subscriptions", "merchant": "Netflix" },
+      { "id": "pc1", "date": "2026-10-01", "hkd": 40, "amount": 40, "currency": "HKD", "kind": "spend", "category": "dining", "merchant": "Pacific Coffee" },
+      { "id": "pc2", "date": "2026-10-31", "hkd": 40, "amount": 40, "currency": "HKD", "kind": "spend", "category": "dining", "merchant": "Pacific Coffee" },
+      { "id": "pc3", "date": "2026-11-10", "hkd": 40, "amount": 40, "currency": "HKD", "kind": "spend", "category": "dining", "merchant": "Pacific Coffee" },
+      { "id": "pc4", "date": "2026-11-20", "hkd": 40, "amount": 40, "currency": "HKD", "kind": "spend", "category": "dining", "merchant": "Pacific Coffee" },
+      { "id": "pc5", "date": "2026-11-30", "hkd": 40, "amount": 40, "currency": "HKD", "kind": "spend", "category": "dining", "merchant": "Pacific Coffee" },
+      { "id": "s1", "date": "2026-09-08", "hkd": 59, "amount": 59, "currency": "HKD", "kind": "spend", "category": "subscriptions", "merchant": "Spotify" },
+      { "id": "s2", "date": "2026-10-08", "hkd": 59, "amount": 59, "currency": "HKD", "kind": "spend", "category": "subscriptions", "merchant": "Spotify" },
+      { "id": "s3", "date": "2026-11-08", "hkd": 59, "amount": 59, "currency": "HKD", "kind": "spend", "category": "subscriptions", "merchant": "Spotify" },
+      { "id": "sh1", "date": "2026-09-20", "hkd": 200, "amount": 200, "currency": "HKD", "kind": "spend", "category": "shopping", "merchant": "Uniqlo" },
+      { "id": "sh2", "date": "2026-10-01", "hkd": 150, "amount": 150, "currency": "HKD", "kind": "spend", "category": "shopping", "merchant": "MUJI" },
+      { "id": "sh3", "date": "2026-10-15", "hkd": 300, "amount": 300, "currency": "HKD", "kind": "spend", "category": "shopping", "merchant": "Watsons" },
+      { "id": "sh4", "date": "2026-10-25", "hkd": 250, "amount": 250, "currency": "HKD", "kind": "spend", "category": "shopping", "merchant": "IKEA" },
+      { "id": "sh5", "date": "2026-11-05", "hkd": 180, "amount": 180, "currency": "HKD", "kind": "spend", "category": "shopping", "merchant": "Mannings" },
+      { "id": "sh6", "date": "2026-11-15", "hkd": 220, "amount": 220, "currency": "HKD", "kind": "spend", "category": "shopping", "merchant": "SOGO" },
+      { "id": "sh7", "date": "2026-11-25", "hkd": 3000, "amount": 3000, "currency": "HKD", "kind": "spend", "category": "shopping", "merchant": "Apple Store" },
+      { "id": "sh8", "date": "2026-12-01", "hkd": 600, "amount": 600, "currency": "HKD", "kind": "spend", "category": "shopping", "merchant": "Fortress" },
+      { "id": "o1", "date": "2026-12-02", "hkd": 500, "amount": 500, "currency": "HKD", "kind": "topup", "wallet": "octopus", "method": "card" },
+      { "id": "pm1", "date": "2026-12-03", "hkd": 200, "amount": 200, "currency": "HKD", "kind": "topup", "wallet": "payme", "method": "card" },
+      { "id": "pm2", "date": "2026-12-04", "hkd": 150, "amount": 150, "currency": "HKD", "kind": "spend", "category": "dining", "method": "payme", "merchant": "Gong Cha" }
+    ],
+    "expect": [
+      { "type": "duplicate", "ids": ["w1", "w2"] },
+      { "type": "duplicate", "ids": ["c1", "c2"] },
+      { "type": "repeating", "ids": ["n1", "n2", "n3", "n4"] },
+      { "type": "price_change", "ids": ["n3", "n4"], "text": "HK$93 to HK$103" },
+      { "type": "large", "ids": ["sh7"] },
+      { "type": "pot_gap", "text": "HK$500 went into Octopus" }
+    ]
+  },
+
+  "fromCashRebate": [
+    { "in": { "id": "a1", "date": "2026-12-01", "card": "hsbc-red", "amount": 320, "currency": "hkd", "category": "supermarket", "merchant": "Wellcome", "payment": "card" },
+      "expect": { "id": "cr-a1", "kind": "spend", "category": "groceries", "hkd": 320, "amount": 320, "currency": "HKD", "method": "card", "card": "hsbc-red", "source": "cash-rebate" } },
+    { "in": { "id": "a2", "date": "2026-11-20", "card": "citi-pm", "amount": 416.5, "currency": "fx", "fxCurrency": "JPY", "fxAmount": 8000, "category": "dining", "merchant": "Ichiran", "payment": "card" },
+      "expect": { "currency": "JPY", "amount": 8000, "hkd": 416.5, "category": "dining", "kind": "spend" } },
+    { "in": { "id": "a3", "date": "2026-12-02", "card": "hsbc-red", "amount": 500, "currency": "hkd", "category": "other", "merchant": "Octopus", "payment": "octopus" },
+      "expect": { "kind": "topup", "wallet": "octopus", "category": null } },
+    { "in": { "id": "a4", "date": "2026-12-03", "card": "hsbc-red", "amount": 88, "currency": "hkd", "category": "travel", "merchant": "Uber", "payment": "card" },
+      "expect": { "category": "transport" } },
+    { "in": { "id": "a5", "date": "2026-12-04", "card": "citi-pm", "amount": 1200, "currency": "hkd", "category": "hoteldining", "merchant": "Yun", "payment": "card" },
+      "expect": { "category": "dining" } },
+    { "in": { "id": "a6", "date": "2026-12-05", "card": "hsbc-red", "amount": -199, "currency": "hkd", "category": "shopping", "merchant": "Uniqlo", "payment": "card" },
+      "expect": { "kind": "refund", "hkd": 199, "amount": 199, "category": "shopping" } },
+    { "in": { "id": "a7", "date": "2026-12-06", "card": "hsbc-red", "amount": 1000, "currency": "hkd", "category": "other", "merchant": "PayMe", "payment": "ewallet_topup" },
+      "expect": { "kind": "topup", "wallet": "payme" } }
+  ],
+
+  "statement": {
+    "card": "hsbc-red",
+    "tx": [
+      { "id": "L1", "date": "2026-12-01", "hkd": 320, "amount": 320, "currency": "HKD", "kind": "spend", "method": "card", "card": "hsbc-red", "merchant": "Wellcome" },
+      { "id": "L2", "date": "2026-12-03", "hkd": 416.5, "amount": 416.5, "currency": "HKD", "kind": "spend", "method": "card", "card": "citi-pm" },
+      { "id": "L3", "date": "2026-12-05", "hkd": 100, "amount": 100, "currency": "HKD", "kind": "spend", "method": "cash" },
+      { "id": "L4", "date": "2026-12-05", "hkd": 88, "amount": 88, "currency": "HKD", "kind": "spend", "method": "card", "card": "hsbc-red" }
+    ],
+    "lines": [
+      { "date": "2026-12-02", "hkd": 320, "merchant": "WELLCOME 123" },
+      { "date": "2026-12-09", "hkd": 88, "merchant": "UBER TRIP" },
+      { "date": "2026-12-05", "hkd": 100, "merchant": "SHOP" },
+      { "date": "2026-12-04", "hkd": 416.5, "merchant": "RESTAURANT" },
+      { "date": "2026-12-06", "hkd": 88.5, "merchant": "UBER TRIP" }
+    ],
+    "expect": ["matched", "new", "new", "new", "matched"],
+    "matches": ["L1", null, null, null, "L4"]
+  }
+}
