@@ -3,6 +3,6 @@
 // NEVER put the "secret" / service_role key here.
 // Empty = the app saves on the device only.
 window.CR_CONFIG = {
-  supabaseUrl: "",
-  supabaseKey: "",
+  supabaseUrl: "https://uhpsegdohqlmlrmuwnmg.supabase.co",
+  supabaseKey: "sb_publishable_a6hYefVIFJnf98SY7sky4w_8gBxjqFL",
 };
