@@ -82,7 +82,8 @@
           "reward": {
             "units": 150,
             "unit": "RC"
-          }
+          },
+          "short": "HK$15,000 → +3% dining & overseas"
         },
         {
           "id": "t30k",
@@ -110,7 +111,8 @@
           "reward": {
             "units": 300,
             "unit": "RC"
-          }
+          },
+          "short": "HK$30,000 → +5% dining & overseas"
         },
         {
           "id": "visa58k",
@@ -137,7 +139,8 @@
           "reward": {
             "units": 500,
             "unit": "RC"
-          }
+          },
+          "short": "HK$58,000 on Visa → +$500"
         }
       ],
       "draw": "One lucky-draw entry for each eligible spend of HK$250 or more.",
@@ -185,7 +188,8 @@
             "octopus",
             "billpay",
             "tax"
-          ]
+          ],
+          "short": "HK$15,000 retail spend"
         },
         {
           "id": "tax30k",
@@ -202,7 +206,8 @@
           "reward": {
             "units": 50,
             "unit": "RC"
-          }
+          },
+          "short": "HK$30,000+ tax → from +$50"
         }
       ],
       "credit": "Extra RC credited by 31 May 2027.",
@@ -274,7 +279,8 @@
           "reward": {
             "units": 100,
             "unit": "FUN"
-          }
+          },
+          "short": "HK$6,000 this month → +$100"
         },
         {
           "id": "r1-12k",
@@ -298,7 +304,8 @@
           "reward": {
             "units": 200,
             "unit": "FUN"
-          }
+          },
+          "short": "HK$12,000 this month → +$200"
         },
         {
           "id": "r3-60k",
@@ -322,7 +329,8 @@
           "reward": {
             "units": 600,
             "unit": "FUN"
-          }
+          },
+          "short": "HK$60,000 in total → +$600"
         }
       ],
       "credit": "Spend must post by 15 Mar 2027; +FUN Dollars credited by end of May 2027.",
@@ -365,7 +373,8 @@
           "reward": {
             "units": 200,
             "unit": "FUN"
-          }
+          },
+          "short": "Tuition HK$10,000 this half → +$200"
         }
       ],
       "sources": [
@@ -446,7 +455,8 @@
           ],
           "onlyCategory": [
             "payall"
-          ]
+          ],
+          "short": "HK$50,000 PayAll (entry level)"
         }
       ],
       "sources": [
