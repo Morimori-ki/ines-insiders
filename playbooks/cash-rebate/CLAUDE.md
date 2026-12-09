@@ -24,6 +24,26 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
 ### "Log this" / "I paid …"
 Write `me/profile/tx/<new id>` with the fields above, plus `source: "chat"`. Confirm in one line which card, the amount and the expected reward. A purchase the page has already logged must not be added twice; check same-day entries with the same amount first.
 
+### "Set up my <card>" / a card waiting as "Being set up"
+Cards Ines adds in Wallet → **+ Add a card** that aren't in `data/rules.json` wait in `me/profile.cardRequests` as "Being set up". The twice-weekly refresh also picks them up from the Claude page. Give a new card the same treatment the first four got:
+
+1. **Identify the exact card:** issuer, product name, network (Visa / Mastercard / UnionPay / Amex; ask Ines if the logo is unclear), and the reward currency (cash, points or miles; points-to-HK$ or points-to-miles value).
+2. **All-year earn rules, from the bank's own card page and terms (KFS / T&C PDF) first:**
+   - base rate;
+   - every bonus category with its cap (spend or reward, per month / year / statement), validity dates and whether it needs registration;
+   - non-stacking groups;
+   - exclusions (e-wallets, top-ups, Octopus, bill pay, tax, insurance, utilities);
+   - how points are credited and rounded.
+3. **Fees:** foreign-currency fee, cross-border HKD fee, DCC treatment, annual fee, and any points-transfer fee.
+4. **Offers:** current seasonal offers (with registration, phases, tiers) and single-shop offers from the bank's offer pages.
+5. **Cross-check** with Mr Miles and Siu C flymiles, then a third source where they differ. Anything still unconfirmed becomes a `flags` entry `{who, text}`.
+6. **Write it up:**
+   - Add the card to `data/rules.json`: `id`, `name`, `issuer`, `network`, `unit`, `aliases` (include the name Ines typed, so her request switches on by itself), `earn`, `exclude`, `crediting`, `feeNote` and `sources`.
+   - Add its offers to `data/promos.json`.
+   - Add hand-worked eval cases: at least base, each bonus, a cap crossing, an exclusion and an overseas purchase with fees.
+7. **Ship it** with "Changing code" below. Once the new rules are live, the card leaves "Being set up" and joins her wallet on its own.
+8. **Tell Ines** in a few lines what the card is best for, where it beats her other cards, and anything she has to do (register, check the logo).
+
 ### "Did I register?" / "How far am I from …?"
 - `cli.js offers --state state.json` gives registration and spend progress.
 - `cli.js caps --state state.json` gives caps left.

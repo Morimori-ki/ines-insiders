@@ -122,6 +122,9 @@ details.od{margin-top:10px}details.od summary{cursor:pointer;font-size:14px;colo
 .reg .no{color:var(--red);font-weight:600}.reg button{min-height:0;border:0;background:none;padding:0 0 0 8px;font-size:12px;color:var(--blue);cursor:pointer}
 .reg input{font-size:13px;padding:2px 4px;min-height:0;width:auto}
 .kind{font-size:12px;color:var(--mute)}
+.addcard{margin-top:10px}.addcard form{display:flex;flex-direction:column;gap:6px;margin-top:4px}.addcard form[hidden],.addcard button[hidden]{display:none}.cardrow>button{flex:none}.addcard label{font-size:13px;color:var(--mute)}
+.cardrow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 0;border-bottom:1px solid var(--line)}.cardrow.pending{align-items:flex-start}
+button.link{border:0;background:none;color:var(--blue);min-height:32px;padding:0;font-size:14px}button.link:hover{background:none;text-decoration:underline}
 .btnlike{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-size:16px}.btnlike:hover{background:var(--soft)}
 .cardtabs{flex-wrap:nowrap;overflow-x:auto;margin:4px 0 8px;padding-bottom:4px;scrollbar-width:none}.cardtabs button{flex:none;padding:0 10px;font-size:13px;min-height:32px}
 .youdo{margin:10px 0 0;font-size:14px;padding:8px 10px;background:var(--soft,#fff4e5);border-left:3px solid var(--red)}
@@ -159,13 +162,23 @@ h2.sp{margin-top:48px}
 </div></section>
 
 <style>
-.cardrow{display:flex;gap:12px;align-items:center;min-height:52px;border-bottom:1px solid var(--line);color:var(--ink);font-size:16px;margin:0;cursor:pointer}.cardrow input{width:18px;height:18px;min-height:0;accent-color:var(--ink)}
+
 .set{display:grid;gap:14px}
 .src li{margin:8px 0;font-size:14px}
 </style>
 <section class="view" id="v-wallet" data-view="wallet" hidden><div class="col">
   <h2>Your cards</h2>
   <div id="walletList" style="margin-top:8px"></div>
+  <div id="addCard" class="addcard">
+    <button type="button" id="addCardBtn">+ Add a card</button>
+    <form id="addCardForm" hidden autocomplete="off">
+      <label for="addCardName">Card name</label>
+      <div class="say"><input id="addCardName" list="cardCatalog" placeholder="e.g. DBS Black World Mastercard"><button type="submit" class="primary">Add</button></div>
+      <datalist id="cardCatalog"></datalist>
+      <p class="small mute">If it's a card I've already set up, it's ready straight away. Otherwise I check its bank terms, fees, all-year and seasonal offers first, then it switches on here by itself.</p>
+      <button type="button" id="addCardCancel" class="link">Cancel</button>
+    </form>
+  </div>
   <h2 class="sp">How rewards are valued</h2>
   <div class="set" style="margin-top:14px">
     <div class="row2"><div><label for="sMile">1 Asia Mile is worth (HK$)</label><input id="sMile" class="num" inputmode="decimal" value="0.10"></div>
@@ -475,8 +488,28 @@ function renderTx() {
 }
 $("#txTable").addEventListener("click", (e) => { const b = e.target.closest("[data-del]"); if (b) delTx(b.dataset.del); });
 
+// ---------- Your cards: add / remove; new cards wait as requests until their rules are researched ----------
+const normName = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, " ").trim();
+function catalogMatch(name) {
+  const n = normName(name); if (!n) return null;
+  return RULES.cards.find((c) => [c.name, c.id, ...(c.aliases || [])].some((a) => { const x = normName(a); return x && (x === n || n.includes(x) || x.includes(n) && n.length >= 6); })) || null;
+}
+// A requested card becomes usable as soon as the rules contain it.
+function promoteRequests() {
+  const reqs = profile.cardRequests || []; if (!reqs.length) return false;
+  const left = [], add = [];
+  for (const r of reqs) { const c = catalogMatch(r.name); if (c) add.push(c.id); else left.push(r); }
+  if (!add.length) return false;
+  profile.wallet = [...new Set([...profile.wallet, ...add])]; profile.cardRequests = left; saveProfile(); return true;
+}
 function renderWallet() {
-  $("#walletList").innerHTML = RULES.cards.map((c) => '<label class="cardrow"><input type="checkbox" data-card="' + esc(c.id) + '"' + (profile.wallet.includes(c.id) ? " checked" : "") + "> " + esc(c.name) + ' <span class="small mute">' + esc(c.issuer) + " · " + esc(c.network) + "</span></label>").join("");
+  if (promoteRequests()) render();
+  const mine = profile.wallet.map((id) => RULES.cards.find((c) => c.id === id)).filter(Boolean);
+  const reqs = profile.cardRequests || [];
+  $("#walletList").innerHTML = mine.map((c) => '<div class="cardrow"><span>' + esc(c.name) + ' <span class="small mute">' + esc(c.issuer) + " · " + esc(c.network) + '</span></span><button type="button" class="link" data-rmcard="' + esc(c.id) + '">Remove</button></div>').join("") +
+    reqs.map((r, i) => '<div class="cardrow pending"><span>' + esc(r.name) + ' <span class="small warn">Being set up</span><br><span class="small mute">I\'m checking its terms, fees and offers. To start now, tell Claude in chat: “Set up my ' + esc(r.name) + '”.</span></span><button type="button" class="link" data-rmreq="' + i + '">Cancel</button></div>').join("") ||
+    '<p class="mute">No cards yet.</p>';
+  $("#cardCatalog").innerHTML = RULES.cards.filter((c) => !profile.wallet.includes(c.id)).map((c) => '<option value="' + esc(c.name) + '">').join("");
   $("#sMile").value = profile.settings.mileValue ?? 0.1;
   $("#sStmt").value = citiClose() || "";
   $("#sDcc").value = ((profile.settings.dccMarkup ?? (RULES.fees || {}).dccMarkup ?? 0.03) * 100).toFixed(1);
@@ -484,7 +517,23 @@ function renderWallet() {
   $("#sVisa").value = (((ns.Visa || {})["*"] || 0) * 100).toFixed(2);
   $("#sMc").value = (((ns.Mastercard || {})["*"] || 0) * 100).toFixed(2);
 }
-$("#walletList").addEventListener("change", (e) => { const c = e.target.dataset.card; if (!c) return; profile.wallet = e.target.checked ? [...new Set([...profile.wallet, c])] : profile.wallet.filter((x) => x !== c); saveProfile(); render(); });
+$("#walletList").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.rmcard) { const c = RULES.cards.find((x) => x.id === b.dataset.rmcard); if (!confirm("Remove " + (c ? c.name : "this card") + " from your cards? Purchases you logged with it stay in your log.")) return; profile.wallet = profile.wallet.filter((x) => x !== b.dataset.rmcard); }
+  else if (b.dataset.rmreq !== undefined) { const r = [...(profile.cardRequests || [])]; r.splice(+b.dataset.rmreq, 1); profile.cardRequests = r; }
+  else return;
+  saveProfile(); renderWallet(); render();
+});
+$("#addCardBtn").addEventListener("click", () => { $("#addCardBtn").hidden = true; $("#addCardForm").hidden = false; $("#addCardName").focus(); });
+$("#addCardCancel").addEventListener("click", () => { $("#addCardForm").hidden = true; $("#addCardBtn").hidden = false; $("#addCardName").value = ""; });
+$("#addCardForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#addCardName").value.trim().slice(0, 80); if (!name) return;
+  const c = catalogMatch(name);
+  if (c) profile.wallet = [...new Set([...profile.wallet, c.id])];
+  else if (!(profile.cardRequests || []).some((r) => normName(r.name) === normName(name))) profile.cardRequests = [...(profile.cardRequests || []), { name, requested: today() }];
+  saveProfile(); $("#addCardName").value = ""; $("#addCardForm").hidden = true; $("#addCardBtn").hidden = false; renderWallet(); render();
+});
 $("#sMile").addEventListener("change", () => { const v = parseFloat($("#sMile").value); if (v >= 0 && v < 1) { profile.settings = Object.assign({}, profile.settings, { mileValue: v }); saveProfile(); render(); } });
 $("#sDcc").addEventListener("change", () => { const v = parseFloat($("#sDcc").value); if (v >= 0 && v <= 20) { profile.settings = Object.assign({}, profile.settings, { dccMarkup: v / 100 }); saveProfile(); render(); } });
 for (const [id, net] of [["#sVisa", "Visa"], ["#sMc", "Mastercard"]]) $(id).addEventListener("change", () => { const v = parseFloat($(id).value); if (v >= -5 && v <= 10) { const ns = JSON.parse(JSON.stringify(profile.settings.networkSpread || {})); ns[net] = Object.assign({}, ns[net], { "*": v / 100 }); profile.settings = Object.assign({}, profile.settings, { networkSpread: ns }); saveProfile(); render(); } });
@@ -505,7 +554,7 @@ function render() { renderLedger(); renderCaps(); renderOffers(); renderTx(); }
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 async function saveProfile() {
   if (!db) return;
-  try { await db.doc("me/profile").set({ wallet: profile.wallet, settings: profile.settings, registrations: profile.registrations, updated: new Date().toISOString() }); }
+  try { await db.doc("me/profile").set({ wallet: profile.wallet, settings: profile.settings, registrations: profile.registrations, cardRequests: profile.cardRequests || [], updated: new Date().toISOString() }); }
   catch (e) { $("#saveState").textContent = "Could not save settings: " + (e.message || e); }
 }
 async function addTx(t) {
@@ -526,7 +575,7 @@ async function delTx(id) {
   if (!db) { clearTimeout(timer); $("#saveState").textContent = "Saving is unavailable here (signed out?). The picker still works."; return; }
   let gotProfile = false, gotTx = false;
   const done = () => { if (gotProfile && gotTx) { clearTimeout(timer); $("#saveState").textContent = txs.length + " purchases logged. " + (window.CR_SAVED_TEXT || "Saved privately to this page."); } };
-  db.doc("me/profile").onSnapshot((s) => { if (s.exists) { const d = s.data(); profile = { wallet: d.wallet ? [...d.wallet] : ALLCARDS(), settings: Object.assign({ mileValue: 0.1 }, d.settings || {}), registrations: Object.assign({}, d.registrations || {}) }; } gotProfile = true; renderWallet(); render(); done(); }, (e) => { $("#saveState").textContent = "Could not load settings: " + (e.message || e); });
+  db.doc("me/profile").onSnapshot((s) => { if (s.exists) { const d = s.data(); profile = { wallet: d.wallet ? [...d.wallet] : ALLCARDS(), settings: Object.assign({ mileValue: 0.1 }, d.settings || {}), registrations: Object.assign({}, d.registrations || {}), cardRequests: Array.isArray(d.cardRequests) ? d.cardRequests.filter((r) => r && typeof r.name === "string").slice(0, 20) : [] }; } gotProfile = true; renderWallet(); render(); done(); }, (e) => { $("#saveState").textContent = "Could not load settings: " + (e.message || e); });
   db.collection("me/profile/recon").onSnapshot((s) => { recons = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); renderRecons(); }, () => {});
   db.collection("me/profile/tx").onSnapshot((s) => { txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); gotTx = true; render(); done(); }, (e) => { $("#saveState").textContent = "Could not load your log: " + (e.message || e); });
   db.doc("config/rules").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.rules && d.rules.version >= RULES.version) { RULES = JSON.parse(JSON.stringify(d.rules)); renderWallet(); renderFlags(); render(); } } }, () => {});
@@ -537,7 +586,7 @@ async function delTx(id) {
 
 // ---------- Backup: move data between the Claude page and the app ----------
 $("#bkExport").addEventListener("click", async () => {
-  const b = { app: "cash-rebate", version: 1, exported: new Date().toISOString(), profile: { wallet: profile.wallet, settings: profile.settings, registrations: profile.registrations }, tx: txs, recon: recons };
+  const b = { app: "cash-rebate", version: 1, exported: new Date().toISOString(), profile: { wallet: profile.wallet, settings: profile.settings, registrations: profile.registrations, cardRequests: profile.cardRequests || [] }, tx: txs, recon: recons };
   const text = JSON.stringify(b, null, 1);
   const filename = "cash-rebate-backup-" + today() + ".json";
   let dl = null; try { dl = await claude.use("downloads"); } catch (_) {}
@@ -562,7 +611,7 @@ $("#bkFile").addEventListener("change", async (e) => {
     const have = new Set(txs.map((t) => t.id));
     const add = (b.tx || []).filter((t) => t.id && !have.has(t.id));
     if (!confirm("Import " + add.length + " new purchases and replace your cards, settings and registrations with the backup's?")) return;
-    profile = { wallet: b.profile.wallet || ALLCARDS(), settings: Object.assign({ mileValue: 0.1 }, b.profile.settings || {}), registrations: Object.assign({}, b.profile.registrations || {}) };
+    profile = { wallet: b.profile.wallet || ALLCARDS(), settings: Object.assign({ mileValue: 0.1 }, b.profile.settings || {}), registrations: Object.assign({}, b.profile.registrations || {}), cardRequests: b.profile.cardRequests || [] };
     await saveProfile();
     for (const t of add) await addTx(Object.assign({}, t));
     const rhave = new Set(recons.map((r) => r.id));

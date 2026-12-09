@@ -192,7 +192,13 @@
         "sources": [
           "https://www.hsbc.com.hk/zh-hk/help/faq/credit-cards/rewards/"
         ]
-      }
+      },
+      "aliases": [
+        "HSBC Red Credit Card",
+        "Red card",
+        "滙豐 Red",
+        "匯豐Red卡"
+      ]
     },
     {
       "id": "hsbc-vs",
@@ -528,7 +534,13 @@
         "sources": [
           "https://www.hsbc.com.hk/zh-hk/help/faq/credit-cards/rewards/"
         ]
-      }
+      },
+      "aliases": [
+        "HSBC Visa Signature Card",
+        "HSBC VS",
+        "Visa Signature",
+        "滙豐 Visa Signature"
+      ]
     },
     {
       "id": "citi-pm",
@@ -661,7 +673,12 @@
           "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf"
         ],
         "confirmed": false
-      }
+      },
+      "aliases": [
+        "Citi PremierMiles Card",
+        "Citi PM",
+        "PremierMiles"
+      ]
     },
     {
       "id": "hs-cuhk",
@@ -749,7 +766,14 @@
           "https://www.hangseng.com/content/dam/hase/zh_hk/personal/card/pdfs/PPL1061C.pdf"
         ],
         "confirmed": false
-      }
+      },
+      "aliases": [
+        "CUHK Credit Card",
+        "Hang Seng CUHK",
+        "CUHK card",
+        "中大信用卡",
+        "中大卡"
+      ]
     }
   ],
   "fees": {
