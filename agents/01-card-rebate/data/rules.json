@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-09b",
-  "verifiedOn": "2026-12-09b",
+  "version": "2026-12-09c",
+  "verifiedOn": "2026-12-09c",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
@@ -135,7 +135,14 @@
           "label": "Octopus auto top-up earns basic 0.4% only"
         }
       ],
-      "feeNote": "HSBC fee schedule via MoneyHero/MoneySmart: 1.95% foreign currency (includes the network fee); 1% on HKD transactions outside HK or with non-HK merchants."
+      "feeNote": "HSBC fee schedule via MoneyHero/MoneySmart: 1.95% foreign currency (includes the network fee); 1% on HKD transactions outside HK or with non-HK merchants.",
+      "crediting": {
+        "basis": "block-carry",
+        "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
+        "sources": [
+          "https://www.hsbc.com.hk/zh-hk/help/faq/credit-cards/rewards/"
+        ]
+      }
     },
     {
       "id": "hsbc-vs",
@@ -275,7 +282,14 @@
           "label": "Octopus auto top-up earns basic 0.4% only"
         }
       ],
-      "feeNote": "HSBC fee schedule via MoneyHero: 1.95% foreign currency; 1% on HKD transactions outside HK or with non-HK merchants."
+      "feeNote": "HSBC fee schedule via MoneyHero: 1.95% foreign currency; 1% on HKD transactions outside HK or with non-HK merchants.",
+      "crediting": {
+        "basis": "block-carry",
+        "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
+        "sources": [
+          "https://www.hsbc.com.hk/zh-hk/help/faq/credit-cards/rewards/"
+        ]
+      }
     },
     {
       "id": "citi-pm",
@@ -357,7 +371,16 @@
           "label": "Paying in HKD at an overseas merchant earns no points (and a 1% fee)"
         }
       ],
-      "feeNote": "Citi: 1.95% foreign currency and 1% cross-border HKD fee (MoneySmart fee table for Citi cards); PremierMiles assumed the same."
+      "feeNote": "Citi: 1.95% foreign currency and 1% cross-border HKD fee (MoneySmart fee table for Citi cards); PremierMiles assumed the same.",
+      "crediting": {
+        "basis": "round-points",
+        "pointsPerUnit": 12,
+        "note": "Citi rounds each purchase's points to the nearest whole point (stated in the Citi Rewards card T&C; assumed the same for PremierMiles). 12 points = 1 mile.",
+        "sources": [
+          "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf"
+        ],
+        "confirmed": false
+      }
     },
     {
       "id": "hs-cuhk",
@@ -423,7 +446,16 @@
         }
       ],
       "feeNote": "Hang Seng fee schedule via MoneyHero: 1.95% foreign currency for ordinary cards; 1% levy on HKD transactions with overseas / non-HK-registered merchants.",
-      "networkNote": "Hang Seng's university card pages say University/College Cards were upgraded from Platinum/Gold Mastercard to World Mastercard from 2 Nov 2026. MoneyHero still lists the CUHK card as Visa Platinum. Check the logo on your card."
+      "networkNote": "Hang Seng's university card pages say University/College Cards were upgraded from Platinum/Gold Mastercard to World Mastercard from 2 Nov 2026. MoneyHero still lists the CUHK card as Visa Platinum. Check the logo on your card.",
+      "crediting": {
+        "basis": "floor",
+        "note": "Hang Seng credits whole +FUN Dollars and drops fractions under $1. Whether leftover basic spending carries over is not confirmed; assumed it does not.",
+        "sources": [
+          "https://www.hangseng.com/content/dam/hase/rwd/personal/cards/pdfs/everyday_tnc_tc.pdf",
+          "https://www.hangseng.com/content/dam/hase/zh_hk/personal/card/pdfs/PPL1061C.pdf"
+        ],
+        "confirmed": false
+      }
     }
   ],
   "fees": {

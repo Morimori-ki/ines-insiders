@@ -62,6 +62,17 @@ for (const c of set.promoCases) {
   }
 }
 
+let credOk = 0, credTotal = 0;
+for (const c of set.creditCases || []) {
+  const r = E.predictCredited(rules, c.history, { mileValue: 0.1 }, c.card, c.from, c.to);
+  for (const [k, v] of Object.entries(c.expect)) {
+    credTotal++;
+    const got = k === "items" ? JSON.stringify(r.items.map((i) => i.credited)) : r[k];
+    const ok = k === "items" ? got === JSON.stringify(v) : Math.abs(got - v) <= 0.01;
+    if (check("credit: " + c.id, k, ok, "want " + JSON.stringify(v) + " got " + got)) credOk++;
+  }
+}
+
 let fieldsOk = 0, fieldsTotal = 0;
 for (const c of parseSet.cases) {
   const r = P.quickParse(c.text);
@@ -76,6 +87,7 @@ const summary = {
   rulesVersion: rules.version,
   cases: set.cases.length + set.promoCases.length,
   bestCardAccuracy: bestOk + "/" + bestTotal,
+  creditingChecks: credOk + "/" + credTotal,
   descriptionFieldsRead: fieldsOk + "/" + fieldsTotal,
   checksPassed: passed + "/" + checks,
   failures,

@@ -140,6 +140,10 @@ h2.sp{margin-top:48px}
   <p class="intro" id="saveState">Connecting to your saved data…</p>
   <label class="file">Import a statement (PDF or CSV)<input type="file" id="stmtFile" accept=".pdf,.csv,.txt" style="display:none"></label>
   <div id="importBox" hidden class="drop"></div>
+  <h2 class="sp">Statement checks</h2>
+  <p class="intro">After each statement import, the rewards the agent predicted are compared with what the bank credited, using each bank's crediting rules.</p>
+  <div id="recons"></div>
+  <h2 class="sp">Purchases</h2>
   <div class="scroll" style="margin-top:12px"><table class="stack" id="txTable"><thead><tr><th>Date</th><th>Merchant</th><th>Card</th><th>Type</th><th class="r">HK$</th><th></th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
@@ -288,12 +292,10 @@ function renderLedger() {
   // What the app shows on the day: banks credit whole units per purchase.
   const roundNote = (r) => {
     if (!r.units) return "";
-    if (r.unit === "RC") {
-      const now = r.lines.reduce((t, l) => t + Math.floor(l.units + 1e-9), 0);
-      return now < Math.floor(r.units + 1e-9) || r.units % 1 ? '<p class="small mute rn">HSBC credits whole dollars, so the app may show about $' + now + " for this purchase. The spending behind the rest carries over to your next purchase on this card, so nothing is lost.</p>" : "";
-    }
-    if (r.unit === "FUN") return r.units % 1 ? '<p class="small mute rn">Hang Seng credits whole +FUN Dollars: about $' + Math.floor(r.units) + " for this purchase. Bonus fractions under $1 are dropped, not carried over.</p>" : "";
-    return '<p class="small mute rn">Citi rounds each purchase to the nearest whole point (12 points = 1 mile).</p>';
+    const diff = Math.abs(r.credited - r.units) > 0.004;
+    if (r.unit === "RC") return '<p class="small mute rn">In the HSBC app this purchase should show <strong>$' + Math.round(r.credited) + " RewardCash</strong>" + (diff ? ". HSBC credits whole dollars per HK$250 and carries the leftover spending to your next purchase, so nothing is lost." : ".") + "</p>";
+    if (r.unit === "FUN") return '<p class="small mute rn">In the Hang Seng app this should show <strong>$' + Math.round(r.credited) + " +FUN Dollars</strong>" + (diff ? ". Hang Seng drops fractions under $1." : ".") + "</p>";
+    return '<p class="small mute rn">In the Citi app this should show <strong>' + Math.round(r.credited * 12).toLocaleString() + " points</strong> (rounded to whole points; 12 points = 1 mile).</p>";
   };
   const breakdown = (r) => {
     const rows = r.lines.filter((l) => l.units > 0 || r.lines.length === 1).map((l) =>
@@ -441,6 +443,7 @@ async function delTx(id) {
   let gotProfile = false, gotTx = false;
   const done = () => { if (gotProfile && gotTx) { clearTimeout(timer); $("#saveState").textContent = txs.length + " purchases logged. Saved privately to this page."; } };
   db.doc("me/profile").onSnapshot((s) => { if (s.exists) { const d = s.data(); profile = { wallet: d.wallet ? [...d.wallet] : ALLCARDS(), settings: Object.assign({ mileValue: 0.1, statementDay: { "citi-pm": 1 } }, d.settings || {}), registrations: Object.assign({}, d.registrations || {}) }; } gotProfile = true; renderWallet(); render(); done(); }, (e) => { $("#saveState").textContent = "Could not load settings: " + (e.message || e); });
+  db.collection("me/profile/recon").onSnapshot((s) => { recons = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); renderRecons(); }, () => {});
   db.collection("me/profile/tx").onSnapshot((s) => { txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); gotTx = true; render(); done(); }, (e) => { $("#saveState").textContent = "Could not load your log: " + (e.message || e); });
   db.doc("config/rules").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.rules && d.rules.version >= RULES.version) { RULES = JSON.parse(JSON.stringify(d.rules)); renderWallet(); renderFlags(); render(); } } }, () => {});
   db.doc("config/promos").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.promos && d.promos.version >= PROMOS.version) { PROMOS = JSON.parse(JSON.stringify(d.promos)); renderFlags(); render(); } } }, () => {});
@@ -468,6 +471,46 @@ $("#askForm").addEventListener("submit", async (e) => {
   } catch (err) { m.textContent = err.code === "not_granted" ? "Claude isn't available here; the instant reading above stays." : "Claude couldn't check that; the instant reading above stays."; }
 });
 
+// ---------- statement check: predicted vs credited ----------
+let recons = [];
+const unitOf = (card) => (RULES.cards.find((c) => c.id === card) || {}).unit;
+function predictedIn(card, per, rewardUnit) {
+  const pr = E.predictCredited(RULES, txs, effSettings(), card, per.from, per.to);
+  const u = unitOf(card);
+  const pts = u === "MILE" && rewardUnit !== "miles";
+  return { pr, value: pts ? pr.points : pr.credited, basic: pr.basic, label: u === "MILE" ? (pts ? "points" : "miles") : u === "RC" ? "RewardCash" : "+FUN Dollars" };
+}
+function showRecon(box, card, per, rw, n) {
+  const P = predictedIn(card, per, rw && rw.unit);
+  const fmt = (v) => P.label === "points" || P.label === "miles" ? Math.round(v).toLocaleString() + " " + P.label : "$" + Number(v).toFixed(2) + " " + P.label;
+  box.innerHTML = "<h3>Imported " + n + " purchases for " + esc(cardName(card)) + "</h3>" +
+    '<p class="small mute">Statement period ' + esc(per.from) + " to " + esc(per.to) + ". Now check the rewards against the statement.</p>" +
+    '<table class="bd"><tbody><tr><td>Agent predicts <span class="mute">(' + P.pr.count + " purchases, bank crediting rules)</span></td><td class=\"r num\">" + esc(fmt(P.value)) + "</td></tr>" +
+    (unitOf(card) !== "MILE" ? '<tr><td class="mute">of which basic</td><td class="r num mute">' + esc(fmt(P.basic)) + "</td></tr>" : "") +
+    '</tbody></table><div class="regrow"><div><label for="rcAct">Rewards shown on the statement</label><input id="rcAct" class="num" inputmode="decimal" value="' + esc(rw && typeof rw.amount === "number" ? rw.amount : "") + '"></div>' +
+    '<div><label for="rcBasic">That figure is</label><select id="rcBasic"><option value="all">All rewards</option><option value="basic"' + (rw && rw.basicOnly ? " selected" : "") + '>Basic only</option></select></div><button type="button" class="primary" id="rcSave">Check</button></div>' +
+    '<p class="small mute">Bonus rewards (e.g. 賞世界, Red 4%) are sometimes credited on a later statement. If the statement only shows basic rewards, choose "Basic only".</p><div id="rcOut"></div>';
+  $("#rcSave").addEventListener("click", async () => {
+    const act = parseFloat($("#rcAct").value); if (!(act >= 0)) return;
+    const basicOnly = $("#rcBasic").value === "basic";
+    const pred = basicOnly ? P.basic : P.value;
+    const diff = act - pred, tol = P.label === "points" ? Math.max(12, pred * 0.01) : 1;
+    const ok = Math.abs(diff) <= tol;
+    const rec = { id: uid(), card, from: per.from, to: per.to, predicted: Math.round(pred * 100) / 100, actual: act, basicOnly, unit: P.label, count: P.pr.count, ok, checked: new Date().toISOString(), rulesVersion: RULES.version };
+    $("#rcOut").innerHTML = '<p class="' + (ok ? "hint" : "warn") + '">' + (ok ? "Matches" : "Off by " + esc(fmt(Math.abs(diff)))) + " — agent " + esc(fmt(pred)) + ", statement " + esc(fmt(act)) + "." + (ok ? "" : " Likely causes: a purchase missing from the log, a bonus credited on another statement, or a rule the agent has wrong. The twice-weekly check will look into it.") + "</p>";
+    recons = [...recons, rec]; renderRecons();
+    if (db) try { await db.doc("me/profile/recon/" + rec.id).set(rec); } catch (e) {}
+  });
+}
+function renderRecons() {
+  const el = $("#recons"); if (!el) return;
+  if (!recons.length) { el.innerHTML = '<p class="small mute">No statements checked yet. Import one above.</p>'; return; }
+  const ok = recons.filter((r) => r.ok).length;
+  el.innerHTML = '<p class="small">' + ok + " of " + recons.length + " statement checks matched.</p>" +
+    '<table class="stack"><thead><tr><th>Card</th><th>Period</th><th class="r">Agent</th><th class="r">Statement</th><th></th></tr></thead><tbody>' +
+    [...recons].sort((a, b) => (a.to < b.to ? 1 : -1)).map((r) => "<tr><td>" + esc(cardName(r.card)) + (r.basicOnly ? ' <span class="small mute">basic</span>' : "") + '</td><td class="num">' + esc(r.from) + " – " + esc(r.to) + '</td><td class="r num">' + esc(r.predicted) + '</td><td class="r num">' + esc(r.actual) + "</td><td>" + (r.ok ? '<span class="hint">✓</span>' : '<span class="warn">Off</span>') + "</td></tr>").join("") + "</tbody></table>";
+}
+
 let pdfReady = null;
 function loadPdf() {
   if (pdfReady) return pdfReady;
@@ -492,20 +535,25 @@ $("#stmtFile").addEventListener("change", async (e) => {
   try {
     const text = (await fileText(f)).slice(0, 40000);
     box.innerHTML = '<p>Finding the purchases in ' + esc(f.name) + "…</p>";
-    const r = await sample.json("This is a Hong Kong credit card statement. List every purchase (skip payments received, fees, interest, rebates credited). For each give date (YYYY-MM-DD), amount (the HKD amount posted; refunds negative), and " + FIELDS + " Also give card: which of these the statement is for, if you can tell: " + RULES.cards.map((c) => c.id + " = " + c.name).join(", ") + ". Reply with JSON {\"card\": string|null, \"items\": [...]}.\n\nStatement text:\n" + text, { modelTier: "default" });
+    const r = await sample.json("This is a Hong Kong credit card statement. List every purchase (skip payments received, fees, interest, rebates credited). For each give date (YYYY-MM-DD), amount (the HKD amount posted; refunds negative), and " + FIELDS + " Also give card: which of these the statement is for, if you can tell: " + RULES.cards.map((c) => c.id + " = " + c.name).join(", ") + ". Also give period: the statement period {\"from\": \"YYYY-MM-DD\", \"to\": \"YYYY-MM-DD\"} (use the first and last transaction dates if not printed), and rewards: the rewards the statement says were earned in this period {\"amount\": number, \"unit\": \"RC\" | \"+FUN\" | \"points\" | \"miles\", \"basicOnly\": true if it only shows basic rewards} or null if not shown. Reply with JSON {\"card\": string|null, \"period\": {...}, \"rewards\": {...}|null, \"items\": [...]}.\n\nStatement text:\n" + text, { modelTier: "default" });
     const items = (r.items || []).filter((x) => x && x.date && typeof x.amount === "number");
     const guess = ALLCARDS().includes(r.card) ? r.card : profile.wallet[0];
-    pending = items.map((x) => ({ date: String(x.date).slice(0, 10), amount: Math.round(x.amount * 100) / 100, currency: ["fx", "dcc"].includes(x.currency) ? x.currency : "hkd", region: x.region === "overseas" ? "overseas" : "hk", channel: x.channel === "online" ? "online" : "instore", category: x.category || "other", merchant: String(x.merchant || "").slice(0, 80), payment: x.payment || "card" }));
-    const dup = (t, card) => txs.find((y) => y.card === card && Math.abs(y.amount - t.amount) < 0.01 && Math.abs(Date.parse(y.date) - Date.parse(t.date)) <= 3 * 86400000);
+    pending = items.map((x) => ({ date: String(x.date).slice(0, 10), amount: Math.round(x.amount * 100) / 100, currency: ["fx", "dcc"].includes(x.currency) ? x.currency : "hkd", fxCurrency: x.currency === "fx" && /^[A-Z]{3}$/.test(x.fxCurrency || "") ? x.fxCurrency : undefined, region: x.region === "overseas" ? "overseas" : "hk", channel: x.channel === "online" ? "online" : "instore", category: x.category || "other", merchant: String(x.merchant || "").slice(0, 80), payment: x.payment || "card" }));
+    // A statement line may replace one hand-logged purchase (same card and amount, within 3 days), each used once.
+    const matchAll = (card) => { const pool = txs.filter((y) => y.card === card && y.source !== "statement"); return pending.map((t) => { const i = pool.findIndex((y) => Math.abs(y.amount - t.amount) < 0.01 && Math.abs(Date.parse(y.date) - Date.parse(t.date)) <= 3 * 86400000); return i < 0 ? null : pool.splice(i, 1)[0]; }); };
+    const alreadyIn = (t, card) => txs.some((y) => y.card === card && y.source === "statement" && y.date === t.date && Math.abs(y.amount - t.amount) < 0.01 && (y.merchant || "") === (t.merchant || ""));
     const draw = () => {
       const card = $("#impCard") ? $("#impCard").value : guess;
-      box.innerHTML = '<h3>' + pending.length + ' purchases found</h3><p class="small mute">Check them before importing. Ones that match a purchase you already logged (same card, amount, within 3 days) will replace it with the statement version.</p><div class="logbar"><select id="impCard" style="width:auto">' + RULES.cards.map((c) => '<option value="' + esc(c.id) + '"' + (c.id === card ? " selected" : "") + ">" + esc(c.name) + "</option>").join("") + '</select><button type="button" class="primary" id="impGo">Import</button><button type="button" id="impCancel">Cancel</button></div><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Merchant</th><th>Type</th><th class="r">HK$</th><th>Status</th></tr></thead><tbody>' + pending.map((t) => '<tr><td class="num">' + esc(t.date) + "</td><td>" + esc(t.merchant) + "</td><td>" + esc(typeTxt(t)) + '</td><td class="r num">' + money(t.amount) + "</td><td>" + (dup(t, card) ? "replaces logged" : "new") + "</td></tr>").join("") + "</tbody></table></div>";
+      box.innerHTML = '<h3>' + pending.length + ' purchases found</h3><p class="small mute">Check them before importing. Ones that match a purchase you already logged (same card, amount, within 3 days) will replace it with the statement version.</p><div class="logbar"><select id="impCard" style="width:auto">' + RULES.cards.map((c) => '<option value="' + esc(c.id) + '"' + (c.id === card ? " selected" : "") + ">" + esc(c.name) + "</option>").join("") + '</select><button type="button" class="primary" id="impGo">Import</button><button type="button" id="impCancel">Cancel</button></div><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Merchant</th><th>Type</th><th class="r">HK$</th><th>Status</th></tr></thead><tbody>' + pending.map((t, i) => '<tr><td class="num">' + esc(t.date) + "</td><td>" + esc(t.merchant) + "</td><td>" + esc(typeTxt(t)) + '</td><td class="r num">' + money(t.amount) + "</td><td>" + (alreadyIn(t, card) ? "already imported" : matchAll(card)[i] ? "replaces logged" : "new") + "</td></tr>").join("") + "</tbody></table></div>";
       $("#impCard").addEventListener("change", draw);
       $("#impCancel").addEventListener("click", () => { box.hidden = true; pending = []; });
       $("#impGo").addEventListener("click", async () => {
         const c = $("#impCard").value;
-        for (const t of pending) { const d = dup(t, c); await addTx(Object.assign({}, t, { id: d ? d.id : undefined, card: c, source: "statement", logged: new Date().toISOString() })); }
-        box.innerHTML = "<p>Imported " + pending.length + " purchases for " + esc(cardName(c)) + ".</p>"; pending = [];
+        const m = matchAll(c);
+        for (let i = 0; i < pending.length; i++) { const t = pending[i]; if (alreadyIn(t, c)) continue; await addTx(Object.assign({}, t, { id: m[i] ? m[i].id : undefined, card: c, source: "statement", logged: new Date().toISOString() })); }
+        const per = r.period && r.period.from && r.period.to ? { from: String(r.period.from).slice(0, 10), to: String(r.period.to).slice(0, 10) } : { from: pending.map((t) => t.date).sort()[0], to: pending.map((t) => t.date).sort().slice(-1)[0] };
+        const n = pending.length; pending = [];
+        showRecon(box, c, per, r.rewards || null, n);
       });
     };
     draw();
@@ -521,7 +569,7 @@ function route() {
   if (t === "pay") $("#fText").focus({ preventScroll: true });
 }
 addEventListener("hashchange", route);
-syncSegs(); renderWallet(); renderFlags(); render(); route();
+syncSegs(); renderWallet(); renderFlags(); render(); renderRecons(); route();
 }
 </script>
 </body>

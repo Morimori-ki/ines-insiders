@@ -739,5 +739,163 @@
     }
    }
   }
+ ],
+ "creditCases": [
+  {
+   "id": "hsbc-carry",
+   "why": "HSBC: HK$150 then HK$150 on Red in store: $0 then $1 basic (HK$300/250 = 1.2), leftover carries",
+   "history": [
+    {
+     "date": "2026-12-02",
+     "card": "hsbc-red",
+     "amount": 150
+    },
+    {
+     "date": "2026-12-03",
+     "card": "hsbc-red",
+     "amount": 150
+    }
+   ],
+   "card": "hsbc-red",
+   "from": "2026-12-01",
+   "to": "2026-12-31",
+   "expect": {
+    "credited": 1,
+    "exact": 1.2,
+    "items": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "hsbc-lines-separate",
+   "why": "HSBC FAQ example logic: basic and each extra worked out separately in whole dollars. VS overseas HK$850: basic floor(3.4)=3, 5X floor(17)=17, 3X floor(10.2)=10",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "card": "hsbc-vs",
+     "amount": 850,
+     "currency": "fx",
+     "region": "overseas"
+    }
+   ],
+   "card": "hsbc-vs",
+   "from": "2026-12-01",
+   "to": "2026-12-31",
+   "expect": {
+    "credited": 30,
+    "exact": 30.6
+   }
+  },
+  {
+   "id": "hsbc-carry-catches-up",
+   "why": "4 purchases of HK$624 abroad on VS; each line carries its own leftover: basic 9.984→9, 5X 49.92→49, 3X 29.952→29 = 87 credited (exact 89.86; the three fractions wait for the next purchase)",
+   "history": [
+    {
+     "date": "2026-12-05",
+     "card": "hsbc-vs",
+     "amount": 624,
+     "currency": "fx",
+     "region": "overseas"
+    },
+    {
+     "date": "2026-12-06",
+     "card": "hsbc-vs",
+     "amount": 624,
+     "currency": "fx",
+     "region": "overseas"
+    },
+    {
+     "date": "2026-12-07",
+     "card": "hsbc-vs",
+     "amount": 624,
+     "currency": "fx",
+     "region": "overseas"
+    },
+    {
+     "date": "2026-12-08",
+     "card": "hsbc-vs",
+     "amount": 624,
+     "currency": "fx",
+     "region": "overseas"
+    }
+   ],
+   "card": "hsbc-vs",
+   "from": "2026-12-01",
+   "to": "2026-12-31",
+   "expect": {
+    "credited": 87,
+    "exact": 89.86
+   }
+  },
+  {
+   "id": "hs-floor-no-carry",
+   "why": "Hang Seng: HK$300 twice → $1 + $1 (fractions dropped, no carry assumed)",
+   "history": [
+    {
+     "date": "2026-12-02",
+     "card": "hs-cuhk",
+     "amount": 300
+    },
+    {
+     "date": "2026-12-03",
+     "card": "hs-cuhk",
+     "amount": 300
+    }
+   ],
+   "card": "hs-cuhk",
+   "from": "2026-12-01",
+   "to": "2026-12-31",
+   "expect": {
+    "credited": 2,
+    "exact": 2.4
+   }
+  },
+  {
+   "id": "citi-round",
+   "why": "Citi: HK$5 local = 7.5 points → 8; HK$100 local = 150 points; total 158 points",
+   "history": [
+    {
+     "date": "2026-12-02",
+     "card": "citi-pm",
+     "amount": 5
+    },
+    {
+     "date": "2026-12-03",
+     "card": "citi-pm",
+     "amount": 100
+    }
+   ],
+   "card": "citi-pm",
+   "from": "2026-12-01",
+   "to": "2026-12-31",
+   "expect": {
+    "points": 158
+   }
+  },
+  {
+   "id": "period-filter",
+   "why": "Only purchases inside the statement period count, but earlier ones still set the carry-over",
+   "history": [
+    {
+     "date": "2026-11-28",
+     "card": "hsbc-red",
+     "amount": 200
+    },
+    {
+     "date": "2026-12-02",
+     "card": "hsbc-red",
+     "amount": 100
+    }
+   ],
+   "card": "hsbc-red",
+   "from": "2026-12-01",
+   "to": "2026-12-31",
+   "expect": {
+    "credited": 1,
+    "exact": 0.4
+   }
+  }
  ]
 }

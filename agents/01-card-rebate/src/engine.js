@@ -153,6 +153,9 @@
       }
     }
 
+    // What the bank actually credits for this purchase (whole units, carry-over, rounding).
+    const cr = creditFor(card, lines, ctx.acc || {});
+
     const value = units * unitValue(rules, card.unit, mileValue);
     const feeLines = feesFor(rules, card, p0, settings);
     const fee = feeLines.reduce((s, l) => s + l.amount, 0);
@@ -164,6 +167,7 @@
       feeLines: feeLines.map((l) => ({ label: l.label, amount: round2(l.amount) })),
       unit: card.unit,
       units: round2(units),
+      unitsExact: units,
       value: round2(value),
       fee: round2(fee),
       net: round2(net),
@@ -172,7 +176,51 @@
       warnings,
       notes,
       allocations,
+      credited: cr.credited,
+      creditedLines: cr.lines,
+      accUpdates: cr.updates,
     };
+  }
+
+  // Crediting rules (rules.json card.crediting):
+  //  "block-carry": whole units per line; the leftover fraction carries to the next purchase
+  //                 (HSBC: $1 RC per full HK$250, remainder carried; each multiplier line separately)
+  //  "floor":       whole units per line, fractions dropped (Hang Seng)
+  //  "round-points": total rounded to the nearest whole point, where points = units x pointsPerUnit (Citi: 12 per mile)
+  //  none:          exact
+  function creditFor(card, lines, acc) {
+    const c = card.crediting || {};
+    const out = { credited: 0, lines: [], updates: [] };
+    if (c.basis === "round-points") {
+      const k = c.pointsPerUnit || 1;
+      const exact = lines.reduce((t, l) => t + (l.units || 0), 0);
+      out.credited = Math.round(exact * k) / k;
+      out.lines = lines.map((l) => ({ id: l.id || "excl", label: l.label, exact: l.units || 0, credited: null }));
+      out.points = Math.round(exact * k);
+      return out;
+    }
+    for (const l of lines) {
+      const id = l.id || "excl";
+      const exact = l.units || 0;
+      let got = exact;
+      if (c.basis === "block-carry") {
+        const key = card.id + ":" + id;
+        const a = acc[key] || { exact: 0, credited: 0 };
+        got = Math.floor(a.exact + exact + 1e-9) - a.credited;
+        out.updates.push({ key, exact, credited: got });
+      } else if (c.basis === "floor") {
+        got = Math.floor(exact + 1e-9);
+      }
+      out.lines.push({ id, label: l.label, exact, credited: got });
+      out.credited += got;
+    }
+    return out;
+  }
+  function applyAcc(acc, updates) {
+    for (const u of updates || []) {
+      const a = acc[u.key] || (acc[u.key] = { exact: 0, credited: 0 });
+      a.exact += u.exact; a.credited += u.credited;
+    }
   }
 
   function round2(x) {
@@ -183,6 +231,7 @@
   // and the statement-cycle spend per card.
   function buildContext(rules, history, settings, upTo) {
     const used = {};
+    const acc = {};
     const statement = {};
     const cards = Object.fromEntries(rules.cards.map((c) => [c.id, c]));
     const sorted = (history || []).map(norm).filter((t) => t.card && cards[t.card]).sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -190,11 +239,12 @@
       if (upTo && DAY(t.date) > upTo) continue;
       const card = cards[t.card];
       const sKey = card.id + ":" + periodKey(t.date, "statement", (settings.statementDay || {})[card.id]);
-      const r = evaluateCard(rules, card, t, { used, statementSpend: statement[sKey] || 0, settings });
+      const r = evaluateCard(rules, card, t, { used, acc, statementSpend: statement[sKey] || 0, settings });
       for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
+      applyAcc(acc, r.accUpdates);
       if (!findExclusion(card, t) || t.payment === "ewallet_topup") statement[sKey] = (statement[sKey] || 0) + t.amount;
     }
-    return { used, statement };
+    return { used, statement, acc };
   }
 
   const DEFAULTS = { payment: "card", channel: "instore", region: "hk", currency: "hkd", category: "other" };
@@ -203,12 +253,12 @@
   function recommend(rules, purchase, wallet, history, settings) {
     settings = settings || {};
     const p = norm(purchase);
-    const { used, statement } = buildContext(rules, history, settings, DAY(p.date));
+    const { used, statement, acc } = buildContext(rules, history, settings, DAY(p.date));
     const results = rules.cards
       .filter((c) => !wallet || wallet.includes(c.id))
       .map((c) => {
         const sKey = c.id + ":" + periodKey(p.date, "statement", (settings.statementDay || {})[c.id]);
-        return evaluateCard(rules, c, p, { used, statementSpend: statement[sKey] || 0, settings });
+        return evaluateCard(rules, c, p, { used, acc, statementSpend: statement[sKey] || 0, settings });
       });
     results.sort((a, b) => b.net - a.net || b.value - a.value);
     return results;
@@ -222,6 +272,33 @@
     const dcc = recommend(rules, Object.assign({}, p, { currency: "dcc" }), wallet, history, settings)[0];
     if (!fx || !dcc) return null;
     return { local: { card: fx.card, name: fx.name, net: fx.net }, hkd: { card: dcc.card, name: dcc.name, net: dcc.net }, saving: round2(fx.net - dcc.net), better: fx.net >= dcc.net ? "local" : "hkd" };
+  }
+
+  // Predicted rewards the bank should credit for one card's purchases between two dates
+  // (e.g. a statement period), replaying all earlier history for caps and carry-over.
+  function predictCredited(rules, history, settings, cardId, from, to) {
+    settings = settings || {};
+    const used = {}, acc = {}, statement = {};
+    const cards = Object.fromEntries(rules.cards.map((c) => [c.id, c]));
+    const card = cards[cardId];
+    const out = { card: cardId, unit: card ? card.unit : null, from, to, exact: 0, credited: 0, basic: 0, points: 0, count: 0, items: [] };
+    const sorted = (history || []).map(norm).filter((t) => t.card && cards[t.card] && DAY(t.date) <= to).sort((a, b) => (a.date < b.date ? -1 : 1));
+    for (const t of sorted) {
+      const c = cards[t.card];
+      const sKey = c.id + ":" + periodKey(t.date, "statement", (settings.statementDay || {})[c.id]);
+      const r = evaluateCard(rules, c, t, { used, acc, statementSpend: statement[sKey] || 0, settings });
+      for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
+      applyAcc(acc, r.accUpdates);
+      if (!findExclusion(c, t) || t.payment === "ewallet_topup") statement[sKey] = (statement[sKey] || 0) + t.amount;
+      if (t.card === cardId && DAY(t.date) >= from) {
+        out.exact += r.unitsExact; out.credited += r.credited; out.count++;
+        for (const l of r.creditedLines) { const rule = c.earn.find((e) => e.id === l.id); if (rule && rule.kind === "base") out.basic += l.credited ?? 0; }
+        out.items.push({ date: DAY(t.date), merchant: t.merchant || "", amount: t.amount, exact: r.units, credited: round2(r.credited) });
+      }
+    }
+    out.exact = round2(out.exact); out.credited = round2(out.credited); out.basic = round2(out.basic);
+    if (card && card.crediting && card.crediting.basis === "round-points") out.points = Math.round(out.credited * (card.crediting.pointsPerUnit || 1));
+    return out;
   }
 
   // Cap status for the wallet: how much of each capped bonus is left this period.
@@ -330,7 +407,7 @@
     return hints;
   }
 
-  const api = { recommend, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor };
+  const api = { recommend, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CardEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);
