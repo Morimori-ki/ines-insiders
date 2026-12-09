@@ -4,80 +4,80 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which Card</title>
-<meta name="claude:search" content="A Hong Kong credit card picker in a clean search-engine style: type what you are paying for in one box and it shows which card in your wallet earns the most after foreign-currency fees, DCC and Visa or Mastercard rates. Tabs track seasonal bank offers and registration, caps and spending, and your wallet.">
+<meta name="claude:search" content="A clean, minimal Hong Kong credit card picker: type what you are paying for in one box and it shows which card in your wallet earns the most after foreign-currency fees, DCC and Visa or Mastercard rates. Tabs track seasonal bank offers and registration, caps and spending, and your wallet. Ink on white with one teal accent.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: plain and quiet, like a search results page: answer first, everything else one tap away.
-   IDEA: a search engine for "which card": one rounded box, one answer card.
-   PICTURE: the search box and the answer card, centred.
-   COLOUR and TYPE: white, grey text, one blue accent; Roboto.
-   LAYOUT: top tabs; single 680px column; details behind expanders. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1f1f1f);--ink:light-dark(#1f1f1f,#e3e3e3);--mute:light-dark(#5f6368,#9aa0a6);--line:light-dark(#dadce0,#3c4043);--soft:light-dark(#f1f3f4,#2a2a2a);--blue:light-dark(#1a73e8,#8ab4f8);--green:light-dark(#188038,#81c995);--red:light-dark(#d93025,#f28b82);--amber:light-dark(#b06000,#fdd663);--onblue:light-dark(#fff,#062e6f)}
+/* VOICE: quiet and exact: the answer first, everything else one tap away.
+   IDEA: a well-set receipt: one question, one total, the working underneath.
+   PICTURE: the input line and the answer, in one calm column.
+   COLOUR and TYPE: ink on white, one deep teal accent for money and actions; Hanken Grotesk.
+   LAYOUT: plain text tabs; single 640px column; hairline rules; details behind expanders. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141516);--ink:light-dark(#16181d,#ecedee);--mute:light-dark(#6b6f76,#9a9ea5);--line:light-dark(#e6e7e9,#2b2d30);--soft:light-dark(#f5f5f6,#1d1f21);--blue:light-dark(#0f5c4c,#5ec2a8);--green:light-dark(#0f5c4c,#5ec2a8);--red:light-dark(#b3261e,#f2a19b);--amber:light-dark(#8a5300,#e8b45c);--onblue:light-dark(#fff,#0b1f1a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,-apple-system,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;font-weight:400;line-height:1.2}h2{font-size:22px}h3{font-size:16px;font-weight:500}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.2}h2{font-size:20px}h3{font-size:16px;font-weight:600}
 .mute{color:var(--mute)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 button,input,select{font:inherit;font-size:16px;color:inherit}
-button{min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:20px;background:var(--bg);cursor:pointer}button:hover{background:var(--soft)}
+button{min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}button:hover{background:var(--soft)}
 button.primary{background:var(--blue);color:var(--onblue);border-color:var(--blue)}button.primary:hover{filter:brightness(1.05)}
-input,select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);width:100%}
+input,select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);width:100%}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .scroll{overflow-x:auto}
-.col{max-width:680px;margin:0 auto;padding:0 16px}
+.col{max-width:640px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.bar{display:flex;align-items:center;gap:24px;padding:10px max(16px,calc(50% - 340px)) 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
-.logo{font-size:20px;font-weight:500;white-space:nowrap}.logo b{color:var(--blue);font-weight:500}
-.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}.tabs a{flex:none;padding:12px 12px;color:var(--mute);text-decoration:none;font-size:14px;border-bottom:3px solid transparent}.tabs a[aria-current=page]{color:var(--blue);border-bottom-color:var(--blue)}
-.tabs .badge{display:inline-block;min-width:18px;height:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center}
-.view{padding:28px 0 64px}.view[hidden]{display:none}
-@media(max-width:520px){.bar{gap:8px;flex-wrap:wrap;padding-top:8px}.logo{font-size:18px}}
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;max-width:640px;margin:0 auto;padding:22px 20px 0}
+.logo{font-size:15px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}.tabs a{flex:none;padding:4px 0;color:var(--mute);text-decoration:none;font-size:15px}.tabs a[aria-current=page]{color:var(--ink);font-weight:600}
+.tabs .badge{margin-left:5px;color:var(--blue);font-weight:600;font-size:13px}
+.view{padding:36px 0 72px}.view[hidden]{display:none}
+@media(max-width:520px){.bar{flex-direction:column;align-items:flex-start;gap:10px}}
 </style>
 <header class="bar">
-  <div class="logo"><b>Which</b> Card</div>
+  <div class="logo">Which Card</div>
   <nav class="tabs" aria-label="Sections">
     <a href="#pay" data-tab="pay">Pay</a><a href="#offers" data-tab="offers">Offers <span class="badge" id="offerBadge" hidden></span></a><a href="#spending" data-tab="spending">Spending</a><a href="#wallet" data-tab="wallet">Wallet</a>
   </nav>
 </header>
 
 <style>
-.say{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:28px;padding:4px 6px 4px 18px;box-shadow:0 1px 6px light-dark(rgba(32,33,36,.18),rgba(0,0,0,.5))}
-.say:focus-within{box-shadow:0 1px 8px light-dark(rgba(32,33,36,.28),rgba(0,0,0,.6))}
-.say svg{flex:none;color:var(--mute)}.say input{border:0;outline:0;padding:10px 0;min-height:48px;font-size:18px;background:transparent}.say input:focus-visible{outline:0}
-.say button{border:0;min-height:40px;padding:0 16px;color:var(--blue);font-weight:500}
-.sum{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}.sum button{min-height:32px;padding:0 12px;font-size:13px;border-radius:16px;background:var(--soft);border:0;color:var(--ink)}.sum button.q{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.ql{display:block;font-size:26px;font-weight:600;color:var(--ink);margin:0 0 10px;line-height:1.2}
+.say{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--ink)}
+.say input{border:0;border-radius:0;outline:0;padding:8px 0;min-height:52px;font-size:20px;background:transparent}.say input:focus-visible{outline:0}.say:focus-within{border-bottom-color:var(--blue)}
+.say button{border:0;min-height:40px;padding:0 4px;color:var(--blue);font-weight:600;background:none}
+.sum{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font-size:14px}.sum button{min-height:30px;padding:0;border:0;background:none;color:var(--ink);border-bottom:1px dotted var(--mute);border-radius:0}.sum button.q{color:var(--mute)}.sum button:hover{background:none;color:var(--blue)}
 #parseMsg{margin:8px 0 0}#parseMsg:empty{display:none}
 .undo{background:none;border:0;min-height:0;padding:0;color:var(--blue);cursor:pointer;font-size:inherit}
 #det{margin-top:4px}#det summary{cursor:pointer;font-size:13px;color:var(--mute);min-height:32px;display:inline-flex;align-items:center}
 .detgrid{display:grid;gap:14px;padding:14px 0 6px}.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button,.chips button{min-height:34px;padding:0 14px;font-size:14px;border-radius:17px}.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:light-dark(#e8f0fe,#394457);border-color:transparent;color:var(--blue)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button,.chips button{min-height:36px;padding:0 12px;font-size:14px}.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .amt{font-weight:500}
 .empty{color:var(--mute);text-align:center;padding:36px 0 0;font-size:15px}
-.ans{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:20px}
-.ans .use{font-size:13px;color:var(--mute)}.ans .n{font-size:20px;margin-top:2px}
-.earn{margin:14px 0 6px;color:var(--mute);font-size:14px}.earn .v{display:block;font-size:44px;line-height:1.1;color:var(--green);font-weight:400}.earn .v.neg{color:var(--red)}
+.ans{margin-top:40px}
+.ans .use{font-size:13px;color:var(--mute)}.ans .n{font-size:22px;font-weight:600;margin-top:2px}
+.earn{margin:16px 0 8px;color:var(--mute);font-size:14px}.earn .v{display:block;font-size:48px;line-height:1.05;color:var(--green);font-weight:500;letter-spacing:-.01em}.earn .v.neg{color:var(--red)}
 .bd{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.bd td{padding:7px 0;border-bottom:1px solid var(--line)}.bd td.r{text-align:right;padding-left:12px}.bd tr.tot td{border-bottom:0;font-weight:500}
-.tip{font-size:14px;margin:14px 0 0;padding:10px 12px;border-radius:8px;background:light-dark(#fef7e0,#3a3320)}
-details.more{margin-top:10px}details.more summary{cursor:pointer;list-style:none;color:var(--blue);font-size:14px;min-height:32px;display:flex;align-items:center}details.more summary::-webkit-details-marker{display:none}details.more summary::after{content:"⌄";margin-left:6px}details.more[open] summary::after{content:"⌃"}
+.tip{font-size:14px;margin:16px 0 0;padding:0 0 0 12px;border-left:2px solid var(--amber)}
+details.more{margin-top:10px}details.more summary{cursor:pointer;list-style:none;color:var(--blue);font-size:14px;min-height:32px;display:flex;align-items:center}details.more summary::-webkit-details-marker{display:none}details.more summary::after{content:"+";margin-left:6px}details.more[open] summary::after{content:"−"}
 details.more ul{margin:2px 0 8px;padding-left:18px;font-size:13px;color:var(--mute)}details.more li{margin:4px 0}
 .warn{color:var(--amber)}.hint{font-size:13px;color:var(--green)}
-.logrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.logrow select{width:auto;border-radius:20px;min-height:40px}
-.others{margin-top:18px}.others>p{font-size:13px;color:var(--mute);margin:0 0 4px}
+.logrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.logrow select{width:auto;min-height:42px}
+.others{margin-top:44px}.others>p{font-size:13px;color:var(--mute);margin:0 0 4px}
 details.other{border-bottom:1px solid var(--line)}details.other summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:48px;align-items:center}details.other summary::-webkit-details-marker{display:none}details.other[open]{padding-bottom:12px}.neg{color:var(--mute)}
 </style>
 <main>
 <section class="view" id="v-pay" data-view="pay"><div class="col">
   <form id="askForm" autocomplete="off" role="search">
-    <label for="fText" class="sr" style="position:absolute;left:-9999px">What are you paying for?</label>
-    <div class="say"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.5 14h-.8l-.3-.3A6.5 6.5 0 1 0 9.5 16a6.5 6.5 0 0 0 4.2-1.6l.3.3v.8l5 5 1.5-1.5-5-5zm-6 0a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9z"/></svg><input id="fText" enterkeyhint="go" placeholder="What are you paying for?"><button type="submit" id="parseBtn" title="Have Claude double-check">Check</button></div>
+    <label for="fText" class="ql">What are you paying for?</label>
+    <div class="say"><input id="fText" enterkeyhint="go" placeholder="¥12,000 dinner in Osaka"><button type="submit" id="parseBtn" title="Have Claude double-check">Check</button></div>
     <div class="sum" id="sum" aria-live="polite"></div>
     <p class="small mute" id="parseMsg"></p>
     <details id="det"><summary>Edit details</summary><div class="detgrid">
@@ -102,10 +102,10 @@ details.other{border-bottom:1px solid var(--line)}details.other summary{cursor:p
 </div></section>
 
 <style>
-.offer{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.offer{border-top:1px solid var(--line);padding:20px 0 22px}
 .offer header{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:baseline}
-.tag{font-size:12px;padding:3px 10px;border-radius:12px;background:var(--soft);white-space:nowrap}.tag.urgent{background:light-dark(#fce8e6,#4a2523);color:var(--red)}.tag.ok{background:light-dark(#e6f4ea,#1f3a27);color:var(--green)}
-.req{padding:10px 0 0}.pbar{height:6px;border-radius:3px;background:var(--soft);margin:6px 0 4px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--blue);border-radius:3px}.pbar i.full{background:var(--green)}
+.tag{font-size:13px;white-space:nowrap;color:var(--mute)}.tag.urgent{color:var(--red);font-weight:600}.tag.ok{color:var(--green);font-weight:600}
+.req{padding:10px 0 0}.pbar{height:4px;background:var(--line);margin:6px 0 4px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ink)}.pbar i.full{background:var(--green)}
 .alert{font-size:14px;margin:10px 0 0;color:var(--red)}.alert.info{color:var(--mute)}
 .flag{font-size:13px;color:var(--amber);margin:8px 0 0}
 .regrow{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:12px}.regrow input{width:auto}.regrow label{margin:0 0 4px}
@@ -125,9 +125,9 @@ details.od{margin-top:10px}details.od summary{cursor:pointer;font-size:14px;colo
 .meter{padding:14px 0;border-bottom:1px solid var(--line)}.meter strong{font-weight:500}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}th{font-size:12px;color:var(--mute);font-weight:500}td.r,th.r{text-align:right}
 td button{min-height:32px;padding:0 10px;font-size:13px}
-.file{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 18px;border:1px solid var(--line);border-radius:20px;cursor:pointer;color:var(--blue);font-size:14px;margin:0}
-.drop{border:1px dashed var(--line);border-radius:12px;padding:14px;margin:12px 0}
-h2.sp{margin-top:36px}
+.file{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:6px;cursor:pointer;color:var(--ink);font-size:14px;margin:0}
+.drop{border:1px dashed var(--line);border-radius:6px;padding:14px;margin:12px 0}
+h2.sp{margin-top:48px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.stack td.emp{padding-inline-start:0}.stack td.emp::before{display:none}}
 </style>
 <section class="view" id="v-spending" data-view="spending" hidden><div class="col">
@@ -142,7 +142,7 @@ h2.sp{margin-top:36px}
 </div></section>
 
 <style>
-.cardrow{display:flex;gap:12px;align-items:center;min-height:52px;border-bottom:1px solid var(--line);color:var(--ink);font-size:16px;margin:0;cursor:pointer}.cardrow input{width:20px;height:20px;min-height:0;accent-color:var(--blue)}
+.cardrow{display:flex;gap:12px;align-items:center;min-height:52px;border-bottom:1px solid var(--line);color:var(--ink);font-size:16px;margin:0;cursor:pointer}.cardrow input{width:18px;height:18px;min-height:0;accent-color:var(--ink)}
 .set{display:grid;gap:14px}
 .src li{margin:8px 0;font-size:14px}
 </style>
@@ -710,7 +710,7 @@ function renderLedger() {
   const p = purchase();
   const L = $("#ledger");
   renderSum();
-  if (!p.amount) { L.innerHTML = '<p class="empty">Try “¥12,000 dinner in Osaka” or “HK$800 Wellcome”.</p>'; return; }
+  if (!p.amount) { L.innerHTML = ""; return; }
   if (!profile.wallet.length) { L.innerHTML = '<p class="empty">Tick the cards you hold under Wallet and settings.</p>'; return; }
   $("#fxRow").hidden = state.currency !== "fx";
   const S = effSettings();
@@ -796,7 +796,7 @@ function renderOffers() {
       o.flags.map((f) => '<li class="flag">' + esc(f) + "</li>").join("") +
       o.sources.filter((x) => x.startsWith("https://")).map((x) => '<li><a href="' + esc(x) + '">' + esc(x.replace(/^https:\/\/(www\.)?/, "").slice(0, 60)) + "</a></li>").join("");
     return '<div class="offer"><header><div><div class="small mute">' + esc(o.bank) + " · " + esc(dt(o.period.from)) + " – " + esc(dt(o.period.to)) + '</div><h3>' + esc(short(o.title).replace(/^(HSBC|Hang Seng|Citi)\s+/, "")) + "</h3></div>" + status + "</header>" + action + urgent + reqs +
-      '<details class="od"><summary>Details' + (o.flags.length ? ' <span class="warn">· ' + o.flags.length + " to check</span>" : "") + '</summary><ul>' + det + '</ul><div class="regrow"><div><label for="reg-' + esc(o.id) + '">I registered on</label><input type="date" id="reg-' + esc(o.id) + '" value="' + esc(o.registered || "") + '"></div><button type="button" data-reg="' + esc(o.id) + '">Save</button>' + (o.registered ? '<button type="button" data-unreg="' + esc(o.id) + '">Clear</button>' : "") + "</div></details>" +
+      '<details class="od"><summary>Details' + (o.flags.length ? ' <span class="warn">&nbsp;· ' + o.flags.length + " to check</span>" : "") + '</summary><ul>' + det + '</ul><div class="regrow"><div><label for="reg-' + esc(o.id) + '">I registered on</label><input type="date" id="reg-' + esc(o.id) + '" value="' + esc(o.registered || "") + '"></div><button type="button" data-reg="' + esc(o.id) + '">Save</button>' + (o.registered ? '<button type="button" data-unreg="' + esc(o.id) + '">Clear</button>' : "") + "</div></details>" +
       (!o.registered && o.register.required ? '<button type="button" class="primary regnow" data-regtoday="' + esc(o.id) + '">I registered today</button>' : "") + "</div>";
   }).join("") || '<p class="mute">No seasonal offers for your cards right now.</p>';
 }
