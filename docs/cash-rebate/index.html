@@ -1367,11 +1367,18 @@ async function delTx(id) {
 })();
 
 // ---------- Backup: move data between the Claude page and the app ----------
-$("#bkExport").addEventListener("click", () => {
+$("#bkExport").addEventListener("click", async () => {
   const b = { app: "cash-rebate", version: 1, exported: new Date().toISOString(), profile: { wallet: profile.wallet, settings: profile.settings, registrations: profile.registrations }, tx: txs, recon: recons };
   const text = JSON.stringify(b, null, 1);
+  const filename = "cash-rebate-backup-" + today() + ".json";
+  let dl = null; try { dl = await claude.use("downloads"); } catch (_) {}
+  if (dl) { // inside Claude: the page asks the viewer to save the file
+    try { await dl.save({ filename, data: text }); $("#bkState").textContent = "Backup saved: " + txs.length + " purchases."; }
+    catch (e) { $("#bkState").textContent = "Backup not saved" + (e && e.message ? ": " + e.message : "."); }
+    return;
+  }
   try {
-    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = "cash-rebate-backup-" + today() + ".json";
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = filename;
     document.body.appendChild(a); a.click(); a.remove();
     $("#bkState").textContent = "Backup saved: " + txs.length + " purchases.";
   } catch (e) {
