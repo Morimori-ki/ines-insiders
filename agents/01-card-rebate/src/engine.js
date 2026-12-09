@@ -122,8 +122,9 @@
         if (r.kind !== "bonus") continue;
         if (!matches(r.when, p, ctx)) continue;
         if (!isActive(r, date)) {
-          warnings.push(r.label + " ended on " + r.valid.to + ": the next terms are not published yet.");
-          continue;
+          if (r.valid && r.valid.to && date > r.valid.to && !card.earn.some((o) => o !== r && o.kind === "bonus" && isActive(o, date) && o.cap && r.cap && o.cap.pool === r.cap.pool))
+            warnings.push(r.label + " ended on " + r.valid.to + ": the next terms are not published yet.");
+          continue; // not started yet, or replaced by a newer rule: nothing to say
         }
         let eligible = p.amount;
         let poolKey = null;

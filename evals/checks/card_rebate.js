@@ -7,6 +7,8 @@ const E = require(path.join(root, "agents/01-card-rebate/src/engine.js"));
 const rules = require(path.join(root, "agents/01-card-rebate/data/rules.json"));
 const promos = require(path.join(root, "agents/01-card-rebate/data/promos.json"));
 const set = require(path.join(root, "evals/test_sets/01-card-rebate/cases.json"));
+const P = require(path.join(root, "agents/01-card-rebate/src/parse.js"));
+const parseSet = require(path.join(root, "evals/test_sets/01-card-rebate/parse_cases.json"));
 
 const TOL = 0.05;
 let checks = 0, passed = 0, bestOk = 0, bestTotal = 0;
@@ -60,11 +62,21 @@ for (const c of set.promoCases) {
   }
 }
 
+let fieldsOk = 0, fieldsTotal = 0;
+for (const c of parseSet.cases) {
+  const r = P.quickParse(c.text);
+  for (const [k, v] of Object.entries(c.expect)) {
+    fieldsTotal++;
+    if (check("parse: " + c.text, k, r[k] === v, "want " + v + " got " + r[k])) fieldsOk++;
+  }
+}
+
 const summary = {
   agent: "01-card-rebate",
   rulesVersion: rules.version,
   cases: set.cases.length + set.promoCases.length,
   bestCardAccuracy: bestOk + "/" + bestTotal,
+  descriptionFieldsRead: fieldsOk + "/" + fieldsTotal,
   checksPassed: passed + "/" + checks,
   failures,
 };

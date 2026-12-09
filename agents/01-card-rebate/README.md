@@ -9,6 +9,7 @@ Tells me which of my credit cards to use for a purchase so I get the most back, 
 | Job | How |
 |---|---|
 | Rank cards for a purchase | `src/engine.js` scores each card in the wallet: base rate, bonuses (non-stacking groups), caps left, expiry, exclusions, then subtracts every fee line: the card's foreign-currency fee (1.95% on all four cards), the Visa or Mastercard exchange-rate spread for that currency, or for HKD charged abroad the 1% cross-border fee plus the DCC markup (~3%, editable). Miles are valued at a mile value I set. At an overseas till it also shows how much paying in local currency saves versus accepting HKD. |
+| Describe, don't fill in | One box: "¥12,000 dinner in Osaka, Apple Pay". `src/parse.js` reads amount, currency, place, merchant, channel, category and payment instantly on the device; Enter asks Claude to double-check. Fields sit behind an editable summary. Log it with one tap under the recommended card, with undo. |
 | Remember my cards and spending | The page saves the wallet, settings and every purchase privately in its own database. Statements (PDF or CSV) can be imported and replace hand-logged entries. |
 | Track caps | Caps are worked out by replaying the spend log, per pool and period (calendar month, year, statement cycle, offer). |
 | Seasonal offers | `data/promos.json` lists each offer's period, phases, registration, and spend requirements. The page shows registration status, progress, the weekly pace needed, and alerts. |
@@ -33,6 +34,7 @@ HSBC Red · HSBC Visa Signature (RYC 5X on 賞世界) · Citi PremierMiles · Ha
 |---|---|---|---|
 | 2026-12-09 | 22/22 | 95/95 | First version. |
 | 2026-12-09 (b) | 26/26 | 114/114 | Fees itemised; DCC; Visa vs Mastercard exchange-rate spreads. |
+| 2026-12-09 (c) | 26/26 | 168/168 | Describe-first logging: instant reader reads 55/55 hand-labelled fields across 15 descriptions. |
 
 ## Known gaps
 

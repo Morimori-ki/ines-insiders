@@ -183,12 +183,12 @@
             "from": "2026-01-01",
             "to": "2026-12-31"
           },
-          "needsRegistration": true,
+          "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
             "https://www.redhotoffers.hsbc.com.hk/media/100629193/TC_TC_2025_2026_RYC.pdf"
           ],
-          "note": "Overseas, mainland China and Macau, charged in foreign currency. Cap is the first HK$100,000 a calendar year, shared by all your eligible HSBC cards (HSBC Red is not eligible). Assumes all 5X is on 賞世界 for 2026 and 2027."
+          "note": "Ines registered 5X on 賞世界 for 2026. Cap: first HK$100,000 a calendar year across eligible HSBC cards (Red not eligible)."
         },
         {
           "id": "vs-ryc-world-2027",

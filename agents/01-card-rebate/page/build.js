@@ -10,6 +10,7 @@ let html = read("page/template.html");
 html = html.replace("/*RULES*/", () => json("data/rules.json"));
 html = html.replace("/*PROMOS*/", () => json("data/promos.json"));
 html = html.replace("/*ENGINE*/", () => read("src/engine.js").replace(/<\/script/gi, "<\\/script"));
+html = html.replace("/*PARSE*/", () => read("src/parse.js").replace(/<\/script/gi, "<\\/script"));
 fs.mkdirSync(path.join(__dirname, "dist"), { recursive: true });
 fs.writeFileSync(path.join(__dirname, "dist", "index.html"), html);
 console.log("Built page/dist/index.html (" + html.length + " bytes)");

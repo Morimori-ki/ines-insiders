@@ -38,7 +38,13 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .seg{display:flex;border:1px solid var(--rule)}.seg button{flex:1;border:0;border-right:1px solid var(--rule);min-height:42px;padding:0 6px;background:transparent}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:0 10px;border-color:var(--rule);font-size:14px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.amt{font-size:28px;font-weight:700;min-height:56px}
+.amt{font-size:22px;font-weight:700}
+.ask-l{font-size:15px;color:var(--ink);font-weight:500}
+.say{display:flex;gap:8px}.say input{font-size:20px;min-height:56px;padding:10px 14px;border:2px solid var(--ink)}.say button{min-height:56px}
+.sum{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}.sum button{min-height:34px;padding:0 10px;font-size:14px;border:1px solid var(--rule);background:var(--bg)}.sum button.k{border-color:var(--ink);font-weight:700}.sum button.q{border-style:dashed;color:var(--mute)}
+#det summary{min-height:36px;display:flex;align-items:center;color:var(--mute)}.detgrid{display:grid;gap:14px;padding-top:8px}
+.logrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.logrow select{width:auto;min-width:0}
+.undo{background:none;border:0;min-height:0;padding:0;text-decoration:underline;color:inherit;cursor:pointer;font-size:inherit}
 .ledger{padding:20px;display:grid;gap:0;align-content:start}
 .win{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:4px}
 .win .v{font-size:clamp(40px,7vw,64px);font-weight:700;color:var(--brick);line-height:1}
@@ -61,12 +67,14 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
   <div class="panel ask">
     <form class="form" id="askForm" autocomplete="off">
       <div>
-        <label for="fText">Describe it (optional)</label>
-        <div style="display:flex;gap:8px"><input id="fText" placeholder="e.g. ¥12,000 dinner in Osaka, Apple Pay"><button type="button" id="parseBtn" title="Fill the form from your description">Fill</button></div>
-        <p class="small mute" id="parseMsg" hidden></p>
+        <label for="fText" class="ask-l">What are you paying for?</label>
+        <div class="say"><input id="fText" enterkeyhint="go" placeholder="¥12,000 dinner in Osaka · HK$800 Wellcome · Agoda 2,400"><button type="submit" class="primary" id="parseBtn" title="Have Claude double-check the details">Check</button></div>
+        <div class="sum" id="sum" aria-live="polite"></div>
+        <p class="small mute" id="parseMsg">Type it the way you'd say it. Amount, currency, merchant, online or in store and category are read as you type; press Enter to have Claude double-check.</p>
       </div>
+      <details id="det"><summary class="small">Edit details</summary><div class="detgrid">
       <div class="row2">
-        <div><label for="fAmt">Amount in HK$</label><input id="fAmt" class="amt num" inputmode="decimal" value="1000"></div>
+        <div><label for="fAmt">Amount in HK$</label><input id="fAmt" class="amt num" inputmode="decimal" value="" placeholder="0"></div>
         <div><label for="fDate">Date</label><input id="fDate" type="date"></div>
       </div>
       <div><label>Charged in</label><div class="seg" data-k="currency"><button type="button" data-v="hkd">HKD</button><button type="button" data-v="fx">Foreign currency</button><button type="button" data-v="dcc" title="An overseas till or site offers to charge you in HKD (dynamic currency conversion)">HKD abroad (DCC)</button></div></div>
@@ -80,6 +88,7 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
         <div><label for="fPay">Paid by</label><select id="fPay">
           <option value="card">Card / Apple Pay / Google Pay</option><option value="ewallet">Alipay, WeChat Pay, PayMe (paying)</option><option value="ewallet_topup">E-wallet top-up</option><option value="octopus">Octopus auto top-up</option><option value="billpay">Bank bill payment</option></select></div>
       </div>
+      </div></details>
     </form>
     <div class="ledger" id="ledger" aria-live="polite"></div>
   </div>
@@ -121,9 +130,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 <div class="band" style="padding-top:0"><div class="wrap">
   <h2>Spend log</h2>
   <p class="mute small" id="saveState">Connecting to your saved data…</p>
+  <p class="small mute">Log purchases from the card picker above (the Log button under the recommended card), or import a statement.</p>
   <div class="logbar">
-    <button type="button" class="primary" id="logBtn">Log the purchase above</button>
-    <select id="logCard" style="width:auto" aria-label="Card used"></select>
     <label class="ghost" style="margin:0;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);padding:0 12px;min-height:44px;cursor:pointer">Import a statement<input type="file" id="stmtFile" accept=".pdf,.csv,.txt" style="display:none"></label>
   </div>
   <div id="importBox" hidden class="panel drop"></div>
@@ -162,6 +170,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 <script type="application/json" id="rulesData">/*RULES*/</script>
 <script type="application/json" id="promosData">/*PROMOS*/</script>
 <script>/*ENGINE*/</script>
+<script>/*PARSE*/</script>
 <script>
 {
 const $ = (s) => document.querySelector(s);
@@ -198,17 +207,60 @@ document.querySelectorAll("[data-k]").forEach((g) => g.addEventListener("click",
   if (g.dataset.k === "currency" && b.dataset.v !== "hkd") state.region = "overseas";
   syncSegs(); render();
 }));
-["#fAmt", "#fDate", "#fMerchant", "#fPay", "#fFx"].forEach((s) => $(s).addEventListener("input", render));
-$("#askForm").addEventListener("submit", (e) => e.preventDefault());
+["#fAmt", "#fDate", "#fMerchant", "#fPay", "#fFx"].forEach((s) => $(s).addEventListener("input", () => { if (s === "#fAmt") fxInfo.approx = false; render(); }));
+
+// ----- description → fields -----
+let fxInfo = { amount: null, approx: false, assumed: false };
+let parseSrc = "";
+function applyParse(r, src) {
+  // the description is the source of truth: reset, then fill what was found
+  Object.assign(state, { currency: "hkd", region: "hk", channel: "instore", category: "other" });
+  $("#fAmt").value = r.amount != null ? r.amount : "";
+  $("#fMerchant").value = r.merchant ? String(r.merchant).slice(0, 80) : "";
+  $("#fPay").value = [...$("#fPay").options].some((o) => o.value === r.payment) ? r.payment : "card";
+  for (const k of ["currency", "region", "channel", "category"]) if (r[k] && document.querySelector('[data-k="' + k + '"] [data-v="' + CSS.escape(r[k]) + '"]')) state[k] = r[k];
+  if (r.fxCurrency && [...$("#fFx").options].some((o) => o.value === r.fxCurrency)) $("#fFx").value = r.fxCurrency;
+  fxInfo = { amount: r.fxAmount ?? null, approx: !!r.approx, assumed: !!r.assumedCurrency };
+  parseSrc = src;
+  syncSegs(); render();
+}
+let qt = null;
+$("#fText").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => applyParse(window.QuickParse.quickParse($("#fText").value), "quick"), 120); });
+
+const CATN = { dining: "Dining", supermarket: "Supermarket", shopping: "Shopping", travel: "Travel", tuition: "Tuition", bills: "Bills", tax: "Tax", other: "No category" };
+const PAYN = { card: "Card / Apple Pay", ewallet: "Alipay / WeChat / PayMe", ewallet_topup: "E-wallet top-up", octopus: "Octopus top-up", billpay: "Bank bill payment" };
+function renderSum() {
+  const p = purchase(), box = $("#sum");
+  if (!$("#fText").value.trim() && !p.amount) { box.innerHTML = ""; return; }
+  const tok = (f, txt, cls) => '<button type="button" data-edit="' + f + '" class="' + (cls || "") + '">' + esc(txt) + "</button>";
+  const amtTxt = p.amount ? money(p.amount) : "Amount?";
+  const fxTxt = p.currency === "fx" && fxInfo.amount ? (p.fxCurrency || "") + " " + fxInfo.amount.toLocaleString() + (fxInfo.approx ? " ≈ " + amtTxt + " (approx. rate)" : " = " + amtTxt) : amtTxt;
+  box.innerHTML = [
+    tok("fAmt", fxTxt, p.amount ? "k" : "q"),
+    tok("currency", p.currency === "fx" ? "Foreign currency" + (fxInfo.assumed ? " (assumed)" : "") : p.currency === "dcc" ? "HKD abroad (DCC)" : "HKD"),
+    tok("region", p.region === "overseas" ? "Overseas merchant" : "In Hong Kong"),
+    tok("channel", p.channel === "online" ? "Online" : "In store"),
+    tok("category", CATN[p.category] || p.category, p.category === "other" ? "q" : ""),
+    tok("fMerchant", p.merchant || "Merchant?", p.merchant ? "" : "q"),
+    tok("fPay", PAYN[p.payment] || p.payment),
+  ].join("");
+}
+$("#sum").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-edit]"); if (!b) return;
+  $("#det").open = true;
+  const f = b.dataset.edit, el = f.startsWith("f") ? $("#" + f) : document.querySelector('[data-k="' + f + '"] button');
+  if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.focus(); }
+});
 
 function purchase() {
-  return Object.assign({}, state, { amount: Math.max(0, parseFloat(String($("#fAmt").value).replace(/[^0-9.]/g, "")) || 0), date: $("#fDate").value || today(), merchant: $("#fMerchant").value.trim(), payment: $("#fPay").value, fxCurrency: state.currency === "fx" ? $("#fFx").value || undefined : undefined });
+  return Object.assign({}, state, { amount: Math.max(0, parseFloat(String($("#fAmt").value).replace(/[^0-9.]/g, "")) || 0), date: $("#fDate").value || today(), merchant: $("#fMerchant").value.trim(), payment: $("#fPay").value, fxCurrency: state.currency === "fx" ? $("#fFx").value || undefined : undefined, fxAmount: state.currency === "fx" && fxInfo.amount ? fxInfo.amount : undefined });
 }
 
 function renderLedger() {
   const p = purchase();
   const L = $("#ledger");
-  if (!p.amount) { L.innerHTML = '<p class="empty">Enter an amount to rank your cards.</p>'; return; }
+  renderSum();
+  if (!p.amount) { L.innerHTML = '<p class="empty">Type what you\'re paying for and your cards are ranked here, best first.</p>'; return; }
   if (!profile.wallet.length) { L.innerHTML = '<p class="empty">Tick the cards you hold under Wallet and settings.</p>'; return; }
   $("#fxRow").hidden = state.currency !== "fx";
   const S = effSettings();
@@ -217,20 +269,37 @@ function renderLedger() {
   const w = res[0];
   const pct = (r) => (r.netRate * 100).toFixed(2) + "%";
   const unitTxt = (r) => r.unit === "MILE" ? Math.round(r.units).toLocaleString() + " miles" : r.unit === "RC" ? "$" + r.units + " RewardCash" : "$" + r.units + " +FUN Dollars";
-  const hints = (r) => E.promoHints(PROMOS, p, r.card, profile.registrations).map((h) => '<div class="hint">Counts toward: ' + esc(h.label) + (h.registered ? "" : " (register first)") + "</div>").join("");
+  const hints = (r) => {
+    const hs = E.promoHints(PROMOS, p, r.card, profile.registrations);
+    if (!hs.length) return "";
+    const by = {}; for (const h of hs) (by[h.promo] = by[h.promo] || { title: (PROMOS.promos.find((x) => x.id === h.promo) || {}).title || h.promo, reg: h.registered });
+    const list = Object.values(by);
+    const unreg = list.filter((x) => !x.reg);
+    return '<div class="hint">Also counts toward ' + list.length + " seasonal offer" + (list.length > 1 ? "s" : "") + ": " + list.map((x) => esc(x.title.replace(/\s*\(.*?\)/g, "").split(":")[0])).join(", ") + "." + (unreg.length ? ' <span class="warn">Not registered for ' + unreg.length + " — see Seasonal offers.</span>" : "") + "</div>";
+  };
   const feeTxt = (r) => r.feeLines.length ? '<p class="fees">Fees: ' + r.feeLines.map((f) => esc(f.label) + " " + money(f.amount)).join(" · ") + "</p>" : "";
   const lines = (r) => r.lines.map((l) => esc(l.label) + (l.spend !== p.amount ? " on " + money(l.spend) : "")).join(" + ");
   let html = "";
   if (sc && sc.saving > 0) html += '<div class="settle">' + (p.currency === "dcc" ? "<strong>Say no to HKD.</strong> Paying in the local currency with " + esc(sc.local.name) + " comes out " + money(sc.saving) + " better than accepting HKD at the till." : "If the till offers HKD, <strong>decline it</strong>: accepting HKD would cost you about " + money(sc.saving) + " more on this purchase.") + "</div>";
   html += '<div class="win"><p class="small mute" style="margin:0">Use</p><div class="n">' + esc(w.name) + '</div><div class="v num">' + money(w.net) + '</div><p class="small" style="margin:6px 0 0">' + esc(unitTxt(w)) + (w.fee ? " − " + money(w.fee) + " fees" : "") + " · " + pct(w) + " net · " + esc(w.network) + "</p>" + feeTxt(w) +
-    '<p class="why" style="margin:6px 0 0">' + lines(w) + "</p>" + w.warnings.map((x) => '<div class="warn">' + esc(x) + "</div>").join("") + w.notes.map((x) => '<div class="small mute">' + esc(x) + "</div>").join("") + hints(w) + "</div>";
+    '<p class="why" style="margin:6px 0 0">' + lines(w) + "</p>" + w.warnings.map((x) => '<div class="warn">' + esc(x) + "</div>").join("") + w.notes.map((x) => '<div class="small mute">' + esc(x) + "</div>").join("") + hints(w) +
+    '<div class="logrow"><button type="button" class="primary" data-log="' + esc(w.card) + '">Paid with ' + esc(w.name) + ' · Log it</button><select id="logOther" aria-label="Log with another card"><option value="">Used another card…</option>' + res.slice(1).map((r) => '<option value="' + esc(r.card) + '">' + esc(r.name) + "</option>").join("") + "</select></div></div>";
   html += res.slice(1).map((r) => '<div class="line"><div><strong>' + esc(r.name) + '</strong> <span class="small mute">' + esc(r.network) + " · " + esc(unitTxt(r)) + (r.fee ? " − " + money(r.fee) + " fees" : "") + '</span></div><div class="net num">' + money(r.net) + '</div><div class="why">' + lines(r) + " · " + pct(r) + "</div>" + (r.feeLines.length ? '<div class="why">Fees: ' + r.feeLines.map((f) => esc(f.label) + " " + money(f.amount)).join(" · ") + "</div>" : "") + r.warnings.map((x) => '<div class="why warn">' + esc(x) + "</div>").join("") + "</div>").join("");
   L.innerHTML = html;
-  const sel = $("#logCard"), cur = sel.value;
-  sel.innerHTML = res.map((r) => '<option value="' + esc(r.card) + '">' + esc(r.name) + "</option>").join("");
-  sel.value = res.some((r) => r.card === cur) && sel.dataset.touched ? cur : w.card;
 }
-$("#logCard").addEventListener("change", (e) => (e.target.dataset.touched = "1"));
+let lastLogged = null;
+function logWith(card) {
+  const p = purchase(); if (!p.amount || !card) return;
+  const t = Object.assign(p, { card, source: "manual", note: $("#fText").value.trim().slice(0, 120), logged: new Date().toISOString() });
+  addTx(t); lastLogged = t.id;
+  $("#fText").value = ""; $("#det").open = false; applyParse({}, "");
+  const m = $("#parseMsg");
+  m.innerHTML = "Logged " + esc(money(t.amount)) + (t.merchant ? " at " + esc(t.merchant) : "") + " on " + esc(cardName(card)) + '. <button type="button" class="undo" id="undoLog">Undo</button>';
+  $("#undoLog").addEventListener("click", () => { if (lastLogged) delTx(lastLogged); lastLogged = null; m.textContent = "Removed."; });
+  $("#fText").focus();
+}
+$("#ledger").addEventListener("click", (e) => { const b = e.target.closest("[data-log]"); if (b) logWith(b.dataset.log); });
+$("#ledger").addEventListener("change", (e) => { if (e.target.id === "logOther" && e.target.value) logWith(e.target.value); });
 
 function renderCaps() {
   const d = $("#fDate").value || today();
@@ -263,7 +332,7 @@ $("#offers").addEventListener("click", (e) => {
 const typeTxt = (t) => [t.currency === "fx" ? "foreign" + (t.fxCurrency ? " " + t.fxCurrency : "") : t.currency === "dcc" ? "HKD abroad (DCC)" : "", t.region === "overseas" ? "overseas" : "", t.channel === "online" ? "online" : "", t.category && t.category !== "other" ? t.category : "", t.payment && t.payment !== "card" ? t.payment : ""].filter(Boolean).join(", ") || "local";
 function renderTx() {
   const rows = [...txs].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 200);
-  $("#txTable tbody").innerHTML = rows.length ? rows.map((t) => '<tr><td class="num">' + esc(t.date) + "</td><td>" + esc(t.merchant || "—") + (t.source === "statement" ? ' <span class="small mute">statement</span>' : "") + "</td><td>" + esc(cardName(t.card)) + "</td><td>" + esc(typeTxt(t)) + '</td><td class="r num">' + money(t.amount) + '</td><td class="r"><button type="button" class="ghost" data-del="' + esc(t.id) + '" aria-label="Delete">Delete</button></td></tr>').join("") : '<tr><td colspan="6" class="mute">Nothing logged yet. Log purchases as you go, or import a statement.</td></tr>';
+  $("#txTable tbody").innerHTML = rows.length ? rows.map((t) => '<tr><td class="num">' + esc(t.date) + "</td><td>" + esc(t.merchant || t.note || "—") + (t.source === "statement" ? ' <span class="small mute">statement</span>' : "") + "</td><td>" + esc(cardName(t.card)) + "</td><td>" + esc(typeTxt(t)) + '</td><td class="r num">' + money(t.amount) + '</td><td class="r"><button type="button" class="ghost" data-del="' + esc(t.id) + '" aria-label="Delete">Delete</button></td></tr>').join("") : '<tr><td colspan="6" class="mute">Nothing logged yet. Log purchases as you go, or import a statement.</td></tr>';
 }
 $("#txTable").addEventListener("click", (e) => { const b = e.target.closest("[data-del]"); if (b) delTx(b.dataset.del); });
 
@@ -300,6 +369,7 @@ async function saveProfile() {
 }
 async function addTx(t) {
   t.id = t.id || uid();
+  for (const k of Object.keys(t)) if (t[k] === undefined) delete t[k];
   txs = [...txs.filter((x) => x.id !== t.id), t];
   render();
   if (db) try { await db.doc("me/profile/tx/" + t.id).set(t); } catch (e) { $("#saveState").textContent = "Could not save: " + (e.message || e); }
@@ -308,11 +378,6 @@ async function delTx(id) {
   txs = txs.filter((x) => x.id !== id); render();
   if (db) try { await db.doc("me/profile/tx/" + id).delete(); } catch (e) {}
 }
-$("#logBtn").addEventListener("click", () => {
-  const p = purchase(); if (!p.amount) return;
-  addTx(Object.assign(p, { card: $("#logCard").value, source: "manual", logged: new Date().toISOString() }));
-  $("#saveState").textContent = "Logged " + money(p.amount) + " on " + cardName($("#logCard").value) + ".";
-});
 
 (async () => {
   const timer = setTimeout(() => { if (!db) $("#saveState").textContent = "Your saved data is taking a while to load. Purchases you log now may not be saved."; }, 10000);
@@ -330,20 +395,22 @@ $("#logBtn").addEventListener("click", () => {
 
 // ---------- Claude: describe a purchase, read a statement ----------
 let sample = null;
-claude.use("sample").then((s) => { sample = s; if (!s) { $("#parseBtn").hidden = true; } }).catch(() => { $("#parseBtn").hidden = true; });
+claude.use("sample").then((s) => { sample = s; if (!s) $("#parseBtn").hidden = true; }).catch(() => { $("#parseBtn").hidden = true; });
 const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd", "fx" = charged in a foreign currency, or "dcc" = an overseas merchant charged in HKD), fxCurrency (ISO code like JPY if fx), region ("hk" or "overseas" incl. mainland China and Macau), channel ("instore" or "online"), category (one of dining, supermarket, shopping, travel, tuition, bills, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
-$("#parseBtn").addEventListener("click", async () => {
-  const text = $("#fText").value.trim(); if (!text || !sample) return;
-  const m = $("#parseMsg"); m.hidden = false; m.textContent = "Reading…";
+$("#askForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = $("#fText").value.trim(); const m = $("#parseMsg");
+  if (!text) return;
+  if (!sample) { m.textContent = "Read instantly on this device. Use Edit details to correct anything."; return; }
+  m.textContent = "Claude is checking…";
   try {
-    const r = await sample.json("Turn this Hong Kong credit card purchase into JSON. " + FIELDS + " Reply with one JSON object only.\n\nPurchase: " + text, { modelTier: "quick" });
-    if (r.amount) $("#fAmt").value = Math.round(r.amount * 100) / 100;
-    if (r.merchant) $("#fMerchant").value = String(r.merchant).slice(0, 80);
-    for (const k of ["currency", "region", "channel", "category"]) if (r[k] && document.querySelector('[data-k="' + k + '"] [data-v="' + CSS.escape(r[k]) + '"]')) state[k] = r[k];
-    if (r.fxCurrency && [...$("#fFx").options].some((o) => o.value === r.fxCurrency)) $("#fFx").value = r.fxCurrency;
-    if (r.payment && [...$("#fPay").options].some((o) => o.value === r.payment)) $("#fPay").value = r.payment;
-    syncSegs(); render(); m.textContent = "Filled from your description. Check the amount: foreign currency is converted at an estimated rate.";
-  } catch (e) { m.textContent = e.code === "not_granted" ? "Claude is not available on this page." : "Could not read that. Fill the form instead."; }
+    const r = await sample.json("Turn this Hong Kong credit card purchase into JSON. " + FIELDS + " Also give fxAmount (the amount in the foreign currency, if any). If the merchant name is given, also infer its category and whether it is an overseas-registered business. Reply with one JSON object only.\n\nPurchase: " + text, { modelTier: "quick" });
+    if ($("#fText").value.trim() !== text) return; // typed on meanwhile
+    if (typeof r.amount === "number") r.amount = Math.round(r.amount * 100) / 100;
+    if (r.currency === "fx") r.approx = true;
+    applyParse(r, "claude");
+    m.textContent = "Checked by Claude." + (r.currency === "fx" ? " The HK$ amount uses an estimated exchange rate; your statement will show the real one." : "") + " Tap any detail to change it.";
+  } catch (err) { m.textContent = err.code === "not_granted" ? "Claude isn't available here; the instant reading above stays." : "Claude couldn't check that; the instant reading above stays."; }
 });
 
 let pdfReady = null;
@@ -390,7 +457,7 @@ $("#stmtFile").addEventListener("change", async (e) => {
   } catch (err) { box.textContent = "Could not read that statement" + (err.code === "rate_limited" ? " (busy, try again in a minute)." : ". Try a CSV export, or log purchases by hand."); }
 });
 
-syncSegs(); renderWallet(); renderFlags(); render();
+syncSegs(); renderWallet(); renderFlags(); render(); $("#fText").focus({ preventScroll: true });
 }
 </script>
 </body>
