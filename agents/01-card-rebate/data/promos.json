@@ -90,7 +90,9 @@
             "units": 150,
             "unit": "RC"
           },
-          "short": "HK$15,000 → +3% dining & overseas"
+          "short": "HK$15,000 → +3% dining & overseas",
+          "spend": "HK$15,000",
+          "rebate": "3% on in-store dining & overseas (max $150 RC)"
         },
         {
           "id": "t30k",
@@ -119,7 +121,9 @@
             "units": 300,
             "unit": "RC"
           },
-          "short": "HK$30,000 → +5% dining & overseas"
+          "short": "HK$30,000 → +5% dining & overseas",
+          "spend": "HK$30,000",
+          "rebate": "5% on in-store dining & overseas (max $300 RC)"
         },
         {
           "id": "visa58k",
@@ -147,7 +151,9 @@
             "units": 500,
             "unit": "RC"
           },
-          "short": "HK$58,000 on Visa → +$500"
+          "short": "HK$58,000 on Visa → +$500",
+          "spend": "HK$58,000 on Visa",
+          "rebate": "$500 RC"
         }
       ],
       "draw": "One lucky-draw entry for each eligible spend of HK$250 or more.",
@@ -199,7 +205,9 @@
             "billpay",
             "tax"
           ],
-          "short": "HK$15,000 retail spend"
+          "short": "HK$15,000 retail spend",
+          "spend": "HK$15,000 retail",
+          "rebate": "None on its own — needed to qualify"
         },
         {
           "id": "tax30k",
@@ -217,7 +225,9 @@
             "units": 50,
             "unit": "RC"
           },
-          "short": "HK$30,000+ tax → from +$50"
+          "short": "HK$30,000+ tax → from +$50",
+          "spend": "HK$30,000 tax",
+          "rebate": "$50 RC ($100 at 50k · $150 at 75k · $300 at 100k · $400 at 200k)"
         }
       ],
       "credit": "Extra RC credited by 31 May 2027.",
@@ -296,7 +306,9 @@
             "units": 100,
             "unit": "FUN"
           },
-          "short": "HK$6,000 this month → +$100"
+          "short": "HK$6,000 this month → +$100",
+          "spend": "HK$6,000 this month",
+          "rebate": "$100 +FUN"
         },
         {
           "id": "r1-12k",
@@ -321,7 +333,9 @@
             "units": 400,
             "unit": "FUN"
           },
-          "short": "HK$12,000 this month → +$400"
+          "short": "HK$12,000 this month → +$400",
+          "spend": "HK$12,000 this month",
+          "rebate": "$400 +FUN"
         },
         {
           "id": "r2-visa",
@@ -363,7 +377,9 @@
                 ]
               }
             ]
-          }
+          },
+          "spend": "HK$6,000 dining / online this month",
+          "rebate": "$200 +FUN (if Reward 1 met)"
         },
         {
           "id": "r3-60k",
@@ -388,7 +404,9 @@
             "units": 800,
             "unit": "FUN"
           },
-          "short": "HK$60,000 in total → +$800"
+          "short": "HK$60,000 in total → +$800",
+          "spend": "HK$60,000 in total",
+          "rebate": "$800 +FUN"
         }
       ],
       "credit": "Spend must post by 15 Mar 2027; +FUN Dollars credited by end of May 2027.",
@@ -434,7 +452,9 @@
             "units": 200,
             "unit": "FUN"
           },
-          "short": "Tuition HK$10,000 this half → +$200"
+          "short": "Tuition HK$10,000 this half → +$200",
+          "spend": "HK$10,000 tuition this half-year",
+          "rebate": "2% extra (max $200 +FUN)"
         }
       ],
       "sources": [
@@ -517,7 +537,9 @@
           "onlyCategory": [
             "payall"
           ],
-          "short": "HK$50,000 PayAll (entry level)"
+          "short": "HK$50,000 PayAll (entry level)",
+          "spend": "HK$50,000 PayAll",
+          "rebate": "Under 1% (1% needs HK$300,000)"
         }
       ],
       "sources": [
@@ -572,7 +594,9 @@
             "tax",
             "tuition",
             "insurance"
-          ]
+          ],
+          "spend": "HK$5,000 retail",
+          "rebate": "None on its own — needed to qualify"
         },
         {
           "id": "tax300k",
@@ -589,7 +613,9 @@
           "reward": {
             "units": 850,
             "unit": "FUN"
-          }
+          },
+          "spend": "HK$300,000 tax",
+          "rebate": "$850 +FUN"
         }
       ],
       "credit": "Instalments of 12 months or more on HK$300,000+ of tax can add up to $1,500 more (total cap $2,350).",
@@ -658,7 +684,9 @@
           "reward": {
             "units": 50,
             "unit": "FUN"
-          }
+          },
+          "spend": "HK$10,000 insurance",
+          "rebate": "$50 +FUN ($100 at 30k · $500 at 100k)"
         },
         {
           "id": "bills1500",
@@ -680,7 +708,9 @@
           "reward": {
             "units": 50,
             "unit": "FUN"
-          }
+          },
+          "spend": "HK$1,500 bills this month",
+          "rebate": "0.4–2% (max $50 +FUN)"
         }
       ],
       "credit": "Also needs HK$500 of other retail spend in the period (each month for the bill reward). Insurers, tax, brokers and bank charges are not bills.",

@@ -124,7 +124,7 @@ details.od{margin-top:10px}details.od summary{cursor:pointer;font-size:14px;colo
 .kind{font-size:12px;color:var(--mute)}
 .youdo{margin:10px 0 0;font-size:14px;padding:8px 10px;background:var(--soft,#fff4e5);border-left:3px solid var(--red)}
 .flagh{font-size:13px;font-weight:600;margin:14px 0 4px;list-style:none}
-.trk{padding:10px 0 0}.trk .rq{font-size:14px}.trk .rq .num{font-size:13px;color:var(--mute)}.trk .done{color:var(--green);font-weight:600}
+.trk{padding:12px 0 12px;border-bottom:1px solid var(--line)}.trk:last-of-type{border-bottom:0}.trk .pbar{margin:6px 0}.trk .lbl{display:inline-block;width:52px;font-size:12px;color:var(--mute)}.trk .rb{font-size:13px}.trk>div:first-child{font-size:14px}.trk .rq{font-size:14px}.trk .rq .num{font-size:13px;color:var(--mute)}.trk .done{color:var(--green);font-weight:600}
 .remind{font-size:13px;color:var(--mute);padding:10px 0 0;border-top:1px solid var(--line);margin-top:0}
 </style>
 <section class="view" id="v-offers" data-view="offers" hidden><div class="col">
@@ -405,7 +405,7 @@ function renderOffers() {
     const urgent = o.alerts.filter((a) => a.level === "urgent" && !/^Register/i.test(a.text)).map((a) => '<p class="alert">' + esc(a.text) + "</p>").join("");
     const reqs = o.requirements.map((r) => {
       const f = Math.min(100, (r.spent / r.target) * 100);
-      return '<div class="trk"><div class="rq"><span>' + esc(r.short || short(r.label)) + "</span>" + (r.done ? '<span class="done">Done</span>' : '<span class="num">' + m0(r.spent) + " / " + m0(r.target) + "</span>") + '</div><div class="pbar"><i class="' + (r.done ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div></div>';
+      return '<div class="trk"><div class="rq"><span><span class="lbl">Spend</span> ' + esc(r.spend || short(r.label)) + "</span>" + (r.done ? '<span class="done">Done</span>' : '<span class="num">' + m0(r.spent) + " / " + m0(r.target) + "</span>") + '</div><div class="pbar"><i class="' + (r.done ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div>' + (r.rebate ? '<div class="rb"><span class="lbl">Rebate</span> ' + esc(r.rebate) + "</div>" : "") + "</div>";
     }).join("");
     const where = o.register.required && !o.registered ? '<p class="act small">Register in ' + esc(o.register.where.split(/[:.;→]/)[0].trim()) + (o.register.by ? " by " + esc(dt(o.register.by)) : "") + "</p>" : "";
     return { bank: o.bank, html: card(o.bank, "Seasonal", strip(o.title), dt(o.period.from) + " – " + dt(o.period.to), regCorner(o.id, o.registered, o.register.required, dt), where + urgent + todoFor(o.flags) + reqs +
@@ -413,13 +413,15 @@ function renderOffers() {
   });
   const merchant = (PROMOS.merchantOffers || []).filter((m) => d <= m.period.to && m.cards.some((c) => profile.wallet.includes(c))).map((m) => {
     const reg = m.register || {};
-    const what = m.type === "perTxnTier" ? m.tiers.map((t) => "HK$" + t.min.toLocaleString() + (t.max ? "–" + Math.floor(t.max).toLocaleString() : "+") + " → +" + t.units + (t.network ? " (" + t.network + ")" : "")).join(" · ")
-      : m.type === "instantDiscount" ? m.tiers.map((t) => "HK$" + t.min.toLocaleString() + "+ → HK$" + t.hkd + " off").join(" · ")
-      : m.type === "pctThreshold" ? "+" + Math.round(m.rate * 100) + "% after HK$" + m.threshold.toLocaleString() + " (max " + m.capUnits + ")" + (m.weekend ? " · +" + Math.round(m.weekend.rate * 100) + "% Fri–Sun" : "")
-      : m.type === "tieredCumulative" ? m.tiers.map((t) => "HK$" + t.min.toLocaleString() + "+ → " + Math.round(t.rate * 100) + "%").join(" · ") : "";
+    const unit = m.unit === "FUN" ? " +FUN" : m.unit === "RC" ? " RC" : "";
+    const rows = m.type === "perTxnTier" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + (t.max ? "–" + Math.floor(t.max).toLocaleString() : "+") + " in one purchase", "$" + t.units + unit + (t.network ? " extra (" + t.network + ")" : "")])
+      : m.type === "instantDiscount" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + "+ in one purchase", "HK$" + t.hkd + " off at the till"])
+      : m.type === "pctThreshold" ? [["HK$" + m.threshold.toLocaleString() + " in total" + (m.minTxn ? " (HK$" + m.minTxn + "+ each)" : ""), Math.round(m.rate * 100) + "% (max $" + m.capUnits + unit + ")" + (m.weekend ? " + " + Math.round(m.weekend.rate * 100) + "% Fri–Sun (max $" + m.weekend.capUnits + ")" : "")]]
+      : m.type === "tieredCumulative" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + "+ in total", Math.round(t.rate * 100) + "% (max $" + t.capUnits + unit + ")"]) : [];
+    const what = rows.map(([sp, rb]) => '<div class="trk"><div><span class="lbl">Spend</span> ' + esc(sp) + '</div><div class="rb"><span class="lbl">Rebate</span> ' + esc(rb) + "</div></div>").join("");
     const corner = m.unconfirmed ? '<div class="reg">Not confirmed</div>' : regCorner(m.id, profile.registrations[m.id], reg.required, dt);
     return { bank: m.bank, html: card(m.bank, "Merchant", m.title.replace(/^(HSBC|Hang Seng|Citi)\s+×?\s*/, ""), m.unconfirmed ? "" : dt(m.period.from) + " – " + dt(m.period.to), corner,
-      '<p class="act">' + esc(what) + "</p>" + todoFor(m.flags || []) + details([reg.where ? "Register: " + reg.where + (reg.beforeSpend ? ". Spend before registering does not count." : "") : "", m.credit, m.minTxn ? "Each purchase must be HK$" + m.minTxn + "+." : ""], m.flags || [], m.sources)) };
+      what + todoFor(m.flags || []) + details([reg.where ? "Register: " + reg.where + (reg.beforeSpend ? ". Spend before registering does not count." : "") : "", m.credit, m.minTxn ? "Each purchase must be HK$" + m.minTxn + "+." : ""], m.flags || [], m.sources)) };
   });
   const remind = st.filter((o) => o.watch).map((o) => ({ bank: /hang seng/i.test(o.title) ? "Hang Seng" : /citi/i.test(o.title) ? "Citi" : "HSBC", html: '<p class="remind">' + esc(dt(o.date)) + " · " + esc(o.title) + "</p>" }));
   const order = []; for (const c of profile.wallet) { const b = ((RULES.cards.find((x) => x.id === c) || {}).bank) || (c.startsWith("hsbc") ? "HSBC" : c.startsWith("hs-") ? "Hang Seng" : "Citi"); if (!order.includes(b)) order.push(b); }
