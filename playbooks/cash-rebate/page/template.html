@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cash Rebate</title>
+<meta name="claude:search" content="Cash Rebate: a clean, minimal Hong Kong credit card picker: type what you are paying for in one box and it shows which card in your wallet earns the most after foreign-currency fees, DCC and Visa or Mastercard rates. Tabs track seasonal bank offers and registration, caps and spending, and your wallet. Ink on white with one teal accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet and exact: the answer first, everything else one tap away.
+   IDEA: a well-set receipt: one question, one total, the working underneath.
+   PICTURE: the input line and the answer, in one calm column.
+   COLOUR and TYPE: ink on white, one deep teal accent for money and actions; Hanken Grotesk.
+   LAYOUT: plain text tabs; single 640px column; hairline rules; details behind expanders. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141516);--ink:light-dark(#16181d,#ecedee);--mute:light-dark(#6b6f76,#9a9ea5);--line:light-dark(#e6e7e9,#2b2d30);--soft:light-dark(#f5f5f6,#1d1f21);--blue:light-dark(#0f5c4c,#5ec2a8);--green:light-dark(#0f5c4c,#5ec2a8);--red:light-dark(#b3261e,#f2a19b);--amber:light-dark(#8a5300,#e8b45c);--onblue:light-dark(#fff,#0b1f1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:600;line-height:1.2}h2{font-size:20px}h3{font-size:16px;font-weight:600}
+.mute{color:var(--mute)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer}button:hover{background:var(--soft)}
+button.primary{background:var(--blue);color:var(--onblue);border-color:var(--blue)}button.primary:hover{filter:brightness(1.05)}
+input,select{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);width:100%}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.scroll{overflow-x:auto}
+.col{max-width:640px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;max-width:640px;margin:0 auto;padding:22px 20px 0}
+.logo{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600;white-space:nowrap}.mark{flex:none}
+.tabs{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}.tabs a{flex:none;padding:4px 0;color:var(--mute);text-decoration:none;font-size:15px}.tabs a[aria-current=page]{color:var(--ink);font-weight:600}
+.tabs .badge{margin-left:5px;color:var(--blue);font-weight:600;font-size:13px}
+.view{padding:36px 0 72px}.view[hidden]{display:none}
+@media(max-width:520px){.bar{flex-direction:column;align-items:flex-start;gap:10px}}
+</style>
+<header class="bar">
+  <div class="logo"><svg class="mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 9h15" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="16.5" r="5" fill="var(--blue)"/><path d="M15.6 16.4l1.4 1.4 2.6-2.8" fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Cash rebate</div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#pay" data-tab="pay">Pay</a><a href="#offers" data-tab="offers">Offers <span class="badge" id="offerBadge" hidden></span></a><a href="#spending" data-tab="spending">Spending</a><a href="#wallet" data-tab="wallet">Wallet</a>
+  </nav>
+</header>
+
+<style>
+.ql{display:block;font-size:26px;font-weight:600;color:var(--ink);margin:0 0 10px;line-height:1.2}
+.say{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--ink)}
+.say input{border:0;border-radius:0;outline:0;padding:8px 0;min-height:52px;font-size:20px;background:transparent}.say input:focus-visible{outline:0}.say:focus-within{border-bottom-color:var(--blue)}
+.say button{border:0;min-height:40px;padding:0 4px;color:var(--blue);font-weight:600;background:none}
+.sum{margin:12px 0 0;font-size:14px}.sumamt{margin:0;font-size:15px}.summiss{display:flex;flex-wrap:wrap;gap:4px 16px;margin:4px 0 0}.sum button{min-height:30px;padding:0;border:0;background:none;color:var(--ink);border-bottom:1px dotted var(--mute);border-radius:0}.sum button.q{color:var(--mute)}.sum button:hover{background:none;color:var(--blue)}
+#parseMsg{margin:8px 0 0}#parseMsg:empty{display:none}
+.undo{background:none;border:0;min-height:0;padding:0;color:var(--blue);cursor:pointer;font-size:inherit}
+#det{margin-top:4px}#det summary{cursor:pointer;font-size:13px;color:var(--mute);min-height:32px;display:inline-flex;align-items:center}
+.detgrid{display:grid;gap:14px;padding:14px 0 6px}.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button,.chips button{min-height:36px;padding:0 12px;font-size:14px}.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.amt{font-weight:500}
+.empty{color:var(--mute);text-align:center;padding:36px 0 0;font-size:15px}
+.ans{margin-top:40px}
+.ans .use{font-size:13px;color:var(--mute)}.ans .n{font-size:22px;font-weight:600;margin-top:2px}
+.earn{margin:16px 0 8px;color:var(--mute);font-size:14px}.earn .v{display:block;font-size:clamp(30px,8vw,44px);line-height:1.1;color:var(--green);font-weight:500;letter-spacing:-.01em;white-space:normal}.earn .sub2{display:block;margin-top:6px;font-size:15px;color:var(--ink)}.earn .sub2 strong{font-weight:600}
+.rn{margin:4px 0 8px}
+.bd tr.sub td{font-weight:500;border-bottom:1px solid var(--ink)}
+.bd{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.bd td{padding:7px 0;border-bottom:1px solid var(--line)}.bd td.r{text-align:right;padding-left:12px}.bd tr.tot td{border-bottom:0;font-weight:500}
+.tip{font-size:14px;margin:16px 0 0;padding:0 0 0 12px;border-left:2px solid var(--amber)}
+details.more{margin-top:10px}details.more summary{cursor:pointer;list-style:none;color:var(--blue);font-size:14px;min-height:32px;display:flex;align-items:center}details.more summary::-webkit-details-marker{display:none}details.more summary::after{content:"+";margin-left:6px}details.more[open] summary::after{content:"−"}
+details.more ul{margin:2px 0 8px;padding-left:18px;font-size:13px;color:var(--mute)}details.more li{margin:4px 0}
+.warn{color:var(--amber)}.hint{font-size:13px;color:var(--green)}
+.logrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.logrow select{width:auto;min-height:42px}
+.others{margin-top:44px}.others>p{font-size:13px;color:var(--mute);margin:0 0 4px}
+details.other{border-bottom:1px solid var(--line)}details.other>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:48px;align-items:center}details.other>summary::-webkit-details-marker{display:none}details.other[open]{padding-bottom:12px}.neg{color:var(--mute)}
+</style>
+<main>
+<section class="view" id="v-pay" data-view="pay"><div class="col">
+  <form id="askForm" autocomplete="off" role="search">
+    <label for="fText" class="ql">What are you paying for?</label>
+    <div class="say"><input id="fText" enterkeyhint="go" placeholder="¥12,000 dinner in Osaka"><button type="submit" id="parseBtn" title="Have Claude double-check">Check</button></div>
+    <div class="sum" id="sum" aria-live="polite"></div>
+    <p class="small mute" id="parseMsg"></p>
+    <details id="det"><summary>Edit details</summary><div class="detgrid">
+      <div class="row2">
+        <div><label for="fAmt">Amount in HK$</label><input id="fAmt" class="amt num" inputmode="decimal" value="" placeholder="0"></div>
+        <div><label for="fDate">Date</label><input id="fDate" type="date"></div>
+      </div>
+      <div><label>Charged in</label><div class="seg" data-k="currency"><button type="button" data-v="hkd">HKD</button><button type="button" data-v="fx">Foreign currency</button><button type="button" data-v="dcc" title="An overseas till or site offers to charge you in HKD (dynamic currency conversion)">HKD abroad (DCC)</button></div></div>
+      <div id="fxRow" hidden><label for="fFx">Currency</label><select id="fFx"><option value="JPY">JPY Japanese yen</option><option value="CNY">CNY Renminbi</option><option value="KRW">KRW Korean won</option><option value="TWD">TWD Taiwan dollar</option><option value="THB">THB Thai baht</option><option value="MOP">MOP Macau pataca</option><option value="SGD">SGD Singapore dollar</option><option value="USD">USD US dollar</option><option value="EUR">EUR Euro</option><option value="GBP">GBP Pound</option><option value="AUD">AUD Australian dollar</option><option value="">Other</option></select></div>
+      <div><label>Merchant is</label><div class="seg" data-k="region"><button type="button" data-v="hk">In Hong Kong</button><button type="button" data-v="overseas">Overseas / China / Macau</button></div></div>
+      <div><label>Channel</label><div class="seg" data-k="channel"><button type="button" data-v="instore">In store</button><button type="button" data-v="online">Online</button></div></div>
+      <div><label>Category</label><div class="chips" data-k="category">
+        <button type="button" data-v="dining">Dining</button><button type="button" data-v="hoteldining">Hotel restaurant</button><button type="button" data-v="supermarket">Supermarket</button><button type="button" data-v="shopping">Shopping</button><button type="button" data-v="travel">Travel</button><button type="button" data-v="tuition">Tuition</button><button type="button" data-v="bills">Bills</button><button type="button" data-v="insurance">Insurance</button><button type="button" data-v="tax">Tax</button><button type="button" data-v="other">Other</button></div></div>
+      <div class="row2">
+        <div><label for="fMerchant">Merchant</label><input id="fMerchant" placeholder="Sushiro, HKTVmall…"></div>
+        <div><label for="fPay">Paid by</label><select id="fPay">
+          <option value="card">Card / Apple Pay / Google Pay</option><option value="ewallet">Alipay, WeChat Pay, PayMe (paying)</option><option value="ewallet_topup">E-wallet top-up</option><option value="octopus">Octopus auto top-up</option><option value="billpay">Bank bill payment</option></select></div>
+      </div>
+</div></details>
+  </form>
+  <div id="ledger" aria-live="polite"></div>
+</div></section>
+
+<style>
+.offer{border-top:1px solid var(--line);padding:20px 0 22px}
+.offer header{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;align-items:baseline}
+.tag{font-size:13px;white-space:nowrap;color:var(--mute)}.tag.urgent{color:var(--red);font-weight:600}.tag.ok{color:var(--green);font-weight:600}
+.req{padding:10px 0 0}.pbar{height:4px;background:var(--line);margin:6px 0 4px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ink)}.pbar i.full{background:var(--green)}
+.alert{font-size:14px;margin:10px 0 0;color:var(--red)}.alert.info{color:var(--mute)}
+.flag{font-size:13px;color:var(--amber);margin:8px 0 0}
+.regrow{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:12px}.regrow input{width:auto}.regrow label{margin:0 0 4px}
+.offer details summary{cursor:pointer;font-size:13px;color:var(--blue);min-height:32px;display:flex;align-items:center}
+.intro{color:var(--mute);font-size:14px;margin:0 0 18px}
+.offer h3{font-size:17px;margin-top:2px}.act{margin:10px 0 0;font-size:14px}.rq{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;font-size:14px}
+details.od{margin-top:10px}details.od summary{cursor:pointer;font-size:14px;color:var(--blue);min-height:32px;display:flex;align-items:center}details.od ul{margin:4px 0;padding-left:18px;font-size:13px;color:var(--mute)}details.od li{margin:4px 0;overflow-wrap:anywhere}
+.regrow{margin-top:14px}
+.bankh{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:28px 0 0}.bankh:first-child{margin-top:4px}
+.offer header{flex-wrap:nowrap;align-items:flex-start}.offer header>div:first-child{min-width:0}
+.reg{flex:none;font-size:12px;color:var(--mute);white-space:nowrap;text-align:right;line-height:1.5;padding-top:2px}
+.reg .no{color:var(--red);font-weight:600}.reg button{min-height:0;border:0;background:none;padding:0 0 0 8px;font-size:12px;color:var(--blue);cursor:pointer}
+.reg input{font-size:13px;padding:2px 4px;min-height:0;width:auto}
+.kind{font-size:12px;color:var(--mute)}
+.targets{margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}.targets .th{margin:0 0 6px;font-size:13px;color:var(--mute)}
+.tg{margin:8px 0 0;font-size:14px;line-height:1.45}.tg.ok{color:var(--ink)}.tg.miss{padding:8px 10px;border-left:3px solid var(--amber);background:var(--soft)}
+.osec{margin-top:20px}.osec>h2{font-size:15px;margin-bottom:2px}
+.todo{margin:8px 0 0;padding-left:18px}.todo li{margin:6px 0;font-size:15px}
+.orow{padding:8px 0 0}.ospend{display:flex;justify-content:space-between;gap:12px;font-size:15px}.oprog{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.oprog.done{color:var(--green);font-weight:600}
+.oreb{font-size:13px;color:var(--mute)}
+.oterms{display:inline-block;margin-top:8px;font-size:12px;color:var(--mute)}
+.oopen{border-top:1px solid var(--line);padding:12px 0}.oopen summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between}.oopen summary::-webkit-details-marker{display:none}
+.oopen summary::after{content:"+";color:var(--mute);font-size:18px}.oopen[open] summary::after{content:"–"}
+.regnew{margin-top:10px;text-align:left}.regnew button{padding:0}
+.addcard{margin-top:10px}.addcard form{display:flex;flex-direction:column;gap:6px;margin-top:4px}.addcard form[hidden],.addcard button[hidden]{display:none}.cardrow>button{flex:none}.addcard label{font-size:13px;color:var(--mute)}
+.cardrow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 0;border-bottom:1px solid var(--line)}.cardrow.pending{align-items:flex-start}
+button.link{border:0;background:none;color:var(--blue);min-height:32px;padding:0;font-size:14px}button.link:hover{background:none;text-decoration:underline}
+.btnlike{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;font-size:16px}.btnlike:hover{background:var(--soft)}
+.cardtabs{flex-wrap:nowrap;overflow-x:auto;margin:4px 0 8px;padding-bottom:4px;scrollbar-width:none}.cardtabs button{flex:none;padding:0 10px;font-size:13px;min-height:32px}
+.youdo{margin:10px 0 0;font-size:14px;padding:8px 10px;background:var(--soft,#fff4e5);border-left:3px solid var(--red)}
+.flagh{font-size:13px;font-weight:600;margin:14px 0 4px;list-style:none}
+.trk{padding:12px 0 12px;border-bottom:1px solid var(--line)}.trk:last-of-type{border-bottom:0}.trk .pbar{margin:6px 0}.trk .lbl{display:inline-block;width:52px;font-size:12px;color:var(--mute)}.trk .rb{font-size:13px}.trk>div:first-child{font-size:14px}.trk .rq{font-size:14px}.trk .rq .num{font-size:13px;color:var(--mute)}.trk .done{color:var(--green);font-weight:600}
+.remind{font-size:13px;color:var(--mute);padding:10px 0 0;border-top:1px solid var(--line);margin-top:0}
+</style>
+<section class="view" id="v-offers" data-view="offers" hidden><div class="col">
+  <div class="seg cardtabs" id="offerCards" role="tablist" aria-label="Show offers for"></div>
+  <div id="offers"></div>
+</div></section>
+
+<style>
+.meter{padding:14px 0;border-bottom:1px solid var(--line)}.meter strong{font-weight:500}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14px}th{font-size:12px;color:var(--mute);font-weight:500}td.r,th.r{text-align:right}
+td button{min-height:32px;padding:0 10px;font-size:13px}
+.file{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:6px;cursor:pointer;color:var(--ink);font-size:14px;margin:0}
+.drop{border:1px dashed var(--line);border-radius:6px;padding:14px;margin:12px 0}
+h2.sp{margin-top:48px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mute);font-size:12px}.stack td:empty{display:none}.stack td.emp{padding-inline-start:0}.stack td.emp::before{display:none}}
+</style>
+<section class="view" id="v-spending" data-view="spending" hidden><div class="col">
+  <h2>Caps left</h2>
+  <p class="intro" id="capsNote">How much of each capped bonus is still available, from your spend log.</p>
+  <div id="caps"></div>
+  <h2 class="sp">Spend log</h2>
+  <p class="intro" id="saveState">Connecting to your saved data…</p>
+  <label class="file">Import a statement (PDF or CSV)<input type="file" id="stmtFile" accept=".pdf,.csv,.txt" style="display:none"></label>
+  <div id="importBox" hidden class="drop"></div>
+  <h2 class="sp">Statement checks</h2>
+  <p class="intro">After each statement import, the rewards the agent predicted are compared with what the bank credited, using each bank's crediting rules.</p>
+  <div id="recons"></div>
+  <h2 class="sp">Purchases</h2>
+  <div class="scroll" style="margin-top:12px"><table class="stack" id="txTable"><thead><tr><th>Date</th><th>Merchant</th><th>Card</th><th>Type</th><th class="r">HK$</th><th></th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+
+.set{display:grid;gap:14px}
+.src li{margin:8px 0;font-size:14px}
+</style>
+<section class="view" id="v-wallet" data-view="wallet" hidden><div class="col">
+  <h2>Your cards</h2>
+  <div id="walletList" style="margin-top:8px"></div>
+  <div id="addCard" class="addcard">
+    <button type="button" id="addCardBtn">+ Add a card</button>
+    <form id="addCardForm" hidden autocomplete="off">
+      <label for="addCardName">Card name</label>
+      <div class="say"><input id="addCardName" list="cardCatalog" placeholder="e.g. DBS Black World Mastercard"><button type="submit" class="primary">Add</button></div>
+      <datalist id="cardCatalog"></datalist>
+      <p class="small mute">If it's a card I've already set up, it's ready straight away. Otherwise I check its bank terms, fees, all-year and seasonal offers first, then it switches on here by itself.</p>
+      <button type="button" id="addCardCancel" class="link">Cancel</button>
+    </form>
+  </div>
+  <h2 class="sp">How rewards are valued</h2>
+  <div class="set" style="margin-top:14px">
+    <div class="row2"><div><label for="sMile">1 Asia Mile is worth (HK$)</label><input id="sMile" class="num" inputmode="decimal" value="0.10"></div>
+    <div><label for="sStmt">Citi statement date (day of month)</label><input id="sStmt" class="num" inputmode="numeric" placeholder="month end"></div></div>
+    <div class="row2"><div><label for="sVisa">Visa rate vs market (%)</label><input id="sVisa" class="num" inputmode="decimal" value="0"></div><div><label for="sMc">Mastercard rate vs market (%)</label><input id="sMc" class="num" inputmode="decimal" value="0"></div></div>
+    <div><label for="sDcc">DCC markup if you accept HKD abroad (%)</label><input id="sDcc" class="num" inputmode="decimal" value="3"></div>
+    <p class="small mute" id="fxInfo">Network rates apply to every foreign currency unless a measured rate is available.</p>
+    <p class="small mute">HSBC RewardCash counts as HK$1 or 10 miles, whichever is worth more. +FUN Dollars count as HK$1.</p>
+  </div>
+  <h2 class="sp">Source check</h2>
+  <p class="intro" style="margin-top:8px">Offers are cross-checked between Mr Miles, Siu C flymiles and the banks' own terms. Anything that still disagrees is listed here.</p>
+  <ul class="src" id="flags"></ul>
+  <p class="small mute" id="rulesInfo"></p>
+  <p class="small mute" id="rulesSrc"></p>
+  <h2 class="sp">Your data</h2>
+  <div id="account"></div>
+  <p class="small mute" style="margin-top:8px">A backup file holds your cards, settings, registrations, purchases and statement checks. Use it to move your data between this page and the Cash Rebate app.</p>
+  <div class="row2" style="margin-top:8px"><button type="button" id="bkExport">Export backup</button><label class="btnlike" for="bkFile">Import backup<input type="file" id="bkFile" accept="application/json,.json" hidden></label></div>
+  <p class="small mute" id="bkState"></p>
+</div></section>
+</main>
+
+<script type="application/json" id="rulesData">/*RULES*/</script>
+<script type="application/json" id="promosData">/*PROMOS*/</script>
+<script>/*ENGINE*/</script>
+<script>/*PARSE*/</script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const money = (n) => (n < 0 ? "−" : "") + "HK$" + Math.abs(n).toLocaleString("en-HK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const E = window.CardEngine;
+
+let RULES = JSON.parse($("#rulesData").textContent);
+let PROMOS = JSON.parse($("#promosData").textContent);
+let FLAGS = [];
+let FXRATES = null; // {date, spreads:{Visa:{JPY:0.004}, Mastercard:{...}}, source}
+// Statement date = the day the cycle closes (0 = calendar month). Older profiles stored the day a cycle starts.
+function citiClose() {
+  const st = profile.settings || {};
+  if (st.citiStatementDate !== undefined) return st.citiStatementDate || 0;
+  const start = (st.statementDay || {})["citi-pm"];
+  return start && start > 1 ? start - 1 : 0;
+}
+function effSettings() {
+  const ns = {};
+  for (const net of ["Visa", "Mastercard"]) ns[net] = Object.assign({}, (FXRATES && FXRATES.spreads && FXRATES.spreads[net]) || {}, ((profile.settings.networkSpread || {})[net]) || {});
+  return Object.assign({}, profile.settings, { statementDay: { "citi-pm": citiClose() }, networkSpread: ns, promos: PROMOS, registrations: profile.registrations });
+}
+const ALLCARDS = () => RULES.cards.map((c) => c.id);
+const cardName = (id) => (RULES.cards.find((c) => c.id === id) || { name: id }).name;
+
+let profile = { wallet: ALLCARDS(), settings: { mileValue: 0.1 }, registrations: {} };
+let txs = []; // {id, date, amount, currency, region, channel, category, merchant, payment, card, source}
+let db = null, profVersion = false;
+const state = { currency: "hkd", region: "hk", channel: "instore", category: "other" };
+
+// ---------- form ----------
+$("#fDate").value = today();
+function syncSegs() {
+  document.querySelectorAll("[data-k]").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(state[g.dataset.k] === b.dataset.v))));
+}
+document.querySelectorAll("[data-k]").forEach((g) => g.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  state[g.dataset.k] = b.dataset.v;
+  if (g.dataset.k === "currency" && b.dataset.v !== "hkd") state.region = "overseas";
+  syncSegs(); render();
+}));
+["#fAmt", "#fDate", "#fMerchant", "#fPay", "#fFx"].forEach((s) => $(s).addEventListener("input", () => { if (s === "#fAmt") fxInfo.approx = false; render(); }));
+
+// ----- description → fields -----
+let fxInfo = { amount: null, approx: false, assumed: false };
+let parseSrc = "";
+function applyParse(r, src) {
+  // the description is the source of truth: reset, then fill what was found
+  Object.assign(state, { currency: "hkd", region: "hk", channel: "instore", category: "other" });
+  $("#fAmt").value = r.amount != null ? r.amount : "";
+  $("#fMerchant").value = r.merchant ? String(r.merchant).slice(0, 80) : "";
+  $("#fPay").value = [...$("#fPay").options].some((o) => o.value === r.payment) ? r.payment : "card";
+  for (const k of ["currency", "region", "channel", "category"]) if (r[k] && document.querySelector('[data-k="' + k + '"] [data-v="' + CSS.escape(r[k]) + '"]')) state[k] = r[k];
+  if (r.fxCurrency && [...$("#fFx").options].some((o) => o.value === r.fxCurrency)) $("#fFx").value = r.fxCurrency;
+  fxInfo = { amount: r.fxAmount ?? null, approx: !!r.approx, assumed: !!r.assumedCurrency };
+  parseSrc = src;
+  syncSegs(); render();
+}
+let qt = null;
+$("#fText").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => applyParse(window.QuickParse.quickParse($("#fText").value), "quick"), 120); });
+
+const CATN = { dining: "Dining", hoteldining: "Hotel restaurant", supermarket: "Supermarket", shopping: "Shopping", travel: "Travel", tuition: "Tuition", bills: "Bills", tax: "Tax", other: "No category" };
+const PAYN = { card: "Card / Apple Pay", ewallet: "Alipay / WeChat / PayMe", ewallet_topup: "E-wallet top-up", octopus: "Octopus top-up", billpay: "Bank bill payment" };
+function renderSum() {
+  const p = purchase(), box = $("#sum");
+  $("#det").hidden = !$("#fText").value.trim() && !p.amount;
+  if (!$("#fText").value.trim() && !p.amount) { box.innerHTML = ""; return; }
+  const tok = (f, txt, cls) => '<button type="button" data-edit="' + f + '" class="' + (cls || "") + '">' + esc(txt) + "</button>";
+  const amtTxt = p.amount ? money(p.amount) : "Amount?";
+  const fxTxt = p.currency === "fx" && fxInfo.amount ? (p.fxCurrency || "") + " " + fxInfo.amount.toLocaleString() + (fxInfo.approx ? " ≈ " + amtTxt + " (approx. rate)" : " = " + amtTxt) : amtTxt;
+  // Show only the amount (with the conversion); every other field is in Edit details.
+  box.innerHTML = p.amount ? '<p class="sumamt">' + esc(fxTxt) + (p.currency === "dcc" ? " · charged in HKD abroad" : "") + "</p>" : "";
+}
+$("#sum").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-edit]"); if (!b) return;
+  $("#det").open = true;
+  const f = b.dataset.edit, el = f.startsWith("f") ? $("#" + f) : document.querySelector('[data-k="' + f + '"] button');
+  if (el) { el.scrollIntoView({ block: "center", behavior: "smooth" }); el.focus(); }
+});
+
+function purchase() {
+  return Object.assign({}, state, { amount: Math.max(0, parseFloat(String($("#fAmt").value).replace(/[^0-9.]/g, "")) || 0), date: $("#fDate").value || today(), merchant: $("#fMerchant").value.trim(), payment: $("#fPay").value, fxCurrency: state.currency === "fx" ? $("#fFx").value || undefined : undefined, fxAmount: state.currency === "fx" && fxInfo.amount ? fxInfo.amount : undefined });
+}
+
+function renderLedger() {
+  const p = purchase();
+  const L = $("#ledger");
+  renderSum();
+  if (!p.amount) { L.innerHTML = ""; return; }
+  if (!profile.wallet.length) { L.innerHTML = '<p class="empty">Tick the cards you hold under Wallet and settings.</p>'; return; }
+  $("#fxRow").hidden = state.currency !== "fx";
+  const S = effSettings();
+  const mv = S.mileValue ?? 0.1;
+  const res = E.recommend(RULES, p, profile.wallet, txs, S);
+  const sc = E.settlementChoice(RULES, p, profile.wallet, txs, S);
+  const w = res[0];
+  const pctOf = (r) => Math.abs(r.netRate * 100).toFixed(2) + "%";
+  const rewardTxt = (r) => r.unit === "MILE" ? Math.round(r.units).toLocaleString() + " Asia Miles" : r.unit === "RC" ? "$" + r.units.toFixed(2) + " RewardCash" : "$" + r.units.toFixed(2) + " +FUN Dollars";
+  const worthTxt = (r) => {
+    if (!r.units) return "nothing earned";
+    const per = p.amount / r.units; // HK$ spent per unit earned
+    const earnTxt = (r.units / p.amount * 100).toFixed(2).replace(/\.?0+$/, "") + "% of HK$" + Math.round(p.amount).toLocaleString();
+    if (r.unit === "MILE") return "HK$" + per.toFixed(2) + " spent per mile; each mile valued at HK$" + mv.toFixed(2);
+    if (r.unit === "RC") return earnTxt + "; $1 RC = " + (10 * mv > 1 ? "10 miles, worth HK$" + (10 * mv).toFixed(2) : "HK$1 off your bill");
+    return earnTxt + "; $1 +FUN Dollar = HK$1 at +FUN merchants";
+  };
+  const verdict = (r) => r.net >= 0 ? "You earn" : "You lose";
+  // What the bank's app will show: RewardCash, +FUN Dollars, or Citi points (12 points = 1 mile)
+  const appUnits = (u, unit) => unit === "MILE" ? Math.round(u * 12).toLocaleString() + " Citi points" : unit === "RC" ? "$" + u.toFixed(2) + " RewardCash" : "$" + u.toFixed(2) + " +FUN Dollars";
+  const shortUnits = (u, unit) => unit === "MILE" ? Math.round(u).toLocaleString() + " miles" : unit === "RC" ? "$" + u.toFixed(2) + " RC" : "$" + u.toFixed(2) + " +FUN";
+  const lineName = (l) => l.label.replace(/\s*\((first|if registered).*?\)/g, "").replace(/^Red Hot Rewards of Your Choice \d{4}: /, "").replace(/ in RYC categories$/, "");
+  // What the app shows on the day: banks credit whole units per purchase.
+  const roundNote = (r) => {
+    if (!r.units) return "";
+    const moU = r.lines.filter((l) => l.merchantOffer).reduce((t, l) => t + (l.units || 0), 0);
+    const later = moU ? " The merchant offer's +" + shortUnits(moU, r.unit) + " is credited separately, later." : "";
+    const diff = Math.abs(r.credited - (r.units - moU)) > 0.004;
+    return roundNote0(r, diff).replace("</p>", later + "</p>");
+  };
+  const roundNote0 = (r, diff) => {
+    if (r.unit === "RC") return '<p class="small mute rn">In the HSBC app this purchase should show <strong>$' + Math.round(r.credited) + " RewardCash</strong>" + (diff ? ". HSBC credits whole dollars per HK$250 and carries the leftover spending to your next purchase, so nothing is lost." : ".") + "</p>";
+    if (r.unit === "FUN") return '<p class="small mute rn">In the Hang Seng app this should show <strong>$' + Math.round(r.credited) + " +FUN Dollars</strong>" + (diff ? ". Hang Seng drops fractions under $1." : ".") + "</p>";
+    return '<p class="small mute rn">In the Citi app this should show <strong>' + Math.round(r.credited * 12).toLocaleString() + " points</strong> (rounded to whole points; 12 points = 1 mile).</p>";
+  };
+  const breakdown = (r) => {
+    const rows = r.lines.filter((l) => !l.merchantOffer && (l.units > 0 || r.lines.length === 1)).map((l) =>
+      '<tr><td>' + esc(lineName(l)) + (l.spend !== p.amount ? ' <span class="mute">(on ' + money(l.spend) + ")</span>" : "") + '</td><td class="r num">' + esc(shortUnits(l.units, r.unit)) + "</td></tr>").join("") +
+      r.lines.filter((l) => l.merchantOffer && l.units).map((l) => '<tr><td>' + esc(l.label) + ' <span class="mute">(merchant offer' + (l.credit ? "; " + esc(l.credit.replace(/\.$/, "")) : "") + ')</span></td><td class="r num">' + esc(shortUnits(l.units, r.unit)) + "</td></tr>").join("");
+    const total = '<tr class="sub"><td>You get <span class="mute">(' + esc(worthTxt(r)) + ')</span></td><td class="r num">' + esc(shortUnits(r.units, r.unit)) + (r.unit === "MILE" ? "" : "") + "</td></tr>";
+    const fees = r.feeLines.map((f) => '<tr><td>' + esc(f.label.replace(/ ~?\d+(\.\d+)?%/, "")) + ' <span class="mute">(' + esc((f.label.match(/~?\d+(\.\d+)?%/) || [""])[0]) + ' of HK$' + p.amount.toLocaleString() + ', on your statement)</span></td><td class="r num">−' + money(f.amount) + "</td></tr>").join("");
+    const net = '<tr class="tot"><td>Worth to you <span class="mute">(' + esc(shortUnits(r.units, r.unit)) + " = " + money(r.value) + (r.fee ? ", minus fees" : "") + ")</span></td><td class=\"r num\">" + money(r.net) + "</td></tr>";
+    const off = r.lines.filter((l) => l.merchantOffer && l.hkd).map((l) => '<tr><td>' + esc(l.label.replace(/ \(HK\$ off at the till\)/, "")) + ' <span class="mute">(discount at the till)</span></td><td class="r num">+' + money(l.hkd) + "</td></tr>").join("");
+    return '<table class="bd"><tbody>' + rows + total + fees + off + net + "</tbody></table>";
+  };
+  const how = (r) => {
+    const parts = r.lines.map((l) => "<li>" + esc(l.label) + (l.spend !== p.amount ? " — on " + money(l.spend) + " of this purchase" : "") + "</li>").join("");
+    const notes = [...r.warnings, ...r.notes].map((x) => "<li class=\"warn\">" + esc(x) + "</li>").join("");
+    const net = p.currency === "fx" ? "<li class=\"mute\">" + esc(r.name) + " is a " + esc(r.network) + " card: " + esc(r.network) + "'s exchange rate is used to convert the bill to HKD.</li>" : "";
+    return parts + notes + net;
+  };
+  const offers = (r) => {
+    const hs = E.promoHints(PROMOS, p, r.card, profile.registrations);
+    const by = {}; for (const h of hs) (by[h.promo] = by[h.promo] || { title: (PROMOS.promos.find((x) => x.id === h.promo) || {}).title || h.promo, reg: h.registered, reqs: [] }).reqs.push(h.label);
+    return Object.values(by).map((o) => "<li><strong>" + esc(o.title) + "</strong>" + (o.reg ? "" : ' <span class="warn">— not registered yet</span>') + "<ul>" + o.reqs.map((q) => "<li>" + esc(q) + "</li>").join("") + "</ul></li>").join("");
+  };
+  const more = (r, open) => {
+    const o = offers(r);
+    return '<details class="more"' + (open ? " open" : "") + '><summary>How this is worked out</summary><ul>' + how(r) + "</ul></details>" +
+      "";
+  };
+
+  let html = '<div class="ans"><div class="use">Best card for this</div><div class="n">' + esc(w.name) + '</div>' +
+    '<p class="earn">You get <span class="v num">' + esc(appUnits(w.units, w.unit)) + "</span>" +
+    '<span class="sub2">' + (w.unit === "MILE" ? "= " + Math.round(w.units).toLocaleString() + " Asia Miles · " : "") + (w.fee ? "worth " + money(w.value) + ", minus " + money(w.fee) + " in fees = <strong>" + money(w.net) + "</strong>" : "worth <strong>" + money(w.value) + "</strong>") + "</span></p>" + roundNote(w) + breakdown(w);
+  const moNote = (r) => (r.merchantOffers || []).map((o) => !o.registered && (o.units || o.hkd) ? '<p class="tip">Register for <strong>' + esc(o.title) + "</strong> before paying and this card also gets " + (o.hkd ? money(o.hkd) + " off" : "+" + esc(shortUnits(o.units, r.unit))) + '. <a href="#offers">See Offers</a></p>' : o.hint ? '<p class="small mute rn">' + esc(o.hint) + "</p>" : "").join("");
+  html += moNote(w);
+  // a better deal on another card if you register for its merchant offer
+  const alt = res.slice(1).map((r) => ({ r, o: (r.merchantOffers || []).find((o) => !o.registered && (o.units || o.hkd)) })).filter((x) => x.o).map((x) => ({ ...x, v: x.r.net + (x.o.hkd || x.o.units * (x.r.unit === "MILE" ? mv : 1)) })).filter((x) => x.v > w.net).sort((a, b) => b.v - a.v)[0];
+  if (alt) html += '<p class="tip">Better if you register first: <strong>' + esc(alt.r.name) + "</strong> with " + esc(alt.o.title) + " would be worth about " + money(alt.v) + '. <a href="#offers">Register in Offers</a></p>';
+  if (sc && sc.saving > 0) html += '<p class="tip">' + (p.currency === "dcc" ? "Tip: pay in the local currency instead of HKD — about " + money(sc.saving) + " better." : "Tip: if the till offers to charge you in HKD, say no — it would cost about " + money(sc.saving) + " more.") + "</p>";
+  // Spend targets you've registered for: does the best card count toward them, and if not, which card does?
+  const tg = E.targetsFor(PROMOS, txs, profile.wallet, profile.registrations, p);
+  if (tg.length) {
+    const byCard = Object.fromEntries(res.map((r) => [r.card, r]));
+    html += '<div class="targets"><p class="th">Your spend targets</p>' + tg.map((t) => {
+      const name = (t.title || "").replace(/\s*\(.*?\)/g, "").replace(/^(HSBC|Hang Seng|Citi)\s+/, ""); const nm = name.charAt(0).toUpperCase() + name.slice(1);
+      const prog = Math.round(t.spent).toLocaleString("en-HK") + " / " + Math.round(t.target).toLocaleString("en-HK");
+      const head = "<strong>" + esc(nm) + "</strong> · spend " + esc(t.spend) + (t.rebate ? " → " + esc(t.rebate) : "") + ' <span class="mute">(' + prog + ")</span>";
+      if (t.cards.includes(w.card)) return '<p class="tg ok">✓ ' + head + "<br><span class=\"small\">Counts if you pay with " + esc(w.name) + ".</span></p>";
+      const alt = t.cards.map((c) => byCard[c]).filter(Boolean).sort((a, b) => b.net - a.net)[0];
+      return '<p class="tg miss">' + head + "<br><span class=\"small\">Doesn't count with " + esc(w.name) + ". Pay with <strong>" + esc(alt ? alt.name : t.cards.join(", ")) + "</strong> to count it" + (alt ? " (" + money(Math.max(0, w.net - alt.net)) + " less now)" : "") + ".</span></p>";
+    }).join("") + "</div>";
+  }
+  html += more(w, false) +
+    '<div class="logrow"><button type="button" class="primary" data-log="' + esc(w.card) + '">Paid with this card · Log it</button><select id="logOther" aria-label="Log with another card"><option value="">Used another card…</option>' + res.slice(1).map((r) => '<option value="' + esc(r.card) + '">' + esc(r.name) + "</option>").join("") + "</select></div></div>";
+  html += '<div class="others"><p>Your other cards</p>' + res.slice(1).map((r) =>
+    '<details class="other"><summary><span>' + esc(r.name) + '</span><span class="num ' + (r.net < 0 ? "neg" : "") + '">' + esc(shortUnits(r.units, r.unit)) + ' <span class="mute small">· ' + (r.net < 0 ? "−" : "") + money(Math.abs(r.net)) + " net</span></span></summary>" + breakdown(r) + more(r, false) + "</details>").join("") + "</div>";
+  L.innerHTML = html;
+}
+let lastLogged = null;
+function logWith(card) {
+  const p = purchase(); if (!p.amount || !card) return;
+  const t = Object.assign(p, { card, source: "manual", note: $("#fText").value.trim().slice(0, 120), logged: new Date().toISOString() });
+  addTx(t); lastLogged = t.id;
+  $("#fText").value = ""; $("#det").open = false; applyParse({}, "");
+  const m = $("#parseMsg");
+  m.innerHTML = "Logged " + esc(money(t.amount)) + (t.merchant ? " at " + esc(t.merchant) : "") + " on " + esc(cardName(card)) + '. <button type="button" class="undo" id="undoLog">Undo</button>';
+  $("#undoLog").addEventListener("click", () => { if (lastLogged) delTx(lastLogged); lastLogged = null; m.textContent = "Removed."; });
+  $("#fText").focus();
+}
+$("#ledger").addEventListener("click", (e) => { const b = e.target.closest("[data-log]"); if (b) logWith(b.dataset.log); });
+$("#ledger").addEventListener("change", (e) => { if (e.target.id === "logOther" && e.target.value) logWith(e.target.value); });
+
+function renderCaps() {
+  const d = $("#fDate").value || today();
+  const caps = E.capStatus(RULES, profile.wallet, txs, effSettings(), d).filter((c) => c.active);
+  const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
+  const dt = (x) => { const [y, m, dd] = x.split("-").map(Number); return dd + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + " " + y; };
+  const perTxt = { month: "this month", year: "this year", half: "this half-year", promo: "for the offer", statement: "this statement" };
+  $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="meter"><div class="rq"><span><span class="small mute">' + esc(c.name) + "</span><br><strong>" + esc(c.label.replace(/\s*\(.*?\)/g, "")) + '</strong></span><span class="num">' + m0(c.left) + ' left</span></div><div class="pbar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small mute">' + m0(c.used) + " of " + m0(c.cap) + " used " + (perTxt[c.per] || "") + (c.validTo ? " · offer ends " + esc(dt(c.validTo)) : "") + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards today.</p>';
+}
+
+let offerCard = "all"; try { offerCard = localStorage.getItem("offerCard") || "all"; } catch (_) {}
+let editingReg = null; // offer id whose registration date is being edited
+function renderOffers() {
+  const d = today();
+  const st = E.promoStatus(PROMOS, txs, profile.wallet, profile.registrations, d);
+  const m0 = (n) => Math.round(n).toLocaleString("en-HK");
+  const dt = (x) => { const [y, m, dd] = x.split("-").map(Number); return dd + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + (y !== +d.slice(0, 4) ? " " + y : ""); };
+  const short = (t) => t.replace(/\s*\(.*?\)/g, "");
+  const strip = (t) => { const x = short(t).replace(/^(HSBC|Hang Seng|Citi)\s+×?\s*/, ""); return x.charAt(0).toUpperCase() + x.slice(1); };
+  const whereShort = (w) => String(w || "the bank's app").split(/[:.;→(]/)[0].replace(/^HSBC HK /, "HSBC ").trim();
+
+  if (offerCard !== "all" && !profile.wallet.includes(offerCard)) offerCard = "all";
+  const cardName = (id) => ((RULES.cards.find((c) => c.id === id) || {}).name || id);
+  $("#offerCards").innerHTML = ["all", ...profile.wallet].map((id) => '<button type="button" role="tab" data-card="' + esc(id) + '" aria-pressed="' + (offerCard === id) + '">' + esc(id === "all" ? "All" : ({ "hsbc-red": "HSBC Red", "hsbc-vs": "HSBC VS", "citi-pm": "Citi PM", "hs-cuhk": "HS CUHK" })[id] || cardName(id)) + "</button>").join("");
+  const forCard = (cards) => offerCard === "all" || !cards || cards.includes(offerCard);
+  const promoCards = (id) => (PROMOS.promos.find((p) => p.id === id) || {}).cards;
+
+  // One shape for both kinds of offer: what to spend, what you get, how far you are.
+  const items = [];
+  for (const o of st.filter((x) => !x.watch && forCard(promoCards(x.id)))) {
+    items.push({ id: o.id, bank: o.bank, title: strip(o.title), ends: o.period.to, needsReg: o.register.required, reg: o.registered, where: o.register.where, by: o.register.by,
+      rows: o.requirements.map((r) => ({ spend: r.spend || short(r.label), rebate: r.rebate || "", progress: r.done ? "done" : m0(r.spent) + " / " + m0(r.target) })),
+      flags: (o.flags || []).map(flagObj), alerts: o.alerts.filter((a) => a.level === "urgent" && !/^Register/i.test(a.text)).map((a) => a.text), terms: (o.sources || [])[0] });
+  }
+  for (const m of (PROMOS.merchantOffers || []).filter((x) => !x.unconfirmed && d <= x.period.to && x.cards.some((c) => profile.wallet.includes(c)) && forCard(x.cards))) {
+    const reg = m.register || {}, unit = m.unit === "FUN" ? " +FUN" : m.unit === "RC" ? " RC" : "";
+    const rows = m.type === "perTxnTier" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + (t.max ? "–" + Math.floor(t.max).toLocaleString() : "+") + " in one purchase", "$" + t.units + unit + (t.network ? " extra (" + t.network + ")" : "")])
+      : m.type === "instantDiscount" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + "+ in one purchase", "HK$" + t.hkd + " off at the till"])
+      : m.type === "pctThreshold" ? [["HK$" + m.threshold.toLocaleString() + " in total" + (m.minTxn ? " (HK$" + m.minTxn + "+ each)" : ""), Math.round(m.rate * 100) + "% (max $" + m.capUnits + unit + ")" + (m.weekend ? " + " + Math.round(m.weekend.rate * 100) + "% Fri–Sun" : "")]]
+      : m.type === "tieredCumulative" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + "+ in total", Math.round(t.rate * 100) + "% (max $" + t.capUnits + unit + ")"]) : [];
+    items.push({ id: m.id, bank: m.bank, title: m.title.replace(/^(HSBC|Hang Seng|Citi)\s+×?\s*/, ""), ends: m.period.to, needsReg: !!reg.required, reg: profile.registrations[m.id] || null, where: reg.where, by: reg.by,
+      rows: rows.map(([sp, rb]) => ({ spend: sp, rebate: rb, progress: "" })), flags: (m.flags || []).map(flagObj), alerts: [], terms: (m.sources || [])[0] });
+  }
+  const active = items.filter((x) => !x.needsReg || x.reg);
+  const open = items.filter((x) => x.needsReg && !x.reg);
+
+  // To do: only things Ines has to act on.
+  const todo = [];
+  for (const x of active) { for (const f of x.flags.filter((f) => f.who === "you")) todo.push(esc(x.title) + ": " + esc(f.text)); for (const a of x.alerts) todo.push(esc(x.title) + ": " + esc(a)); }
+  for (const w of st.filter((o) => o.watch && forCard(o.cards) && o.alerts.some((a) => a.level === "urgent"))) todo.push(esc(w.title));
+  const bd = $("#offerBadge"); bd.hidden = !todo.length; bd.textContent = todo.length; bd.title = todo.length + " thing(s) to do";
+
+  const rowsHtml = (rows) => rows.map((r) => '<div class="orow"><div class="ospend">Spend ' + esc(r.spend) + '<span class="oprog' + (r.progress === "done" ? " done" : "") + '">' + (r.progress === "done" ? "Done" : esc(r.progress)) + '</span></div>' + (r.rebate ? '<div class="oreb">' + (/^Needed/.test(r.rebate) ? "" : "Get ") + esc(r.rebate) + "</div>" : "") + "</div>").join("");
+  const tips = () => "";
+  const meta = (x) => esc(x.bank) + " · ends " + esc(dt(x.ends));
+
+  let html = "";
+  if (todo.length) html += '<section class="osec"><h2>To do</h2><ul class="todo">' + todo.map((t) => "<li>" + t + "</li>").join("") + "</ul></section>";
+  html += '<section class="osec"><h2>Your offers</h2>' + (active.map((x) => '<div class="offer"><header><div><div class="kind">' + meta(x) + "</div><h3>" + esc(x.title) + "</h3></div>" + regCorner(x.id, x.reg, x.needsReg, dt) + "</header>" + rowsHtml(x.rows) + tips(x) +
+    (x.terms && x.terms.startsWith("https://") ? '<a class="oterms" href="' + esc(x.terms) + '">Terms</a>' : "") + "</div>").join("") || '<p class="mute">None yet. Register for one below and it moves here.</p>') + "</section>";
+  if (open.length) html += '<section class="osec"><h2>Not registered</h2><p class="small mute">Only spending after you register counts.</p>' + open.map((x) => '<details class="oopen"' + (editingReg === x.id ? " open" : "") + '><summary><span><strong>' + esc(x.title) + '</strong><br><span class="small mute">' + meta(x) + " · register in " + esc(whereShort(x.where)) + (x.by ? " by " + esc(dt(x.by)) : "") + "</span></span></summary>" +
+    rowsHtml(x.rows.map((r) => Object.assign({}, r, { progress: "" }))) + regCorner(x.id, x.reg, true, dt) + "</details>").join("") + "</section>";
+  $("#offers").innerHTML = html;
+}
+// Top-right of each offer: the registration date, with Edit to change it.
+function flagObj(f) { return typeof f === "string" ? { who: "claude", text: f } : f; }
+function regCorner(id, date, required, dt) {
+  if (!required) return '<div class="reg">No sign-up</div>';
+  if (editingReg === id) return '<div class="reg"><input type="date" id="reg-' + esc(id) + '" value="' + esc(date || "") + '" max="' + today() + '"><button type="button" data-done="1">Done</button></div>';
+  return date ? '<div class="reg">Registered ' + esc(dt(date)) + '<button type="button" data-edit="' + esc(id) + '">Edit</button></div>' : '<div class="reg regnew"><button type="button" data-edit="' + esc(id) + '">I\'ve registered</button></div>';
+}
+$("#offerCards").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-card]"); if (!b) return;
+  offerCard = b.dataset.card; try { localStorage.setItem("offerCard", offerCard); } catch (_) {}
+  editingReg = null; renderOffers();
+});
+$("#offers").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.edit) { editingReg = b.dataset.edit; renderOffers(); const i = $("#reg-" + CSS.escape(editingReg)); if (i) { i.focus(); try { i.showPicker(); } catch (_) {} } }
+  else if (b.dataset.done) { editingReg = null; renderOffers(); }
+});
+// picking (or clearing) a date saves it straight away
+$("#offers").addEventListener("change", (e) => {
+  const i = e.target.closest('input[type=date][id^="reg-"]'); if (!i) return;
+  const id = i.id.slice(4), r = Object.assign({}, profile.registrations);
+  if (i.value) r[id] = i.value; else delete r[id];
+  profile.registrations = r; editingReg = null; saveProfile(); render();
+});
+
+const typeTxt = (t) => [t.currency === "fx" ? "foreign" + (t.fxCurrency ? " " + t.fxCurrency : "") : t.currency === "dcc" ? "HKD abroad (DCC)" : "", t.region === "overseas" ? "overseas" : "", t.channel === "online" ? "online" : "", t.category && t.category !== "other" ? t.category : "", t.payment && t.payment !== "card" ? t.payment : ""].filter(Boolean).join(", ") || "local";
+function renderTx() {
+  const rows = [...txs].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 200);
+  $("#txTable tbody").innerHTML = rows.length ? rows.map((t) => '<tr><td class="num">' + esc(t.date) + "</td><td>" + esc(t.merchant || t.note || "—") + (t.source === "statement" ? ' <span class="small mute">statement</span>' : "") + "</td><td>" + esc(cardName(t.card)) + "</td><td>" + esc(typeTxt(t)) + '</td><td class="r num">' + money(t.amount) + '</td><td class="r"><button type="button" class="ghost" data-del="' + esc(t.id) + '" aria-label="Delete">Delete</button></td></tr>').join("") : '<tr><td colspan="6" class="mute emp">Nothing logged yet. Log purchases as you go, or import a statement.</td></tr>';
+}
+$("#txTable").addEventListener("click", (e) => { const b = e.target.closest("[data-del]"); if (b) delTx(b.dataset.del); });
+
+// ---------- Your cards: add / remove; new cards wait as requests until their rules are researched ----------
+const normName = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g, " ").trim();
+function catalogMatch(name) {
+  const n = normName(name); if (!n) return null;
+  return RULES.cards.find((c) => [c.name, c.id, ...(c.aliases || [])].some((a) => { const x = normName(a); return x && (x === n || n.includes(x) || x.includes(n) && n.length >= 6); })) || null;
+}
+// A requested card becomes usable as soon as the rules contain it.
+function promoteRequests() {
+  const reqs = profile.cardRequests || []; if (!reqs.length) return false;
+  const left = [], add = [];
+  for (const r of reqs) { const c = catalogMatch(r.name); if (c) add.push(c.id); else left.push(r); }
+  if (!add.length) return false;
+  profile.wallet = [...new Set([...profile.wallet, ...add])]; profile.cardRequests = left; saveProfile(); return true;
+}
+function renderWallet() {
+  if (promoteRequests()) render();
+  const mine = profile.wallet.map((id) => RULES.cards.find((c) => c.id === id)).filter(Boolean);
+  const reqs = profile.cardRequests || [];
+  $("#walletList").innerHTML = mine.map((c) => '<div class="cardrow"><span>' + esc(c.name) + ' <span class="small mute">' + esc(c.issuer) + " · " + esc(c.network) + '</span></span><button type="button" class="link" data-rmcard="' + esc(c.id) + '">Remove</button></div>').join("") +
+    reqs.map((r, i) => '<div class="cardrow pending"><span>' + esc(r.name) + ' <span class="small warn">Being set up</span><br><span class="small mute">I\'m checking its terms, fees and offers. To start now, tell Claude in chat: “Set up my ' + esc(r.name) + '”.</span></span><button type="button" class="link" data-rmreq="' + i + '">Cancel</button></div>').join("") ||
+    '<p class="mute">No cards yet.</p>';
+  $("#cardCatalog").innerHTML = RULES.cards.filter((c) => !profile.wallet.includes(c.id)).map((c) => '<option value="' + esc(c.name) + '">').join("");
+  $("#sMile").value = profile.settings.mileValue ?? 0.1;
+  $("#sStmt").value = citiClose() || "";
+  $("#sDcc").value = ((profile.settings.dccMarkup ?? (RULES.fees || {}).dccMarkup ?? 0.03) * 100).toFixed(1);
+  const ns = profile.settings.networkSpread || {};
+  $("#sVisa").value = (((ns.Visa || {})["*"] || 0) * 100).toFixed(2);
+  $("#sMc").value = (((ns.Mastercard || {})["*"] || 0) * 100).toFixed(2);
+}
+$("#walletList").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.rmcard) { const c = RULES.cards.find((x) => x.id === b.dataset.rmcard); if (!confirm("Remove " + (c ? c.name : "this card") + " from your cards? Purchases you logged with it stay in your log.")) return; profile.wallet = profile.wallet.filter((x) => x !== b.dataset.rmcard); }
+  else if (b.dataset.rmreq !== undefined) { const r = [...(profile.cardRequests || [])]; r.splice(+b.dataset.rmreq, 1); profile.cardRequests = r; }
+  else return;
+  saveProfile(); renderWallet(); render();
+});
+$("#addCardBtn").addEventListener("click", () => { $("#addCardBtn").hidden = true; $("#addCardForm").hidden = false; $("#addCardName").focus(); });
+$("#addCardCancel").addEventListener("click", () => { $("#addCardForm").hidden = true; $("#addCardBtn").hidden = false; $("#addCardName").value = ""; });
+$("#addCardForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#addCardName").value.trim().slice(0, 80); if (!name) return;
+  const c = catalogMatch(name);
+  if (c) profile.wallet = [...new Set([...profile.wallet, c.id])];
+  else if (!(profile.cardRequests || []).some((r) => normName(r.name) === normName(name))) profile.cardRequests = [...(profile.cardRequests || []), { name, requested: today() }];
+  saveProfile(); $("#addCardName").value = ""; $("#addCardForm").hidden = true; $("#addCardBtn").hidden = false; renderWallet(); render();
+});
+$("#sMile").addEventListener("change", () => { const v = parseFloat($("#sMile").value); if (v >= 0 && v < 1) { profile.settings = Object.assign({}, profile.settings, { mileValue: v }); saveProfile(); render(); } });
+$("#sDcc").addEventListener("change", () => { const v = parseFloat($("#sDcc").value); if (v >= 0 && v <= 20) { profile.settings = Object.assign({}, profile.settings, { dccMarkup: v / 100 }); saveProfile(); render(); } });
+for (const [id, net] of [["#sVisa", "Visa"], ["#sMc", "Mastercard"]]) $(id).addEventListener("change", () => { const v = parseFloat($(id).value); if (v >= -5 && v <= 10) { const ns = JSON.parse(JSON.stringify(profile.settings.networkSpread || {})); ns[net] = Object.assign({}, ns[net], { "*": v / 100 }); profile.settings = Object.assign({}, profile.settings, { networkSpread: ns }); saveProfile(); render(); } });
+$("#sStmt").addEventListener("change", () => { const raw = $("#sStmt").value.trim(), v = parseInt(raw, 10); if (raw === "" || (v >= 1 && v <= 31)) { const st = Object.assign({}, profile.settings); delete st.statementDay; st.citiStatementDate = raw === "" || v >= 31 ? 0 : v; profile.settings = st; saveProfile(); render(); } });
+
+function renderFlags() {
+  const all = [...FLAGS.map((f) => Object.assign({ who: "claude" }, f)), ...[...PROMOS.promos, ...(PROMOS.merchantOffers || [])].flatMap((p) => (p.flags || []).map((f) => Object.assign({ about: p.title }, flagObj(f))))].filter((f) => f.who !== "tip");
+  const li = (f) => "<li>" + (f.about ? "<strong>" + esc(f.about) + ":</strong> " : "") + esc(f.text) + "</li>";
+  const you = all.filter((f) => f.who === "you"), mine = all.filter((f) => f.who !== "you");
+  $("#flags").innerHTML = (you.length ? '<li class="flagh">For you to do</li>' + you.map(li).join("") : "") + (mine.length ? '<li class="flagh">Unconfirmed — I re-check these every Monday and Thursday</li>' + mine.map(li).join("") : "");
+  $("#rulesInfo").textContent = "Card rules checked " + RULES.verifiedOn + ". Offers checked " + PROMOS.verifiedOn + ".";
+  $("#rulesSrc").textContent = "Rules version " + RULES.version + ". Mile value and fees are estimates; bank terms decide what you are paid.";
+}
+
+function render() { renderLedger(); renderCaps(); renderOffers(); renderTx(); }
+
+// ---------- saving ----------
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+async function saveProfile() {
+  if (!db) return;
+  try { await db.doc("me/profile").set({ wallet: profile.wallet, settings: profile.settings, registrations: profile.registrations, cardRequests: profile.cardRequests || [], updated: new Date().toISOString() }); }
+  catch (e) { $("#saveState").textContent = "Could not save settings: " + (e.message || e); }
+}
+async function addTx(t) {
+  t.id = t.id || uid();
+  for (const k of Object.keys(t)) if (t[k] === undefined) delete t[k];
+  txs = [...txs.filter((x) => x.id !== t.id), t];
+  render();
+  if (db) try { await db.doc("me/profile/tx/" + t.id).set(t); } catch (e) { $("#saveState").textContent = "Could not save: " + (e.message || e); }
+}
+async function delTx(id) {
+  txs = txs.filter((x) => x.id !== id); render();
+  if (db) try { await db.doc("me/profile/tx/" + id).delete(); } catch (e) {}
+}
+
+(async () => {
+  const timer = setTimeout(() => { if (!db) $("#saveState").textContent = "Your saved data is taking a while to load. Purchases you log now may not be saved."; }, 10000);
+  try { db = await claude.use("db"); } catch (e) { db = null; }
+  if (!db) { clearTimeout(timer); $("#saveState").textContent = "Saving is unavailable here (signed out?). The picker still works."; return; }
+  let gotProfile = false, gotTx = false;
+  const done = () => { if (gotProfile && gotTx) { clearTimeout(timer); $("#saveState").textContent = txs.length + " purchases logged. " + (window.CR_SAVED_TEXT || "Saved privately to this page."); } };
+  db.doc("me/profile").onSnapshot((s) => { if (s.exists) { const d = s.data(); profile = { wallet: d.wallet ? [...d.wallet] : ALLCARDS(), settings: Object.assign({ mileValue: 0.1 }, d.settings || {}), registrations: Object.assign({}, d.registrations || {}), cardRequests: Array.isArray(d.cardRequests) ? d.cardRequests.filter((r) => r && typeof r.name === "string").slice(0, 20) : [] }; } gotProfile = true; renderWallet(); render(); done(); }, (e) => { $("#saveState").textContent = "Could not load settings: " + (e.message || e); });
+  db.collection("me/profile/recon").onSnapshot((s) => { recons = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); renderRecons(); }, () => {});
+  db.collection("me/profile/tx").onSnapshot((s) => { txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); gotTx = true; render(); done(); }, (e) => { $("#saveState").textContent = "Could not load your log: " + (e.message || e); });
+  db.doc("config/rules").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.rules && d.rules.version >= RULES.version) { RULES = JSON.parse(JSON.stringify(d.rules)); renderWallet(); renderFlags(); render(); } } }, () => {});
+  db.doc("config/promos").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.promos && d.promos.version >= PROMOS.version) { PROMOS = JSON.parse(JSON.stringify(d.promos)); renderFlags(); render(); } } }, () => {});
+  db.doc("config/fxrates").onSnapshot((s) => { if (s.exists) { FXRATES = JSON.parse(JSON.stringify(s.data())); $("#fxInfo").textContent = "Measured network rates from " + (FXRATES.date || "?") + " are used per currency where available; your % applies to other currencies. Visa Signature and CUHK card are Visa; Red and PremierMiles are Mastercard."; render(); } }, () => {});
+  db.doc("config/flags").onSnapshot((s) => { if (s.exists) { FLAGS = (s.data().items || []).map((x) => ({ text: x.text, about: x.about, who: x.who || "claude" })); renderFlags(); } }, () => {});
+})();
+
+// ---------- Backup: move data between the Claude page and the app ----------
+$("#bkExport").addEventListener("click", async () => {
+  const b = { app: "cash-rebate", version: 1, exported: new Date().toISOString(), profile: { wallet: profile.wallet, settings: profile.settings, registrations: profile.registrations, cardRequests: profile.cardRequests || [] }, tx: txs, recon: recons };
+  const text = JSON.stringify(b, null, 1);
+  const filename = "cash-rebate-backup-" + today() + ".json";
+  let dl = null; try { dl = await claude.use("downloads"); } catch (_) {}
+  if (dl) { // inside Claude: the page asks the viewer to save the file
+    try { await dl.save({ filename, data: text }); $("#bkState").textContent = "Backup saved: " + txs.length + " purchases."; }
+    catch (e) { $("#bkState").textContent = "Backup not saved" + (e && e.message ? ": " + e.message : "."); }
+    return;
+  }
+  try {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    $("#bkState").textContent = "Backup saved: " + txs.length + " purchases.";
+  } catch (e) {
+    try { navigator.clipboard.writeText(text); $("#bkState").textContent = "Download blocked here, so the backup was copied to your clipboard instead."; } catch (_) { $("#bkState").textContent = "Couldn't export: " + (e.message || e); }
+  }
+});
+$("#bkFile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const b = JSON.parse(await f.text());
+    if (b.app !== "cash-rebate" || !b.profile) throw new Error("This isn't a Cash Rebate backup.");
+    const have = new Set(txs.map((t) => t.id));
+    const add = (b.tx || []).filter((t) => t.id && !have.has(t.id));
+    if (!confirm("Import " + add.length + " new purchases and replace your cards, settings and registrations with the backup's?")) return;
+    profile = { wallet: b.profile.wallet || ALLCARDS(), settings: Object.assign({ mileValue: 0.1 }, b.profile.settings || {}), registrations: Object.assign({}, b.profile.registrations || {}), cardRequests: b.profile.cardRequests || [] };
+    await saveProfile();
+    for (const t of add) await addTx(Object.assign({}, t));
+    const rhave = new Set(recons.map((r) => r.id));
+    for (const r of (b.recon || []).filter((r) => r.id && !rhave.has(r.id))) { recons.push(r); if (db) try { await db.doc("me/profile/recon/" + r.id).set(r); } catch (_) {} }
+    renderWallet(); render(); renderRecons();
+    $("#bkState").textContent = "Imported " + add.length + " purchases" + ((b.tx || []).length - add.length ? " (" + ((b.tx || []).length - add.length) + " were already here)" : "") + ".";
+  } catch (err) { $("#bkState").textContent = "Couldn't import: " + (err.message || err); }
+  e.target.value = "";
+});
+
+// ---------- Claude: describe a purchase, read a statement ----------
+let sample = null;
+claude.use("sample").then((s) => { sample = s; if (!s) $("#parseBtn").hidden = true; }).catch(() => { $("#parseBtn").hidden = true; });
+const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd", "fx" = charged in a foreign currency, or "dcc" = an overseas merchant charged in HKD), fxCurrency (ISO code like JPY if fx), region ("hk" or "overseas" incl. mainland China and Macau), channel ("instore" or "online"), category (one of dining, hoteldining = a restaurant inside a hotel, supermarket, shopping, travel, tuition, bills, insurance, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
+$("#askForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const text = $("#fText").value.trim(); const m = $("#parseMsg");
+  if (!text) return;
+  if (!sample) { m.textContent = "Read instantly on this device. Use Edit details to correct anything."; return; }
+  m.textContent = "Claude is checking…";
+  try {
+    const r = await sample.json("Turn this Hong Kong credit card purchase into JSON. " + FIELDS + " Also give fxAmount (the amount in the foreign currency, if any). If the merchant name is given, also infer its category and whether it is an overseas-registered business. Reply with one JSON object only.\n\nPurchase: " + text, { modelTier: "quick" });
+    if ($("#fText").value.trim() !== text) return; // typed on meanwhile
+    if (typeof r.amount === "number") r.amount = Math.round(r.amount * 100) / 100;
+    if (r.currency === "fx") r.approx = true;
+    applyParse(r, "claude");
+    m.textContent = "Checked by Claude." + (r.currency === "fx" ? " The HK$ amount uses an estimated exchange rate; your statement will show the real one." : "") + " Tap any detail to change it.";
+  } catch (err) { m.textContent = err.code === "not_granted" ? "Claude isn't available here; the instant reading above stays." : "Claude couldn't check that; the instant reading above stays."; }
+});
+
+// ---------- statement check: predicted vs credited ----------
+let recons = [];
+const unitOf = (card) => (RULES.cards.find((c) => c.id === card) || {}).unit;
+function predictedIn(card, per, rewardUnit) {
+  const pr = E.predictCredited(RULES, txs, effSettings(), card, per.from, per.to);
+  const u = unitOf(card);
+  const pts = u === "MILE" && rewardUnit !== "miles";
+  return { pr, value: pts ? pr.points : pr.credited, basic: pr.basic, label: u === "MILE" ? (pts ? "points" : "miles") : u === "RC" ? "RewardCash" : "+FUN Dollars" };
+}
+function showRecon(box, card, per, rw, n) {
+  const P = predictedIn(card, per, rw && rw.unit);
+  const fmt = (v) => P.label === "points" || P.label === "miles" ? Math.round(v).toLocaleString() + " " + P.label : "$" + Number(v).toFixed(2) + " " + P.label;
+  box.innerHTML = "<h3>Imported " + n + " purchases for " + esc(cardName(card)) + "</h3>" +
+    '<p class="small mute">Statement period ' + esc(per.from) + " to " + esc(per.to) + ". Now check the rewards against the statement.</p>" +
+    '<table class="bd"><tbody><tr><td>Agent predicts <span class="mute">(' + P.pr.count + " purchases, bank crediting rules)</span></td><td class=\"r num\">" + esc(fmt(P.value)) + "</td></tr>" +
+    (unitOf(card) !== "MILE" ? '<tr><td class="mute">of which basic</td><td class="r num mute">' + esc(fmt(P.basic)) + "</td></tr>" : "") +
+    '</tbody></table><div class="regrow"><div><label for="rcAct">Rewards shown on the statement</label><input id="rcAct" class="num" inputmode="decimal" value="' + esc(rw && typeof rw.amount === "number" ? rw.amount : "") + '"></div>' +
+    '<div><label for="rcBasic">That figure is</label><select id="rcBasic"><option value="all">All rewards</option><option value="basic"' + (rw && rw.basicOnly ? " selected" : "") + '>Basic only</option></select></div><button type="button" class="primary" id="rcSave">Check</button></div>' +
+    '<p class="small mute">Bonus rewards (e.g. 賞世界, Red 4%) are sometimes credited on a later statement. If the statement only shows basic rewards, choose "Basic only".</p><div id="rcOut"></div>';
+  $("#rcSave").addEventListener("click", async () => {
+    const act = parseFloat($("#rcAct").value); if (!(act >= 0)) return;
+    const basicOnly = $("#rcBasic").value === "basic";
+    const pred = basicOnly ? P.basic : P.value;
+    const diff = act - pred, tol = P.label === "points" ? Math.max(12, pred * 0.01) : 1;
+    const ok = Math.abs(diff) <= tol;
+    const rec = { id: uid(), card, from: per.from, to: per.to, predicted: Math.round(pred * 100) / 100, actual: act, basicOnly, unit: P.label, count: P.pr.count, ok, checked: new Date().toISOString(), rulesVersion: RULES.version };
+    $("#rcOut").innerHTML = '<p class="' + (ok ? "hint" : "warn") + '">' + (ok ? "Matches" : "Off by " + esc(fmt(Math.abs(diff)))) + " — agent " + esc(fmt(pred)) + ", statement " + esc(fmt(act)) + "." + (ok ? "" : " Likely causes: a purchase missing from the log, a bonus credited on another statement, or a rule the agent has wrong. The twice-weekly check will look into it.") + "</p>";
+    recons = [...recons, rec]; renderRecons();
+    if (db) try { await db.doc("me/profile/recon/" + rec.id).set(rec); } catch (e) {}
+  });
+}
+function renderRecons() {
+  const el = $("#recons"); if (!el) return;
+  if (!recons.length) { el.innerHTML = '<p class="small mute">No statements checked yet. Import one above.</p>'; return; }
+  const ok = recons.filter((r) => r.ok).length;
+  el.innerHTML = '<p class="small">' + ok + " of " + recons.length + " statement checks matched.</p>" +
+    '<table class="stack"><thead><tr><th>Card</th><th>Period</th><th class="r">Agent</th><th class="r">Statement</th><th></th></tr></thead><tbody>' +
+    [...recons].sort((a, b) => (a.to < b.to ? 1 : -1)).map((r) => "<tr><td>" + esc(cardName(r.card)) + (r.basicOnly ? ' <span class="small mute">basic</span>' : "") + '</td><td class="num">' + esc(r.from) + " – " + esc(r.to) + '</td><td class="r num">' + esc(r.predicted) + '</td><td class="r num">' + esc(r.actual) + "</td><td>" + (r.ok ? '<span class="hint">✓</span>' : '<span class="warn">Off</span>') + "</td></tr>").join("") + "</tbody></table>";
+}
+
+let pdfReady = null;
+function loadPdf() {
+  if (pdfReady) return pdfReady;
+  const add = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  pdfReady = add("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js").then(() => add("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"));
+  return pdfReady;
+}
+async function fileText(f) {
+  if (!/\.pdf$/i.test(f.name)) return await f.text();
+  await loadPdf();
+  const doc = await window.pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+  let out = "";
+  for (let i = 1; i <= Math.min(doc.numPages, 12); i++) { const pg = await doc.getPage(i); const c = await pg.getTextContent(); out += c.items.map((x) => x.str).join(" ") + "\n"; }
+  return out;
+}
+let pending = [];
+$("#stmtFile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const box = $("#importBox"); box.hidden = false;
+  if (!sample) { box.textContent = "Reading statements needs Claude, which is not available on this page."; return; }
+  box.innerHTML = '<p>Reading ' + esc(f.name) + "…</p>";
+  try {
+    const text = (await fileText(f)).slice(0, 40000);
+    box.innerHTML = '<p>Finding the purchases in ' + esc(f.name) + "…</p>";
+    const r = await sample.json("This is a Hong Kong credit card statement. List every purchase (skip payments received, fees, interest, rebates credited). For each give date (YYYY-MM-DD), amount (the HKD amount posted; refunds negative), and " + FIELDS + " Also give card: which of these the statement is for, if you can tell: " + RULES.cards.map((c) => c.id + " = " + c.name).join(", ") + ". Also give period: the statement period {\"from\": \"YYYY-MM-DD\", \"to\": \"YYYY-MM-DD\"} (use the first and last transaction dates if not printed), and rewards: the rewards the statement says were earned in this period {\"amount\": number, \"unit\": \"RC\" | \"+FUN\" | \"points\" | \"miles\", \"basicOnly\": true if it only shows basic rewards} or null if not shown. Reply with JSON {\"card\": string|null, \"period\": {...}, \"rewards\": {...}|null, \"items\": [...]}.\n\nStatement text:\n" + text, { modelTier: "default" });
+    const items = (r.items || []).filter((x) => x && x.date && typeof x.amount === "number");
+    const guess = ALLCARDS().includes(r.card) ? r.card : profile.wallet[0];
+    pending = items.map((x) => ({ date: String(x.date).slice(0, 10), amount: Math.round(x.amount * 100) / 100, currency: ["fx", "dcc"].includes(x.currency) ? x.currency : "hkd", fxCurrency: x.currency === "fx" && /^[A-Z]{3}$/.test(x.fxCurrency || "") ? x.fxCurrency : undefined, region: x.region === "overseas" ? "overseas" : "hk", channel: x.channel === "online" ? "online" : "instore", category: x.category || "other", merchant: String(x.merchant || "").slice(0, 80), payment: x.payment || "card" }));
+    // A statement line may replace one hand-logged purchase (same card and amount, within 3 days), each used once.
+    const matchAll = (card) => { const pool = txs.filter((y) => y.card === card && y.source !== "statement"); return pending.map((t) => { const i = pool.findIndex((y) => Math.abs(y.amount - t.amount) < 0.01 && Math.abs(Date.parse(y.date) - Date.parse(t.date)) <= 3 * 86400000); return i < 0 ? null : pool.splice(i, 1)[0]; }); };
+    const alreadyIn = (t, card) => txs.some((y) => y.card === card && y.source === "statement" && y.date === t.date && Math.abs(y.amount - t.amount) < 0.01 && (y.merchant || "") === (t.merchant || ""));
+    const draw = () => {
+      const card = $("#impCard") ? $("#impCard").value : guess;
+      box.innerHTML = '<h3>' + pending.length + ' purchases found</h3><p class="small mute">Check them before importing. Ones that match a purchase you already logged (same card, amount, within 3 days) will replace it with the statement version.</p><div class="logbar"><select id="impCard" style="width:auto">' + RULES.cards.map((c) => '<option value="' + esc(c.id) + '"' + (c.id === card ? " selected" : "") + ">" + esc(c.name) + "</option>").join("") + '</select><button type="button" class="primary" id="impGo">Import</button><button type="button" id="impCancel">Cancel</button></div><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Merchant</th><th>Type</th><th class="r">HK$</th><th>Status</th></tr></thead><tbody>' + pending.map((t, i) => '<tr><td class="num">' + esc(t.date) + "</td><td>" + esc(t.merchant) + "</td><td>" + esc(typeTxt(t)) + '</td><td class="r num">' + money(t.amount) + "</td><td>" + (alreadyIn(t, card) ? "already imported" : matchAll(card)[i] ? "replaces logged" : "new") + "</td></tr>").join("") + "</tbody></table></div>";
+      $("#impCard").addEventListener("change", draw);
+      $("#impCancel").addEventListener("click", () => { box.hidden = true; pending = []; });
+      $("#impGo").addEventListener("click", async () => {
+        const c = $("#impCard").value;
+        const m = matchAll(c);
+        for (let i = 0; i < pending.length; i++) { const t = pending[i]; if (alreadyIn(t, c)) continue; await addTx(Object.assign({}, t, { id: m[i] ? m[i].id : undefined, card: c, source: "statement", logged: new Date().toISOString() })); }
+        const per = r.period && r.period.from && r.period.to ? { from: String(r.period.from).slice(0, 10), to: String(r.period.to).slice(0, 10) } : { from: pending.map((t) => t.date).sort()[0], to: pending.map((t) => t.date).sort().slice(-1)[0] };
+        const n = pending.length; pending = [];
+        showRecon(box, c, per, r.rewards || null, n);
+      });
+    };
+    draw();
+  } catch (err) { box.textContent = "Could not read that statement" + (err.code === "rate_limited" ? " (busy, try again in a minute)." : ". Try a CSV export, or log purchases by hand."); }
+});
+
+const TABS = ["pay", "offers", "spending", "wallet"];
+function route() {
+  const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "pay";
+  document.querySelectorAll("[data-view]").forEach((v) => (v.hidden = v.dataset.view !== t));
+  document.querySelectorAll("[data-tab]").forEach((a) => { if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  scrollTo(0, 0);
+  if (t === "pay") $("#fText").focus({ preventScroll: true });
+}
+addEventListener("hashchange", route);
+syncSegs(); renderWallet(); renderFlags(); render(); renderRecons(); route();
+}
+</script>
+</body>
+</html>

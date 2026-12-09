@@ -1,0 +1,306 @@
+{
+ "L01|hsbc-vs": {
+  "class": "RULE DATA ERROR",
+  "why": "VS extra 3X applies in RYC Home category (supermarkets); engine only lists overseas FX and HK dining (README admits the gap)"
+ },
+ "L01|(best)": {
+  "class": "RULE DATA ERROR",
+  "why": "consequence of L01 hsbc-vs"
+ },
+ "L03|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "Uniqlo membership of RYC Shopping merchant list not verified; engine has no lists"
+ },
+ "L03|(best)": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "consequence of L03 hsbc-vs"
+ },
+ "R02|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "Sephora RYC list membership unverified (same gap)"
+ },
+ "S01|hsbc-vs": {
+  "class": "RULE DATA ERROR",
+  "why": "supermarket 3X missing, as L01"
+ },
+ "S01|(best)": {
+  "class": "RULE DATA ERROR",
+  "why": "consequence of S01 hsbc-vs"
+ },
+ "F01|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "RYC T&C clause 25 excludes HSBC Red from Eligible Credit Card; engine correct"
+ },
+ "F02|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "Red excluded from RYC"
+ },
+ "F03|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "Red excluded from RYC"
+ },
+ "F04|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "Red excluded from RYC"
+ },
+ "F05|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "Red excluded from RYC"
+ },
+ "F06|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "Red excluded from RYC"
+ },
+ "F07|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "Red excluded from RYC"
+ },
+ "F09|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "Red excluded from RYC"
+ },
+ "C01|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "Red excluded from RYC"
+ },
+ "C02|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "Red excluded from RYC"
+ },
+ "C03|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "Red excluded from RYC (designated 8% itself matches)"
+ },
+ "Y01|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "Red excluded from RYC"
+ },
+ "F03|citi-pm": {
+  "class": "RULE DATA ERROR",
+  "why": "Citi T&C: foreign-currency tiers exclude HKD, RMB and MOP; engine pays HK$4/mile on CNY"
+ },
+ "F07|citi-pm": {
+  "class": "RULE DATA ERROR",
+  "why": "same as F03 (CNY via Taobao)"
+ },
+ "F08|hsbc-red": {
+  "class": "ENGINE BUG",
+  "why": "Red overseas-designated key is 'familymart japan' but parse.js emits 'FamilyMart', so 8% never fires (my RYC part is MY ERROR)"
+ },
+ "F08|(best)": {
+  "class": "ENGINE BUG",
+  "why": "consequence: Red 8% missed, VS wins"
+ },
+ "D01|hsbc-red": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "engine adds a 3% DCC markup on top of an HKD amount that already contains it (net absolute value); cross-border 1% agrees with MoneySmart"
+ },
+ "D01|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D01 red"
+ },
+ "D01|hs-cuhk": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D01 red"
+ },
+ "D01|citi-pm": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "Citi earn on HKD charged abroad and its cross-border fee are not stated in Citi T&C"
+ },
+ "D01|(best)": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "depends on Citi HKD-abroad earn/fee"
+ },
+ "D02|hsbc-red": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D01"
+ },
+ "D02|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D01"
+ },
+ "D02|hs-cuhk": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D01"
+ },
+ "D02|citi-pm": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D01"
+ },
+ "D02|(best)": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D01"
+ },
+ "D03|hsbc-red": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "HSBC cross-border HKD fee on overseas-registered online merchants: MoneyHero's fee table omits HSBC (=0); MoneySmart says 1% for HKD settled abroad"
+ },
+ "D03|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D03 red"
+ },
+ "D03|citi-pm": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "Citi earn/fee on HKD at overseas-registered merchant unstated"
+ },
+ "D04|hsbc-red": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D03"
+ },
+ "D04|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D03"
+ },
+ "D04|citi-pm": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D03"
+ },
+ "D05|hsbc-red": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D03"
+ },
+ "D05|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D03"
+ },
+ "D05|citi-pm": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as D03"
+ },
+ "E01|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "HSBC T&C (7(e)(v) amended): PayMe/e-wallet top-ups earn no RewardCash; engine correct"
+ },
+ "E01|hsbc-vs": {
+  "class": "MY ERROR",
+  "why": "same"
+ },
+ "E01|citi-pm": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "Citi T&C silent on stored-value top-ups; engine awards 1 mile/HK$8 on PayMe top-up (risky over-credit, HSBC and Hang Seng exclude)"
+ },
+ "E01|(best)": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "Citi top-up earn"
+ },
+ "E02|hsbc-red": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "card-funded Alipay payment (not top-up): HSBC general T&C do not clearly exclude; engine 0"
+ },
+ "E02|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "same"
+ },
+ "E03|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "e-wallet top-ups earn nothing"
+ },
+ "E03|hsbc-vs": {
+  "class": "MY ERROR",
+  "why": "same"
+ },
+ "E03|citi-pm": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as E01 citi"
+ },
+ "E03|(best)": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "Citi top-up earn"
+ },
+ "E05|hsbc-vs": {
+  "class": "RULE DATA ERROR",
+  "why": "VS billpay 0 but Red billpay 0.4% (same programme); HSBC general T&C pay base on bill payment via HSBC banking (first HK$10,000 per cycle)"
+ },
+ "E06|hsbc-vs": {
+  "class": "MY ERROR",
+  "why": "tax payments earn nothing on HSBC (T&C 7(d)(i), RYC cl.26); VS engine correct. (Engine Red earns 0.4% on tax: matched my wrong number, see Other risks)"
+ },
+ "T01|hsbc-vs": {
+  "class": "RULE DATA ERROR",
+  "why": "as E05 (bill payment base)"
+ },
+ "T01|hs-cuhk": {
+  "class": "ENGINE BUG",
+  "why": "billpay exclusion pre-empts tuition bonus although e-banking bill payment is the qualifying route; true value base 120 + extra capped $200 = 320 (my 720 ignored the $200/phase cap: MY ERROR in part)"
+ },
+ "T01|(best)": {
+  "class": "ENGINE BUG",
+  "why": "consequence of T01 hs-cuhk"
+ },
+ "T02|hsbc-vs": {
+  "class": "RULE DATA ERROR",
+  "why": "as E05"
+ },
+ "T02|hs-cuhk": {
+  "class": "ENGINE BUG",
+  "why": "as T01; T&C PDF lists no registration so unregistered also 320"
+ },
+ "C03|citi-pm": {
+  "class": "ENGINE BUG",
+  "why": "statementDay=1: engine treats 1 Dec as first day of the new cycle (day<sd rule); a statement dated the 1st closes the cycle on the 1st"
+ },
+ "C03|(best)": {
+  "class": "ENGINE BUG",
+  "why": "consequence of C03 citi"
+ },
+ "A02|hsbc-red": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "engine drops Red 4% after 2026-12-31 with a warning; HSBC pages carry no end date for 4% but promo lists say 31 Dec 2026"
+ },
+ "A02|(best)": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "consequence"
+ },
+ "Y01|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "cap on VS exclusive 3X unpublished; engine applies 3X to the full HK$5,000 (flagged capUnknown)"
+ },
+ "M01|hsbc-red": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "engine's Mannings Dec 2026-Feb 2027 terms unverifiable by me; arithmetic equals HSBC's published Dec 2025 example"
+ },
+ "M01|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as M01"
+ },
+ "M01|(best)": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as M01"
+ },
+ "M02|hsbc-red": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as M01 (engine total 104 = HSBC example)"
+ },
+ "M02|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as M01"
+ },
+ "M02|(best)": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as M01"
+ },
+ "M03|hs-cuhk": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "engine Fortress 1 Nov-31 Dec 2026 tier 8,000+ = $200; latest page I found was Jul-Aug 2026 ($280 tier)"
+ },
+ "M03|(best)": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as M03"
+ },
+ "M04|hsbc-red": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "Broadway 2026-27 tiers (4% at 6,000) unverified; 2025-26 page showed 5%"
+ },
+ "M04|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as M04"
+ },
+ "M04|(best)": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "as M04"
+ },
+ "A01|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "Red excluded from RYC"
+ }
+}

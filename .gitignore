@@ -1,0 +1,10 @@
+# Real personal data never leaves my machine
+private/
+**/data/real/
+*.env
+.env*
+
+# Python
+__pycache__/
+*.pyc
+.venv/

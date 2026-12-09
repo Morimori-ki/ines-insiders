@@ -1,0 +1,190 @@
+{
+  "about": "Descriptions typed into the page and the fields the instant reader must get right (hand-labelled). Claude refines anything missing on Enter; these check the offline reader alone.",
+  "cases": [
+    {
+      "text": "¥12,000 dinner in Osaka, Apple Pay",
+      "expect": {
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "fxAmount": 12000,
+        "region": "overseas",
+        "category": "dining",
+        "payment": "card"
+      }
+    },
+    {
+      "text": "HK$800 Wellcome",
+      "expect": {
+        "currency": "hkd",
+        "amount": 800,
+        "region": "hk",
+        "merchant": "Wellcome",
+        "category": "supermarket"
+      }
+    },
+    {
+      "text": "Agoda hotel 2,400 HKD",
+      "expect": {
+        "currency": "hkd",
+        "amount": 2400,
+        "region": "overseas",
+        "channel": "online",
+        "category": "travel"
+      }
+    },
+    {
+      "text": "Sushiro 320",
+      "expect": {
+        "amount": 320,
+        "merchant": "Sushiro",
+        "category": "dining",
+        "region": "hk"
+      }
+    },
+    {
+      "text": "PayMe top up 1000",
+      "expect": {
+        "amount": 1000,
+        "payment": "ewallet_topup"
+      }
+    },
+    {
+      "text": "交稅 45,000",
+      "expect": {
+        "amount": 45000,
+        "category": "tax"
+      }
+    },
+    {
+      "text": "RMB 500 深圳 火鍋 支付寶",
+      "expect": {
+        "currency": "fx",
+        "fxCurrency": "CNY",
+        "fxAmount": 500,
+        "category": "dining",
+        "payment": "ewallet"
+      }
+    },
+    {
+      "text": "taobao 1.2k",
+      "expect": {
+        "amount": 1200,
+        "merchant": "Taobao",
+        "channel": "online"
+      }
+    },
+    {
+      "text": "dinner in Seoul 85000",
+      "expect": {
+        "currency": "fx",
+        "fxCurrency": "KRW",
+        "fxAmount": 85000,
+        "category": "dining"
+      }
+    },
+    {
+      "text": "Tokyo Uniqlo HKD 900 dcc",
+      "expect": {
+        "currency": "dcc",
+        "amount": 900,
+        "region": "overseas",
+        "merchant": "Uniqlo"
+      }
+    },
+    {
+      "text": "CUHK tuition 8000",
+      "expect": {
+        "amount": 8000,
+        "category": "tuition"
+      }
+    },
+    {
+      "text": "Netflix 93",
+      "expect": {
+        "amount": 93,
+        "channel": "online",
+        "region": "overseas"
+      }
+    },
+    {
+      "text": "lunch 150",
+      "expect": {
+        "amount": 150,
+        "category": "dining",
+        "region": "hk"
+      }
+    },
+    {
+      "text": "Sephora online 1,500",
+      "expect": {
+        "amount": 1500,
+        "merchant": "Sephora",
+        "channel": "online",
+        "region": "hk"
+      }
+    },
+    {
+      "text": "Bangkok massage 1500 baht",
+      "expect": {
+        "currency": "fx",
+        "fxCurrency": "THB",
+        "fxAmount": 1500
+      }
+    },
+    {
+      "text": "淘寶 ¥350",
+      "expect": {
+        "currency": "fx",
+        "fxCurrency": "CNY",
+        "fxAmount": 350,
+        "channel": "online"
+      }
+    },
+    {
+      "text": "bill payment $900",
+      "expect": {
+        "payment": "billpay",
+        "category": "bills"
+      }
+    },
+    {
+      "text": "AIA insurance premium $5,000",
+      "expect": {
+        "category": "insurance"
+      }
+    },
+    {
+      "text": "T-money 50,000 won Seoul",
+      "expect": {
+        "merchant": "Tmoney",
+        "currency": "fx",
+        "fxCurrency": "KRW"
+      }
+    },
+    {
+      "text": "Yun st Regis 1200 hkd",
+      "expect": {
+        "category": "hoteldining",
+        "amount": 1200
+      }
+    },
+    {
+      "text": "Yun st Regis dinner hkd 1200",
+      "expect": {
+        "category": "hoteldining"
+      }
+    },
+    {
+      "text": "afternoon tea 半島酒店 680",
+      "expect": {
+        "category": "hoteldining"
+      }
+    },
+    {
+      "text": "Mandarin class tuition 3000",
+      "expect": {
+        "category": "tuition"
+      }
+    }
+  ]
+}

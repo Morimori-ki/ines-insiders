@@ -1,0 +1,550 @@
+/*
+ * Card rebate engine: ranks the cards in a wallet for one purchase.
+ *
+ * A purchase:  { date:"2026-12-09", amount:800, currency:"hkd"|"fx", region:"hk"|"overseas",
+ *                channel:"instore"|"online", category:"dining"|"supermarket"|"tuition"|..., merchant:"Wellcome",
+ *                payment:"card"|"applepay"|"ewallet"|"ewallet_topup"|"octopus"|"billpay" }
+ * History:     earlier purchases with a `card` field, used to work out how much of each cap is left.
+ * Settings:    { mileValue: 0.10, statementDay: { "citi-pm": 25 } }  (statement date; 0 or unset = calendar month)
+ *
+ * Every result explains itself: which rules applied, how much of each cap was used and what is unknown.
+ * Works in the browser (window.CardEngine) and in Node (module.exports).
+ */
+(function (root) {
+  const DAY = (s) => s.slice(0, 10);
+
+  function isActive(rule, date) {
+    const v = rule.valid || {};
+    if (v.from && date < v.from) return false;
+    if (v.to && date > v.to) return false;
+    return true;
+  }
+
+  function inList(list, value) {
+    return !list || list.includes(value);
+  }
+
+  // "cosme" must not match "Cosmed": a key matches only when it is not glued to other letters.
+  function merchantHit(merchant, keys) {
+    const m = (merchant || "").toLowerCase();
+    if (!m) return false;
+    return keys.some((k) => {
+      const key = k.toLowerCase();
+      if (/[^\x00-\x7f]/.test(key)) return m.includes(key); // Chinese names: plain contains
+      const esc = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp("(^|[^a-z])" + esc + "([^a-z]|$)").test(m);
+    });
+  }
+
+  function matches(when, p, ctx) {
+    if (!when) return true;
+    if (when.any) return when.any.some((w) => matches(w, p, ctx));
+    if (!inList(when.region, p.region)) return false;
+    if (!inList(when.currency, p.currency)) return false;
+    if (!inList(when.channel, p.channel)) return false;
+    if (!inList(when.category, p.category)) return false;
+    if (when.merchant && !merchantHit(p.merchant, when.merchant)) return false;
+    if (when.fxCurrency && !(p.currency === "fx" && when.fxCurrency.includes(p.fxCurrency))) return false;
+    if (when.notFxCurrency && p.fxCurrency && when.notFxCurrency.includes(p.fxCurrency)) return false;
+    if (when.payment && !when.payment.includes(p.payment)) return false;
+    if (when.minStatementSpend && (ctx.statementSpend || 0) + p.amount < when.minStatementSpend) return false;
+    return true;
+  }
+
+  function periodKey(date, per, statementDay) {
+    const d = DAY(date);
+    if (per === "year") return d.slice(0, 4);
+    if (per === "promo") return "promo";
+    if (per === "half") return d.slice(0, 4) + (Number(d.slice(5, 7)) <= 6 ? "-H1" : "-H2");
+    if (per === "statement") {
+      // statementDay = the statement date (cycle closes on that day). Not set = calendar month.
+      if (!statementDay || statementDay >= 31) return d.slice(0, 7);
+      let [y, m, day] = d.split("-").map(Number);
+      if (day > statementDay) { m += 1; if (m === 13) { m = 1; y += 1; } }
+      return y + "-" + String(m).padStart(2, "0") + "@" + statementDay;
+    }
+    return d.slice(0, 7); // calendar month
+  }
+
+  function unitValue(rules, unit, mileValue) {
+    const u = rules.units[unit] || { cash: 1, miles: 0 };
+    return Math.max(u.cash || 0, (u.miles || 0) * mileValue);
+  }
+
+  function findExclusion(card, p) {
+    for (const ex of card.exclude || []) {
+      if (ex.exceptCategory && ex.exceptCategory.includes(p.category)) continue;
+      if (ex.category && ex.category.includes(p.category)) return ex;
+      if (ex.payment && ex.payment.includes(p.payment)) return ex;
+      if (ex.regionCurrency === "overseas-hkd" && p.region === "overseas" && p.currency === "hkd") return ex;
+    }
+    return null;
+  }
+
+  // Fees for one card and purchase, line by line.
+  //  currency "fx":  issuer FX fee + the network's rate spread for that currency (Visa vs Mastercard)
+  //  currency "dcc": merchant charged HKD abroad: DCC markup + the card's cross-border HKD fee
+  //  currency "hkd" at an overseas merchant (e.g. online, priced in HKD): cross-border HKD fee
+  function feesFor(rules, card, p, settings) {
+    const f = rules.fees || {};
+    const lines = [];
+    if (p.currency === "fx") {
+      lines.push({ label: "Foreign currency fee " + pctTxt(card.fxFee || 0), amount: p.amount * (card.fxFee || 0) });
+      const spreads = Object.assign({}, (f.networkSpread || {})[card.network] || {}, ((settings.networkSpread || {})[card.network]) || {});
+      const s = spreads[p.fxCurrency] ?? spreads["*"] ?? 0;
+      if (s) lines.push({ label: card.network + " exchange rate vs market " + pctTxt(s) + (p.fxCurrency ? " (" + p.fxCurrency + ")" : ""), amount: p.amount * s });
+    } else if (p.currency === "dcc") {
+      const m = settings.dccMarkup ?? f.dccMarkup ?? 0.03;
+      // The HKD amount charged already includes the merchant's markup: cost vs paying in local currency.
+      lines.push({ label: "DCC conversion markup ~" + pctTxt(m), amount: p.amount - p.amount / (1 + m) });
+      lines.push({ label: "Cross-border HKD fee " + pctTxt(card.hkdOverseasFee || 0), amount: p.amount * (card.hkdOverseasFee || 0) });
+    } else if (p.region === "overseas") {
+      lines.push({ label: "Cross-border HKD fee " + pctTxt(card.hkdOverseasFee || 0), amount: p.amount * (card.hkdOverseasFee || 0) });
+    }
+    return lines.filter((l) => l.amount);
+  }
+  function pctTxt(x) { return (Math.round(x * 10000) / 100) + "%"; }
+
+  // ctx: { used: {poolKey: spend}, statementSpend, settings }
+  function evaluateCard(rules, card, p0, ctx) {
+    const settings = ctx.settings || {};
+    // DCC is an HKD transaction for earning purposes (overseas, HKD): no foreign-currency bonuses.
+    const p = p0.currency === "dcc" ? Object.assign({}, p0, { currency: "hkd", region: "overseas" }) : p0;
+    const mileValue = settings.mileValue ?? 0.1;
+    const date = DAY(p.date);
+    const lines = [];
+    const warnings = [];
+    const notes = [];
+    const allocations = []; // { poolKey, spend } for cap tracking
+    let units = 0;
+
+    const ex = findExclusion(card, p);
+    if (ex) {
+      const r = ex.rate || 0;
+      units = p.amount * r;
+      lines.push({ label: ex.label, rate: r, spend: p.amount, units });
+    } else {
+      // Base: the best matching active base rule.
+      const bases = card.earn.filter((r) => r.kind === "base" && isActive(r, date) && matches(r.when, p, ctx));
+      const base = bases.sort((a, b) => b.rate - a.rate)[0];
+      if (base) {
+        const u = p.amount * base.rate;
+        units += u;
+        lines.push({ id: base.id, label: base.label, rate: base.rate, spend: p.amount, units: u });
+      }
+
+      // Bonuses, with caps and non-stacking groups.
+      const groups = {};
+      for (const r of card.earn) {
+        if (r.kind !== "bonus") continue;
+        if (!matches(r.when, p, ctx)) continue;
+        if (!isActive(r, date)) {
+          if (r.valid && r.valid.to && date > r.valid.to && !card.earn.some((o) => o !== r && o.kind === "bonus" && isActive(o, date) && o.cap && r.cap && o.cap.pool === r.cap.pool))
+            warnings.push(r.label + " ended on " + r.valid.to + ": the next terms are not published yet.");
+          continue; // not started yet, or replaced by a newer rule: nothing to say
+        }
+        if (r.registration) {
+          const reg = ((settings.registrations || {})[r.registration]);
+          if (!reg || reg > date) { notes.push(r.label + ": not counted — you haven't registered (" + (r.registerWhere || "with the bank") + ")."); continue; }
+        }
+        let eligible = p.amount;
+        // A statement-spend tier pays on all qualifying spend in the cycle once reached: crossing it lifts earlier spend too.
+        if (r.when && r.when.minStatementSpend && (ctx.statementSpend || 0) < r.when.minStatementSpend) eligible = p.amount + (ctx.statementFx || 0);
+        let poolKey = null;
+        let capLeft = null;
+        if (r.cap) {
+          poolKey = r.cap.pool + ":" + periodKey(date, r.cap.per, (settings.statementDay || {})[card.id]);
+          const used = ctx.used[poolKey] || 0;
+          capLeft = Math.max(0, r.cap.spend - used);
+          eligible = Math.min(eligible, capLeft);
+        }
+        // Some banks credit bonuses per transaction in whole units, dropping the fraction.
+        const u = r.roundDown ? Math.floor(eligible * r.rate) : eligible * r.rate;
+        const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolKey, capLeft, cap: r.cap };
+        if (r.capUnknown) warnings.push(r.label + ": HSBC does not publish a cap. Check your statement.");
+        if (r.needsRegistration) notes.push(r.label + " needs registration.");
+        const g = r.group || r.id;
+        if (!groups[g] || cand.units > groups[g].units) groups[g] = cand;
+      }
+      for (const c of Object.values(groups)) {
+        units += c.units;
+        lines.push(c);
+        if (c.poolKey) allocations.push({ poolKey: c.poolKey, spend: c.spend });
+        if (c.cap && c.spend < p.amount && !(card.earn.find((e) => e.id === c.id) || {}).when?.minStatementSpend) {
+          warnings.push(c.label + ": only HK$" + round2(c.spend) + " of this purchase is under the cap; the rest earns the basic rate.");
+        }
+      }
+    }
+
+    // What the bank actually credits for this purchase (whole units, carry-over, rounding).
+    const cr = creditFor(card, lines, ctx.acc || {});
+
+    const valueUnits = card.crediting && card.crediting.basis === "floor" ? cr.credited : units;
+    const value = valueUnits * unitValue(rules, card.unit, mileValue);
+    const feeLines = feesFor(rules, card, p0, settings);
+    const fee = feeLines.reduce((s, l) => s + l.amount, 0);
+    const net = value - fee;
+    return {
+      card: card.id,
+      name: card.name,
+      network: card.network,
+      feeLines: feeLines.map((l) => ({ label: l.label, amount: round2(l.amount) })),
+      unit: card.unit,
+      units: round2(units),
+      unitsExact: units,
+      value: round2(value),
+      fee: round2(fee),
+      net: round2(net),
+      netRate: p.amount ? net / p.amount : 0,
+      lines,
+      warnings,
+      notes,
+      allocations,
+      credited: cr.credited,
+      creditedLines: cr.lines,
+      accUpdates: cr.updates,
+    };
+  }
+
+  // Crediting rules (rules.json card.crediting):
+  //  "block-carry": whole units per line; the leftover fraction carries to the next purchase
+  //                 (HSBC: $1 RC per full HK$250, remainder carried; each multiplier line separately)
+  //  "floor":       whole units per line, fractions dropped (Hang Seng)
+  //  "round-points": total rounded to the nearest whole point, where points = units x pointsPerUnit (Citi: 12 per mile)
+  //  none:          exact
+  function creditFor(card, lines, acc) {
+    const c = card.crediting || {};
+    const out = { credited: 0, lines: [], updates: [] };
+    if (c.basis === "round-points") {
+      const k = c.pointsPerUnit || 1;
+      const exact = lines.reduce((t, l) => t + (l.units || 0), 0);
+      out.credited = Math.round(exact * k) / k;
+      out.lines = lines.map((l) => ({ id: l.id || "excl", label: l.label, exact: l.units || 0, credited: null }));
+      out.points = Math.round(exact * k);
+      return out;
+    }
+    for (const l of lines) {
+      const id = l.id || "excl";
+      const exact = l.units || 0;
+      let got = exact;
+      if (c.basis === "block-carry") {
+        const key = card.id + ":" + id;
+        const a = acc[key] || { exact: 0, credited: 0 };
+        got = Math.floor(a.exact + exact + 1e-9) - a.credited;
+        out.updates.push({ key, exact, credited: got });
+      } else if (c.basis === "floor") {
+        got = Math.floor(exact + 1e-9);
+      }
+      out.lines.push({ id, label: l.label, exact, credited: got });
+      out.credited += got;
+    }
+    return out;
+  }
+  function applyAcc(acc, updates) {
+    for (const u of updates || []) {
+      const a = acc[u.key] || (acc[u.key] = { exact: 0, credited: 0 });
+      a.exact += u.exact; a.credited += u.credited;
+    }
+  }
+
+  function round2(x) {
+    return Math.round(x * 100) / 100;
+  }
+
+  // Replays the history to work out how much of every cap is already used,
+  // and the statement-cycle spend per card.
+  function buildContext(rules, history, settings, upTo) {
+    const used = {};
+    const acc = {};
+    const statement = {};
+    const cards = Object.fromEntries(rules.cards.map((c) => [c.id, c]));
+    const sorted = (history || []).map(norm).filter((t) => t.card && cards[t.card]).sort((a, b) => (a.date < b.date ? -1 : 1));
+    for (const t of sorted) {
+      if (upTo && DAY(t.date) > upTo) continue;
+      const card = cards[t.card];
+      const sKey = card.id + ":" + periodKey(t.date, "statement", (settings.statementDay || {})[card.id]);
+      const r = evaluateCard(rules, card, t, { used, acc, statementSpend: statement[sKey] || 0, statementFx: statement[sKey + ":fx"] || 0, settings });
+      for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
+      applyAcc(acc, r.accUpdates);
+      if (!findExclusion(card, t) || t.payment === "ewallet_topup") statement[sKey] = (statement[sKey] || 0) + t.amount;
+      if (!findExclusion(card, t) && t.currency === "fx") statement[sKey + ":fx"] = (statement[sKey + ":fx"] || 0) + t.amount;
+    }
+    return { used, statement, acc };
+  }
+
+  const DEFAULTS = { payment: "card", channel: "instore", region: "hk", currency: "hkd", category: "other" };
+  const norm = (t) => Object.assign({}, DEFAULTS, t);
+
+  function recommend(rules, purchase, wallet, history, settings) {
+    settings = settings || {};
+    const p = norm(purchase);
+    const { used, statement, acc } = buildContext(rules, history, settings, DAY(p.date));
+    const results = rules.cards
+      .filter((c) => !wallet || wallet.includes(c.id))
+      .map((c) => {
+        const sKey = c.id + ":" + periodKey(p.date, "statement", (settings.statementDay || {})[c.id]);
+        return evaluateCard(rules, c, p, { used, acc, statementSpend: statement[sKey] || 0, statementFx: statement[sKey + ":fx"] || 0, settings });
+      });
+    applyMerchantOffers(rules, settings.promos, results, p, history, settings.registrations, settings.mileValue ?? 0.1);
+    results.sort((a, b) => b.net - a.net || b.value - a.value);
+    return results;
+  }
+
+  // At an overseas till: compare paying in the local currency with accepting HKD (DCC).
+  function settlementChoice(rules, purchase, wallet, history, settings) {
+    const p = norm(purchase);
+    if (p.region !== "overseas" || p.channel === "online" && p.currency === "hkd") return null;
+    const fx = recommend(rules, Object.assign({}, p, { currency: "fx" }), wallet, history, settings)[0];
+    const dcc = recommend(rules, Object.assign({}, p, { currency: "dcc" }), wallet, history, settings)[0];
+    if (!fx || !dcc) return null;
+    return { local: { card: fx.card, name: fx.name, net: fx.net }, hkd: { card: dcc.card, name: dcc.name, net: dcc.net }, saving: round2(fx.net - dcc.net), better: fx.net >= dcc.net ? "local" : "hkd" };
+  }
+
+  // ---------- Single-merchant offers (promos.merchantOffers) ----------
+  // Returns the extra this purchase earns from one merchant offer on one card, given earlier purchases.
+  // Types: perTxnTier (one-off amount per single purchase tier), pctThreshold (% once total spend passes
+  // a threshold, optional weekend extra), tieredCumulative (% by total-spend tier, capped), instantDiscount (HK$ off).
+  function merchantOfferFor(mo, card, p, history, regDate) {
+    const date = DAY(p.date);
+    if (!merchantHit(p.merchant, mo.merchant)) return null;
+    if (!mo.cards.includes(card.id)) return null;
+    if (date < mo.period.from || date > mo.period.to) return null;
+    if (["ewallet", "ewallet_topup", "octopus", "billpay"].includes(p.payment)) return null;
+    if (mo.channel && p.channel !== mo.channel) return null;
+    const reg = mo.register || {};
+    const registered = !reg.required || !!regDate;
+    const since = reg.required && reg.beforeSpend ? (regDate || date) : mo.period.from;
+    const prior = (history || []).map(norm).filter((t) => mo.cards.includes(t.card) && DAY(t.date) >= mo.period.from && DAY(t.date) >= since && DAY(t.date) <= date && t !== p &&
+      merchantHit(t.merchant, mo.merchant) && !["ewallet", "ewallet_topup", "octopus", "billpay"].includes(t.payment) && (!mo.minTxn || t.amount >= mo.minTxn));
+    const out = { id: mo.id, title: mo.title, unit: mo.unit, units: 0, hkd: 0, registered, hint: null, credit: mo.credit || null };
+    if (mo.minTxn && p.amount < mo.minTxn) { out.hint = "Purchases under HK$" + mo.minTxn + " don't count for " + mo.title + "."; return out; }
+
+    if (mo.type === "perTxnTier" || mo.type === "instantDiscount") {
+      const used = new Set();
+      let paid = 0;
+      for (const t of prior) for (const tr of mo.tiers) if (t.amount >= tr.min && (!tr.max || t.amount <= tr.max) && (!tr.network || tr.network === card.network) && !(mo.eachTierOnce && used.has(tr.id))) { used.add(tr.id); paid += tr.units || 0; }
+      for (const tr of mo.tiers) {
+        if (p.amount < tr.min || (tr.max && p.amount > tr.max)) continue;
+        if (tr.network && tr.network !== card.network) continue;
+        if (mo.eachTierOnce && used.has(tr.id)) continue;
+        if (tr.hkd) out.hkd += tr.hkd; else out.units += tr.units;
+      }
+      if (mo.capUnits) out.units = Math.max(0, Math.min(out.units, mo.capUnits - paid));
+      if (!out.units && !out.hkd) {
+        const next = mo.tiers.filter((tr) => !tr.network || tr.network === card.network).find((tr) => p.amount < tr.min && !(mo.eachTierOnce && used.has(tr.id)));
+        if (next) out.hint = "Spend HK$" + next.min.toLocaleString() + " in one purchase to get " + (next.hkd ? "HK$" + next.hkd + " off" : "+" + next.units + " " + (mo.unit === "FUN" ? "+FUN Dollars" : mo.unit)) + " from " + mo.title + ".";
+      }
+      return out;
+    }
+    const cum = prior.reduce((a, t) => a + t.amount, 0);
+    if (mo.type === "pctThreshold") {
+      const after = cum + p.amount;
+      if (after < mo.threshold) { out.hint = "HK$" + (mo.threshold - after).toLocaleString() + " more at this merchant unlocks " + Math.round(mo.rate * 100) + "% extra from " + mo.title + "."; return out; }
+      const before = cum >= mo.threshold ? Math.min(mo.capUnits, cum * mo.rate) : 0;
+      out.units = Math.min(mo.capUnits, after * mo.rate) - before;
+      if (mo.weekend) {
+        const wd = new Date(date + "T00:00:00Z").getUTCDay();
+        const wkPrior = prior.filter((t) => mo.weekend.days.includes(new Date(DAY(t.date) + "T00:00:00Z").getUTCDay())).reduce((a, t) => a + t.amount, 0);
+        if (mo.weekend.days.includes(wd)) out.units += Math.max(0, Math.min(mo.weekend.capUnits - Math.min(mo.weekend.capUnits, wkPrior * mo.weekend.rate), p.amount * mo.weekend.rate));
+        else out.hint = "Friday to Sunday adds another " + Math.round(mo.weekend.rate * 100) + "% at this merchant.";
+      }
+      return out;
+    }
+    if (mo.type === "tieredCumulative") {
+      const f = (S) => { let v = 0; for (const tr of mo.tiers) if (S >= tr.min) v = Math.min(tr.rate * S, tr.capUnits); return v; };
+      out.units = f(cum + p.amount) - f(cum);
+      if (!out.units) { const next = mo.tiers.find((tr) => cum + p.amount < tr.min); if (next) out.hint = "HK$" + (next.min - cum - p.amount).toLocaleString() + " more at this merchant (in total) unlocks " + Math.round(next.rate * 100) + "% from " + mo.title + "."; }
+      return out;
+    }
+    return out;
+  }
+
+  function applyMerchantOffers(rules, promos, results, p, history, registrations, mileValue) {
+    if (!promos || !promos.merchantOffers) return;
+    const cards = Object.fromEntries(rules.cards.map((c) => [c.id, c]));
+    for (const r of results) {
+      r.merchantOffers = [];
+      for (const mo of promos.merchantOffers) {
+        if (mo.unconfirmed) continue;
+        const o = merchantOfferFor(mo, cards[r.card], p, history, (registrations || {})[mo.id]);
+        if (!o) continue;
+        r.merchantOffers.push(o);
+        if (!o.registered) continue; // shown as "if you register", not counted
+        const v = o.hkd + o.units * (mo.unit === "HKD" ? 1 : unitValue(rules, mo.unit, mileValue));
+        if (!v) continue;
+        if (o.units) { r.units = round2(r.units + o.units); r.unitsExact += o.units; }
+        if (o.hkd && p.amount) { // rewards accrue on the amount paid after the discount
+          const k = (p.amount - o.hkd) / p.amount, cut = r.value * (1 - k);
+          r.units = round2(r.units * k); r.unitsExact *= k; r.value = round2(r.value - cut); r.net = round2(r.net - cut);
+        }
+        r.value = round2(r.value + v); r.net = round2(r.net + v);
+        r.netRate = p.amount ? r.net / p.amount : 0;
+        r.lines.push({ id: "mo:" + mo.id, label: mo.title + (o.hkd ? " (HK$ off at the till)" : ""), units: o.units, hkd: o.hkd, spend: p.amount, merchantOffer: true, credit: o.credit });
+      }
+    }
+  }
+
+  // Predicted rewards the bank should credit for one card's purchases between two dates
+  // (e.g. a statement period), replaying all earlier history for caps and carry-over.
+  function predictCredited(rules, history, settings, cardId, from, to) {
+    settings = settings || {};
+    const used = {}, acc = {}, statement = {};
+    const cards = Object.fromEntries(rules.cards.map((c) => [c.id, c]));
+    const card = cards[cardId];
+    const out = { card: cardId, unit: card ? card.unit : null, from, to, exact: 0, credited: 0, basic: 0, points: 0, count: 0, items: [] };
+    const sorted = (history || []).map(norm).filter((t) => t.card && cards[t.card] && DAY(t.date) <= to).sort((a, b) => (a.date < b.date ? -1 : 1));
+    for (const t of sorted) {
+      const c = cards[t.card];
+      const sKey = c.id + ":" + periodKey(t.date, "statement", (settings.statementDay || {})[c.id]);
+      const r = evaluateCard(rules, c, t, { used, acc, statementSpend: statement[sKey] || 0, statementFx: statement[sKey + ":fx"] || 0, settings });
+      for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
+      applyAcc(acc, r.accUpdates);
+      if (!findExclusion(c, t) || t.payment === "ewallet_topup") statement[sKey] = (statement[sKey] || 0) + t.amount;
+      if (!findExclusion(c, t) && t.currency === "fx") statement[sKey + ":fx"] = (statement[sKey + ":fx"] || 0) + t.amount;
+      if (t.card === cardId && DAY(t.date) >= from) {
+        out.exact += r.unitsExact; out.credited += r.credited; out.count++;
+        for (const l of r.creditedLines) { const rule = c.earn.find((e) => e.id === l.id); if (rule && rule.kind === "base") out.basic += l.credited ?? 0; }
+        out.items.push({ date: DAY(t.date), merchant: t.merchant || "", amount: t.amount, exact: r.units, credited: round2(r.credited) });
+      }
+    }
+    out.exact = round2(out.exact); out.credited = round2(out.credited); out.basic = round2(out.basic);
+    if (card && card.crediting && card.crediting.basis === "round-points") out.points = Math.round(out.credited * (card.crediting.pointsPerUnit || 1));
+    return out;
+  }
+
+  // Cap status for the wallet: how much of each capped bonus is left this period.
+  function capStatus(rules, wallet, history, settings, date) {
+    settings = settings || {};
+    const { used } = buildContext(rules, history, settings, date);
+    const out = [], seen = new Set();
+    for (const c of rules.cards) {
+      if (wallet && !wallet.includes(c.id)) continue;
+      for (const r of c.earn) {
+        if (!r.cap || !isActive(r, date)) continue;
+        const key = r.cap.pool + ":" + periodKey(date, r.cap.per, (settings.statementDay || {})[c.id]);
+        if (seen.has(c.id + "|" + key)) continue; // rules sharing one cap (e.g. Red 8% HK + Japan/Korea) show once
+        seen.add(c.id + "|" + key);
+        const u = used[key] || 0;
+        out.push({ card: c.id, name: c.name, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).to || null });
+      }
+    }
+    return out;
+  }
+
+  // ---------- Seasonal offers ----------
+
+  function daysBetween(a, b) {
+    return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
+  }
+
+  function reqCounts(req, t) {
+    if (req.cards && !req.cards.includes(t.card)) return false;
+    const pay = t.payment || "card";
+    if (req.excludePayment && req.excludePayment.includes(pay)) return false;
+    if (req.excludeCategory && req.excludeCategory.includes(t.category)) return false;
+    if (req.onlyCategory && !req.onlyCategory.includes(t.category)) return false;
+    if (req.excludeMerchant) {
+      const m = (t.merchant || "").toLowerCase();
+      if (req.excludeMerchant.some((k) => m.includes(k.toLowerCase()))) return false;
+    }
+    if (req.onlyWhen && !matches(req.onlyWhen, t, {})) return false;
+    if (req.minTxn && t.amount < req.minTxn) return false;
+    return true;
+  }
+
+  function windowFor(promo, req, date) {
+    if (req.per === "phase" && promo.phases) {
+      const ph = promo.phases.find((p) => date >= p.from && date <= p.to) || promo.phases.find((p) => date < p.from) || promo.phases[promo.phases.length - 1];
+      return { from: ph.from, to: ph.to, phase: ph.id };
+    }
+    return { from: promo.period.from, to: promo.period.to };
+  }
+
+  // registrations: { promoId: "YYYY-MM-DD" registered on }. wallet: card ids.
+  function promoStatus(promos, history, wallet, registrations, date) {
+    registrations = registrations || {};
+    const out = [];
+    for (const promo of promos.promos) {
+      if (wallet && !promo.cards.some((c) => wallet.includes(c))) continue;
+      if (date > promo.period.to) continue;
+      const regDate = registrations[promo.id] || null;
+      const reg = promo.register || {};
+      const active = date >= promo.period.from;
+      const alerts = [];
+      if (reg.required && !regDate) {
+        const left = daysBetween(date, reg.by || promo.period.to);
+        alerts.push({ level: left <= 14 ? "urgent" : "todo", text: "Register: " + (reg.where || "with the bank") + (reg.by ? " (by " + reg.by + ")" : "") + (reg.beforeSpend ? ". Spend before registering does not count." : "") });
+      }
+      const reqs = (promo.requirements || []).map((req) => {
+        const w = windowFor(promo, req, date);
+        let spent = 0, missed = 0;
+        for (const t0 of history || []) {
+          const t = norm(t0);
+          const d = DAY(t.date);
+          if (d < w.from || d > w.to) continue;
+          if (!reqCounts(req, t)) continue;
+          if (reg.required && reg.beforeSpend && (!regDate || d < regDate)) { missed += t.amount; continue; }
+          spent += t.amount;
+        }
+        const left = Math.max(0, req.target - spent);
+        const daysLeft = Math.max(0, daysBetween(date, w.to) + 1);
+        const weeks = Math.max(1, daysLeft / 7);
+        const r = { id: req.id, label: req.label, short: req.short, spend: req.spend, rebate: req.rebate, target: req.target, spent: round2(spent), left: round2(left), done: left === 0, window: w, daysLeft, perWeek: left ? Math.ceil(left / weeks) : 0, missed: round2(missed), reward: req.reward || null };
+        if (active && !r.done && daysLeft <= 14 && left > 0) alerts.push({ level: "urgent", text: req.label + ": HK$" + r.left + " to go with " + daysLeft + " days left." });
+        if (missed > 0) alerts.push({ level: "info", text: "HK$" + r.missed + " was spent before you registered, so it does not count for " + req.id + "." });
+        return r;
+      });
+      out.push({ id: promo.id, bank: promo.bank, title: promo.title, period: promo.period, active, registered: regDate, register: reg, requirements: reqs, alerts, flags: promo.flags || [], draw: promo.draw || null, credit: promo.credit || null, sources: promo.sources || [] });
+    }
+    for (const w of promos.watch || []) {
+      const d = daysBetween(date, w.date);
+      if (d >= -7 && d <= 30) out.push({ id: w.id, watch: true, cards: w.cards || null, title: w.label, date: w.date, alerts: [{ level: d <= 0 ? "urgent" : "info", text: w.label }] });
+    }
+    return out;
+  }
+
+  // Which seasonal requirements a purchase on this card would move forward.
+  function promoHints(promos, purchase, cardId, registrations) {
+    registrations = registrations || {};
+    const date = DAY(purchase.date);
+    const t = Object.assign(norm(purchase), { card: cardId });
+    const hints = [];
+    for (const promo of promos.promos) {
+      if (date < promo.period.from || date > promo.period.to) continue;
+      for (const req of promo.requirements || []) {
+        if (!reqCounts(req, t)) continue;
+        const reg = registrations[promo.id];
+        hints.push({ promo: promo.id, req: req.id, label: req.label, registered: !!reg || !(promo.register || {}).required });
+      }
+    }
+    return hints;
+  }
+
+  // For a purchase: each registered, unfinished spend target, its progress, and which wallet cards would count toward it.
+  // Lets the page say "this card doesn't count toward your Winter target; HS CUHK would".
+  function targetsFor(promos, history, wallet, registrations, purchase) {
+    registrations = registrations || {};
+    const date = DAY(purchase.date);
+    const status = promoStatus(promos, history || [], wallet, registrations, date);
+    const out = [];
+    for (const o of status) {
+      if (o.watch || !o.period || date < o.period.from || date > o.period.to) continue;
+      const def = promos.promos.find((x) => x.id === o.id); if (!def) continue;
+      const regd = !(def.register || {}).required || (registrations[o.id] && registrations[o.id] <= date);
+      if (!regd) continue;
+      for (const r of o.requirements) {
+        if (r.done || !r.window || date < r.window.from || date > r.window.to) continue;
+        const req = def.requirements.find((x) => x.id === r.id);
+        const cards = wallet.filter((c) => reqCounts(req, Object.assign(norm(purchase), { card: c })));
+        if (!cards.length) continue;
+        out.push({ promo: o.id, title: o.title, req: r.id, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards });
+        break; // the next unmet target per offer is enough
+      }
+    }
+    return out;
+  }
+
+  const api = { recommend, targetsFor, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.CardEngine = api;
+})(typeof window !== "undefined" ? window : globalThis);

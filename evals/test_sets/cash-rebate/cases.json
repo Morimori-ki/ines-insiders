@@ -1,0 +1,1587 @@
+{
+  "about": "Hand-worked purchases for the card rebate agent. Expected values were calculated by hand from the published rules (rules.json, verified 2026-12-09), not by running the engine. Miles are valued at HK$0.10 unless a case says otherwise. Net = rebate value minus foreign-currency or cross-border fees.",
+  "wallet": [
+    "hsbc-red",
+    "hsbc-vs",
+    "citi-pm",
+    "hs-cuhk"
+  ],
+  "cases": [
+    {
+      "id": "online-hkd",
+      "why": "Red 4% online beats everything; VS gets 1.6% because HKTVmall is an RYC designated merchant (extra 3X)",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "channel": "online",
+        "merchant": "HKTVmall",
+        "category": "shopping"
+      },
+      "expect": {
+        "best": "hsbc-red",
+        "net": {
+          "hsbc-red": 40,
+          "hsbc-vs": 16,
+          "citi-pm": 12.5,
+          "hs-cuhk": 4
+        }
+      }
+    },
+    {
+      "id": "online-cap-partial",
+      "why": "Only HK$500 left of Red's HK$10,000 monthly online cap",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "card": "hsbc-red",
+          "amount": 9500,
+          "channel": "online",
+          "merchant": "Taobao"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "channel": "online",
+        "merchant": "HKTVmall"
+      },
+      "expect": {
+        "best": "hsbc-red",
+        "net": {
+          "hsbc-red": 22
+        },
+        "warning": {
+          "hsbc-red": "only HK$500"
+        }
+      }
+    },
+    {
+      "id": "online-cap-full",
+      "why": "Red's online cap is used up; HKTVmall is an RYC merchant so VS's extra 3X (1.6%) beats Citi's 1.25%",
+      "history": [
+        {
+          "date": "2026-12-01",
+          "card": "hsbc-red",
+          "amount": 10000,
+          "channel": "online",
+          "merchant": "Apple online"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "channel": "online",
+        "merchant": "HKTVmall"
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "hsbc-red": 4,
+          "citi-pm": 12.5,
+          "hsbc-vs": 16
+        }
+      }
+    },
+    {
+      "id": "online-cap-new-month",
+      "why": "Red's cap resets on the 1st of the month",
+      "history": [
+        {
+          "date": "2026-11-20",
+          "card": "hsbc-red",
+          "amount": 10000,
+          "channel": "online"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "channel": "online"
+      },
+      "expect": {
+        "best": "hsbc-red",
+        "net": {
+          "hsbc-red": 40
+        }
+      }
+    },
+    {
+      "id": "japan-fx",
+      "why": "VS with 5X on 賞世界 gives 3.6% overseas; minus the 1.95% fee it still wins",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 5000,
+        "currency": "fx",
+        "region": "overseas",
+        "merchant": "Uniqlo Ginza",
+        "category": "shopping"
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "hsbc-vs": 82.5,
+          "citi-pm": 27.5,
+          "hsbc-red": -77.5,
+          "hs-cuhk": -77.5
+        }
+      }
+    },
+    {
+      "id": "japan-familymart",
+      "why": "Red 8% at FamilyMart Japan beats VS",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 500,
+        "currency": "fx",
+        "region": "overseas",
+        "merchant": "FamilyMart Japan",
+        "category": "convenience"
+      },
+      "expect": {
+        "best": "hsbc-red",
+        "net": {
+          "hsbc-red": 30.25,
+          "hsbc-vs": 8.25
+        }
+      }
+    },
+    {
+      "id": "hk-dining",
+      "why": "VS earns 1.6% on HK dining (base + extra 3X) without the 5X",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 600,
+        "category": "dining",
+        "merchant": "Ho Lee Fook"
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "hsbc-vs": 9.6,
+          "citi-pm": 7.5,
+          "hsbc-red": 2.4,
+          "hs-cuhk": 2
+        }
+      }
+    },
+    {
+      "id": "sushiro-small",
+      "why": "Red designated merchant 8%",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 300,
+        "category": "dining",
+        "merchant": "Sushiro 壽司郎 Mong Kok"
+      },
+      "expect": {
+        "best": "hsbc-red",
+        "net": {
+          "hsbc-red": 24,
+          "hsbc-vs": 4.8
+        }
+      }
+    },
+    {
+      "id": "sushiro-over-cap",
+      "why": "8% only on the first HK$1,250 a month",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 2000,
+        "category": "dining",
+        "merchant": "Sushiro"
+      },
+      "expect": {
+        "best": "hsbc-red",
+        "net": {
+          "hsbc-red": 103,
+          "hsbc-vs": 32
+        }
+      }
+    },
+    {
+      "id": "supermarket",
+      "why": "Wellcome isn't on HSBC's RYC supermarket list, so no bonus anywhere; Citi's HK$8/mile (1.25%) wins. Hang Seng credits whole +FUN Dollars only",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 800,
+        "category": "supermarket",
+        "merchant": "Wellcome"
+      },
+      "expect": {
+        "best": "citi-pm",
+        "net": {
+          "citi-pm": 10,
+          "hsbc-red": 3.2,
+          "hsbc-vs": 3.2,
+          "hs-cuhk": 3
+        }
+      }
+    },
+    {
+      "id": "payme-topup",
+      "why": "No card earns on e-wallet top-ups: HSBC and Hang Seng exclude them; Citi's terms are silent, so treated as nothing",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "payment": "ewallet_topup",
+        "merchant": "PayMe"
+      },
+      "expect": {
+        "net": {
+          "citi-pm": 0,
+          "hsbc-red": 0,
+          "hsbc-vs": 0,
+          "hs-cuhk": 0
+        }
+      }
+    },
+    {
+      "id": "tuition-2026",
+      "why": "Hang Seng affinity card 2.4% on tuition",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 8000,
+        "category": "tuition",
+        "merchant": "CUHK School of Continuing Studies"
+      },
+      "expect": {
+        "best": "hs-cuhk",
+        "net": {
+          "hs-cuhk": 192,
+          "citi-pm": 100
+        }
+      }
+    },
+    {
+      "id": "tuition-expired",
+      "why": "Tuition offer ends 31 Dec 2026; must warn and fall back",
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 8000,
+        "category": "tuition"
+      },
+      "expect": {
+        "best": "citi-pm",
+        "net": {
+          "hs-cuhk": 32,
+          "citi-pm": 100
+        },
+        "warning": {
+          "hs-cuhk": "ended on 2026-12-31"
+        }
+      }
+    },
+    {
+      "id": "red-online-expired",
+      "why": "Red online 4% has no published 2027 terms yet",
+      "purchase": {
+        "date": "2027-01-05",
+        "amount": 1000,
+        "channel": "online"
+      },
+      "expect": {
+        "best": "citi-pm",
+        "net": {
+          "hsbc-red": 4,
+          "citi-pm": 12.5
+        },
+        "warning": {
+          "hsbc-red": "ended on 2026-12-31"
+        }
+      }
+    },
+    {
+      "id": "overseas-hkd-pricing",
+      "why": "Paying in HKD abroad: 1% fee everywhere and no Citi points",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "currency": "hkd",
+        "region": "overseas"
+      },
+      "expect": {
+        "bestNet": -6,
+        "net": {
+          "citi-pm": -10,
+          "hsbc-vs": -6,
+          "hsbc-red": -6
+        }
+      }
+    },
+    {
+      "id": "citi-20k-tier",
+      "why": "Citi HK$3/mile once the statement reaches HK$20,000",
+      "settings": {
+        "statementDay": {
+          "citi-pm": 1
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-03",
+          "card": "citi-pm",
+          "amount": 19500,
+          "merchant": "Fortress",
+          "category": "electronics"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "citi-pm": 13.83,
+          "hsbc-vs": 16.5
+        }
+      }
+    },
+    {
+      "id": "mile-value-high",
+      "why": "At HK$0.20/mile, HSBC RC is worth more as miles (10 miles per RC)",
+      "settings": {
+        "mileValue": 0.2
+      },
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "hsbc-vs": 52.5,
+          "citi-pm": 30.5
+        }
+      }
+    },
+    {
+      "id": "ryc-cap-used",
+      "why": "The HK$100,000 a year RYC cap and the 3X cap (same first HK$100,000) are used up",
+      "history": [
+        {
+          "date": "2026-06-01",
+          "card": "hsbc-vs",
+          "amount": 100000,
+          "currency": "fx",
+          "region": "overseas"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "best": "citi-pm",
+        "net": {
+          "hsbc-vs": -15.5,
+          "citi-pm": 5.5
+        }
+      }
+    },
+    {
+      "id": "ryc-cap-new-year",
+      "why": "Caps reset in 2027 and she registered for RYC 2027",
+      "history": [
+        {
+          "date": "2026-06-01",
+          "card": "hsbc-vs",
+          "amount": 100000,
+          "currency": "fx",
+          "region": "overseas"
+        }
+      ],
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "hsbc-vs": 16.5
+        }
+      },
+      "settings": {
+        "registrations": {
+          "hsbc-ryc-2027": "2026-12-01"
+        }
+      }
+    },
+    {
+      "id": "bill-payment",
+      "why": "Bill payment through HSBC banking earns basic 0.4% on both HSBC cards; Citi and Hang Seng nothing",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 2000,
+        "payment": "billpay",
+        "category": "bills"
+      },
+      "expect": {
+        "best": "hsbc-red",
+        "net": {
+          "hsbc-red": 8,
+          "hsbc-vs": 8,
+          "citi-pm": 0,
+          "hs-cuhk": 0
+        }
+      }
+    },
+    {
+      "id": "octopus",
+      "why": "Octopus auto top-up: HSBC basic 0.4% only",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 500,
+        "payment": "octopus"
+      },
+      "expect": {
+        "bestNet": 2,
+        "net": {
+          "hsbc-red": 2,
+          "hsbc-vs": 2,
+          "citi-pm": 0,
+          "hs-cuhk": 0
+        }
+      }
+    },
+    {
+      "id": "wallet-filter",
+      "why": "Only cards in the wallet are ranked",
+      "wallet": [
+        "hsbc-vs",
+        "citi-pm"
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "channel": "online"
+      },
+      "expect": {
+        "best": "citi-pm",
+        "absent": [
+          "hsbc-red",
+          "hs-cuhk"
+        ]
+      }
+    },
+    {
+      "id": "dcc-japan",
+      "why": "HKD at a Japanese till: the ~3% DCC markup is already inside the HKD charged (HK$5,000 − 5,000/1.03 = HK$145.63), plus 1% cross-border fee; no overseas bonus, no Citi points",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 5000,
+        "currency": "dcc",
+        "region": "overseas",
+        "category": "shopping"
+      },
+      "expect": {
+        "bestNet": -175.63,
+        "net": {
+          "hsbc-vs": -175.63,
+          "hsbc-red": -175.63,
+          "citi-pm": -195.63,
+          "hs-cuhk": -175.63
+        },
+        "settlement": {
+          "better": "local",
+          "saving": 258.13
+        }
+      }
+    },
+    {
+      "id": "visa-spread-small",
+      "why": "Visa's JPY rate 1% worse than market still leaves Visa Signature ahead (CUHK card is Mastercard since Nov 2026, so not hit) (the CUHK card is Visa too)",
+      "settings": {
+        "networkSpread": {
+          "Visa": {
+            "JPY": 0.01
+          }
+        }
+      },
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 5000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas"
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "hsbc-vs": 32.5,
+          "citi-pm": 27.5,
+          "hs-cuhk": -127.5,
+          "hsbc-red": -77.5
+        }
+      }
+    },
+    {
+      "id": "visa-spread-large",
+      "why": "A 2% worse Visa JPY rate flips the pick to the Mastercard (Citi PremierMiles)",
+      "settings": {
+        "networkSpread": {
+          "Visa": {
+            "JPY": 0.02
+          }
+        }
+      },
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 5000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas"
+      },
+      "expect": {
+        "best": "citi-pm",
+        "net": {
+          "hsbc-vs": -17.5,
+          "citi-pm": 27.5
+        }
+      }
+    },
+    {
+      "id": "mc-spread-any-currency",
+      "why": "A Mastercard spread set for all currencies ('*') hits Red and Citi",
+      "settings": {
+        "networkSpread": {
+          "Mastercard": {
+            "*": 0.005
+          }
+        }
+      },
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "citi-pm": 0.5,
+          "hsbc-vs": 16.5,
+          "hsbc-red": -20.5
+        }
+      }
+    },
+    {
+      "id": "tuition-rounding",
+      "why": "Hang Seng drops fractions per transaction: base 4.92 → 4, bonus 24.6 → 24",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1230,
+        "category": "tuition"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 28
+        }
+      }
+    },
+    {
+      "id": "ryc-2027-not-registered",
+      "why": "From 1 Jan 2027 the 5X needs registration; without it VS earns base + 3X only",
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": -3.5
+        }
+      }
+    },
+    {
+      "id": "red-familymart-japan",
+      "why": "FamilyMart in Japan is a Red designated merchant (8%)",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas",
+        "merchant": "FamilyMart"
+      },
+      "expect": {
+        "best": "hsbc-red",
+        "net": {
+          "hsbc-red": 60.5
+        }
+      }
+    },
+    {
+      "id": "cosmed-not-cosme",
+      "why": "Cosmed (HK pharmacy) is not @cosme",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 500,
+        "merchant": "Cosmed"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 2
+        }
+      }
+    },
+    {
+      "id": "sushiro-japan",
+      "why": "Sushiro's 8% is for Hong Kong stores only",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas",
+        "merchant": "Sushiro"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": -15.5
+        }
+      }
+    },
+    {
+      "id": "tax-by-card-online",
+      "why": "Tax earns nothing on any of the four cards, even paid by card online",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 10000,
+        "channel": "online",
+        "category": "tax"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 0,
+          "hsbc-vs": 0,
+          "citi-pm": 0,
+          "hs-cuhk": 0
+        }
+      }
+    },
+    {
+      "id": "insurance-online",
+      "why": "Insurance premiums: HSBC basic 0.4% only, Citi and Hang Seng nothing",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 5000,
+        "channel": "online",
+        "category": "insurance"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 20,
+          "hsbc-vs": 20,
+          "citi-pm": 0,
+          "hs-cuhk": 0
+        }
+      }
+    },
+    {
+      "id": "hs-tuition-billpay",
+      "why": "Tuition through Hang Seng e-Banking qualifies: base 0.4% + extra 2% capped at $200 per half-year",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 30000,
+        "payment": "billpay",
+        "category": "tuition"
+      },
+      "expect": {
+        "best": "hs-cuhk",
+        "net": {
+          "hs-cuhk": 320
+        }
+      }
+    },
+    {
+      "id": "hs-tuition-new-phase",
+      "why": "The $200 cap resets each half-year: March spend doesn't use up the Jul–Dec cap",
+      "history": [
+        {
+          "date": "2026-03-01",
+          "card": "hs-cuhk",
+          "amount": 20000,
+          "category": "tuition",
+          "payment": "billpay"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 10000,
+        "payment": "billpay",
+        "category": "tuition"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 240
+        }
+      }
+    },
+    {
+      "id": "citi-cny",
+      "why": "RMB is not foreign currency for PremierMiles: HK$8 a mile, still 1.95% fee",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1000,
+        "currency": "fx",
+        "fxCurrency": "CNY",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "citi-pm": -7
+        }
+      }
+    },
+    {
+      "id": "citi-tier-lifts-cycle",
+      "why": "Crossing HK$20,000 in the statement lifts all foreign spend in it to HK$3 a mile",
+      "history": [
+        {
+          "date": "2026-12-03",
+          "card": "citi-pm",
+          "amount": 18000,
+          "currency": "fx",
+          "region": "overseas"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 4000,
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "citi-pm": 205.33
+        }
+      }
+    },
+    {
+      "id": "citi-statement-date",
+      "why": "Statement dated the 1st: spend on 1 Dec still belongs to the cycle that closes that day",
+      "settings": {
+        "statementDay": {
+          "citi-pm": 1
+        }
+      },
+      "history": [
+        {
+          "date": "2026-11-15",
+          "card": "citi-pm",
+          "amount": 15000,
+          "currency": "fx",
+          "region": "overseas"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-01",
+        "amount": 5000,
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "citi-pm": 194.17
+        }
+      }
+    },
+    {
+      "id": "hotel-restaurant",
+      "why": "Restaurants inside hotels aren't RYC dining, so Visa Signature earns 0.4% only and Citi's HK$8/mile wins",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1200,
+        "category": "hoteldining",
+        "merchant": "Yun, St. Regis"
+      },
+      "expect": {
+        "best": "citi-pm",
+        "net": {
+          "citi-pm": 15,
+          "hsbc-vs": 4.8,
+          "hsbc-red": 4.8
+        }
+      }
+    },
+    {
+      "id": "hk-restaurant-1200",
+      "why": "The same HK$1,200 at a stand-alone Hong Kong restaurant: Visa Signature 1.6% wins",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1200,
+        "category": "dining"
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "hsbc-vs": 19.2,
+          "citi-pm": 15
+        }
+      }
+    }
+  ],
+  "promoCases": [
+    {
+      "id": "hs-winter-progress",
+      "why": "Counts registered spend of HK$500+ per transaction in the phase",
+      "date": "2026-12-20",
+      "registrations": {
+        "hs-winter-2026": "2026-12-01"
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "card": "hs-cuhk",
+          "amount": 3000,
+          "category": "dining",
+          "merchant": "Maxim's"
+        },
+        {
+          "date": "2026-12-06",
+          "card": "hs-cuhk",
+          "amount": 400,
+          "category": "dining"
+        },
+        {
+          "date": "2026-12-10",
+          "card": "hs-cuhk",
+          "amount": 2500,
+          "channel": "online"
+        },
+        {
+          "date": "2026-12-11",
+          "card": "hs-cuhk",
+          "amount": 1000,
+          "payment": "ewallet",
+          "merchant": "Alipay"
+        },
+        {
+          "date": "2026-12-12",
+          "card": "citi-pm",
+          "amount": 5000
+        }
+      ],
+      "expect": {
+        "hs-winter-2026": {
+          "r1-12k": {
+            "spent": 5500,
+            "left": 6500
+          }
+        }
+      }
+    },
+    {
+      "id": "hsbc-winter-unregistered",
+      "why": "Not registered: alert to register and count nothing",
+      "date": "2026-12-09",
+      "registrations": {},
+      "history": [
+        {
+          "date": "2026-12-03",
+          "card": "hsbc-vs",
+          "amount": 4000,
+          "category": "dining"
+        }
+      ],
+      "expect": {
+        "hsbc-winter-2026": {
+          "t15k": {
+            "spent": 0,
+            "missed": 4000
+          }
+        },
+        "alert": {
+          "hsbc-winter-2026": "Register"
+        }
+      }
+    },
+    {
+      "id": "hsbc-winter-excluded-merchant",
+      "why": "Mannings spend does not count, even toward the threshold",
+      "date": "2026-12-20",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-20"
+      },
+      "history": [
+        {
+          "date": "2026-12-03",
+          "card": "hsbc-vs",
+          "amount": 4000,
+          "category": "dining"
+        },
+        {
+          "date": "2026-12-04",
+          "card": "hsbc-red",
+          "amount": 2000,
+          "merchant": "Mannings 萬寧"
+        },
+        {
+          "date": "2026-12-05",
+          "card": "hsbc-red",
+          "amount": 3000,
+          "channel": "online"
+        }
+      ],
+      "expect": {
+        "hsbc-winter-2026": {
+          "t15k": {
+            "spent": 7000,
+            "left": 8000
+          },
+          "visa58k": {
+            "spent": 4000
+          }
+        }
+      }
+    },
+    {
+      "id": "hs-winter-new-phase",
+      "why": "December spend does not count toward January's phase",
+      "date": "2027-01-05",
+      "registrations": {
+        "hs-winter-2026": "2026-12-01"
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "card": "hs-cuhk",
+          "amount": 7000,
+          "category": "dining"
+        }
+      ],
+      "expect": {
+        "hs-winter-2026": {
+          "r1-12k": {
+            "spent": 0,
+            "left": 12000
+          },
+          "r3-60k": {
+            "spent": 7000
+          }
+        }
+      }
+    },
+    {
+      "id": "ryc-2027-reminder",
+      "why": "RYC 2027 needs a new registration",
+      "date": "2026-12-09",
+      "registrations": {},
+      "history": [],
+      "expect": {
+        "alert": {
+          "hsbc-ryc-2027": "Register"
+        }
+      }
+    }
+  ],
+  "creditCases": [
+    {
+      "id": "hsbc-carry",
+      "why": "HSBC: HK$150 then HK$150 on Red in store: $0 then $1 basic (HK$300/250 = 1.2), leftover carries",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "card": "hsbc-red",
+          "amount": 150
+        },
+        {
+          "date": "2026-12-03",
+          "card": "hsbc-red",
+          "amount": 150
+        }
+      ],
+      "card": "hsbc-red",
+      "from": "2026-12-01",
+      "to": "2026-12-31",
+      "expect": {
+        "credited": 1,
+        "exact": 1.2,
+        "items": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "hsbc-lines-separate",
+      "why": "HSBC FAQ example logic: basic and each extra worked out separately in whole dollars. VS overseas HK$850: basic floor(3.4)=3, 5X floor(17)=17, 3X floor(10.2)=10",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "card": "hsbc-vs",
+          "amount": 850,
+          "currency": "fx",
+          "region": "overseas"
+        }
+      ],
+      "card": "hsbc-vs",
+      "from": "2026-12-01",
+      "to": "2026-12-31",
+      "expect": {
+        "credited": 30,
+        "exact": 30.6
+      }
+    },
+    {
+      "id": "hsbc-carry-catches-up",
+      "why": "4 purchases of HK$624 abroad on VS; each line carries its own leftover: basic 9.984→9, 5X 49.92→49, 3X 29.952→29 = 87 credited (exact 89.86; the three fractions wait for the next purchase)",
+      "history": [
+        {
+          "date": "2026-12-05",
+          "card": "hsbc-vs",
+          "amount": 624,
+          "currency": "fx",
+          "region": "overseas"
+        },
+        {
+          "date": "2026-12-06",
+          "card": "hsbc-vs",
+          "amount": 624,
+          "currency": "fx",
+          "region": "overseas"
+        },
+        {
+          "date": "2026-12-07",
+          "card": "hsbc-vs",
+          "amount": 624,
+          "currency": "fx",
+          "region": "overseas"
+        },
+        {
+          "date": "2026-12-08",
+          "card": "hsbc-vs",
+          "amount": 624,
+          "currency": "fx",
+          "region": "overseas"
+        }
+      ],
+      "card": "hsbc-vs",
+      "from": "2026-12-01",
+      "to": "2026-12-31",
+      "expect": {
+        "credited": 87,
+        "exact": 89.86
+      }
+    },
+    {
+      "id": "hs-floor-no-carry",
+      "why": "Hang Seng: HK$300 twice → $1 + $1 (fractions dropped, no carry assumed)",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "card": "hs-cuhk",
+          "amount": 300
+        },
+        {
+          "date": "2026-12-03",
+          "card": "hs-cuhk",
+          "amount": 300
+        }
+      ],
+      "card": "hs-cuhk",
+      "from": "2026-12-01",
+      "to": "2026-12-31",
+      "expect": {
+        "credited": 2,
+        "exact": 2.4
+      }
+    },
+    {
+      "id": "citi-round",
+      "why": "Citi: HK$5 local = 7.5 points → 8; HK$100 local = 150 points; total 158 points",
+      "history": [
+        {
+          "date": "2026-12-02",
+          "card": "citi-pm",
+          "amount": 5
+        },
+        {
+          "date": "2026-12-03",
+          "card": "citi-pm",
+          "amount": 100
+        }
+      ],
+      "card": "citi-pm",
+      "from": "2026-12-01",
+      "to": "2026-12-31",
+      "expect": {
+        "points": 158
+      }
+    },
+    {
+      "id": "period-filter",
+      "why": "Only purchases inside the statement period count, but earlier ones still set the carry-over",
+      "history": [
+        {
+          "date": "2026-11-28",
+          "card": "hsbc-red",
+          "amount": 200
+        },
+        {
+          "date": "2026-12-02",
+          "card": "hsbc-red",
+          "amount": 100
+        }
+      ],
+      "card": "hsbc-red",
+      "from": "2026-12-01",
+      "to": "2026-12-31",
+      "expect": {
+        "credited": 1,
+        "exact": 0.4
+      }
+    }
+  ],
+  "merchantCases": [
+    {
+      "id": "hs-fortress-registered",
+      "why": "Registered Hang Seng × Fortress: HK$9,000 single purchase earns the HK$8,000 tier (+$200) on top of 0.4%",
+      "registrations": {
+        "hs-fortress-2026": "2026-11-05"
+      },
+      "purchase": {
+        "date": "2026-12-09",
+        "merchant": "Fortress 豐澤",
+        "category": "shopping",
+        "amount": 9000
+      },
+      "expect": {
+        "best": "hs-cuhk",
+        "net": {
+          "hs-cuhk": 236,
+          "citi-pm": 112.5,
+          "hsbc-red": 36
+        }
+      }
+    },
+    {
+      "id": "hs-fortress-not-registered",
+      "why": "Not registered: the +$200 is shown as 'if you register' but not counted (Fortress/豐澤 is an RYC appliance merchant, so VS earns 1.6%)",
+      "registrations": {},
+      "purchase": {
+        "date": "2026-12-09",
+        "merchant": "Fortress 豐澤",
+        "category": "shopping",
+        "amount": 9000
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "hs-cuhk": 36
+        },
+        "offerIfRegistered": {
+          "hs-cuhk": 200
+        }
+      }
+    },
+    {
+      "id": "hs-fortress-tier-used",
+      "why": "Each tier once: the HK$8,000 tier was already used on 1 Dec (Fortress/豐澤 is an RYC appliance merchant, so VS earns 1.6%)",
+      "registrations": {
+        "hs-fortress-2026": "2026-11-05"
+      },
+      "history": [
+        {
+          "date": "2026-12-01",
+          "card": "hs-cuhk",
+          "amount": 8500,
+          "merchant": "Fortress"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "merchant": "Fortress 豐澤",
+        "category": "shopping",
+        "amount": 9000
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "hs-cuhk": 36
+        }
+      }
+    },
+    {
+      "id": "hs-fortress-lower-tier-still-free",
+      "why": "HK$8,000 tier used, but the HK$4,000–7,999 tier is still available",
+      "registrations": {
+        "hs-fortress-2026": "2026-11-05"
+      },
+      "history": [
+        {
+          "date": "2026-12-01",
+          "card": "hs-cuhk",
+          "amount": 8500,
+          "merchant": "Fortress"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "merchant": "Fortress 豐澤",
+        "category": "shopping",
+        "amount": 5000
+      },
+      "expect": {
+        "best": "hs-cuhk",
+        "net": {
+          "hs-cuhk": 120,
+          "citi-pm": 62.5
+        }
+      }
+    },
+    {
+      "id": "mannings-friday",
+      "why": "HSBC's own example: HK$1,000 at Mannings on a Friday = $4 + $50 + $50 = $104 RC",
+      "registrations": {
+        "hsbc-mannings-2026": "2026-12-01"
+      },
+      "purchase": {
+        "date": "2026-12-11",
+        "amount": 1000,
+        "merchant": "Mannings 萬寧"
+      },
+      "expect": {
+        "bestNet": 104,
+        "net": {
+          "hsbc-red": 104,
+          "hsbc-vs": 104,
+          "citi-pm": 12.5
+        }
+      }
+    },
+    {
+      "id": "mannings-below-threshold",
+      "why": "HK$600 on a Monday is below the HK$1,000 total needed: no extra yet",
+      "registrations": {
+        "hsbc-mannings-2026": "2026-12-01"
+      },
+      "purchase": {
+        "date": "2026-12-07",
+        "amount": 600,
+        "merchant": "Mannings"
+      },
+      "expect": {
+        "best": "citi-pm",
+        "net": {
+          "hsbc-red": 2.4,
+          "citi-pm": 7.5
+        }
+      }
+    },
+    {
+      "id": "mannings-crossing-threshold",
+      "why": "Crossing HK$1,000 unlocks 5% on the whole HK$1,200, credited with this purchase: 2.4 + 60",
+      "registrations": {
+        "hsbc-mannings-2026": "2026-12-01"
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "card": "hsbc-red",
+          "amount": 600,
+          "merchant": "Mannings"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-07",
+        "amount": 600,
+        "merchant": "Mannings"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 62.4
+        }
+      }
+    },
+    {
+      "id": "broadway-3500-tier",
+      "why": "HK$4,000 at Broadway reaches the 3% tier, capped at $120 RC; plus 0.4% basic; VS adds its extra 3X because Broadway is an RYC merchant",
+      "registrations": {
+        "hsbc-broadway-2026": "2026-12-01"
+      },
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 4000,
+        "merchant": "Broadway 百老滙",
+        "category": "shopping"
+      },
+      "expect": {
+        "bestNet": 184,
+        "net": {
+          "hsbc-red": 136,
+          "hsbc-vs": 184,
+          "citi-pm": 50
+        }
+      }
+    },
+    {
+      "id": "xiaomi-instore",
+      "why": "HSBC × Xiaomi: HK$7,500 in store = HK$300 off at the till, no registration; rewards accrue on the HK$7,200 actually charged",
+      "registrations": {},
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 7500,
+        "merchant": "Xiaomi 小米"
+      },
+      "expect": {
+        "bestNet": 328.8,
+        "net": {
+          "hsbc-vs": 328.8,
+          "citi-pm": 93.75
+        }
+      }
+    },
+    {
+      "id": "xiaomi-online-excluded",
+      "why": "The Xiaomi discount is in-store only; online, Red's 4% wins",
+      "registrations": {},
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 7500,
+        "merchant": "Xiaomi online",
+        "channel": "online"
+      },
+      "expect": {
+        "best": "hsbc-red",
+        "net": {
+          "hsbc-red": 300,
+          "hsbc-vs": 30
+        }
+      }
+    },
+    {
+      "id": "hsbc-fortress-unconfirmed",
+      "why": "The unconfirmed HSBC × Fortress offer is not counted (Fortress/豐澤 is an RYC appliance merchant, so VS earns 1.6%)",
+      "registrations": {
+        "hsbc-fortress": "2026-12-01"
+      },
+      "purchase": {
+        "date": "2026-12-09",
+        "merchant": "Fortress 豐澤",
+        "category": "shopping",
+        "amount": 7000
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "hsbc-red": 28,
+          "citi-pm": 87.5
+        }
+      }
+    },
+    {
+      "id": "hs-fortress-visa-12k",
+      "why": "CUHK card is Visa: HK$12,500 at Fortress earns the HK$8,000 tier (+$200) and the Visa HK$12,000 extra (+$150) on top of 0.4%",
+      "registrations": {
+        "hs-fortress-2026": "2026-11-05"
+      },
+      "purchase": {
+        "date": "2026-12-09",
+        "merchant": "Fortress 豐澤",
+        "category": "shopping",
+        "amount": 12500
+      },
+      "expect": {
+        "best": "hs-cuhk",
+        "net": {
+          "hs-cuhk": 400
+        }
+      }
+    }
+  ],
+  "targetCases": [
+    {
+      "id": "targets-dining-800",
+      "why": "HK$800 dining: Visa Signature wins on face value, but only CUHK counts toward Hang Seng's HK$6,000 this month; both HSBC cards count toward Winter Delight",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hsbc-tax-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "card": "hs-cuhk",
+          "amount": 1200,
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore",
+          "category": "shopping"
+        },
+        {
+          "date": "2026-12-05",
+          "card": "hsbc-vs",
+          "amount": 3200,
+          "currency": "fx",
+          "region": "overseas",
+          "channel": "instore",
+          "category": "dining"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 800,
+        "category": "dining",
+        "region": "hk",
+        "currency": "hkd"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "spent": 3200,
+          "cards": [
+            "hsbc-red",
+            "hsbc-vs"
+          ]
+        },
+        "hs-winter-2026": {
+          "req": "r1-6k",
+          "spent": 1200,
+          "cards": [
+            "hs-cuhk"
+          ]
+        },
+        "hsbc-tax-2026": {
+          "req": "retail15k",
+          "cards": [
+            "hsbc-red",
+            "hsbc-vs"
+          ]
+        }
+      }
+    },
+    {
+      "id": "targets-under-min",
+      "why": "HK$220 is under Hang Seng's HK$500 minimum per purchase, so it counts toward no Hang Seng target",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hsbc-tax-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "card": "hs-cuhk",
+          "amount": 1200,
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore",
+          "category": "shopping"
+        },
+        {
+          "date": "2026-12-05",
+          "card": "hsbc-vs",
+          "amount": 3200,
+          "currency": "fx",
+          "region": "overseas",
+          "channel": "instore",
+          "category": "dining"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 220,
+        "category": "dining",
+        "region": "hk",
+        "currency": "hkd"
+      },
+      "expect": {
+        "hs-winter-2026": null
+      }
+    },
+    {
+      "id": "targets-not-registered",
+      "why": "Not registered for Hang Seng Winter: no target shown",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "card": "hs-cuhk",
+          "amount": 1200,
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore",
+          "category": "shopping"
+        },
+        {
+          "date": "2026-12-05",
+          "card": "hsbc-vs",
+          "amount": 3200,
+          "currency": "fx",
+          "region": "overseas",
+          "channel": "instore",
+          "category": "dining"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 800,
+        "category": "dining",
+        "region": "hk",
+        "currency": "hkd"
+      },
+      "expect": {
+        "hs-winter-2026": null,
+        "hsbc-winter-2026": {
+          "cards": [
+            "hsbc-red",
+            "hsbc-vs"
+          ]
+        }
+      }
+    },
+    {
+      "id": "targets-ewallet",
+      "why": "Paying through an e-wallet counts toward no target",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hsbc-tax-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "card": "hs-cuhk",
+          "amount": 1200,
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore",
+          "category": "shopping"
+        },
+        {
+          "date": "2026-12-05",
+          "card": "hsbc-vs",
+          "amount": 3200,
+          "currency": "fx",
+          "region": "overseas",
+          "channel": "instore",
+          "category": "dining"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 800,
+        "payment": "ewallet",
+        "region": "hk",
+        "currency": "hkd"
+      },
+      "expect": {
+        "hsbc-winter-2026": null,
+        "hs-winter-2026": null
+      }
+    }
+  ]
+}
