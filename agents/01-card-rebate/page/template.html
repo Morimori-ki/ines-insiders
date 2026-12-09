@@ -380,7 +380,7 @@ function renderCaps() {
   const caps = E.capStatus(RULES, profile.wallet, txs, effSettings(), d).filter((c) => c.active);
   const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
   const dt = (x) => { const [y, m, dd] = x.split("-").map(Number); return dd + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + " " + y; };
-  const perTxt = { month: "this month", year: "this year", promo: "for the offer", statement: "this statement" };
+  const perTxt = { month: "this month", year: "this year", half: "this half-year", promo: "for the offer", statement: "this statement" };
   $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="meter"><div class="rq"><span><span class="small mute">' + esc(c.name) + "</span><br><strong>" + esc(c.label.replace(/\s*\(.*?\)/g, "")) + '</strong></span><span class="num">' + m0(c.left) + ' left</span></div><div class="pbar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small mute">' + m0(c.used) + " of " + m0(c.cap) + " used " + (perTxt[c.per] || "") + (c.validTo ? " · offer ends " + esc(dt(c.validTo)) : "") + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards today.</p>';
 }
 

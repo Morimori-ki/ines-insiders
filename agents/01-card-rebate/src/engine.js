@@ -416,14 +416,16 @@
   function capStatus(rules, wallet, history, settings, date) {
     settings = settings || {};
     const { used } = buildContext(rules, history, settings, date);
-    const out = [];
+    const out = [], seen = new Set();
     for (const c of rules.cards) {
       if (wallet && !wallet.includes(c.id)) continue;
       for (const r of c.earn) {
-        if (!r.cap) continue;
+        if (!r.cap || !isActive(r, date)) continue;
         const key = r.cap.pool + ":" + periodKey(date, r.cap.per, (settings.statementDay || {})[c.id]);
+        if (seen.has(c.id + "|" + key)) continue; // rules sharing one cap (e.g. Red 8% HK + Japan/Korea) show once
+        seen.add(c.id + "|" + key);
         const u = used[key] || 0;
-        out.push({ card: c.id, name: c.name, rule: r.id, label: r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).to || null });
+        out.push({ card: c.id, name: c.name, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).to || null });
       }
     }
     return out;

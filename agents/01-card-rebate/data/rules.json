@@ -61,7 +61,8 @@
           "cap": {
             "spend": 10000,
             "per": "month",
-            "pool": "red-online"
+            "pool": "red-online",
+            "label": "Online 4%"
           },
           "valid": {
             "to": "2026-12-31"
@@ -101,7 +102,8 @@
           "cap": {
             "spend": 1250,
             "per": "month",
-            "pool": "red-merchants"
+            "pool": "red-merchants",
+            "label": "Designated merchants 8% (HK, Japan, Korea)"
           },
           "valid": {
             "to": "2026-12-31"
@@ -232,7 +234,8 @@
           "cap": {
             "spend": 100000,
             "per": "year",
-            "pool": "hsbc-ryc"
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice 賞世界 +2%"
           },
           "valid": {
             "from": "2026-01-01",
@@ -261,7 +264,8 @@
           "cap": {
             "spend": 100000,
             "per": "year",
-            "pool": "hsbc-ryc"
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice 賞世界 +2%"
           },
           "valid": {
             "from": "2027-01-01",
@@ -474,7 +478,8 @@
           "cap": {
             "spend": 100000,
             "per": "year",
-            "pool": "vs-3x"
+            "pool": "vs-3x",
+            "label": "Visa Signature extra 1.2%"
           }
         }
       ],
@@ -690,7 +695,8 @@
           "cap": {
             "spend": 10000,
             "per": "half",
-            "pool": "cuhk-tuition"
+            "pool": "cuhk-tuition",
+            "label": "Tuition extra 2%"
           },
           "valid": {
             "to": "2026-12-31"
