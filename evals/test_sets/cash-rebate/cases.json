@@ -795,6 +795,40 @@
           "citi-pm": 194.17
         }
       }
+    },
+    {
+      "id": "hotel-restaurant",
+      "why": "Restaurants inside hotels aren't RYC dining, so Visa Signature earns 0.4% only and Citi's HK$8/mile wins",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1200,
+        "category": "hoteldining",
+        "merchant": "Yun, St. Regis"
+      },
+      "expect": {
+        "best": "citi-pm",
+        "net": {
+          "citi-pm": 15,
+          "hsbc-vs": 4.8,
+          "hsbc-red": 4.8
+        }
+      }
+    },
+    {
+      "id": "hk-restaurant-1200",
+      "why": "The same HK$1,200 at a stand-alone Hong Kong restaurant: Visa Signature 1.6% wins",
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 1200,
+        "category": "dining"
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "hsbc-vs": 19.2,
+          "citi-pm": 15
+        }
+      }
     }
   ],
   "promoCases": [

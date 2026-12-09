@@ -365,7 +365,8 @@
             "any": [
               {
                 "category": [
-                  "dining"
+                  "dining",
+                  "hoteldining"
                 ],
                 "region": [
                   "hk"

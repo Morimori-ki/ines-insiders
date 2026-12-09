@@ -160,6 +160,31 @@
         "currency": "fx",
         "fxCurrency": "KRW"
       }
+    },
+    {
+      "text": "Yun st Regis 1200 hkd",
+      "expect": {
+        "category": "hoteldining",
+        "amount": 1200
+      }
+    },
+    {
+      "text": "Yun st Regis dinner hkd 1200",
+      "expect": {
+        "category": "hoteldining"
+      }
+    },
+    {
+      "text": "afternoon tea 半島酒店 680",
+      "expect": {
+        "category": "hoteldining"
+      }
+    },
+    {
+      "text": "Mandarin class tuition 3000",
+      "expect": {
+        "category": "tuition"
+      }
     }
   ]
 }

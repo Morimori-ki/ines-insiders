@@ -92,7 +92,7 @@ details.other{border-bottom:1px solid var(--line)}details.other>summary{cursor:p
       <div><label>Merchant is</label><div class="seg" data-k="region"><button type="button" data-v="hk">In Hong Kong</button><button type="button" data-v="overseas">Overseas / China / Macau</button></div></div>
       <div><label>Channel</label><div class="seg" data-k="channel"><button type="button" data-v="instore">In store</button><button type="button" data-v="online">Online</button></div></div>
       <div><label>Category</label><div class="chips" data-k="category">
-        <button type="button" data-v="dining">Dining</button><button type="button" data-v="supermarket">Supermarket</button><button type="button" data-v="shopping">Shopping</button><button type="button" data-v="travel">Travel</button><button type="button" data-v="tuition">Tuition</button><button type="button" data-v="bills">Bills</button><button type="button" data-v="insurance">Insurance</button><button type="button" data-v="tax">Tax</button><button type="button" data-v="other">Other</button></div></div>
+        <button type="button" data-v="dining">Dining</button><button type="button" data-v="hoteldining">Hotel restaurant</button><button type="button" data-v="supermarket">Supermarket</button><button type="button" data-v="shopping">Shopping</button><button type="button" data-v="travel">Travel</button><button type="button" data-v="tuition">Tuition</button><button type="button" data-v="bills">Bills</button><button type="button" data-v="insurance">Insurance</button><button type="button" data-v="tax">Tax</button><button type="button" data-v="other">Other</button></div></div>
       <div class="row2">
         <div><label for="fMerchant">Merchant</label><input id="fMerchant" placeholder="Sushiro, HKTVmall…"></div>
         <div><label for="fPay">Paid by</label><select id="fPay">
@@ -278,7 +278,7 @@ function applyParse(r, src) {
 let qt = null;
 $("#fText").addEventListener("input", () => { clearTimeout(qt); qt = setTimeout(() => applyParse(window.QuickParse.quickParse($("#fText").value), "quick"), 120); });
 
-const CATN = { dining: "Dining", supermarket: "Supermarket", shopping: "Shopping", travel: "Travel", tuition: "Tuition", bills: "Bills", tax: "Tax", other: "No category" };
+const CATN = { dining: "Dining", hoteldining: "Hotel restaurant", supermarket: "Supermarket", shopping: "Shopping", travel: "Travel", tuition: "Tuition", bills: "Bills", tax: "Tax", other: "No category" };
 const PAYN = { card: "Card / Apple Pay", ewallet: "Alipay / WeChat / PayMe", ewallet_topup: "E-wallet top-up", octopus: "Octopus top-up", billpay: "Bank bill payment" };
 function renderSum() {
   const p = purchase(), box = $("#sum");
@@ -642,7 +642,7 @@ $("#bkFile").addEventListener("change", async (e) => {
 // ---------- Claude: describe a purchase, read a statement ----------
 let sample = null;
 claude.use("sample").then((s) => { sample = s; if (!s) $("#parseBtn").hidden = true; }).catch(() => { $("#parseBtn").hidden = true; });
-const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd", "fx" = charged in a foreign currency, or "dcc" = an overseas merchant charged in HKD), fxCurrency (ISO code like JPY if fx), region ("hk" or "overseas" incl. mainland China and Macau), channel ("instore" or "online"), category (one of dining, supermarket, shopping, travel, tuition, bills, insurance, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
+const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd", "fx" = charged in a foreign currency, or "dcc" = an overseas merchant charged in HKD), fxCurrency (ISO code like JPY if fx), region ("hk" or "overseas" incl. mainland China and Macau), channel ("instore" or "online"), category (one of dining, hoteldining = a restaurant inside a hotel, supermarket, shopping, travel, tuition, bills, insurance, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
 $("#askForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const text = $("#fText").value.trim(); const m = $("#parseMsg");

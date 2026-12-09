@@ -480,7 +480,7 @@
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/visa-signature/",
             "https://www.mrmiles.hk/hsbc-visa-signature/"
           ],
-          "note": "Cap HK$100,000 a year comes from HSBC's 2024 Visa Signature terms; no 2026/27 edition found. Hong Kong branches only; department-store counters, banquets and hotel restaurants don't count. 2027 newcomers (Samsung, Jakewell, pet shops, gyms, wellness) not yet listed.",
+          "note": "Cap HK$100,000 a year comes from HSBC's 2024 Visa Signature terms; no 2026/27 edition found. Hong Kong branches only; department-store counters and banquets don't count, and restaurants inside hotels (category hoteldining) don't count as RYC dining. 2027 newcomers (Samsung, Jakewell, pet shops, gyms, wellness) not yet listed.",
           "cap": {
             "spend": 100000,
             "per": "year",
