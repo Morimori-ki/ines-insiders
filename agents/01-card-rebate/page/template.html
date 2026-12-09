@@ -406,7 +406,7 @@ function renderOffers() {
 
   if (offerCard !== "all" && !profile.wallet.includes(offerCard)) offerCard = "all";
   const cardName = (id) => ((RULES.cards.find((c) => c.id === id) || {}).name || id);
-  $("#offerCards").innerHTML = ["all", ...profile.wallet].map((id) => '<button type="button" role="tab" data-card="' + esc(id) + '" aria-pressed="' + (offerCard === id) + '">' + esc(id === "all" ? "All" : ({ "hsbc-red": "HSBC Red", "hsbc-vs": "HSBC VS", "citi-pm": "Citi PM", "hs-cuhk": "Hang Seng CUHK" })[id] || cardName(id)) + "</button>").join("");
+  $("#offerCards").innerHTML = ["all", ...profile.wallet].map((id) => '<button type="button" role="tab" data-card="' + esc(id) + '" aria-pressed="' + (offerCard === id) + '">' + esc(id === "all" ? "All" : ({ "hsbc-red": "HSBC Red", "hsbc-vs": "HSBC VS", "citi-pm": "Citi PM", "hs-cuhk": "HS CUHK" })[id] || cardName(id)) + "</button>").join("");
   const forCard = (cards) => offerCard === "all" || !cards || cards.includes(offerCard);
   const promoCards = (id) => (PROMOS.promos.find((p) => p.id === id) || {}).cards;
   const seasonal = st.filter((o) => !o.watch && forCard(promoCards(o.id))).map((o) => {
