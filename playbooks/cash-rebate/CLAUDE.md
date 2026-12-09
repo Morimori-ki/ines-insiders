@@ -1,6 +1,6 @@
-# Card rebate playbook (Hong Kong)
+# Cash rebate playbook (Hong Kong)
 
-Use this folder when Ines asks which card to use, wants a purchase logged, asks about caps, offers, registrations, rebates or miles, or sends a card statement.
+Ines' Insiders follows this playbook when Ines asks which card to use, wants a purchase logged, asks about caps, offers, registrations, rebates or miles, or sends a card statement.
 
 ## Her cards and data
 
@@ -16,7 +16,7 @@ Use this folder when Ines asks which card to use, wants a purchase logged, asks 
 
 ### "Which card for …?"
 1. Read `me/profile` and `me/profile/tx` and save them as `{ "profile": …, "tx": [...] }` in a scratch `state.json`.
-2. Run `node agents/01-card-rebate/src/cli.js recommend "<her words>" --state state.json`. You can also pass JSON for the purchase.
+2. Run `node playbooks/cash-rebate/src/cli.js recommend "<her words>" --state state.json`. You can also pass JSON for the purchase.
 3. Answer with the winner and its net HK$ after fees. Give the runner-up only if it's close (within HK$5 or 10%). Add any warning, any offer she could register for first, and the DCC tip when abroad ("pay in local currency").
 4. Ask before logging it unless she said to log it.
 
@@ -44,11 +44,11 @@ Check the bank's own offer page first, then Mr Miles and Siu C flymiles, then a 
 ## Changing code
 
 ```
-node evals/checks/card_rebate.js              # must stay all-pass; add a hand-worked case for every rule change
+node evals/checks/cash_rebate.js              # must stay all-pass; add a hand-worked case for every rule change
 node evals/independent/run_blind.js           # independent blind set (disagreements are explained in evals/independent/RESPONSE.md)
-node agents/01-card-rebate/page/build.js      # → page/dist/index.html
+node playbooks/cash-rebate/page/build.js      # → page/dist/index.html
 ```
-Then republish `page/dist/index.html` to the slug above, and commit and push to `agent/01-card-rebate`.
+Then republish `page/dist/index.html` to the slug above, and commit and push to the branch `agent/01-card-rebate` (PR #2).
 
 ## Scheduled work
 

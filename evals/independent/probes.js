@@ -1,9 +1,9 @@
 // Post-hoc exploratory probes (phase 3). NOT part of the frozen blind set; expectations written from bank terms found after phase 2.
 const path = require('path'), root = path.resolve(__dirname, '../..');
-const E = require(path.join(root, 'agents/01-card-rebate/src/engine.js'));
-const P = require(path.join(root, 'agents/01-card-rebate/src/parse.js'));
-const rules = require(path.join(root, 'agents/01-card-rebate/data/rules.json'));
-const promos = require(path.join(root, 'agents/01-card-rebate/data/promos.json'));
+const E = require(path.join(root, 'playbooks/cash-rebate/src/engine.js'));
+const P = require(path.join(root, 'playbooks/cash-rebate/src/parse.js'));
+const rules = require(path.join(root, 'playbooks/cash-rebate/data/rules.json'));
+const promos = require(path.join(root, 'playbooks/cash-rebate/data/promos.json'));
 const W = ['hsbc-red', 'hsbc-vs', 'citi-pm', 'hs-cuhk'];
 const S = (reg) => ({ mileValue: 0.1, promos, registrations: reg || {}, statementDay: { 'citi-pm': 1 } });
 const show = (title, p, hist, reg, only) => { const r = E.recommend(rules, Object.assign({ date: '2026-12-09' }, p), W, hist || [], S(reg)); console.log('\n## ' + title); for (const x of r) if (!only || only.includes(x.card)) console.log(`  ${x.card.padEnd(9)} units ${x.units} value ${x.value} fee ${x.fee} net ${x.net} credited ${x.credited}${x.credited !== x.units && x.card === 'citi-pm' ? ' (pts ' + x.creditedLines.length + ')' : ''} | ${x.lines.map(l => (l.label || '').slice(0, 40) + '=' + Math.round((l.units || 0) * 100) / 100).join(' + ')}${x.warnings.length ? ' | WARN ' + x.warnings.join('//') : ''}`); };

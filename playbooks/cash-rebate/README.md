@@ -1,4 +1,4 @@
-# 01 · Card rebate agent (Hong Kong)
+# Cash rebate playbook (Hong Kong)
 
 Tells me which of my credit cards to use for a purchase so I get the most back, keeps track of monthly and yearly caps, and makes sure I register for seasonal bank offers and reach their spend targets.
 
@@ -30,7 +30,7 @@ HSBC Red · HSBC Visa Signature (RYC 5X on 賞世界) · Citi PremierMiles · Ha
 
 ## Evals
 
-`node evals/checks/card_rebate.js` runs hand-worked purchases, seasonal-offer scenarios, bank-crediting cases and description-reading cases (expected values calculated by hand from the published terms, not by the engine). Real-world accuracy comes from statement checks: predicted vs credited rewards, recorded per statement in the page.
+`node evals/checks/cash_rebate.js` runs hand-worked purchases, seasonal-offer scenarios, bank-crediting cases and description-reading cases (expected values calculated by hand from the published terms, not by the engine). Real-world accuracy comes from statement checks: predicted vs credited rewards, recorded per statement in the page.
 
 | Version | Best-card accuracy | Checks passed | Notes |
 |---|---|---|---|
@@ -51,7 +51,7 @@ HSBC Red · HSBC Visa Signature (RYC 5X on 賞世界) · Citi PremierMiles · Ha
 ## Build the page
 
 ```
-node agents/01-card-rebate/page/build.js   # → page/dist/index.html (engine + data inlined)
+node playbooks/cash-rebate/page/build.js   # → page/dist/index.html (engine + data inlined)
 ```
 
 ## Independent review (9 Dec 2026)

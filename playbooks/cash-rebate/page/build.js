@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the single-file page: inlines the engine and the rules/offers data into template.html.
-// Run: node agents/01-card-rebate/page/build.js  →  agents/01-card-rebate/page/dist/index.html
+// Run: node playbooks/cash-rebate/page/build.js  →  playbooks/cash-rebate/page/dist/index.html
 const fs = require("fs");
 const path = require("path");
 const dir = path.join(__dirname, "..");

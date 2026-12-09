@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Code checks for agent 01 (card rebate). Run: node evals/checks/card_rebate.js
+// Code checks for the cash-rebate playbook. Run: node evals/checks/cash_rebate.js
 // Scores: best-card accuracy, value accuracy (±HK$0.05), warnings shown, seasonal-offer progress.
 const path = require("path");
 const root = path.join(__dirname, "..", "..");
-const E = require(path.join(root, "agents/01-card-rebate/src/engine.js"));
-const rules = require(path.join(root, "agents/01-card-rebate/data/rules.json"));
-const promos = require(path.join(root, "agents/01-card-rebate/data/promos.json"));
-const set = require(path.join(root, "evals/test_sets/01-card-rebate/cases.json"));
-const P = require(path.join(root, "agents/01-card-rebate/src/parse.js"));
-const parseSet = require(path.join(root, "evals/test_sets/01-card-rebate/parse_cases.json"));
+const E = require(path.join(root, "playbooks/cash-rebate/src/engine.js"));
+const rules = require(path.join(root, "playbooks/cash-rebate/data/rules.json"));
+const promos = require(path.join(root, "playbooks/cash-rebate/data/promos.json"));
+const set = require(path.join(root, "evals/test_sets/cash-rebate/cases.json"));
+const P = require(path.join(root, "playbooks/cash-rebate/src/parse.js"));
+const parseSet = require(path.join(root, "evals/test_sets/cash-rebate/parse_cases.json"));
 
 const TOL = 0.05;
 let checks = 0, passed = 0, bestOk = 0, bestTotal = 0;
@@ -95,7 +95,7 @@ for (const c of parseSet.cases) {
 }
 
 const summary = {
-  agent: "01-card-rebate",
+  playbook: "cash-rebate",
   rulesVersion: rules.version,
   cases: set.cases.length + set.promoCases.length,
   bestCardAccuracy: bestOk + "/" + bestTotal,

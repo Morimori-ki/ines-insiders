@@ -2,12 +2,12 @@
 /*
  * Card rebate from the command line, so the agent can answer in chat with the same engine the page uses.
  *
- *   node agents/01-card-rebate/src/cli.js recommend "¥12,000 dinner in Osaka" [--state state.json] [--date 2026-12-09]
- *   node agents/01-card-rebate/src/cli.js recommend '{"amount":800,"merchant":"Wellcome","category":"supermarket"}'
- *   node agents/01-card-rebate/src/cli.js offers   [--state state.json]    seasonal offers: registration + progress
- *   node agents/01-card-rebate/src/cli.js caps     [--state state.json]    caps left
- *   node agents/01-card-rebate/src/cli.js predict  --card hsbc-red --from 2026-11-25 --to 2026-12-24 [--state state.json]
- *   node agents/01-card-rebate/src/cli.js parse    "PayMe 增值 $2000"
+ *   node playbooks/cash-rebate/src/cli.js recommend "¥12,000 dinner in Osaka" [--state state.json] [--date 2026-12-09]
+ *   node playbooks/cash-rebate/src/cli.js recommend '{"amount":800,"merchant":"Wellcome","category":"supermarket"}'
+ *   node playbooks/cash-rebate/src/cli.js offers   [--state state.json]    seasonal offers: registration + progress
+ *   node playbooks/cash-rebate/src/cli.js caps     [--state state.json]    caps left
+ *   node playbooks/cash-rebate/src/cli.js predict  --card hsbc-red --from 2026-11-25 --to 2026-12-24 [--state state.json]
+ *   node playbooks/cash-rebate/src/cli.js parse    "PayMe 增值 $2000"
  *
  * state.json = { "profile": <me/profile doc>, "tx": [<me/profile/tx docs>] } read from the Cash Rebate page's database.
  * Without --state, the sample wallet (all four cards, no history) is used.

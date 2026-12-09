@@ -2,10 +2,10 @@
 // Usage: node evals/independent/run_blind.js [--json]
 const path = require('path'), fs = require('fs');
 const root = path.resolve(__dirname, '../..');
-const E = require(path.join(root, 'agents/01-card-rebate/src/engine.js'));
-const P = require(path.join(root, 'agents/01-card-rebate/src/parse.js'));
-const rules = require(path.join(root, 'agents/01-card-rebate/data/rules.json'));
-const promos = require(path.join(root, 'agents/01-card-rebate/data/promos.json'));
+const E = require(path.join(root, 'playbooks/cash-rebate/src/engine.js'));
+const P = require(path.join(root, 'playbooks/cash-rebate/src/parse.js'));
+const rules = require(path.join(root, 'playbooks/cash-rebate/data/rules.json'));
+const promos = require(path.join(root, 'playbooks/cash-rebate/data/promos.json'));
 const B = JSON.parse(fs.readFileSync(path.join(__dirname, 'blind_cases.json'), 'utf8'));
 const TOL = 0.05, WALLET = ['hsbc-red', 'hsbc-vs', 'citi-pm', 'hs-cuhk'];
 const UNIT = { 'hsbc-red': 1, 'hsbc-vs': 1, 'hs-cuhk': 1, 'citi-pm': 0.1 };
