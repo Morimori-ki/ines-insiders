@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Card</title>
+<meta name="claude:search" content="A Hong Kong credit card rebate picker: type a purchase and it ranks the cards in your wallet by net rebate after fees, with monthly and yearly caps tracked from your spend log. It also tracks seasonal bank offers, registration reminders and progress toward spend thresholds. Looks like a ruled planning-office ledger in stone, black and brick red.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exact, a ledger clerk who tells you which card to hand over.
+   IDEA: a planning office ruled ledger; the verdict written in the margin.
+   PICTURE: the purchase form with the ranked card ledger beside it, the winner set large.
+   COLOUR and TYPE: stone ground, black ink, brick red for the verdict; Schibsted Grotesk.
+   LAYOUT: tool first; caps, seasonal offers, spend log, wallet as ruled bands below. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211f1c);--ink:light-dark(#111,#eeeae4);--mute:light-dark(#5b5750,#a8a198);--rule:light-dark(#cfcac2,#3a3631);--brick:light-dark(#c8371e,#ef6a4f);--ok:light-dark(#1f6b3a,#6fcf8f);--warn:light-dark(#8a5a00,#f0c062)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(32px,5vw,46px);font-weight:700}h2{font-size:26px;font-weight:700}h3{font-size:17px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.panel{background:var(--panel);border:1px solid var(--rule)}
+.mute{color:var(--mute)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--panel);cursor:pointer}button.primary{background:var(--ink);color:var(--bg)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brick);outline-offset:2px}
+input,select{min-height:44px;padding:8px 10px;border:1px solid var(--rule);background:var(--panel);width:100%}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.ask{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0}
+.form{padding:20px;border-right:1px solid var(--rule);display:grid;gap:14px;align-content:start}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.seg{display:flex;border:1px solid var(--rule)}.seg button{flex:1;border:0;border-right:1px solid var(--rule);min-height:42px;padding:0 6px;background:transparent}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;padding:0 10px;border-color:var(--rule);font-size:14px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.amt{font-size:28px;font-weight:700;min-height:56px}
+.ledger{padding:20px;display:grid;gap:0;align-content:start}
+.win{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:4px}
+.win .v{font-size:clamp(40px,7vw,64px);font-weight:700;color:var(--brick);line-height:1}
+.win .n{font-size:22px;font-weight:700}
+.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.line .net{font-weight:700;text-align:right}
+.why{grid-column:1/-1;font-size:13px;color:var(--mute)}
+.warn{color:var(--warn);font-size:13px}
+.hint{font-size:13px;color:var(--ok)}
+.empty{padding:28px 0;color:var(--mute)}
+@media(max-width:760px){.ask{grid-template-columns:1fr}.form{border-right:0;border-bottom:1px solid var(--rule)}}
+</style>
+<div class="band"><div class="wrap">
+  <div class="top">
+    <h1>Which card for this?</h1>
+    <p class="mute small" id="rulesInfo">Rules checked 9 Dec 2026</p>
+  </div>
+  <div class="panel ask">
+    <form class="form" id="askForm" autocomplete="off">
+      <div>
+        <label for="fText">Describe it (optional)</label>
+        <div style="display:flex;gap:8px"><input id="fText" placeholder="e.g. ¥12,000 dinner in Osaka, Apple Pay"><button type="button" id="parseBtn" title="Fill the form from your description">Fill</button></div>
+        <p class="small mute" id="parseMsg" hidden></p>
+      </div>
+      <div class="row2">
+        <div><label for="fAmt">Amount in HK$</label><input id="fAmt" class="amt num" inputmode="decimal" value="1000"></div>
+        <div><label for="fDate">Date</label><input id="fDate" type="date"></div>
+      </div>
+      <div><label>Charged in</label><div class="seg" data-k="currency"><button type="button" data-v="hkd">HKD</button><button type="button" data-v="fx">Foreign currency</button></div></div>
+      <div><label>Merchant is</label><div class="seg" data-k="region"><button type="button" data-v="hk">In Hong Kong</button><button type="button" data-v="overseas">Overseas / China / Macau</button></div></div>
+      <div><label>Channel</label><div class="seg" data-k="channel"><button type="button" data-v="instore">In store</button><button type="button" data-v="online">Online</button></div></div>
+      <div><label>Category</label><div class="chips" data-k="category">
+        <button type="button" data-v="dining">Dining</button><button type="button" data-v="supermarket">Supermarket</button><button type="button" data-v="shopping">Shopping</button><button type="button" data-v="travel">Travel</button><button type="button" data-v="tuition">Tuition</button><button type="button" data-v="bills">Bills</button><button type="button" data-v="tax">Tax</button><button type="button" data-v="other">Other</button></div></div>
+      <div class="row2">
+        <div><label for="fMerchant">Merchant</label><input id="fMerchant" placeholder="Sushiro, HKTVmall…"></div>
+        <div><label for="fPay">Paid by</label><select id="fPay">
+          <option value="card">Card / Apple Pay / Google Pay</option><option value="ewallet">Alipay, WeChat Pay, PayMe (paying)</option><option value="ewallet_topup">E-wallet top-up</option><option value="octopus">Octopus auto top-up</option><option value="billpay">Bank bill payment</option></select></div>
+      </div>
+    </form>
+    <div class="ledger" id="ledger" aria-live="polite"></div>
+  </div>
+</div></div>
+
+<style>
+.meters{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.meter{padding:14px 16px}.bar{height:10px;background:var(--rule);margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--ink)}.bar i.full{background:var(--brick)}
+</style>
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Caps left</h2>
+  <p class="mute small" id="capsNote">From your spend log. Caps reset on the dates shown.</p>
+  <div class="meters" id="caps"></div>
+</div></div>
+
+<style>
+.offers{display:grid;gap:14px}
+.offer{padding:18px}.offer header{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:10px}
+.tag{font-size:13px;border:1px solid var(--rule);padding:2px 8px;white-space:nowrap}.tag.urgent{border-color:var(--brick);color:var(--brick)}.tag.ok{border-color:var(--ok);color:var(--ok)}
+.req{padding:8px 0;border-bottom:1px solid var(--rule)}.req:last-of-type{border-bottom:0}
+.alert{font-size:14px;padding:6px 10px;margin:4px 0;border-left:3px solid var(--warn)}.alert.urgent{border-left-color:var(--brick)}
+.flag{font-size:13px;color:var(--warn)}
+.regrow{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-top:10px}.regrow input{width:auto}
+details summary{cursor:pointer;min-height:32px}
+</style>
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Seasonal offers</h2>
+  <p class="mute small">Register before you spend. Progress counts only purchases logged on or after the date you registered.</p>
+  <div class="offers" id="offers"></div>
+</div></div>
+
+<style>
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:500}td.r,th.r{text-align:right}
+.logbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.drop{border:1px dashed var(--mute);padding:14px;margin:12px 0}
+.ghost{border-color:var(--rule)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Spend log</h2>
+  <p class="mute small" id="saveState">Connecting to your saved data…</p>
+  <div class="logbar">
+    <button type="button" class="primary" id="logBtn">Log the purchase above</button>
+    <select id="logCard" style="width:auto" aria-label="Card used"></select>
+    <label class="ghost" style="margin:0;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);padding:0 12px;min-height:44px;cursor:pointer">Import a statement<input type="file" id="stmtFile" accept=".pdf,.csv,.txt" style="display:none"></label>
+  </div>
+  <div id="importBox" hidden class="panel drop"></div>
+  <div class="panel scroll"><table class="stack" id="txTable"><thead><tr><th>Date</th><th>Merchant</th><th>Card</th><th>Type</th><th class="r">HK$</th><th></th></tr></thead><tbody></tbody></table></div>
+</div></div>
+
+<style>
+.wallet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}.wallet .panel{padding:18px}
+.cardrow{display:flex;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid var(--rule)}.cardrow input{width:22px;height:22px;min-height:0}
+@media(max-width:760px){.wallet{grid-template-columns:1fr}}
+</style>
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Wallet and settings</h2>
+  <div class="wallet" style="margin-top:14px">
+    <div class="panel"><h3>Cards you hold</h3><div id="walletList"></div></div>
+    <div class="panel" style="display:grid;gap:12px;align-content:start">
+      <h3>How to value rewards</h3>
+      <div><label for="sMile">Value of 1 Asia Mile (HK$)</label><input id="sMile" class="num" inputmode="decimal" value="0.10"></div>
+      <div><label for="sStmt">Citi PremierMiles statement starts on day</label><input id="sStmt" class="num" inputmode="numeric" value="1"></div>
+      <p class="small mute">HSBC RewardCash counts as HK$1 or 10 miles, whichever is worth more at your mile value. +FUN Dollars count as HK$1.</p>
+    </div>
+  </div>
+</div></div>
+
+<style>.src li{margin:6px 0}</style>
+<div class="band" style="padding-top:0"><div class="wrap">
+  <h2>Source check</h2>
+  <p class="mute small">Offers are cross-checked between Mr Miles and Siu C flymiles, then against the bank's own terms. Anything that still disagrees or cannot be confirmed is listed here.</p>
+  <ul class="src" id="flags"></ul>
+  <p class="small mute" id="rulesSrc"></p>
+</div></div>
+
+<script type="application/json" id="rulesData">/*RULES*/</script>
+<script type="application/json" id="promosData">/*PROMOS*/</script>
+<script>/*ENGINE*/</script>
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const money = (n) => (n < 0 ? "−" : "") + "HK$" + Math.abs(n).toLocaleString("en-HK", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const E = window.CardEngine;
+
+let RULES = JSON.parse($("#rulesData").textContent);
+let PROMOS = JSON.parse($("#promosData").textContent);
+let FLAGS = [];
+const ALLCARDS = () => RULES.cards.map((c) => c.id);
+const cardName = (id) => (RULES.cards.find((c) => c.id === id) || { name: id }).name;
+
+let profile = { wallet: ALLCARDS(), settings: { mileValue: 0.1, statementDay: { "citi-pm": 1 } }, registrations: {} };
+let txs = []; // {id, date, amount, currency, region, channel, category, merchant, payment, card, source}
+let db = null, profVersion = false;
+const state = { currency: "hkd", region: "hk", channel: "instore", category: "other" };
+
+// ---------- form ----------
+$("#fDate").value = today();
+function syncSegs() {
+  document.querySelectorAll("[data-k]").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(state[g.dataset.k] === b.dataset.v))));
+}
+document.querySelectorAll("[data-k]").forEach((g) => g.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-v]"); if (!b) return;
+  state[g.dataset.k] = b.dataset.v;
+  if (g.dataset.k === "currency" && b.dataset.v === "fx") state.region = "overseas";
+  syncSegs(); render();
+}));
+["#fAmt", "#fDate", "#fMerchant", "#fPay"].forEach((s) => $(s).addEventListener("input", render));
+$("#askForm").addEventListener("submit", (e) => e.preventDefault());
+
+function purchase() {
+  return Object.assign({}, state, { amount: Math.max(0, parseFloat(String($("#fAmt").value).replace(/[^0-9.]/g, "")) || 0), date: $("#fDate").value || today(), merchant: $("#fMerchant").value.trim(), payment: $("#fPay").value });
+}
+
+function renderLedger() {
+  const p = purchase();
+  const L = $("#ledger");
+  if (!p.amount) { L.innerHTML = '<p class="empty">Enter an amount to rank your cards.</p>'; return; }
+  if (!profile.wallet.length) { L.innerHTML = '<p class="empty">Tick the cards you hold under Wallet and settings.</p>'; return; }
+  const res = E.recommend(RULES, p, profile.wallet, txs, profile.settings);
+  const w = res[0];
+  const pct = (r) => (r.netRate * 100).toFixed(2) + "%";
+  const unitTxt = (r) => r.unit === "MILE" ? Math.round(r.units).toLocaleString() + " miles" : r.unit === "RC" ? "$" + r.units + " RewardCash" : "$" + r.units + " +FUN Dollars";
+  const hints = (r) => E.promoHints(PROMOS, p, r.card, profile.registrations).map((h) => '<div class="hint">Counts toward: ' + esc(h.label) + (h.registered ? "" : " (register first)") + "</div>").join("");
+  const lines = (r) => r.lines.map((l) => esc(l.label) + (l.spend !== p.amount ? " on " + money(l.spend) : "")).join(" + ");
+  let html = '<div class="win"><p class="small mute" style="margin:0">Use</p><div class="n">' + esc(w.name) + '</div><div class="v num">' + money(w.net) + '</div><p class="small" style="margin:6px 0 0">' + esc(unitTxt(w)) + (w.fee ? " − " + money(w.fee) + " fee" : "") + " · " + pct(w) + " net</p>" +
+    '<p class="why" style="margin:6px 0 0">' + lines(w) + "</p>" + w.warnings.map((x) => '<div class="warn">' + esc(x) + "</div>").join("") + w.notes.map((x) => '<div class="small mute">' + esc(x) + "</div>").join("") + hints(w) + "</div>";
+  html += res.slice(1).map((r) => '<div class="line"><div><strong>' + esc(r.name) + '</strong> <span class="small mute">' + esc(unitTxt(r)) + (r.fee ? " − " + money(r.fee) + " fee" : "") + '</span></div><div class="net num">' + money(r.net) + '</div><div class="why">' + lines(r) + " · " + pct(r) + "</div>" + r.warnings.map((x) => '<div class="why warn">' + esc(x) + "</div>").join("") + "</div>").join("");
+  L.innerHTML = html;
+  const sel = $("#logCard"), cur = sel.value;
+  sel.innerHTML = res.map((r) => '<option value="' + esc(r.card) + '">' + esc(r.name) + "</option>").join("");
+  sel.value = res.some((r) => r.card === cur) && sel.dataset.touched ? cur : w.card;
+}
+$("#logCard").addEventListener("change", (e) => (e.target.dataset.touched = "1"));
+
+function renderCaps() {
+  const d = $("#fDate").value || today();
+  const caps = E.capStatus(RULES, profile.wallet, txs, profile.settings, d).filter((c) => c.active);
+  const perTxt = { month: "this month", year: "this year", promo: "for the offer", statement: "this statement" };
+  $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="panel meter"><div class="small mute">' + esc(c.name) + '</div><strong>' + esc(c.label) + '</strong><div class="bar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small" style="font-variant-numeric:tabular-nums">' + money(c.left) + " left of " + money(c.cap) + " " + (perTxt[c.per] || "") + (c.validTo ? " · offer ends " + esc(c.validTo) : "") + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards on this date.</p>';
+}
+
+function renderOffers() {
+  const d = today();
+  const st = E.promoStatus(PROMOS, txs, profile.wallet, profile.registrations, d);
+  $("#offers").innerHTML = st.map((o) => {
+    if (o.watch) return '<div class="panel offer"><header><h3>' + esc(o.title) + '</h3><span class="tag urgent">' + esc(o.date) + "</span></header></div>";
+    const regTag = o.registered ? '<span class="tag ok">Registered ' + esc(o.registered) + "</span>" : o.register.required ? '<span class="tag urgent">Not registered</span>' : "";
+    const reqs = o.requirements.map((r) => { const f = Math.min(100, (r.spent / r.target) * 100); return '<div class="req"><div>' + esc(r.label) + '</div><div class="bar"><i class="' + (r.done ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small" style="font-variant-numeric:tabular-nums">' + (r.done ? "Reached" : money(r.left) + " to go · about " + money(r.perWeek) + " a week") + " · " + money(r.spent) + " counted · window " + esc(r.window.from) + " to " + esc(r.window.to) + "</div></div>"; }).join("");
+    return '<div class="panel offer"><header><div><span class="small mute">' + esc(o.bank) + "</span><h3>" + esc(o.title) + '</h3></div><div style="display:flex;gap:6px;flex-wrap:wrap">' + regTag + '<span class="tag">' + esc(o.period.from) + " to " + esc(o.period.to) + "</span></div></header>" +
+      o.alerts.map((a) => '<div class="alert ' + (a.level === "urgent" ? "urgent" : "") + '">' + esc(a.text) + "</div>").join("") + reqs +
+      (o.draw ? '<p class="small">' + esc(o.draw) + "</p>" : "") + (o.credit ? '<p class="small mute">' + esc(o.credit) + "</p>" : "") +
+      o.flags.map((f) => '<p class="flag">⚑ ' + esc(f) + "</p>").join("") +
+      '<div class="regrow"><div><label for="reg-' + esc(o.id) + '">I registered on</label><input type="date" id="reg-' + esc(o.id) + '" value="' + esc(o.registered || "") + '"></div><button type="button" data-reg="' + esc(o.id) + '">Save</button>' + (o.registered ? '<button type="button" class="ghost" data-unreg="' + esc(o.id) + '">Clear</button>' : "") + "</div>" +
+      '<details><summary class="small">Sources</summary>' + o.sources.filter((s) => s.startsWith("https://")).map((s) => '<div class="small"><a href="' + esc(s) + '">' + esc(s) + "</a></div>").join("") + (o.register.url && o.register.url.startsWith("https://") ? '<div class="small">Register: <a href="' + esc(o.register.url) + '">' + esc(o.register.where) + "</a></div>" : "") + "</details></div>";
+  }).join("") || '<p class="mute">No seasonal offers for your cards right now.</p>';
+}
+$("#offers").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.reg) { const v = $("#reg-" + CSS.escape(b.dataset.reg)).value; if (!v) return; profile.registrations = Object.assign({}, profile.registrations, { [b.dataset.reg]: v }); saveProfile(); render(); }
+  if (b.dataset.unreg) { const r = Object.assign({}, profile.registrations); delete r[b.dataset.unreg]; profile.registrations = r; saveProfile(); render(); }
+});
+
+const typeTxt = (t) => [t.currency === "fx" ? "foreign" : "", t.region === "overseas" ? "overseas" : "", t.channel === "online" ? "online" : "", t.category && t.category !== "other" ? t.category : "", t.payment && t.payment !== "card" ? t.payment : ""].filter(Boolean).join(", ") || "local";
+function renderTx() {
+  const rows = [...txs].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 200);
+  $("#txTable tbody").innerHTML = rows.length ? rows.map((t) => '<tr><td class="num">' + esc(t.date) + "</td><td>" + esc(t.merchant || "—") + (t.source === "statement" ? ' <span class="small mute">statement</span>' : "") + "</td><td>" + esc(cardName(t.card)) + "</td><td>" + esc(typeTxt(t)) + '</td><td class="r num">' + money(t.amount) + '</td><td class="r"><button type="button" class="ghost" data-del="' + esc(t.id) + '" aria-label="Delete">Delete</button></td></tr>').join("") : '<tr><td colspan="6" class="mute">Nothing logged yet. Log purchases as you go, or import a statement.</td></tr>';
+}
+$("#txTable").addEventListener("click", (e) => { const b = e.target.closest("[data-del]"); if (b) delTx(b.dataset.del); });
+
+function renderWallet() {
+  $("#walletList").innerHTML = RULES.cards.map((c) => '<label class="cardrow" style="color:var(--ink);font-size:16px;margin:0"><input type="checkbox" data-card="' + esc(c.id) + '"' + (profile.wallet.includes(c.id) ? " checked" : "") + "> " + esc(c.name) + ' <span class="small mute">' + esc(c.network) + "</span></label>").join("");
+  $("#sMile").value = profile.settings.mileValue ?? 0.1;
+  $("#sStmt").value = (profile.settings.statementDay || {})["citi-pm"] ?? 1;
+}
+$("#walletList").addEventListener("change", (e) => { const c = e.target.dataset.card; if (!c) return; profile.wallet = e.target.checked ? [...new Set([...profile.wallet, c])] : profile.wallet.filter((x) => x !== c); saveProfile(); render(); });
+$("#sMile").addEventListener("change", () => { const v = parseFloat($("#sMile").value); if (v >= 0 && v < 1) { profile.settings = Object.assign({}, profile.settings, { mileValue: v }); saveProfile(); render(); } });
+$("#sStmt").addEventListener("change", () => { const v = parseInt($("#sStmt").value, 10); if (v >= 1 && v <= 28) { profile.settings = Object.assign({}, profile.settings, { statementDay: { "citi-pm": v } }); saveProfile(); render(); } });
+
+function renderFlags() {
+  const all = [...FLAGS, ...PROMOS.promos.flatMap((p) => (p.flags || []).map((f) => ({ text: f, about: p.title })))];
+  $("#flags").innerHTML = all.map((f) => "<li>" + (f.about ? "<strong>" + esc(f.about) + ":</strong> " : "") + esc(f.text) + "</li>").join("");
+  $("#rulesInfo").textContent = "Rules checked " + RULES.verifiedOn + " · offers checked " + PROMOS.verifiedOn;
+  $("#rulesSrc").textContent = "Rules version " + RULES.version + ". Mile value and fees are estimates; bank terms decide what you are paid.";
+}
+
+function render() { renderLedger(); renderCaps(); renderOffers(); renderTx(); }
+
+// ---------- saving ----------
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+async function saveProfile() {
+  if (!db) return;
+  try { await db.doc("me/profile").set({ wallet: profile.wallet, settings: profile.settings, registrations: profile.registrations, updated: new Date().toISOString() }); }
+  catch (e) { $("#saveState").textContent = "Could not save settings: " + (e.message || e); }
+}
+async function addTx(t) {
+  t.id = t.id || uid();
+  txs = [...txs.filter((x) => x.id !== t.id), t];
+  render();
+  if (db) try { await db.doc("me/profile/tx/" + t.id).set(t); } catch (e) { $("#saveState").textContent = "Could not save: " + (e.message || e); }
+}
+async function delTx(id) {
+  txs = txs.filter((x) => x.id !== id); render();
+  if (db) try { await db.doc("me/profile/tx/" + id).delete(); } catch (e) {}
+}
+$("#logBtn").addEventListener("click", () => {
+  const p = purchase(); if (!p.amount) return;
+  addTx(Object.assign(p, { card: $("#logCard").value, source: "manual", logged: new Date().toISOString() }));
+  $("#saveState").textContent = "Logged " + money(p.amount) + " on " + cardName($("#logCard").value) + ".";
+});
+
+(async () => {
+  const timer = setTimeout(() => { if (!db) $("#saveState").textContent = "Your saved data is taking a while to load. Purchases you log now may not be saved."; }, 10000);
+  try { db = await claude.use("db"); } catch (e) { db = null; }
+  if (!db) { clearTimeout(timer); $("#saveState").textContent = "Saving is unavailable here (signed out?). The picker still works."; return; }
+  let gotProfile = false, gotTx = false;
+  const done = () => { if (gotProfile && gotTx) { clearTimeout(timer); $("#saveState").textContent = txs.length + " purchases logged. Saved privately to this page."; } };
+  db.doc("me/profile").onSnapshot((s) => { if (s.exists) { const d = s.data(); profile = { wallet: d.wallet ? [...d.wallet] : ALLCARDS(), settings: Object.assign({ mileValue: 0.1, statementDay: { "citi-pm": 1 } }, d.settings || {}), registrations: Object.assign({}, d.registrations || {}) }; } gotProfile = true; renderWallet(); render(); done(); }, (e) => { $("#saveState").textContent = "Could not load settings: " + (e.message || e); });
+  db.collection("me/profile/tx").onSnapshot((s) => { txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); gotTx = true; render(); done(); }, (e) => { $("#saveState").textContent = "Could not load your log: " + (e.message || e); });
+  db.doc("config/rules").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.rules && d.rules.version >= RULES.version) { RULES = JSON.parse(JSON.stringify(d.rules)); renderWallet(); renderFlags(); render(); } } }, () => {});
+  db.doc("config/promos").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.promos && d.promos.version >= PROMOS.version) { PROMOS = JSON.parse(JSON.stringify(d.promos)); renderFlags(); render(); } } }, () => {});
+  db.doc("config/flags").onSnapshot((s) => { if (s.exists) { FLAGS = (s.data().items || []).map((x) => ({ text: x.text, about: x.about })); renderFlags(); } }, () => {});
+})();
+
+// ---------- Claude: describe a purchase, read a statement ----------
+let sample = null;
+claude.use("sample").then((s) => { sample = s; if (!s) { $("#parseBtn").hidden = true; } }).catch(() => { $("#parseBtn").hidden = true; });
+const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd" or "fx" = charged in a foreign currency), region ("hk" or "overseas" incl. mainland China and Macau), channel ("instore" or "online"), category (one of dining, supermarket, shopping, travel, tuition, bills, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
+$("#parseBtn").addEventListener("click", async () => {
+  const text = $("#fText").value.trim(); if (!text || !sample) return;
+  const m = $("#parseMsg"); m.hidden = false; m.textContent = "Reading…";
+  try {
+    const r = await sample.json("Turn this Hong Kong credit card purchase into JSON. " + FIELDS + " Reply with one JSON object only.\n\nPurchase: " + text, { modelTier: "quick" });
+    if (r.amount) $("#fAmt").value = Math.round(r.amount * 100) / 100;
+    if (r.merchant) $("#fMerchant").value = String(r.merchant).slice(0, 80);
+    for (const k of ["currency", "region", "channel", "category"]) if (r[k] && document.querySelector('[data-k="' + k + '"] [data-v="' + CSS.escape(r[k]) + '"]')) state[k] = r[k];
+    if (r.payment && [...$("#fPay").options].some((o) => o.value === r.payment)) $("#fPay").value = r.payment;
+    syncSegs(); render(); m.textContent = "Filled from your description. Check the amount: foreign currency is converted at an estimated rate.";
+  } catch (e) { m.textContent = e.code === "not_granted" ? "Claude is not available on this page." : "Could not read that. Fill the form instead."; }
+});
+
+let pdfReady = null;
+function loadPdf() {
+  if (pdfReady) return pdfReady;
+  const add = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  pdfReady = add("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js").then(() => add("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"));
+  return pdfReady;
+}
+async function fileText(f) {
+  if (!/\.pdf$/i.test(f.name)) return await f.text();
+  await loadPdf();
+  const doc = await window.pdfjsLib.getDocument({ data: await f.arrayBuffer() }).promise;
+  let out = "";
+  for (let i = 1; i <= Math.min(doc.numPages, 12); i++) { const pg = await doc.getPage(i); const c = await pg.getTextContent(); out += c.items.map((x) => x.str).join(" ") + "\n"; }
+  return out;
+}
+let pending = [];
+$("#stmtFile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const box = $("#importBox"); box.hidden = false;
+  if (!sample) { box.textContent = "Reading statements needs Claude, which is not available on this page."; return; }
+  box.innerHTML = '<p>Reading ' + esc(f.name) + "…</p>";
+  try {
+    const text = (await fileText(f)).slice(0, 40000);
+    box.innerHTML = '<p>Finding the purchases in ' + esc(f.name) + "…</p>";
+    const r = await sample.json("This is a Hong Kong credit card statement. List every purchase (skip payments received, fees, interest, rebates credited). For each give date (YYYY-MM-DD), amount (the HKD amount posted; refunds negative), and " + FIELDS + " Also give card: which of these the statement is for, if you can tell: " + RULES.cards.map((c) => c.id + " = " + c.name).join(", ") + ". Reply with JSON {\"card\": string|null, \"items\": [...]}.\n\nStatement text:\n" + text, { modelTier: "default" });
+    const items = (r.items || []).filter((x) => x && x.date && typeof x.amount === "number");
+    const guess = ALLCARDS().includes(r.card) ? r.card : profile.wallet[0];
+    pending = items.map((x) => ({ date: String(x.date).slice(0, 10), amount: Math.round(x.amount * 100) / 100, currency: x.currency === "fx" ? "fx" : "hkd", region: x.region === "overseas" ? "overseas" : "hk", channel: x.channel === "online" ? "online" : "instore", category: x.category || "other", merchant: String(x.merchant || "").slice(0, 80), payment: x.payment || "card" }));
+    const dup = (t, card) => txs.find((y) => y.card === card && Math.abs(y.amount - t.amount) < 0.01 && Math.abs(Date.parse(y.date) - Date.parse(t.date)) <= 3 * 86400000);
+    const draw = () => {
+      const card = $("#impCard") ? $("#impCard").value : guess;
+      box.innerHTML = '<h3>' + pending.length + ' purchases found</h3><p class="small mute">Check them before importing. Ones that match a purchase you already logged (same card, amount, within 3 days) will replace it with the statement version.</p><div class="logbar"><select id="impCard" style="width:auto">' + RULES.cards.map((c) => '<option value="' + esc(c.id) + '"' + (c.id === card ? " selected" : "") + ">" + esc(c.name) + "</option>").join("") + '</select><button type="button" class="primary" id="impGo">Import</button><button type="button" id="impCancel">Cancel</button></div><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Merchant</th><th>Type</th><th class="r">HK$</th><th>Status</th></tr></thead><tbody>' + pending.map((t) => '<tr><td class="num">' + esc(t.date) + "</td><td>" + esc(t.merchant) + "</td><td>" + esc(typeTxt(t)) + '</td><td class="r num">' + money(t.amount) + "</td><td>" + (dup(t, card) ? "replaces logged" : "new") + "</td></tr>").join("") + "</tbody></table></div>";
+      $("#impCard").addEventListener("change", draw);
+      $("#impCancel").addEventListener("click", () => { box.hidden = true; pending = []; });
+      $("#impGo").addEventListener("click", async () => {
+        const c = $("#impCard").value;
+        for (const t of pending) { const d = dup(t, c); await addTx(Object.assign({}, t, { id: d ? d.id : undefined, card: c, source: "statement", logged: new Date().toISOString() })); }
+        box.innerHTML = "<p>Imported " + pending.length + " purchases for " + esc(cardName(c)) + ".</p>"; pending = [];
+      });
+    };
+    draw();
+  } catch (err) { box.textContent = "Could not read that statement" + (err.code === "rate_limited" ? " (busy, try again in a minute)." : ". Try a CSV export, or log purchases by hand."); }
+});
+
+syncSegs(); renderWallet(); renderFlags(); render();
+}
+</script>
+</body>
+</html>

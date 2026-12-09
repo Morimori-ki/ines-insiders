@@ -1,0 +1,110 @@
+{
+  "version": "2026-12-09",
+  "verifiedOn": "2026-12-09",
+  "notes": [
+    "Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.",
+    "Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.",
+    "flags lists anything sources disagree on or that could not be confirmed."
+  ],
+  "promos": [
+    {
+      "id": "hsbc-winter-2026",
+      "bank": "HSBC",
+      "title": "HSBC Red Hot Winter Delight (最紅冬日賞): local and overseas",
+      "cards": ["hsbc-red", "hsbc-vs"],
+      "period": { "from": "2026-11-20", "to": "2027-02-28" },
+      "register": { "required": true, "where": "HSBC Reward+ app: 最紅冬日賞—本地及海外簽賬優惠", "by": "2027-02-28", "beforeSpend": true, "url": "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/winter-delight/local-and-overseas/" },
+      "requirements": [
+        { "id": "t15k", "label": "HK$15,000 eligible spend → extra 3% on in-store dining and overseas (max $150 RC)", "target": 15000, "per": "period", "cards": ["hsbc-red", "hsbc-vs"], "excludePayment": ["ewallet", "ewallet_topup", "octopus", "billpay"], "excludeMerchant": ["sogo", "broadway", "百老滙", "mannings", "萬寧", "gnc"], "reward": { "units": 150, "unit": "RC" } },
+        { "id": "t30k", "label": "HK$30,000 eligible spend → extra 5% on in-store dining and overseas (max $300 RC)", "target": 30000, "per": "period", "cards": ["hsbc-red", "hsbc-vs"], "excludePayment": ["ewallet", "ewallet_topup", "octopus", "billpay"], "excludeMerchant": ["sogo", "broadway", "百老滙", "mannings", "萬寧", "gnc"], "reward": { "units": 300, "unit": "RC" } },
+        { "id": "visa58k", "label": "HK$58,000 on an HSBC Visa card (your Visa Signature) → extra $500 RC", "target": 58000, "per": "period", "cards": ["hsbc-vs"], "excludePayment": ["ewallet", "ewallet_topup", "octopus", "billpay"], "excludeMerchant": ["sogo", "broadway", "百老滙", "mannings", "萬寧", "gnc"], "reward": { "units": 500, "unit": "RC" } }
+      ],
+      "draw": "One lucky-draw entry for each eligible spend of HK$250 or more.",
+      "credit": "Extra RC credited by 31 May 2027.",
+      "sources": ["https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/winter-delight/local-and-overseas/", "https://www.mrmiles.hk/red-hot-winter/"],
+      "flags": ["Whether the 3%/5% applies only to spend above the threshold or to all dining/overseas spend in the period is not clear from the official page. The official T&C PDF could not be read; Mr Miles says spend caps are HK$5,000 (3%) and HK$6,000 (5%)."]
+    },
+    {
+      "id": "hsbc-tax-2026",
+      "bank": "HSBC",
+      "title": "HSBC tax payment offer 2026/27",
+      "cards": ["hsbc-red", "hsbc-vs"],
+      "period": { "from": "2026-11-20", "to": "2027-02-28" },
+      "register": { "required": true, "where": "HSBC Reward+ app", "by": "2027-02-28", "beforeSpend": true, "url": "https://www.hsbc.com.hk/content/dam/hsbc/hk/vam/pdf/26taxpayTnC_TC.pdf" },
+      "requirements": [
+        { "id": "retail15k", "label": "HK$15,000 eligible retail spend (needed as well as the tax)", "target": 15000, "per": "period", "cards": ["hsbc-red", "hsbc-vs"], "excludePayment": ["ewallet", "ewallet_topup", "octopus", "billpay", "tax"] },
+        { "id": "tax30k", "label": "HK$30,000+ tax paid by card through HSBC Online/Mobile Banking → $50 RC (HK$50k $100, HK$75k $150, HK$100k $300, HK$200k $400)", "target": 30000, "per": "period", "cards": ["hsbc-red", "hsbc-vs"], "onlyCategory": ["tax"], "reward": { "units": 50, "unit": "RC" } }
+      ],
+      "credit": "Extra RC credited by 31 May 2027.",
+      "sources": ["https://www.mrmiles.hk/hsbc-tax/", "https://www.hsbc.com.hk/content/dam/hsbc/hk/vam/pdf/26taxpayTnC_TC.pdf"],
+      "flags": ["Red is not named in the tax tiers but appears in the T&C card list (per Mr Miles). Pay the tax with the Visa Signature to be safe."]
+    },
+    {
+      "id": "hs-winter-2026",
+      "bank": "Hang Seng",
+      "title": "Hang Seng Winter Spending Rewards 2026/27 (冬日簽賬賞)",
+      "cards": ["hs-cuhk"],
+      "period": { "from": "2026-12-01", "to": "2027-02-28" },
+      "phases": [
+        { "id": "p1", "from": "2026-12-01", "to": "2026-12-31" },
+        { "id": "p2", "from": "2027-01-01", "to": "2027-01-31" },
+        { "id": "p3", "from": "2027-02-01", "to": "2027-02-28" }
+      ],
+      "register": { "required": true, "where": "Hang Seng app → +FUN Centre, or the online registration page (once, with the primary card)", "by": "2027-02-28", "beforeSpend": true, "url": "https://cms.hangseng.com/cms/emkt/pmo/grp05/p52/eng/index.html" },
+      "requirements": [
+        { "id": "r1-6k", "label": "Reward 1: HK$6,000 in the phase → $100 +FUN Dollars (Visa cards)", "target": 6000, "per": "phase", "minTxn": 500, "cards": ["hs-cuhk"], "excludePayment": ["ewallet", "ewallet_topup", "octopus", "billpay", "tax"], "excludeCategory": ["tuition"], "reward": { "units": 100, "unit": "FUN" } },
+        { "id": "r1-12k", "label": "Reward 1: HK$12,000 in the phase → $200 +FUN Dollars", "target": 12000, "per": "phase", "minTxn": 500, "cards": ["hs-cuhk"], "excludePayment": ["ewallet", "ewallet_topup", "octopus", "billpay", "tax"], "excludeCategory": ["tuition"], "reward": { "units": 200, "unit": "FUN" } },
+        { "id": "r2-dining-online", "label": "Reward 2: plus HK$6,000 local dining or online in the phase → $200 +FUN Dollars", "target": 6000, "per": "phase", "minTxn": 500, "cards": ["hs-cuhk"], "onlyWhen": { "any": [ { "region": ["hk"], "category": ["dining"], "channel": ["instore"] }, { "channel": ["online"] } ] }, "excludePayment": ["ewallet", "ewallet_topup", "octopus", "billpay", "tax"], "reward": { "units": 200, "unit": "FUN" } },
+        { "id": "r3-60k", "label": "Reward 3: HK$60,000 over the whole period → $600 +FUN Dollars (+$200 if all on Visa)", "target": 60000, "per": "period", "minTxn": 500, "cards": ["hs-cuhk"], "excludePayment": ["ewallet", "ewallet_topup", "octopus", "billpay", "tax"], "excludeCategory": ["tuition"], "reward": { "units": 800, "unit": "FUN" } }
+      ],
+      "credit": "Spend must post by 15 Mar 2027; +FUN Dollars credited by end of May 2027.",
+      "sources": ["https://www.hangseng.com/cms/emkt/pmo/grp05/p52/chi/pdf/Winter%20Spending%20Rewards%20TnC%201126.pdf", "https://www.mrmiles.hk/hangseng-winter/"],
+      "flags": [
+        "Sources disagree: Mr Miles says HK$12,000 in a phase gives $400 +FUN Dollars on a Visa card; the Hang Seng T&C table shows $200 (with $400 as the per-phase maximum, which may include Reward 2). Using the lower T&C figure until confirmed.",
+        "The T&C covers affinity cards. Your CUHK card is listed as a Visa Platinum card by MoneyHero, so the Visa-only rewards should apply. Confirm on the card."
+      ]
+    },
+    {
+      "id": "hs-tuition-2026",
+      "bank": "Hang Seng",
+      "title": "Hang Seng affinity card: 2.4% on tuition, exam fees and bookstores",
+      "cards": ["hs-cuhk"],
+      "period": { "from": "2026-01-01", "to": "2026-12-31" },
+      "register": { "required": true, "where": "hangseng.com/aupromo (one time)", "by": "2026-12-31", "beforeSpend": true, "url": "https://cms.hangseng.com/cms/emkt/pmo/grp06/p16/eng/index.html" },
+      "requirements": [
+        { "id": "tuition", "label": "Extra 2% on up to HK$10,000 of tuition (max $200 +FUN Dollars)", "target": 10000, "per": "period", "cards": ["hs-cuhk"], "onlyCategory": ["tuition"], "reward": { "units": 200, "unit": "FUN" } }
+      ],
+      "sources": ["https://www.mrmiles.hk/hang-seng-student/"],
+      "flags": ["Mr Miles does not say whether the $200 cap is per year or for the whole offer."]
+    },
+    {
+      "id": "citi-wow-draw",
+      "bank": "Citi",
+      "title": "Citi 簽出驚喜大抽獎 WOW (Mastercard lucky draw)",
+      "cards": ["citi-pm"],
+      "period": { "from": "2026-11-02", "to": "2027-01-31" },
+      "register": { "required": true, "where": "citibank.hk/megadraw", "by": "2027-01-31", "beforeSpend": true, "url": "https://www.citibank.com.hk" },
+      "requirements": [],
+      "draw": "Spend a set amount on a Citi Mastercard to enter a draw (prizes near HK$1,000,000 in total). No guaranteed rebate.",
+      "sources": ["https://www.moneyhero.com.hk/zh/credit-card/products/citi-premiermiles-card?tid=djw0wpjwzi", "https://www.moneysmart.hk/zh-hk/credit-cards/citibank-premiermiles-card?utm_format=text"],
+      "flags": ["The spend amount per draw entry was not found in either source. Not confirmed on Citi's own site."]
+    },
+    {
+      "id": "citi-payall-2026",
+      "bank": "Citi",
+      "title": "Citi PayAll tax and bills bonus",
+      "cards": ["citi-pm"],
+      "period": { "from": "2026-11-15", "to": "2027-03-31" },
+      "register": { "required": true, "where": "Citi Mobile App → Get More (first 20,000 registrants)", "by": "2027-03-31", "beforeSpend": true, "quota": 20000, "url": "https://www.citibank.com.hk" },
+      "requirements": [
+        { "id": "payall50k", "label": "HK$50,000 of Citi PayAll payments → extra cash rebate (up to 1%, max HK$3,500)", "target": 50000, "per": "period", "cards": ["citi-pm"], "onlyCategory": ["payall"] }
+      ],
+      "sources": ["https://www.moneyhero.com.hk/zh/credit-card/products/citi-premiermiles-card?tid=djw0wpjwzi"],
+      "flags": ["You must pay the Citi PayAll service fee for transactions to count, so the net gain may be small. Tier table not confirmed on Citi's site."]
+    }
+  ],
+  "watch": [
+    { "id": "red-2027", "date": "2027-01-01", "label": "HSBC Red 4% online / 8% merchant terms end 31 Dec 2026. Check the 2027 terms." },
+    { "id": "ryc-2027", "date": "2027-01-01", "label": "HSBC Red Hot Rewards of Your Choice 2027 starts. Confirm your 5X is on 賞世界 in Reward+ (2027 registration closes 31 Oct 2027)." }
+  ]
+}
