@@ -498,7 +498,7 @@
     },
     {
       "id": "visa-spread-small",
-      "why": "Visa's JPY rate 1% worse than market still leaves Visa Signature ahead (CUHK card is Mastercard since Nov 2026, so not hit)",
+      "why": "Visa's JPY rate 1% worse than market still leaves Visa Signature ahead (CUHK card is Mastercard since Nov 2026, so not hit) (the CUHK card is Visa too)",
       "settings": {
         "networkSpread": {
           "Visa": {
@@ -518,7 +518,7 @@
         "net": {
           "hsbc-vs": 32.5,
           "citi-pm": 27.5,
-          "hs-cuhk": -77.5,
+          "hs-cuhk": -127.5,
           "hsbc-red": -77.5
         }
       }
@@ -1343,6 +1343,25 @@
         "net": {
           "hsbc-red": 28,
           "citi-pm": 87.5
+        }
+      }
+    },
+    {
+      "id": "hs-fortress-visa-12k",
+      "why": "CUHK card is Visa: HK$12,500 at Fortress earns the HK$8,000 tier (+$200) and the Visa HK$12,000 extra (+$150) on top of 0.4%",
+      "registrations": {
+        "hs-fortress-2026": "2026-11-05"
+      },
+      "purchase": {
+        "date": "2026-12-09",
+        "merchant": "Fortress 豐澤",
+        "category": "shopping",
+        "amount": 12500
+      },
+      "expect": {
+        "best": "hs-cuhk",
+        "net": {
+          "hs-cuhk": 400
         }
       }
     }

@@ -122,6 +122,8 @@ details.od{margin-top:10px}details.od summary{cursor:pointer;font-size:14px;colo
 .reg .no{color:var(--red);font-weight:600}.reg button{min-height:0;border:0;background:none;padding:0 0 0 8px;font-size:12px;color:var(--blue);cursor:pointer}
 .reg input{font-size:13px;padding:2px 4px;min-height:0;width:auto}
 .kind{font-size:12px;color:var(--mute)}
+.youdo{margin:10px 0 0;font-size:14px;padding:8px 10px;background:var(--soft,#fff4e5);border-left:3px solid var(--red)}
+.flagh{font-size:13px;font-weight:600;margin:14px 0 4px;list-style:none}
 .trk{padding:10px 0 0}.trk .rq{font-size:14px}.trk .rq .num{font-size:13px;color:var(--mute)}.trk .done{color:var(--green);font-weight:600}
 .remind{font-size:13px;color:var(--mute);padding:10px 0 0;border-top:1px solid var(--line);margin-top:0}
 </style>
@@ -391,8 +393,12 @@ function renderOffers() {
   const short = (t) => t.replace(/\s*\(.*?\)/g, "");
   const strip = (t) => { const x = short(t).replace(/^(HSBC|Hang Seng|Citi)\s+×?\s*/, ""); return x.charAt(0).toUpperCase() + x.slice(1); };
   const links = (srcs) => (srcs || []).filter((x) => x.startsWith("https://")).map((x) => '<li><a href="' + esc(x) + '">' + esc(x.replace(/^https:\/\/(www\.)?/, "").slice(0, 60)) + "</a></li>").join("");
-  const details = (items, flags, srcs) => '<details class="od"><summary>Details' + (flags.length ? ' <span class="warn">&nbsp;· ' + flags.length + " to check</span>" : "") + "</summary><ul>" +
-    items.filter(Boolean).map((x) => "<li>" + esc(x) + "</li>").join("") + flags.map((f) => '<li class="flag">' + esc(f) + "</li>").join("") + links(srcs) + "</ul></details>";
+  // flags: who:"you" = Ines must act (shown on the card); "claude" = unconfirmed, the twice-weekly check keeps at it; "tip" = good to know
+  const todoFor = (flags) => flags.map(flagObj).filter((f) => f.who === "you").map((f) => '<p class="youdo"><strong>You:</strong> ' + esc(f.text) + "</p>").join("");
+  const details = (items, flags0, srcs) => { const flags = flags0.map(flagObj), mine = flags.filter((f) => f.who === "claude"), tips = flags.filter((f) => f.who === "tip");
+    return '<details class="od"><summary>Details' + (mine.length ? ' <span class="mute">&nbsp;· ' + mine.length + " unconfirmed, I'm checking</span>" : "") + "</summary><ul>" +
+    items.filter(Boolean).map((x) => "<li>" + esc(x) + "</li>").join("") + tips.map((f) => "<li>" + esc(f.text) + "</li>").join("") +
+    mine.map((f) => '<li class="flag"><strong>I\'m checking (Mon &amp; Thu):</strong> ' + esc(f.text) + "</li>").join("") + links(srcs) + "</ul></details>"; };
   const card = (bank, kind, title, period, corner, body) => '<div class="offer"><header><div><div class="kind">' + kind + (period ? " · " + esc(period) : "") + "</div><h3>" + esc(title) + "</h3></div>" + corner + "</header>" + body + "</div>";
 
   const seasonal = st.filter((o) => !o.watch).map((o) => {
@@ -402,7 +408,7 @@ function renderOffers() {
       return '<div class="trk"><div class="rq"><span>' + esc(r.short || short(r.label)) + "</span>" + (r.done ? '<span class="done">Done</span>' : '<span class="num">' + m0(r.spent) + " / " + m0(r.target) + "</span>") + '</div><div class="pbar"><i class="' + (r.done ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div></div>';
     }).join("");
     const where = o.register.required && !o.registered ? '<p class="act small">Register in ' + esc(o.register.where.split(/[:.;→]/)[0].trim()) + (o.register.by ? " by " + esc(dt(o.register.by)) : "") + "</p>" : "";
-    return { bank: o.bank, html: card(o.bank, "Seasonal", strip(o.title), dt(o.period.from) + " – " + dt(o.period.to), regCorner(o.id, o.registered, o.register.required, dt), where + urgent + reqs +
+    return { bank: o.bank, html: card(o.bank, "Seasonal", strip(o.title), dt(o.period.from) + " – " + dt(o.period.to), regCorner(o.id, o.registered, o.register.required, dt), where + urgent + todoFor(o.flags) + reqs +
       details([o.register.where ? "Register: " + o.register.where + (o.register.beforeSpend ? ". Spend before registering does not count." : "") : "", o.draw, o.credit, ...o.requirements.map((r) => r.label), ...o.alerts.filter((a) => a.level === "info").map((a) => a.text)], o.flags, o.sources)) };
   });
   const merchant = (PROMOS.merchantOffers || []).filter((m) => d <= m.period.to && m.cards.some((c) => profile.wallet.includes(c))).map((m) => {
@@ -413,7 +419,7 @@ function renderOffers() {
       : m.type === "tieredCumulative" ? m.tiers.map((t) => "HK$" + t.min.toLocaleString() + "+ → " + Math.round(t.rate * 100) + "%").join(" · ") : "";
     const corner = m.unconfirmed ? '<div class="reg">Not confirmed</div>' : regCorner(m.id, profile.registrations[m.id], reg.required, dt);
     return { bank: m.bank, html: card(m.bank, "Merchant", m.title.replace(/^(HSBC|Hang Seng|Citi)\s+×?\s*/, ""), m.unconfirmed ? "" : dt(m.period.from) + " – " + dt(m.period.to), corner,
-      '<p class="act">' + esc(what) + "</p>" + details([reg.where ? "Register: " + reg.where + (reg.beforeSpend ? ". Spend before registering does not count." : "") : "", m.credit, m.minTxn ? "Each purchase must be HK$" + m.minTxn + "+." : ""], m.flags || [], m.sources)) };
+      '<p class="act">' + esc(what) + "</p>" + todoFor(m.flags || []) + details([reg.where ? "Register: " + reg.where + (reg.beforeSpend ? ". Spend before registering does not count." : "") : "", m.credit, m.minTxn ? "Each purchase must be HK$" + m.minTxn + "+." : ""], m.flags || [], m.sources)) };
   });
   const remind = st.filter((o) => o.watch).map((o) => ({ bank: /hang seng/i.test(o.title) ? "Hang Seng" : /citi/i.test(o.title) ? "Citi" : "HSBC", html: '<p class="remind">' + esc(dt(o.date)) + " · " + esc(o.title) + "</p>" }));
   const order = []; for (const c of profile.wallet) { const b = ((RULES.cards.find((x) => x.id === c) || {}).bank) || (c.startsWith("hsbc") ? "HSBC" : c.startsWith("hs-") ? "Hang Seng" : "Citi"); if (!order.includes(b)) order.push(b); }
@@ -421,6 +427,7 @@ function renderOffers() {
   $("#offers").innerHTML = order.map((b) => { const items = [...seasonal, ...merchant, ...remind].filter((x) => x.bank === b); return items.length ? '<h2 class="bankh">' + esc(b) + "</h2>" + items.map((x) => x.html).join("") : ""; }).join("") || '<p class="mute">No offers for your cards right now.</p>';
 }
 // Top-right of each offer: the registration date, with Edit to change it.
+function flagObj(f) { return typeof f === "string" ? { who: "claude", text: f } : f; }
 function regCorner(id, date, required, dt) {
   if (!required) return '<div class="reg">No sign-up</div>';
   if (editingReg === id) return '<div class="reg"><input type="date" id="reg-' + esc(id) + '" value="' + esc(date || "") + '" max="' + today() + '"><button type="button" data-done="1">Done</button></div>';
@@ -462,8 +469,10 @@ for (const [id, net] of [["#sVisa", "Visa"], ["#sMc", "Mastercard"]]) $(id).addE
 $("#sStmt").addEventListener("change", () => { const raw = $("#sStmt").value.trim(), v = parseInt(raw, 10); if (raw === "" || (v >= 1 && v <= 31)) { const st = Object.assign({}, profile.settings); delete st.statementDay; st.citiStatementDate = raw === "" || v >= 31 ? 0 : v; profile.settings = st; saveProfile(); render(); } });
 
 function renderFlags() {
-  const all = [...FLAGS, ...PROMOS.promos.flatMap((p) => (p.flags || []).map((f) => ({ text: f, about: p.title })))];
-  $("#flags").innerHTML = all.map((f) => "<li>" + (f.about ? "<strong>" + esc(f.about) + ":</strong> " : "") + esc(f.text) + "</li>").join("");
+  const all = [...FLAGS.map((f) => Object.assign({ who: "claude" }, f)), ...[...PROMOS.promos, ...(PROMOS.merchantOffers || [])].flatMap((p) => (p.flags || []).map((f) => Object.assign({ about: p.title }, flagObj(f))))].filter((f) => f.who !== "tip");
+  const li = (f) => "<li>" + (f.about ? "<strong>" + esc(f.about) + ":</strong> " : "") + esc(f.text) + "</li>";
+  const you = all.filter((f) => f.who === "you"), mine = all.filter((f) => f.who !== "you");
+  $("#flags").innerHTML = (you.length ? '<li class="flagh">For you to do</li>' + you.map(li).join("") : "") + (mine.length ? '<li class="flagh">Unconfirmed — I re-check these every Monday and Thursday</li>' + mine.map(li).join("") : "");
   $("#rulesInfo").textContent = "Card rules checked " + RULES.verifiedOn + ". Offers checked " + PROMOS.verifiedOn + ".";
   $("#rulesSrc").textContent = "Rules version " + RULES.version + ". Mile value and fees are estimates; bank terms decide what you are paid.";
 }
@@ -501,7 +510,7 @@ async function delTx(id) {
   db.doc("config/rules").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.rules && d.rules.version >= RULES.version) { RULES = JSON.parse(JSON.stringify(d.rules)); renderWallet(); renderFlags(); render(); } } }, () => {});
   db.doc("config/promos").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.promos && d.promos.version >= PROMOS.version) { PROMOS = JSON.parse(JSON.stringify(d.promos)); renderFlags(); render(); } } }, () => {});
   db.doc("config/fxrates").onSnapshot((s) => { if (s.exists) { FXRATES = JSON.parse(JSON.stringify(s.data())); $("#fxInfo").textContent = "Measured network rates from " + (FXRATES.date || "?") + " are used per currency where available; your % applies to other currencies. Visa Signature and CUHK card are Visa; Red and PremierMiles are Mastercard."; render(); } }, () => {});
-  db.doc("config/flags").onSnapshot((s) => { if (s.exists) { FLAGS = (s.data().items || []).map((x) => ({ text: x.text, about: x.about })); renderFlags(); } }, () => {});
+  db.doc("config/flags").onSnapshot((s) => { if (s.exists) { FLAGS = (s.data().items || []).map((x) => ({ text: x.text, about: x.about, who: x.who || "claude" })); renderFlags(); } }, () => {});
 })();
 
 // ---------- Claude: describe a purchase, read a statement ----------

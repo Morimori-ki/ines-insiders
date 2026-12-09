@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-09d",
+  "version": "2026-12-09e",
   "verifiedOn": "2026-12-09c",
   "market": "HK",
   "notes": [
@@ -662,7 +662,7 @@
       "id": "hs-cuhk",
       "name": "Hang Seng CUHK card",
       "issuer": "Hang Seng",
-      "network": "Mastercard",
+      "network": "Visa",
       "unit": "FUN",
       "fxFee": 0.0195,
       "hkdOverseasFee": 0.01,
@@ -734,7 +734,7 @@
         }
       ],
       "feeNote": "Hang Seng fee schedule via MoneyHero: 1.95% foreign currency for ordinary cards; 1% levy on HKD transactions with overseas / non-HK-registered merchants.",
-      "networkNote": "Hang Seng's university card pages say University/College Cards were upgraded from Platinum/Gold Mastercard to World Mastercard from 2 Nov 2026. MoneyHero still lists the CUHK card as Visa Platinum. Check the logo on your card.",
+      "networkNote": "Visa, confirmed by you on 9 Dec 2026 (your card shows a Visa logo). Hang Seng's site says university cards move to World Mastercard from 2 Nov 2026; if you get a replacement Mastercard, tell me.",
       "crediting": {
         "basis": "floor",
         "note": "Hang Seng credits whole +FUN Dollars and drops fractions under $1. Whether leftover basic spending carries over is not confirmed; assumed it does not.",
