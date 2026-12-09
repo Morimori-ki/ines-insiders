@@ -496,7 +496,7 @@
   },
   {
    "id": "visa-spread-small",
-   "why": "Visa's JPY rate 1% worse than market still leaves Visa Signature ahead",
+   "why": "Visa's JPY rate 1% worse than market still leaves Visa Signature ahead (CUHK card is Mastercard since Nov 2026, so not hit)",
    "settings": {
     "networkSpread": {
      "Visa": {
@@ -516,7 +516,7 @@
     "net": {
      "hsbc-vs": 32.5,
      "citi-pm": 27.5,
-     "hs-cuhk": -127.5,
+     "hs-cuhk": -77.5,
      "hsbc-red": -77.5
     }
    }
@@ -615,13 +615,9 @@
    ],
    "expect": {
     "hs-winter-2026": {
-     "r1-6k": {
+     "r1-12k": {
       "spent": 5500,
-      "left": 500
-     },
-     "r2-dining-online": {
-      "spent": 5500,
-      "left": 500
+      "left": 6500
      }
     }
    }
@@ -707,13 +703,25 @@
    ],
    "expect": {
     "hs-winter-2026": {
-     "r1-6k": {
+     "r1-12k": {
       "spent": 0,
-      "left": 6000
+      "left": 12000
      },
      "r3-60k": {
       "spent": 7000
      }
+    }
+   }
+  },
+  {
+   "id": "ryc-2027-reminder",
+   "why": "RYC 2027 needs a new registration",
+   "date": "2026-12-09",
+   "registrations": {},
+   "history": [],
+   "expect": {
+    "alert": {
+     "hsbc-ryc-2027": "Register"
     }
    }
   }

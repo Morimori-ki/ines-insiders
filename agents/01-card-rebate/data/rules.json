@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-09",
-  "verifiedOn": "2026-12-09",
+  "version": "2026-12-09b",
+  "verifiedOn": "2026-12-09b",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
@@ -164,7 +164,7 @@
         {
           "id": "vs-ryc-world",
           "kind": "bonus",
-          "label": "Red Hot Rewards of Your Choice: 賞世界 +5X (+2.0%)",
+          "label": "Red Hot Rewards of Your Choice 2026: 賞世界 +5X (+2.0%)",
           "rate": 0.02,
           "when": {
             "region": [
@@ -181,7 +181,7 @@
           },
           "valid": {
             "from": "2026-01-01",
-            "to": "2027-12-31"
+            "to": "2026-12-31"
           },
           "needsRegistration": true,
           "sources": [
@@ -189,6 +189,35 @@
             "https://www.redhotoffers.hsbc.com.hk/media/100629193/TC_TC_2025_2026_RYC.pdf"
           ],
           "note": "Overseas, mainland China and Macau, charged in foreign currency. Cap is the first HK$100,000 a calendar year, shared by all your eligible HSBC cards (HSBC Red is not eligible). Assumes all 5X is on 賞世界 for 2026 and 2027."
+        },
+        {
+          "id": "vs-ryc-world-2027",
+          "kind": "bonus",
+          "label": "Red Hot Rewards of Your Choice 2027: 賞世界 +5X (+2.0%), if registered",
+          "rate": 0.02,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "sources": [
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.flyasia.co/2026/hsbc-%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E/"
+          ],
+          "note": "2027 needs a new registration: 2026 registrants had to re-register 23 Nov–6 Dec 2026 in Reward+; otherwise register from 1 Jan 2027 (by 31 Oct 2027), effective within 3 working days. Earns nothing extra until registered."
         },
         {
           "id": "vs-extra-3x",
@@ -334,7 +363,7 @@
       "id": "hs-cuhk",
       "name": "Hang Seng CUHK card",
       "issuer": "Hang Seng",
-      "network": "Visa",
+      "network": "Mastercard",
       "unit": "FUN",
       "fxFee": 0.0195,
       "hkdOverseasFee": 0.01,
@@ -369,10 +398,10 @@
           },
           "needsRegistration": true,
           "sources": [
-            "https://www.mrmiles.hk/hang-seng-student/",
-            "https://cms.hangseng.com/cms/emkt/pmo/grp06/p16/eng/index.html"
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
+            "https://www.mrmiles.hk/hang-seng-student/"
           ],
-          "note": "Extra capped at $200 +FUN Dollars (= HK$10,000 spend). One-time registration at hangseng.com/aupromo."
+          "note": "2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per card account (whether per phase is not clear). One-time registration at hangseng.com/aupromo."
         }
       ],
       "exclude": [
@@ -392,7 +421,8 @@
           "label": "Bills paid through Hang Seng e-Banking earn nothing"
         }
       ],
-      "feeNote": "Hang Seng fee schedule via MoneyHero: 1.95% foreign currency for ordinary cards; 1% levy on HKD transactions with overseas / non-HK-registered merchants."
+      "feeNote": "Hang Seng fee schedule via MoneyHero: 1.95% foreign currency for ordinary cards; 1% levy on HKD transactions with overseas / non-HK-registered merchants.",
+      "networkNote": "Hang Seng's university card pages say University/College Cards were upgraded from Platinum/Gold Mastercard to World Mastercard from 2 Nov 2026. MoneyHero still lists the CUHK card as Visa Platinum. Check the logo on your card."
     }
   ],
   "fees": {
