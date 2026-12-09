@@ -1365,5 +1365,189 @@
         }
       }
     }
+  ],
+  "targetCases": [
+    {
+      "id": "targets-dining-800",
+      "why": "HK$800 dining: Visa Signature wins on face value, but only CUHK counts toward Hang Seng's HK$6,000 this month; both HSBC cards count toward Winter Delight",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hsbc-tax-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "card": "hs-cuhk",
+          "amount": 1200,
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore",
+          "category": "shopping"
+        },
+        {
+          "date": "2026-12-05",
+          "card": "hsbc-vs",
+          "amount": 3200,
+          "currency": "fx",
+          "region": "overseas",
+          "channel": "instore",
+          "category": "dining"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 800,
+        "category": "dining",
+        "region": "hk",
+        "currency": "hkd"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "spent": 3200,
+          "cards": [
+            "hsbc-red",
+            "hsbc-vs"
+          ]
+        },
+        "hs-winter-2026": {
+          "req": "r1-6k",
+          "spent": 1200,
+          "cards": [
+            "hs-cuhk"
+          ]
+        },
+        "hsbc-tax-2026": {
+          "req": "retail15k",
+          "cards": [
+            "hsbc-red",
+            "hsbc-vs"
+          ]
+        }
+      }
+    },
+    {
+      "id": "targets-under-min",
+      "why": "HK$220 is under Hang Seng's HK$500 minimum per purchase, so it counts toward no Hang Seng target",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hsbc-tax-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "card": "hs-cuhk",
+          "amount": 1200,
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore",
+          "category": "shopping"
+        },
+        {
+          "date": "2026-12-05",
+          "card": "hsbc-vs",
+          "amount": 3200,
+          "currency": "fx",
+          "region": "overseas",
+          "channel": "instore",
+          "category": "dining"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 220,
+        "category": "dining",
+        "region": "hk",
+        "currency": "hkd"
+      },
+      "expect": {
+        "hs-winter-2026": null
+      }
+    },
+    {
+      "id": "targets-not-registered",
+      "why": "Not registered for Hang Seng Winter: no target shown",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "card": "hs-cuhk",
+          "amount": 1200,
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore",
+          "category": "shopping"
+        },
+        {
+          "date": "2026-12-05",
+          "card": "hsbc-vs",
+          "amount": 3200,
+          "currency": "fx",
+          "region": "overseas",
+          "channel": "instore",
+          "category": "dining"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 800,
+        "category": "dining",
+        "region": "hk",
+        "currency": "hkd"
+      },
+      "expect": {
+        "hs-winter-2026": null,
+        "hsbc-winter-2026": {
+          "cards": [
+            "hsbc-red",
+            "hsbc-vs"
+          ]
+        }
+      }
+    },
+    {
+      "id": "targets-ewallet",
+      "why": "Paying through an e-wallet counts toward no target",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hsbc-tax-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "card": "hs-cuhk",
+          "amount": 1200,
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore",
+          "category": "shopping"
+        },
+        {
+          "date": "2026-12-05",
+          "card": "hsbc-vs",
+          "amount": 3200,
+          "currency": "fx",
+          "region": "overseas",
+          "channel": "instore",
+          "category": "dining"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-09",
+        "amount": 800,
+        "payment": "ewallet",
+        "region": "hk",
+        "currency": "hkd"
+      },
+      "expect": {
+        "hsbc-winter-2026": null,
+        "hs-winter-2026": null
+      }
+    }
   ]
 }

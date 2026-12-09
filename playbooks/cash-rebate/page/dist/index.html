@@ -122,6 +122,8 @@ details.od{margin-top:10px}details.od summary{cursor:pointer;font-size:14px;colo
 .reg .no{color:var(--red);font-weight:600}.reg button{min-height:0;border:0;background:none;padding:0 0 0 8px;font-size:12px;color:var(--blue);cursor:pointer}
 .reg input{font-size:13px;padding:2px 4px;min-height:0;width:auto}
 .kind{font-size:12px;color:var(--mute)}
+.targets{margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}.targets .th{margin:0 0 6px;font-size:13px;color:var(--mute)}
+.tg{margin:8px 0 0;font-size:14px;line-height:1.45}.tg.ok{color:var(--ink)}.tg.miss{padding:8px 10px;border-left:3px solid var(--amber);background:var(--soft)}
 .osec{margin-top:20px}.osec>h2{font-size:15px;margin-bottom:2px}
 .todo{margin:8px 0 0;padding-left:18px}.todo li{margin:6px 0;font-size:15px}
 .orow{padding:8px 0 0}.ospend{display:flex;justify-content:space-between;gap:12px;font-size:15px}.oprog{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.oprog.done{color:var(--green);font-weight:600}
@@ -733,7 +735,31 @@ h2.sp{margin-top:48px}
     return hints;
   }
 
-  const api = { recommend, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
+  // For a purchase: each registered, unfinished spend target, its progress, and which wallet cards would count toward it.
+  // Lets the page say "this card doesn't count toward your Winter target; HS CUHK would".
+  function targetsFor(promos, history, wallet, registrations, purchase) {
+    registrations = registrations || {};
+    const date = DAY(purchase.date);
+    const status = promoStatus(promos, history || [], wallet, registrations, date);
+    const out = [];
+    for (const o of status) {
+      if (o.watch || !o.period || date < o.period.from || date > o.period.to) continue;
+      const def = promos.promos.find((x) => x.id === o.id); if (!def) continue;
+      const regd = !(def.register || {}).required || (registrations[o.id] && registrations[o.id] <= date);
+      if (!regd) continue;
+      for (const r of o.requirements) {
+        if (r.done || !r.window || date < r.window.from || date > r.window.to) continue;
+        const req = def.requirements.find((x) => x.id === r.id);
+        const cards = wallet.filter((c) => reqCounts(req, Object.assign(norm(purchase), { card: c })));
+        if (!cards.length) continue;
+        out.push({ promo: o.id, title: o.title, req: r.id, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards });
+        break; // the next unmet target per offer is enough
+      }
+    }
+    return out;
+  }
+
+  const api = { recommend, targetsFor, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CardEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -1007,7 +1033,7 @@ function renderLedger() {
   const more = (r, open) => {
     const o = offers(r);
     return '<details class="more"' + (open ? " open" : "") + '><summary>How this is worked out</summary><ul>' + how(r) + "</ul></details>" +
-      (o ? '<details class="more"><summary>Also counts toward ' + (o.match(/<strong>/g) || []).length + " seasonal offer(s)</summary><ul>" + o + "</ul></details>" : "");
+      "";
   };
 
   let html = '<div class="ans"><div class="use">Best card for this</div><div class="n">' + esc(w.name) + '</div>' +
@@ -1019,6 +1045,19 @@ function renderLedger() {
   const alt = res.slice(1).map((r) => ({ r, o: (r.merchantOffers || []).find((o) => !o.registered && (o.units || o.hkd)) })).filter((x) => x.o).map((x) => ({ ...x, v: x.r.net + (x.o.hkd || x.o.units * (x.r.unit === "MILE" ? mv : 1)) })).filter((x) => x.v > w.net).sort((a, b) => b.v - a.v)[0];
   if (alt) html += '<p class="tip">Better if you register first: <strong>' + esc(alt.r.name) + "</strong> with " + esc(alt.o.title) + " would be worth about " + money(alt.v) + '. <a href="#offers">Register in Offers</a></p>';
   if (sc && sc.saving > 0) html += '<p class="tip">' + (p.currency === "dcc" ? "Tip: pay in the local currency instead of HKD — about " + money(sc.saving) + " better." : "Tip: if the till offers to charge you in HKD, say no — it would cost about " + money(sc.saving) + " more.") + "</p>";
+  // Spend targets you've registered for: does the best card count toward them, and if not, which card does?
+  const tg = E.targetsFor(PROMOS, txs, profile.wallet, profile.registrations, p);
+  if (tg.length) {
+    const byCard = Object.fromEntries(res.map((r) => [r.card, r]));
+    html += '<div class="targets"><p class="th">Your spend targets</p>' + tg.map((t) => {
+      const name = (t.title || "").replace(/\s*\(.*?\)/g, "").replace(/^(HSBC|Hang Seng|Citi)\s+/, ""); const nm = name.charAt(0).toUpperCase() + name.slice(1);
+      const prog = Math.round(t.spent).toLocaleString("en-HK") + " / " + Math.round(t.target).toLocaleString("en-HK");
+      const head = "<strong>" + esc(nm) + "</strong> · spend " + esc(t.spend) + (t.rebate ? " → " + esc(t.rebate) : "") + ' <span class="mute">(' + prog + ")</span>";
+      if (t.cards.includes(w.card)) return '<p class="tg ok">✓ ' + head + "<br><span class=\"small\">Counts if you pay with " + esc(w.name) + ".</span></p>";
+      const alt = t.cards.map((c) => byCard[c]).filter(Boolean).sort((a, b) => b.net - a.net)[0];
+      return '<p class="tg miss">' + head + "<br><span class=\"small\">Doesn't count with " + esc(w.name) + ". Pay with <strong>" + esc(alt ? alt.name : t.cards.join(", ")) + "</strong> to count it" + (alt ? " (" + money(Math.max(0, w.net - alt.net)) + " less now)" : "") + ".</span></p>";
+    }).join("") + "</div>";
+  }
   html += more(w, false) +
     '<div class="logrow"><button type="button" class="primary" data-log="' + esc(w.card) + '">Paid with this card · Log it</button><select id="logOther" aria-label="Log with another card"><option value="">Used another card…</option>' + res.slice(1).map((r) => '<option value="' + esc(r.card) + '">' + esc(r.name) + "</option>").join("") + "</select></div></div>";
   html += '<div class="others"><p>Your other cards</p>' + res.slice(1).map((r) =>

@@ -18,7 +18,7 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
 ### "Which card for …?"
 1. Read `me/profile` and `me/profile/tx` and save them as `{ "profile": …, "tx": [...] }` in a scratch `state.json`.
 2. Run `node playbooks/cash-rebate/src/cli.js recommend "<her words>" --state state.json`. You can also pass JSON for the purchase.
-3. Answer with the winner and its net HK$ after fees. Give the runner-up only if it's close (within HK$5 or 10%). Add any warning, any offer she could register for first, and the DCC tip when abroad ("pay in local currency").
+3. Answer with the winner and its net HK$ after fees. Then check `targets` in the output: for any registered spend target the winner doesn't count toward, say which card does and what it costs today (e.g. "Visa Signature earns most, but only your CUHK card counts toward Hang Seng's HK$6,000 this month (HK$1,200 so far), HK$9.80 less now"). Give the runner-up only if it's close (within HK$5 or 10%). Add any warning, any offer she could register for first, and the DCC tip when abroad ("pay in local currency").
 4. Ask before logging it unless she said to log it.
 
 ### "Log this" / "I paid …"

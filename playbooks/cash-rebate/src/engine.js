@@ -520,7 +520,31 @@
     return hints;
   }
 
-  const api = { recommend, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
+  // For a purchase: each registered, unfinished spend target, its progress, and which wallet cards would count toward it.
+  // Lets the page say "this card doesn't count toward your Winter target; HS CUHK would".
+  function targetsFor(promos, history, wallet, registrations, purchase) {
+    registrations = registrations || {};
+    const date = DAY(purchase.date);
+    const status = promoStatus(promos, history || [], wallet, registrations, date);
+    const out = [];
+    for (const o of status) {
+      if (o.watch || !o.period || date < o.period.from || date > o.period.to) continue;
+      const def = promos.promos.find((x) => x.id === o.id); if (!def) continue;
+      const regd = !(def.register || {}).required || (registrations[o.id] && registrations[o.id] <= date);
+      if (!regd) continue;
+      for (const r of o.requirements) {
+        if (r.done || !r.window || date < r.window.from || date > r.window.to) continue;
+        const req = def.requirements.find((x) => x.id === r.id);
+        const cards = wallet.filter((c) => reqCounts(req, Object.assign(norm(purchase), { card: c })));
+        if (!cards.length) continue;
+        out.push({ promo: o.id, title: o.title, req: r.id, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards });
+        break; // the next unmet target per offer is enough
+      }
+    }
+    return out;
+  }
+
+  const api = { recommend, targetsFor, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CardEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -53,6 +53,7 @@ else if (cmd === "recommend") {
     ranking: res.map((r) => ({ card: r.card, name: r.name, net: r.net, rewardValue: r.value, fees: r.fee, units: r.units, unit: r.unit, credited: r.credited,
       lines: r.lines.map((l) => l.label + ": " + l.units + " " + r.unit + " on HK$" + l.spend), feeLines: (r.feeLines || []).map((l) => l.label + ": " + l.amount), warnings: r.warnings, notes: r.notes })),
     settlement: p.currency === "dcc" || p.currency === "fx" ? E.settlementChoice(rules, p, wallet, tx, settings) : undefined,
+    targets: E.targetsFor(promos, tx, wallet, settings.registrations, p),
   });
 } else if (cmd === "offers") out(E.promoStatus(promos, tx, wallet, settings.registrations, date));
 else if (cmd === "caps") out(E.capStatus(rules, wallet, tx, settings, date).filter((c) => c.active));

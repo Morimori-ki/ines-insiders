@@ -85,6 +85,21 @@ for (const c of set.creditCases || []) {
   }
 }
 
+// Registered spend targets: which cards a purchase counts toward (hand-worked from the offer terms).
+for (const c of set.targetCases || []) {
+  const got = E.targetsFor(promos, c.history || [], c.wallet || set.wallet, c.registrations || {}, c.purchase);
+  const by = Object.fromEntries(got.map((t) => [t.promo, t]));
+  for (const [promo, want] of Object.entries(c.expect)) {
+    const t = by[promo];
+    if (want === null) { check(c.id, promo + " absent", !t, t ? "got " + JSON.stringify(t.cards) : ""); continue; }
+    check(c.id, promo + " present", !!t, "missing");
+    if (!t) continue;
+    if (want.req) check(c.id, promo + " req", t.req === want.req, "got " + t.req);
+    if (want.spent !== undefined) check(c.id, promo + " spent", Math.abs(t.spent - want.spent) < 0.01, "got " + t.spent);
+    if (want.cards) check(c.id, promo + " cards", JSON.stringify([...t.cards].sort()) === JSON.stringify([...want.cards].sort()), "got " + JSON.stringify(t.cards));
+  }
+}
+
 let fieldsOk = 0, fieldsTotal = 0;
 for (const c of parseSet.cases) {
   const r = P.quickParse(c.text);
