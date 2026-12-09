@@ -122,6 +122,14 @@ details.od{margin-top:10px}details.od summary{cursor:pointer;font-size:14px;colo
 .reg .no{color:var(--red);font-weight:600}.reg button{min-height:0;border:0;background:none;padding:0 0 0 8px;font-size:12px;color:var(--blue);cursor:pointer}
 .reg input{font-size:13px;padding:2px 4px;min-height:0;width:auto}
 .kind{font-size:12px;color:var(--mute)}
+.osec{margin-top:20px}.osec>h2{font-size:15px;margin-bottom:2px}
+.todo{margin:8px 0 0;padding-left:18px}.todo li{margin:6px 0;font-size:15px}
+.orow{padding:8px 0 0}.ospend{display:flex;justify-content:space-between;gap:12px;font-size:15px}.oprog{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.oprog.done{color:var(--green);font-weight:600}
+.oreb{font-size:13px;color:var(--mute)}
+.oterms{display:inline-block;margin-top:8px;font-size:12px;color:var(--mute)}
+.oopen{border-top:1px solid var(--line);padding:12px 0}.oopen summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between}.oopen summary::-webkit-details-marker{display:none}
+.oopen summary::after{content:"+";color:var(--mute);font-size:18px}.oopen[open] summary::after{content:"–"}
+.regnew{margin-top:10px;text-align:left}.regnew button{padding:0}
 .addcard{margin-top:10px}.addcard form{display:flex;flex-direction:column;gap:6px;margin-top:4px}.addcard form[hidden],.addcard button[hidden]{display:none}.cardrow>button{flex:none}.addcard label{font-size:13px;color:var(--mute)}
 .cardrow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 0;border-bottom:1px solid var(--line)}.cardrow.pending{align-items:flex-start}
 button.link{border:0;background:none;color:var(--blue);min-height:32px;padding:0;font-size:14px}button.link:hover{background:none;text-decoration:underline}
@@ -408,60 +416,61 @@ let editingReg = null; // offer id whose registration date is being edited
 function renderOffers() {
   const d = today();
   const st = E.promoStatus(PROMOS, txs, profile.wallet, profile.registrations, d);
-  const todo = st.filter((o) => (o.alerts || []).some((a) => a.level === "urgent" || a.level === "todo")).length;
-  const bd = $("#offerBadge"); bd.hidden = !todo; bd.textContent = todo; bd.title = todo + " offer(s) need action";
   const m0 = (n) => Math.round(n).toLocaleString("en-HK");
   const dt = (x) => { const [y, m, dd] = x.split("-").map(Number); return dd + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + (y !== +d.slice(0, 4) ? " " + y : ""); };
   const short = (t) => t.replace(/\s*\(.*?\)/g, "");
   const strip = (t) => { const x = short(t).replace(/^(HSBC|Hang Seng|Citi)\s+×?\s*/, ""); return x.charAt(0).toUpperCase() + x.slice(1); };
-  const links = (srcs) => (srcs || []).filter((x) => x.startsWith("https://")).map((x) => '<li><a href="' + esc(x) + '">' + esc(x.replace(/^https:\/\/(www\.)?/, "").slice(0, 60)) + "</a></li>").join("");
-  // flags: who:"you" = Ines must act (shown on the card); "claude" = unconfirmed, the twice-weekly check keeps at it; "tip" = good to know
-  const todoFor = (flags) => flags.map(flagObj).filter((f) => f.who === "you").map((f) => '<p class="youdo"><strong>You:</strong> ' + esc(f.text) + "</p>").join("");
-  const details = (items, flags0, srcs) => { const flags = flags0.map(flagObj), mine = flags.filter((f) => f.who === "claude"), tips = flags.filter((f) => f.who === "tip");
-    return '<details class="od"><summary>Details' + (mine.length ? ' <span class="mute">&nbsp;· ' + mine.length + " unconfirmed, I'm checking</span>" : "") + "</summary><ul>" +
-    items.filter(Boolean).map((x) => "<li>" + esc(x) + "</li>").join("") + tips.map((f) => "<li>" + esc(f.text) + "</li>").join("") +
-    mine.map((f) => '<li class="flag"><strong>I\'m checking (Mon &amp; Thu):</strong> ' + esc(f.text) + "</li>").join("") + links(srcs) + "</ul></details>"; };
-  const card = (bank, kind, title, period, corner, body) => '<div class="offer"><header><div><div class="kind">' + kind + (period ? " · " + esc(period) : "") + "</div><h3>" + esc(title) + "</h3></div>" + corner + "</header>" + body + "</div>";
+  const whereShort = (w) => String(w || "the bank's app").split(/[:.;→(]/)[0].replace(/^HSBC HK /, "HSBC ").trim();
 
   if (offerCard !== "all" && !profile.wallet.includes(offerCard)) offerCard = "all";
   const cardName = (id) => ((RULES.cards.find((c) => c.id === id) || {}).name || id);
   $("#offerCards").innerHTML = ["all", ...profile.wallet].map((id) => '<button type="button" role="tab" data-card="' + esc(id) + '" aria-pressed="' + (offerCard === id) + '">' + esc(id === "all" ? "All" : ({ "hsbc-red": "HSBC Red", "hsbc-vs": "HSBC VS", "citi-pm": "Citi PM", "hs-cuhk": "HS CUHK" })[id] || cardName(id)) + "</button>").join("");
   const forCard = (cards) => offerCard === "all" || !cards || cards.includes(offerCard);
   const promoCards = (id) => (PROMOS.promos.find((p) => p.id === id) || {}).cards;
-  const seasonal = st.filter((o) => !o.watch && forCard(promoCards(o.id))).map((o) => {
-    const urgent = o.alerts.filter((a) => a.level === "urgent" && !/^Register/i.test(a.text)).map((a) => '<p class="alert">' + esc(a.text) + "</p>").join("");
-    const reqs = o.requirements.map((r) => {
-      const f = Math.min(100, (r.spent / r.target) * 100);
-      return '<div class="trk"><div class="rq"><span><span class="lbl">Spend</span> ' + esc(r.spend || short(r.label)) + "</span>" + (r.done ? '<span class="done">Done</span>' : '<span class="num">' + m0(r.spent) + " / " + m0(r.target) + "</span>") + '</div><div class="pbar"><i class="' + (r.done ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div>' + (r.rebate ? '<div class="rb"><span class="lbl">Rebate</span> ' + esc(r.rebate) + "</div>" : "") + "</div>";
-    }).join("");
-    const where = o.register.required && !o.registered ? '<p class="act small">Register in ' + esc(o.register.where.split(/[:.;→]/)[0].trim()) + (o.register.by ? " by " + esc(dt(o.register.by)) : "") + "</p>" : "";
-    return { bank: o.bank, html: card(o.bank, "Seasonal", strip(o.title), dt(o.period.from) + " – " + dt(o.period.to), regCorner(o.id, o.registered, o.register.required, dt), where + urgent + todoFor(o.flags) + reqs +
-      details([o.register.where ? "Register: " + o.register.where + (o.register.beforeSpend ? ". Spend before registering does not count." : "") : "", o.draw, o.credit, ...o.requirements.map((r) => r.label), ...o.alerts.filter((a) => a.level === "info").map((a) => a.text)], o.flags, o.sources)) };
-  });
-  const merchant = (PROMOS.merchantOffers || []).filter((m) => d <= m.period.to && m.cards.some((c) => profile.wallet.includes(c)) && forCard(m.cards)).map((m) => {
-    const reg = m.register || {};
-    const unit = m.unit === "FUN" ? " +FUN" : m.unit === "RC" ? " RC" : "";
+
+  // One shape for both kinds of offer: what to spend, what you get, how far you are.
+  const items = [];
+  for (const o of st.filter((x) => !x.watch && forCard(promoCards(x.id)))) {
+    items.push({ id: o.id, bank: o.bank, title: strip(o.title), ends: o.period.to, needsReg: o.register.required, reg: o.registered, where: o.register.where, by: o.register.by,
+      rows: o.requirements.map((r) => ({ spend: r.spend || short(r.label), rebate: r.rebate || "", progress: r.done ? "done" : m0(r.spent) + " / " + m0(r.target) })),
+      flags: (o.flags || []).map(flagObj), alerts: o.alerts.filter((a) => a.level === "urgent" && !/^Register/i.test(a.text)).map((a) => a.text), terms: (o.sources || [])[0] });
+  }
+  for (const m of (PROMOS.merchantOffers || []).filter((x) => !x.unconfirmed && d <= x.period.to && x.cards.some((c) => profile.wallet.includes(c)) && forCard(x.cards))) {
+    const reg = m.register || {}, unit = m.unit === "FUN" ? " +FUN" : m.unit === "RC" ? " RC" : "";
     const rows = m.type === "perTxnTier" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + (t.max ? "–" + Math.floor(t.max).toLocaleString() : "+") + " in one purchase", "$" + t.units + unit + (t.network ? " extra (" + t.network + ")" : "")])
       : m.type === "instantDiscount" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + "+ in one purchase", "HK$" + t.hkd + " off at the till"])
-      : m.type === "pctThreshold" ? [["HK$" + m.threshold.toLocaleString() + " in total" + (m.minTxn ? " (HK$" + m.minTxn + "+ each)" : ""), Math.round(m.rate * 100) + "% (max $" + m.capUnits + unit + ")" + (m.weekend ? " + " + Math.round(m.weekend.rate * 100) + "% Fri–Sun (max $" + m.weekend.capUnits + ")" : "")]]
+      : m.type === "pctThreshold" ? [["HK$" + m.threshold.toLocaleString() + " in total" + (m.minTxn ? " (HK$" + m.minTxn + "+ each)" : ""), Math.round(m.rate * 100) + "% (max $" + m.capUnits + unit + ")" + (m.weekend ? " + " + Math.round(m.weekend.rate * 100) + "% Fri–Sun" : "")]]
       : m.type === "tieredCumulative" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + "+ in total", Math.round(t.rate * 100) + "% (max $" + t.capUnits + unit + ")"]) : [];
-    const what = rows.map(([sp, rb]) => '<div class="trk"><div><span class="lbl">Spend</span> ' + esc(sp) + '</div><div class="rb"><span class="lbl">Rebate</span> ' + esc(rb) + "</div></div>").join("");
-    const corner = m.unconfirmed ? '<div class="reg">Not confirmed</div>' : regCorner(m.id, profile.registrations[m.id], reg.required, dt);
-    return { bank: m.bank, html: card(m.bank, "Merchant", m.title.replace(/^(HSBC|Hang Seng|Citi)\s+×?\s*/, ""), m.unconfirmed ? "" : dt(m.period.from) + " – " + dt(m.period.to), corner,
-      what + todoFor(m.flags || []) + details([reg.where ? "Register: " + reg.where + (reg.beforeSpend ? ". Spend before registering does not count." : "") : "", m.credit, m.minTxn ? "Each purchase must be HK$" + m.minTxn + "+." : ""], m.flags || [], m.sources)) };
-  });
-  const remind = st.filter((o) => o.watch && forCard(o.cards)).map((o) => ({ bank: /hang seng/i.test(o.title) ? "Hang Seng" : /citi/i.test(o.title) ? "Citi" : "HSBC", html: '<p class="remind">' + esc(dt(o.date)) + " · " + esc(o.title) + "</p>" }));
-  const order = []; for (const c of profile.wallet) { const b = ((RULES.cards.find((x) => x.id === c) || {}).bank) || (c.startsWith("hsbc") ? "HSBC" : c.startsWith("hs-") ? "Hang Seng" : "Citi"); if (!order.includes(b)) order.push(b); }
-  for (const x of [...seasonal, ...merchant]) if (!order.includes(x.bank)) order.push(x.bank);
-  const groups = order.map((b) => { const items = [...seasonal, ...merchant, ...remind].filter((x) => x.bank === b); return items.length ? (offerCard === "all" ? '<h2 class="bankh">' + esc(b) + "</h2>" : "") + items.map((x) => x.html).join("") : ""; }).join("");
-  $("#offers").innerHTML = groups || '<p class="mute">No offers for ' + (offerCard === "all" ? "your cards" : esc(cardName(offerCard))) + " right now.</p>";
+    items.push({ id: m.id, bank: m.bank, title: m.title.replace(/^(HSBC|Hang Seng|Citi)\s+×?\s*/, ""), ends: m.period.to, needsReg: !!reg.required, reg: profile.registrations[m.id] || null, where: reg.where, by: reg.by,
+      rows: rows.map(([sp, rb]) => ({ spend: sp, rebate: rb, progress: "" })), flags: (m.flags || []).map(flagObj), alerts: [], terms: (m.sources || [])[0] });
+  }
+  const active = items.filter((x) => !x.needsReg || x.reg);
+  const open = items.filter((x) => x.needsReg && !x.reg);
+
+  // To do: only things Ines has to act on.
+  const todo = [];
+  for (const x of active) { for (const f of x.flags.filter((f) => f.who === "you")) todo.push(esc(x.title) + ": " + esc(f.text)); for (const a of x.alerts) todo.push(esc(x.title) + ": " + esc(a)); }
+  for (const w of st.filter((o) => o.watch && forCard(o.cards) && o.alerts.some((a) => a.level === "urgent"))) todo.push(esc(w.title));
+  const bd = $("#offerBadge"); bd.hidden = !todo.length; bd.textContent = todo.length; bd.title = todo.length + " thing(s) to do";
+
+  const rowsHtml = (rows) => rows.map((r) => '<div class="orow"><div class="ospend">Spend ' + esc(r.spend) + '<span class="oprog' + (r.progress === "done" ? " done" : "") + '">' + (r.progress === "done" ? "Done" : esc(r.progress)) + '</span></div>' + (r.rebate ? '<div class="oreb">' + (/^Needed/.test(r.rebate) ? "" : "Get ") + esc(r.rebate) + "</div>" : "") + "</div>").join("");
+  const tips = () => "";
+  const meta = (x) => esc(x.bank) + " · ends " + esc(dt(x.ends));
+
+  let html = "";
+  if (todo.length) html += '<section class="osec"><h2>To do</h2><ul class="todo">' + todo.map((t) => "<li>" + t + "</li>").join("") + "</ul></section>";
+  html += '<section class="osec"><h2>Your offers</h2>' + (active.map((x) => '<div class="offer"><header><div><div class="kind">' + meta(x) + "</div><h3>" + esc(x.title) + "</h3></div>" + regCorner(x.id, x.reg, x.needsReg, dt) + "</header>" + rowsHtml(x.rows) + tips(x) +
+    (x.terms && x.terms.startsWith("https://") ? '<a class="oterms" href="' + esc(x.terms) + '">Terms</a>' : "") + "</div>").join("") || '<p class="mute">None yet. Register for one below and it moves here.</p>') + "</section>";
+  if (open.length) html += '<section class="osec"><h2>Not registered</h2><p class="small mute">Only spending after you register counts.</p>' + open.map((x) => '<details class="oopen"' + (editingReg === x.id ? " open" : "") + '><summary><span><strong>' + esc(x.title) + '</strong><br><span class="small mute">' + meta(x) + " · register in " + esc(whereShort(x.where)) + (x.by ? " by " + esc(dt(x.by)) : "") + "</span></span></summary>" +
+    rowsHtml(x.rows.map((r) => Object.assign({}, r, { progress: "" }))) + regCorner(x.id, x.reg, true, dt) + "</details>").join("") + "</section>";
+  $("#offers").innerHTML = html;
 }
 // Top-right of each offer: the registration date, with Edit to change it.
 function flagObj(f) { return typeof f === "string" ? { who: "claude", text: f } : f; }
 function regCorner(id, date, required, dt) {
   if (!required) return '<div class="reg">No sign-up</div>';
   if (editingReg === id) return '<div class="reg"><input type="date" id="reg-' + esc(id) + '" value="' + esc(date || "") + '" max="' + today() + '"><button type="button" data-done="1">Done</button></div>';
-  return '<div class="reg">' + (date ? "Registered " + esc(dt(date)) : '<span class="no">Not registered</span>') + '<button type="button" data-edit="' + esc(id) + '">Edit</button></div>';
+  return date ? '<div class="reg">Registered ' + esc(dt(date)) + '<button type="button" data-edit="' + esc(id) + '">Edit</button></div>' : '<div class="reg regnew"><button type="button" data-edit="' + esc(id) + '">I\'ve registered</button></div>';
 }
 $("#offerCards").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-card]"); if (!b) return;

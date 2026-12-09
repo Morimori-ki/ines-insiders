@@ -35,7 +35,7 @@
       "flags": [
         {
           "who": "you",
-          "text": "Check in Reward+ whether you re-registered between 23 Nov and 6 Dec 2026, then set the date here with Edit. Your saved date (1 Jan 2026) can't be right. If you didn't, register on 1 Jan 2027."
+          "text": "Check Reward+ to see if you re-registered (23 Nov–6 Dec), then fix the date with Edit. If not, register on 1 Jan 2027."
         },
         {
           "who": "tip",
@@ -207,7 +207,7 @@
           ],
           "short": "HK$15,000 retail spend",
           "spend": "HK$15,000 retail",
-          "rebate": "None on its own — needed to qualify"
+          "rebate": "Needed to unlock the tax rebate"
         },
         {
           "id": "tax30k",
@@ -596,7 +596,7 @@
             "insurance"
           ],
           "spend": "HK$5,000 retail",
-          "rebate": "None on its own — needed to qualify"
+          "rebate": "Needed to unlock the tax rebate"
         },
         {
           "id": "tax300k",
