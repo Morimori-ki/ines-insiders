@@ -448,7 +448,8 @@ function renderOffers() {
     const rows = m.type === "perTxnTier" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + (t.max ? "–" + Math.floor(t.max).toLocaleString() : "+") + " in one purchase", "$" + t.units + unit + (t.network ? " extra (" + t.network + ")" : "")])
       : m.type === "instantDiscount" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + "+ in one purchase", "HK$" + t.hkd + " off at the till"])
       : m.type === "pctThreshold" ? [["HK$" + m.threshold.toLocaleString() + " in total" + (m.minTxn ? " (HK$" + m.minTxn + "+ each)" : ""), Math.round(m.rate * 100) + "% (max $" + m.capUnits + unit + ")" + (m.weekend ? " + " + Math.round(m.weekend.rate * 100) + "% Fri–Sun" : "")]]
-      : m.type === "tieredCumulative" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + "+ in total", Math.round(t.rate * 100) + "% (max $" + t.capUnits + unit + ")"]) : [];
+      : m.type === "tieredCumulative" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + "+ in total", Math.round(t.rate * 100) + "% (max $" + t.capUnits + unit + ")"])
+      : m.type === "sameDayTier" ? m.tiers.map((t) => ["HK$" + t.min.toLocaleString() + "+ the same day", t.units.toLocaleString() + " " + ((RULES.units[m.unit] || {}).name || m.unit)]) : [];
     items.push({ id: m.id, bank: m.bank, title: m.title.replace(/^(HSBC|Hang Seng|Citi)\s+×?\s*/, ""), ends: m.period.to, needsReg: !!reg.required, reg: profile.registrations[m.id] || null, where: reg.where, by: reg.by,
       rows: rows.map(([sp, rb]) => ({ spend: sp, rebate: rb, progress: "" })), flags: (m.flags || []).map(flagObj), alerts: [], terms: (m.sources || [])[0] });
   }

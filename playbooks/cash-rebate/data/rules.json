@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-09e",
-  "verifiedOn": "2026-12-09c",
+  "version": "2026-12-10",
+  "verifiedOn": "2026-12-10",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
@@ -25,6 +25,12 @@
       "cash": 0,
       "miles": 1,
       "note": "12 Citi points = 1 mile; Citi charges HK$200 per points transfer (not counted per purchase)"
+    },
+    "KD": {
+      "name": "K Dollars",
+      "cash": 0,
+      "miles": 0,
+      "note": "K11's KLUB 11 K Dollars, collected at the mall's service desk and spent at K11 shops. Shown but not counted in card rankings (worth to you not confirmed)."
     }
   },
   "cards": [

@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-09e",
-  "verifiedOn": "2026-12-09c",
+  "version": "2026-12-10",
+  "verifiedOn": "2026-12-10",
   "notes": [
     "Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.",
     "Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.",
@@ -123,7 +123,7 @@
           },
           "short": "HK$30,000 → +5% dining & overseas",
           "spend": "HK$30,000",
-          "rebate": "5% on in-store dining & overseas (max $300 RC)"
+          "rebate": "5% on in-store dining & overseas (max $300 RC; replaces the 3%)"
         },
         {
           "id": "visa58k",
@@ -160,12 +160,13 @@
       "credit": "Extra RC credited by 31 May 2027.",
       "sources": [
         "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/winter-delight/local-and-overseas/",
-        "https://www.mrmiles.hk/red-hot-winter/"
+        "https://www.mrmiles.hk/red-hot-winter/",
+        "https://www.spendwisehk.com/articles/hsbc-winter-promotion/"
       ],
       "flags": [
         {
           "who": "claude",
-          "text": "Whether the 3%/5% covers all dining/overseas spend or only spend above the target isn't clear; HSBC's terms PDF couldn't be read. Mr Miles says spend caps are HK$5,000 (3%) and HK$6,000 (5%)."
+          "text": "Mr Miles and SpendWiseHK agree: the extra 3% stops at $150 RC (about HK$5,000 of dining/overseas spend) and the 5% at $300 RC (about HK$6,000); the 5% replaces the 3%, so the most is $800 RC with the Visa $500. Still unclear whether dining/overseas spend made before you reach the target counts; HSBC's terms PDF couldn't be read."
         }
       ]
     },
@@ -1064,6 +1065,108 @@
         {
           "who": "claude",
           "text": "Which HSBC cards qualify isn't shown on the offer page; Red and Visa Signature assumed."
+        }
+      ]
+    },
+    {
+      "bank": "HSBC",
+      "cards": [
+        "hsbc-vs"
+      ],
+      "unit": "KD",
+      "period": {
+        "from": "2026-11-02",
+        "to": "2027-01-31"
+      },
+      "register": {
+        "required": false,
+        "note": "No HSBC registration. Bring the same-day receipts and your HSBC Visa card to the mall's service desk to collect."
+      },
+      "type": "sameDayTier",
+      "minTxn": 50,
+      "sources": [
+        "https://www.redhotoffers.hsbc.com.hk/sc/latest-offers/red-hot-shopping-special/k11/",
+        "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-shopping-special/k11/lifestyle/"
+      ],
+      "id": "hsbc-k11-musea-2026",
+      "title": "HSBC × K11 MUSEA (Visa cards)",
+      "merchant": [
+        "k11 musea"
+      ],
+      "tiers": [
+        {
+          "id": "t3k",
+          "min": 3000,
+          "units": 100
+        },
+        {
+          "id": "t15k",
+          "min": 15000,
+          "units": 600
+        },
+        {
+          "id": "t40k",
+          "min": 40000,
+          "units": 1750
+        }
+      ],
+      "claim": "collect at the B1 service desk the same day, 10am–10pm",
+      "credit": "Up to 2,450 K Dollars a day per card: HK$3,000 → 100, HK$15,000 → +600, HK$40,000 → +1,750, from 1 to 4 same-day receipts of HK$50+ on the same HSBC Visa card. K Dollars earned to 31 Dec 2026 expire 31 Dec 2027.",
+      "flags": [
+        {
+          "who": "tip",
+          "text": "HSBC Visa cards only, so your Visa Signature counts and Red doesn't. Paid with K Dollars or K11 vouchers doesn't count. Not combinable with other mall promotions unless stated."
+        }
+      ]
+    },
+    {
+      "bank": "HSBC",
+      "cards": [
+        "hsbc-vs"
+      ],
+      "unit": "KD",
+      "period": {
+        "from": "2026-11-02",
+        "to": "2027-01-31"
+      },
+      "register": {
+        "required": false,
+        "note": "No HSBC registration. Bring the same-day receipts and your HSBC Visa card to the mall's service desk to collect."
+      },
+      "type": "sameDayTier",
+      "minTxn": 50,
+      "sources": [
+        "https://www.redhotoffers.hsbc.com.hk/sc/latest-offers/red-hot-shopping-special/k11/",
+        "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-shopping-special/k11/lifestyle/"
+      ],
+      "id": "hsbc-k11-artmall-2026",
+      "title": "HSBC × K11 Art Mall (Visa cards)",
+      "merchant": [
+        "k11 art mall"
+      ],
+      "tiers": [
+        {
+          "id": "t1800",
+          "min": 1800,
+          "units": 50
+        },
+        {
+          "id": "t3k",
+          "min": 3000,
+          "units": 100
+        },
+        {
+          "id": "t15k",
+          "min": 15000,
+          "units": 600
+        }
+      ],
+      "claim": "collect at the G/F service desk the same day",
+      "credit": "Up to 750 K Dollars a day per card: HK$1,800 → 50, HK$3,000 → +100, HK$15,000 → +600, from 1 to 4 same-day receipts of HK$50+ on the same HSBC Visa card.",
+      "flags": [
+        {
+          "who": "tip",
+          "text": "HSBC Visa cards only, so your Visa Signature counts and Red doesn't. Paid with K Dollars or K11 vouchers doesn't count."
         }
       ]
     }

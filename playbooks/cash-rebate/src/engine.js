@@ -304,7 +304,7 @@
   // Returns the extra this purchase earns from one merchant offer on one card, given earlier purchases.
   // Types: perTxnTier (one-off amount per single purchase tier), pctThreshold (% once total spend passes
   // a threshold, optional weekend extra), tieredCumulative (% by total-spend tier, capped), instantDiscount (HK$ off).
-  function merchantOfferFor(mo, card, p, history, regDate) {
+  function merchantOfferFor(mo, card, p, history, regDate, rules0) {
     const date = DAY(p.date);
     if (!merchantHit(p.merchant, mo.merchant)) return null;
     if (!mo.cards.includes(card.id)) return null;
@@ -334,6 +334,16 @@
         const next = mo.tiers.filter((tr) => !tr.network || tr.network === card.network).find((tr) => p.amount < tr.min && !(mo.eachTierOnce && used.has(tr.id)));
         if (next) out.hint = "Spend HK$" + next.min.toLocaleString() + " in one purchase to get " + (next.hkd ? "HK$" + next.hkd + " off" : "+" + next.units + " " + (mo.unit === "FUN" ? "+FUN Dollars" : mo.unit)) + " from " + mo.title + ".";
       }
+      return out;
+    }
+    if (mo.type === "sameDayTier") {
+      // Same-day total on one card at this merchant; every tier reached that day pays once (tiers add up).
+      const day = prior.filter((t) => t.card === card.id && DAY(t.date) === date).reduce((a, t) => a + t.amount, 0);
+      const f = (S) => mo.tiers.filter((tr) => S >= tr.min && (!tr.network || tr.network === card.network)).reduce((a, tr) => a + tr.units, 0);
+      out.units = f(day + p.amount) - f(day);
+      const uname = (rules0 && rules0.units && rules0.units[mo.unit] && rules0.units[mo.unit].name) || mo.unit;
+      if (out.units) out.hint = "Also earns " + out.units.toLocaleString() + " " + uname + " from " + mo.title + (mo.claim ? " (" + mo.claim + ")" : "") + ".";
+      else { const next = mo.tiers.find((tr) => day + p.amount < tr.min); if (next) out.hint = "HK$" + (next.min - day - p.amount).toLocaleString() + " more here today unlocks " + next.units.toLocaleString() + " " + uname + " from " + mo.title + "."; }
       return out;
     }
     const cum = prior.reduce((a, t) => a + t.amount, 0);
@@ -366,7 +376,7 @@
       r.merchantOffers = [];
       for (const mo of promos.merchantOffers) {
         if (mo.unconfirmed) continue;
-        const o = merchantOfferFor(mo, cards[r.card], p, history, (registrations || {})[mo.id]);
+        const o = merchantOfferFor(mo, cards[r.card], p, history, (registrations || {})[mo.id], rules);
         if (!o) continue;
         r.merchantOffers.push(o);
         if (!o.registered) continue; // shown as "if you register", not counted
