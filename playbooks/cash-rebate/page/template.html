@@ -378,16 +378,27 @@ function renderLedger() {
   if (alt) html += '<p class="tip">Better if you register first: <strong>' + esc(alt.r.name) + "</strong> with " + esc(alt.o.title) + " would be worth about " + money(alt.v) + '. <a href="#offers">Register in Offers</a></p>';
   if (sc && sc.saving > 0) html += '<p class="tip">' + (p.currency === "dcc" ? "Tip: pay in the local currency instead of HKD — about " + money(sc.saving) + " better." : "Tip: if the till offers to charge you in HKD, say no — it would cost about " + money(sc.saving) + " more.") + "</p>";
   // Spend targets you've registered for: does the best card count toward them, and if not, which card does?
-  const tg = E.targetsFor(PROMOS, txs, profile.wallet, profile.registrations, p);
+  const tg = E.targetsFor(PROMOS, txs, profile.wallet, profile.registrations, p, RULES, mv);
   if (tg.length) {
     const byCard = Object.fromEntries(res.map((r) => [r.card, r]));
+    const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK"), round2 = (n) => Math.round(n * 100) / 100;
     html += '<div class="targets"><p class="th">Your spend targets</p>' + tg.map((t) => {
       const name = (t.title || "").replace(/\s*\(.*?\)/g, "").replace(/^(HSBC|Hang Seng|Citi)\s+/, ""); const nm = name.charAt(0).toUpperCase() + name.slice(1);
       const prog = Math.round(t.spent).toLocaleString("en-HK") + " / " + Math.round(t.target).toLocaleString("en-HK");
       const head = "<strong>" + esc(nm) + "</strong> · spend " + esc(t.spend) + (t.rebate ? " → " + esc(t.rebate) : "") + ' <span class="mute">(' + prog + ")</span>";
-      if (t.cards.includes(w.card)) return '<p class="tg ok">✓ ' + head + "<br><span class=\"small\">Counts if you pay with " + esc(w.name) + ".</span></p>";
+      const g = t.gain || { kind: "progress", units: 0 };
+      const gu = (x) => x.unit ? shortUnits(x.units, x.unit) : money(x.units);
+      const left = Math.max(0, t.left - p.amount);
+      const gainTxt = g.kind === "rate" ? (g.units ? "this purchase gets <strong>+" + esc(gu(g)) + "</strong> more (" + Math.round(g.rate * 100) + "% extra), paid " + (g.reached ? "because it takes you past the target" : "once you reach the target (" + m0(left) + " left after this)") : "the " + Math.round(g.rate * 100) + "% extra is already used up")
+        : g.kind === "complete" ? "this purchase reaches the target: <strong>+" + esc(gu(g)) + "</strong>"
+        : g.kind === "share" ? "this purchase is worth about <strong>+" + esc(gu(g)) + "</strong> of the reward, paid once you reach the target (" + m0(left) + " left after this)"
+        : "it moves you " + m0(p.amount) + " closer but earns nothing extra itself" + (g.note ? " (the bonus is " + esc(g.note) + ")" : "");
+      if (t.cards.includes(w.card)) return '<p class="tg ok">✓ ' + head + '<br><span class="small">Counts with ' + esc(w.name) + ": " + gainTxt + "." + (g.value ? " That makes it about " + money(round2(w.net + g.value)) + " instead of " + money(w.net) + "." : "") + "</span></p>";
       const alt = t.cards.map((c) => byCard[c]).filter(Boolean).sort((a, b) => b.net - a.net)[0];
-      return '<p class="tg miss">' + head + "<br><span class=\"small\">Doesn't count with " + esc(w.name) + ". Pay with <strong>" + esc(alt ? alt.name : t.cards.join(", ")) + "</strong> to count it" + (alt ? " (" + money(Math.max(0, w.net - alt.net)) + " less now)" : "") + ".</span></p>";
+      if (!alt) return '<p class="tg miss">' + head + '<br><span class="small">Doesn\'t count with ' + esc(w.name) + ".</span></p>";
+      const total = round2(alt.net + (g.value || 0)), better = total > w.net;
+      return '<p class="tg miss">' + head + '<br><span class="small">Doesn\'t count with ' + esc(w.name) + ". <strong>Option:</strong> pay with <strong>" + esc(alt.name) + "</strong> and " + gainTxt + ". " +
+        (g.value ? "That card earns " + money(alt.net) + " now, about " + money(total) + " with the offer, vs " + money(w.net) + " with " + esc(w.name) + (better ? " (" + money(total - w.net) + " more)" : " (" + money(w.net - total) + " less)") : money(Math.max(0, w.net - alt.net)) + " less now") + ".</span></p>";
     }).join("") + "</div>";
   }
   html += more(w, false) +

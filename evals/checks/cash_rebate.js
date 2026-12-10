@@ -88,7 +88,7 @@ for (const c of set.creditCases || []) {
 
 // Registered spend targets: which cards a purchase counts toward (hand-worked from the offer terms).
 for (const c of set.targetCases || []) {
-  const got = E.targetsFor(promos, c.history || [], c.wallet || set.wallet, c.registrations || {}, c.purchase);
+  const got = E.targetsFor(promos, c.history || [], c.wallet || set.wallet, c.registrations || {}, c.purchase, rules, 0.1);
   const by = Object.fromEntries(got.map((t) => [t.promo, t]));
   for (const [promo, want] of Object.entries(c.expect)) {
     const t = by[promo];
@@ -97,6 +97,7 @@ for (const c of set.targetCases || []) {
     if (!t) continue;
     if (want.req) check(c.id, promo + " req", t.req === want.req, "got " + t.req);
     if (want.spent !== undefined) check(c.id, promo + " spent", Math.abs(t.spent - want.spent) < 0.01, "got " + t.spent);
+    if (want.gain) check(c.id, promo + " gain", t.gain && t.gain.kind === want.gain.kind && Math.abs(t.gain.units - want.gain.units) < 0.01, "got " + JSON.stringify(t.gain));
     if (want.cards) check(c.id, promo + " cards", JSON.stringify([...t.cards].sort()) === JSON.stringify([...want.cards].sort()), "got " + JSON.stringify(t.cards));
   }
 }

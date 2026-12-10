@@ -532,7 +532,30 @@
 
   // For a purchase: each registered, unfinished spend target, its progress, and which wallet cards would count toward it.
   // Lets the page say "this card doesn't count toward your Winter target; HS CUHK would".
-  function targetsFor(promos, history, wallet, registrations, purchase) {
+  // What this purchase itself would add from a target's offer, if it counts toward it.
+  //  rate:     the offer pays an extra % on matching spend (e.g. HSBC Winter Delight 3% on dining/overseas), up to a cap
+  //  complete: this purchase reaches the target, unlocking the fixed reward
+  //  share:    the purchase's share of a fixed reward (amount / target x reward); paid only if the target is reached
+  //  progress: counts toward the target but earns nothing extra by itself
+  function targetGain(req, r, p, history, cardsCounting, rules, mileValue) {
+    const unit = (req.reward && req.reward.unit) || null;
+    const val = (u) => (rules && unit ? round2(u * unitValue(rules, unit, mileValue || 0.1)) : round2(u));
+    if (req.bonus) {
+      if (!matches(req.bonus.when, p, {})) return { kind: "progress", units: 0, unit, value: 0, note: req.bonus.label || null };
+      const prior = (history || []).map(norm).filter((t) => cardsCounting.includes(t.card) && DAY(t.date) >= r.window.from && DAY(t.date) <= r.window.to && DAY(t.date) < DAY(p.date) && reqCounts(req, t) && matches(req.bonus.when, t, {}))
+        .reduce((a, t) => a + t.amount, 0);
+      const cap = req.bonus.capUnits || (req.reward && req.reward.units) || Infinity;
+      const left = Math.max(0, cap - Math.min(cap, prior * req.bonus.rate));
+      const u = round2(Math.min(left, p.amount * req.bonus.rate));
+      return { kind: "rate", rate: req.bonus.rate, units: u, unit, value: val(u), reached: p.amount >= r.left, note: req.bonus.label || null };
+    }
+    if (!req.reward) return { kind: "progress", units: 0, unit: null, value: 0 };
+    if (p.amount >= r.left) return { kind: "complete", units: req.reward.units, unit, value: val(req.reward.units) };
+    const u = round2(req.reward.units * Math.min(1, p.amount / r.target));
+    return { kind: "share", units: u, unit, value: val(u) };
+  }
+
+  function targetsFor(promos, history, wallet, registrations, purchase, rules, mileValue) {
     registrations = registrations || {};
     const date = DAY(purchase.date);
     const status = promoStatus(promos, history || [], wallet, registrations, date);
@@ -547,7 +570,8 @@
         const req = def.requirements.find((x) => x.id === r.id);
         const cards = wallet.filter((c) => reqCounts(req, Object.assign(norm(purchase), { card: c })));
         if (!cards.length) continue;
-        out.push({ promo: o.id, title: o.title, req: r.id, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards });
+        const gain = targetGain(req, r, norm(purchase), history, def.requirements.find((x) => x.id === r.id).cards || wallet, rules, mileValue);
+        out.push({ promo: o.id, title: o.title, req: r.id, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards, gain });
         break; // the next unmet target per offer is enough
       }
     }

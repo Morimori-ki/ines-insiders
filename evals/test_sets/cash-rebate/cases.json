@@ -1673,6 +1673,119 @@
         "hsbc-winter-2026": null,
         "hs-winter-2026": null
       }
+    },
+    {
+      "id": "gain-winter-dining",
+      "why": "HK$800 dining in HK counts toward Winter Delight's HK$15,000 and would earn 3% extra = $24 RC once the target is reached; on Hang Seng it's 800/6,000 of the $100 December reward = $13.33",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "purchase": {
+        "date": "2026-12-10",
+        "amount": 800,
+        "category": "dining",
+        "merchant": "Tai Hing"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "rate",
+            "units": 24
+          }
+        },
+        "hs-winter-2026": {
+          "req": "r1-6k",
+          "gain": {
+            "kind": "share",
+            "units": 13.33
+          }
+        }
+      }
+    },
+    {
+      "id": "gain-winter-shopping",
+      "why": "Local shopping counts toward HK$15,000 but the 3% extra is only on dining and overseas: no extra on this purchase",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "purchase": {
+        "date": "2026-12-10",
+        "amount": 2000,
+        "category": "shopping",
+        "merchant": "Uniqlo"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "progress",
+            "units": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "gain-winter-cap",
+      "why": "HK$4,500 of earlier dining used $135 of the $150 cap (3%); HK$1,000 more dining can add only $15",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [
+        {
+          "date": "2026-12-01",
+          "card": "hsbc-vs",
+          "amount": 4500,
+          "category": "dining"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-10",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "rate",
+            "units": 15
+          }
+        }
+      }
+    },
+    {
+      "id": "gain-hs-complete",
+      "why": "HK$5,500 already on the CUHK card in December; HK$600 more reaches HK$6,000 and unlocks the $100 +FUN",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "card": "hs-cuhk",
+          "amount": 5500,
+          "category": "shopping"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-10",
+        "amount": 600,
+        "category": "shopping"
+      },
+      "expect": {
+        "hs-winter-2026": {
+          "req": "r1-6k",
+          "gain": {
+            "kind": "complete",
+            "units": 100
+          }
+        }
+      }
     }
   ]
 }

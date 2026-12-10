@@ -92,7 +92,33 @@
           },
           "short": "HK$15,000 → +3% dining & overseas",
           "spend": "HK$15,000",
-          "rebate": "3% on in-store dining & overseas (max $150 RC)"
+          "rebate": "3% on in-store dining & overseas (max $150 RC)",
+          "bonus": {
+            "rate": 0.03,
+            "capUnits": 150,
+            "when": {
+              "any": [
+                {
+                  "category": [
+                    "dining",
+                    "hoteldining"
+                  ],
+                  "region": [
+                    "hk"
+                  ],
+                  "channel": [
+                    "instore"
+                  ]
+                },
+                {
+                  "region": [
+                    "overseas"
+                  ]
+                }
+              ]
+            },
+            "label": "3% extra on in-store dining and overseas spend"
+          }
         },
         {
           "id": "t30k",
@@ -123,7 +149,33 @@
           },
           "short": "HK$30,000 → +5% dining & overseas",
           "spend": "HK$30,000",
-          "rebate": "5% on in-store dining & overseas (max $300 RC; replaces the 3%)"
+          "rebate": "5% on in-store dining & overseas (max $300 RC; replaces the 3%)",
+          "bonus": {
+            "rate": 0.05,
+            "capUnits": 300,
+            "when": {
+              "any": [
+                {
+                  "category": [
+                    "dining",
+                    "hoteldining"
+                  ],
+                  "region": [
+                    "hk"
+                  ],
+                  "channel": [
+                    "instore"
+                  ]
+                },
+                {
+                  "region": [
+                    "overseas"
+                  ]
+                }
+              ]
+            },
+            "label": "5% extra on in-store dining and overseas spend"
+          }
         },
         {
           "id": "visa58k",
