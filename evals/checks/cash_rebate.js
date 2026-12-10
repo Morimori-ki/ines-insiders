@@ -71,6 +71,7 @@ for (const c of set.merchantCases || []) {
   if (x.best) { moBestTotal++; if (check(c.id, "best card", res[0].card === x.best, "got " + res[0].card + " (" + res[0].net + ")")) moBest++; }
   if (x.bestNet !== undefined) { moBestTotal++; if (check(c.id, "best net", Math.abs(res[0].net - x.bestNet) <= TOL, "got " + res[0].net)) moBest++; }
   for (const [card, v] of Object.entries(x.net || {})) check(c.id, "net " + card, by[card] && Math.abs(by[card].net - v) <= TOL, "want " + v + " got " + (by[card] && by[card].net));
+  for (const [card, v] of Object.entries(x.offerUnits || {})) { const o = (by[card].merchantOffers || [])[0]; check(c.id, "offer units " + card, o && o.registered && o.units === v, JSON.stringify(o)); }
   for (const [card, v] of Object.entries(x.offerIfRegistered || {})) { const o = (by[card].merchantOffers || [])[0]; check(c.id, "if registered " + card, o && !o.registered && o.units === v, JSON.stringify(o)); }
 }
 

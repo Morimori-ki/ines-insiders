@@ -1398,6 +1398,97 @@
           "hs-cuhk": 400
         }
       }
+    },
+    {
+      "id": "k11-musea-16k",
+      "why": "HK$16,000 at K11 MUSEA on Visa Signature earns 100 + 600 = 700 K Dollars (tiers add up). K Dollars are shown, not ranked: VS still nets 0.4% = HK$64; Citi's HK$8/mile (2,000 miles = HK$200) wins",
+      "registrations": {},
+      "purchase": {
+        "date": "2026-12-10",
+        "merchant": "K11 MUSEA",
+        "category": "shopping",
+        "amount": 16000
+      },
+      "expect": {
+        "best": "citi-pm",
+        "offerUnits": {
+          "hsbc-vs": 700
+        },
+        "net": {
+          "hsbc-vs": 64,
+          "citi-pm": 200
+        }
+      }
+    },
+    {
+      "id": "k11-musea-same-day",
+      "why": "HK$3,500 earlier the same day on VS already paid the HK$3,000 tier (100); another HK$12,000 takes the day to HK$15,500 and adds only the HK$15,000 tier: 600",
+      "registrations": {},
+      "history": [
+        {
+          "date": "2026-12-10",
+          "card": "hsbc-vs",
+          "merchant": "K11 MUSEA",
+          "category": "shopping",
+          "amount": 3500
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-10",
+        "merchant": "K11 MUSEA",
+        "category": "shopping",
+        "amount": 12000
+      },
+      "expect": {
+        "offerUnits": {
+          "hsbc-vs": 600
+        }
+      }
+    },
+    {
+      "id": "k11-musea-next-day",
+      "why": "Yesterday's HK$3,500 doesn't count today: HK$3,000 today earns the HK$3,000 tier again (100)",
+      "registrations": {},
+      "history": [
+        {
+          "date": "2026-12-09",
+          "card": "hsbc-vs",
+          "merchant": "K11 MUSEA",
+          "category": "shopping",
+          "amount": 3500
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-10",
+        "merchant": "K11 MUSEA",
+        "category": "shopping",
+        "amount": 3000
+      },
+      "expect": {
+        "offerUnits": {
+          "hsbc-vs": 100
+        }
+      }
+    },
+    {
+      "id": "k11-artmall-2k",
+      "why": "HK$2,000 at K11 Art Mall reaches only the HK$1,800 tier: 50 K Dollars; Red is Mastercard so gets none",
+      "registrations": {},
+      "purchase": {
+        "date": "2026-12-10",
+        "merchant": "K11 Art Mall",
+        "category": "shopping",
+        "amount": 2000
+      },
+      "expect": {
+        "offerUnits": {
+          "hsbc-vs": 50
+        },
+        "net": {
+          "hsbc-vs": 8,
+          "hsbc-red": 8
+        }
+      }
     }
   ],
   "targetCases": [
