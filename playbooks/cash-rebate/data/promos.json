@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-10",
-  "verifiedOn": "2026-12-10",
+  "version": "2026-12-14",
+  "verifiedOn": "2026-12-14",
   "notes": [
     "Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.",
     "Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.",
@@ -39,7 +39,7 @@
         },
         {
           "who": "tip",
-          "text": "The 2026 allocation does not carry over. Until registration takes effect, Visa Signature overseas earns 1.6% instead of 3.6%."
+          "text": "The 2026 allocation does not carry over. Until registration takes effect, Visa Signature overseas earns 0.4% (1.6% if HSBC extends the extra 3X into 2027) instead of 2.4%–3.6%."
         }
       ]
     },
@@ -808,6 +808,14 @@
         "hsbc-red",
         "hsbc-vs"
       ]
+    },
+    {
+      "id": "vs-3x-2027",
+      "date": "2027-01-01",
+      "label": "HSBC Visa Signature extra 3X (1.2%) terms end 31 Dec 2026. Check whether HSBC has published 2027 terms.",
+      "cards": [
+        "hsbc-vs"
+      ]
     }
   ],
   "merchantOffers": [
@@ -1026,53 +1034,6 @@
         {
           "who": "claude",
           "text": "The first tier's cap is $120 in HSBC's table but $100 in the terms text; only selected cardholders qualify."
-        }
-      ]
-    },
-    {
-      "id": "hsbc-xiaomi-2026",
-      "bank": "HSBC",
-      "title": "HSBC × Xiaomi (小米) instant discount",
-      "merchant": [
-        "xiaomi",
-        "小米"
-      ],
-      "cards": [
-        "hsbc-red",
-        "hsbc-vs"
-      ],
-      "unit": "HKD",
-      "period": {
-        "from": "2026-11-14",
-        "to": "2026-12-13"
-      },
-      "register": {
-        "required": false
-      },
-      "channel": "instore",
-      "type": "instantDiscount",
-      "eachTierOnce": true,
-      "tiers": [
-        {
-          "id": "t4k",
-          "min": 4000,
-          "max": 6999.99,
-          "hkd": 100
-        },
-        {
-          "id": "t7k",
-          "min": 7000,
-          "hkd": 300
-        }
-      ],
-      "sources": [
-        "https://www.mrmiles.hk/hsbc-xiaomi/",
-        "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-shopping-special/xiaomi/"
-      ],
-      "flags": [
-        {
-          "who": "tip",
-          "text": "Limited quantity, while stocks last: ask staff before paying. Physical card, Apple Pay or Google Pay only; Xiaomi online store excluded. Higher discounts apply if you use merchant interest-free instalments."
         }
       ]
     },
