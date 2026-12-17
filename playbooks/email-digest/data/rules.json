@@ -20,7 +20,7 @@
     {
       "id": "read",
       "label": "Worth a look",
-      "hint": "News, newsletters and alerts that match her interests, and personal mail that needs no action."
+      "hint": "Newsletters and alerts that match her interests (Medium Daily Digest always), and personal mail that needs no action."
     },
     {
       "id": "skip",
@@ -29,9 +29,12 @@
     }
   ],
   "senders": {
-    "alwaysShow": [],
+    "alwaysShow": [
+      "medium.com"
+    ],
     "alwaysSkip": [
-      "plus500"
+      "plus500",
+      "jobalerts-noreply@linkedin.com"
     ]
   },
   "autoSkip": {
@@ -49,14 +52,26 @@
     "Product manager roles, especially AI products (her job search starts in February 2027)",
     "AI and Anthropic news",
     "Hong Kong credit card offers and rebates",
-    "Major world news (one line is enough)"
+    "Medium Daily Digest: the stories worth reading"
   ],
   "limits": {
     "read": 8,
-    "gist": 110,
-    "action": 70,
+    "line": 120,
     "snippet": 300,
-    "batch": 40
+    "batch": 40,
+    "drafts": 5
   },
-  "notes": []
+  "notes": [],
+  "news": {
+    "label": "The New York Times",
+    "senders": [
+      "nytimes.com"
+    ],
+    "maxEmails": 12,
+    "maxChars": 3000,
+    "maxStories": 25,
+    "titleChars": 110,
+    "pointChars": 140,
+    "batch": 6
+  }
 }

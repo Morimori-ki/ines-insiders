@@ -1,0 +1,49 @@
+{
+  "stories": [
+    {
+      "title": "Example storm hits the coast",
+      "points": [
+        "A made-up storm made landfall overnight.",
+        "Thousands are without power."
+      ],
+      "ids": [
+        "t11"
+      ]
+    },
+    {
+      "title": "Example storm hits the coast!",
+      "points": [
+        "duplicate"
+      ],
+      "ids": [
+        "t11"
+      ]
+    },
+    {
+      "title": "",
+      "points": [
+        "no title"
+      ],
+      "ids": [
+        "t11"
+      ]
+    },
+    {
+      "title": "Second story",
+      "points": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "ids": [
+        "t11",
+        "nope"
+      ]
+    }
+  ],
+  "promo": [
+    "t12",
+    "nope"
+  ]
+}

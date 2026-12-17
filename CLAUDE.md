@@ -49,5 +49,5 @@ Create `playbooks/<name>/` with its `CLAUDE.md` (the jobs it handles and how to 
 | `playbooks/cash-rebate` | Best card per purchase after fees; caps; seasonal and single-shop offers; registration tracking; statement checks (Hong Kong) | [Cash Rebate](https://claude.ai/artifact/BU4NBoQKwWFAknFNTW82yQ) | Live |
 | `playbooks/finance` | Spending log (typed, receipt photos, Cash Rebate, statements), monthly totals in HK$ and £, budgets with alerts, repeating payments, unusual spending | [Finance](https://claude.ai/artifact/FNXrAFxnL4fSBnch6YLYH8) | Live |
 | `playbooks/uniqlo-offers` | New Uniqlo HK sale and limited-offer items in XS, judged against the Hong Kong forecast and a UK winter; note every 3 days, only what's new | — (message) | Live |
-| `playbooks/email-digest` | Last 24 hours of Gmail sorted into Needs you, Money and dates, Worth a look and Skipped; reply drafts, never sends | [Email digest](https://claude.ai/artifact/U1cqsjDMh1yGA6YKRQiPbR) | Live |
+| `playbooks/email-digest` | Last 24 hours of Gmail, one line per sender: Needs you (replies drafted ahead), Money and dates, the day's New York Times stories, Worth a look, Skipped with promo labels; never sends | [Email digest](https://claude.ai/artifact/U1cqsjDMh1yGA6YKRQiPbR) | Live |
 | `playbooks/groceries` | Grocery deals and shopping plan | — | Planned |

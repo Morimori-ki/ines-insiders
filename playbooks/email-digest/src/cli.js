@@ -1,29 +1,34 @@
 #!/usr/bin/env node
 // Email digest command line, for chat and scheduled runs (the page does the same in the browser).
-//   node playbooks/email-digest/src/cli.js query                         Gmail search for the last 24 hours
-//   node playbooks/email-digest/src/cli.js prompt <pages.json> [rules]   Claude prompt(s) for the threads
-//   node playbooks/email-digest/src/cli.js digest <pages.json> <verdicts.json>   digest as text
-// <pages.json>: {"pages":[<search_threads payload>, …]} or one payload. <verdicts.json>: Claude's JSON array.
+//   cli.js query                                    Gmail search for the last 24 hours
+//   cli.js prompt <pages.json>                      sorting prompt(s), one row per sender
+//   cli.js news <pages.json>                        ids of the news emails to read in full (get_thread)
+//   cli.js news-prompt <bodies.json>                news prompt; bodies = [{id, subject, date, text}]
+//   cli.js digest <pages.json> <verdicts.json> [news.json]   the digest as text
+// <pages.json>: {"pages":[<search_threads payload>, …]} or one payload.
 const fs = require("fs");
 const path = require("path");
 const D = require("./engine.js");
 const RULES = require(path.join(__dirname, "..", "data", "rules.json"));
-const [cmd, a, b] = process.argv.slice(2);
+const [cmd, a, b, c] = process.argv.slice(2);
 const load = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const pagesOf = (x) => (Array.isArray(x.pages) ? x.pages : [x]);
 const today = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Hong_Kong" });
+const prep = (p) => { const items = D.collect(pagesOf(load(p)), RULES); const pre = D.preSort(items, RULES); return { items, pre, groups: D.groupBySender(pre.forClaude) }; };
 
 if (cmd === "query") console.log(D.buildQuery(RULES, Date.now()));
-else if (cmd === "prompt") {
-  const pre = D.preSort(D.collect(pagesOf(load(a)), RULES), RULES);
-  D.batches(pre.forClaude, RULES.limits.batch).forEach((g, i) => console.log((i ? "\n=====BATCH=====\n" : "") + D.buildPrompt(g, RULES, today)));
-} else if (cmd === "digest") {
-  const pre = D.preSort(D.collect(pagesOf(load(a)), RULES), RULES);
-  const pv = D.parseVerdicts(load(b), pre.forClaude, RULES);
-  const d = D.assemble(pre.forClaude, pv.verdicts, pre.skipped, { rules: RULES, problems: pv.problems });
-  console.log(D.digestText(d));
+else if (cmd === "prompt") D.batches(prep(a).groups, RULES.limits.batch).forEach((g, i) => console.log((i ? "\n=====BATCH=====\n" : "") + D.buildPrompt(g, RULES, today)));
+else if (cmd === "news") console.log(prep(a).pre.news.slice(0, RULES.news.maxEmails).map((e) => e.id).join("\n"));
+else if (cmd === "news-prompt") console.log(D.buildNewsPrompt(load(a), RULES));
+else if (cmd === "digest") {
+  const { items, pre, groups } = prep(a);
+  const pv = D.parseVerdicts(load(b), groups, RULES);
+  const nv = c ? D.parseNews(load(c), pre.news, RULES) : D.fallbackNews(pre.news);
+  const news = { label: RULES.news.label, stories: nv.stories, emails: pre.news.length, promoEmails: pre.news.filter((e) => nv.promo.includes(e.id)) };
+  const d = D.assemble(groups, pv.verdicts, pre.skipped, { rules: RULES, problems: pv.problems, news, total: items.length });
+  console.log(D.digestText(d, RULES));
   if (pv.problems.length) console.log("\n(problems: " + pv.problems.join("; ") + ")");
 } else {
-  console.log("Usage: cli.js query | prompt <pages.json> | digest <pages.json> <verdicts.json>");
+  console.log("Usage: cli.js query | prompt <pages> | news <pages> | news-prompt <bodies> | digest <pages> <verdicts> [news]");
   process.exit(1);
 }
