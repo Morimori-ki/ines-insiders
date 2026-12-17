@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For you (sample)</title>
+<link rel="stylesheet" href="../starter/base.css">
+</head>
+<body>
+<main class="stack">
+  <header>
+    <p class="answer">Watch <em>Mushishi</em> next</p>
+    <p class="mute">Based on your 14 ratings · Updated 08:02</p>
+  </header>
+  <section class="card stack" aria-label="Top pick">
+    <div class="row"><span class="tag">Safe bet</span></div>
+    <h2>Mushishi</h2>
+    <p class="reason">Because you liked <em>Frieren</em> and <em>Natsume's Book of Friends</em>: quiet, episodic and kind.</p>
+    <p class="mute">26 episodes · Crunchyroll</p>
+    <div class="row">
+      <button class="btn-primary" type="button">Add to watchlist</button>
+      <button type="button">Seen it</button>
+      <button class="btn-quiet" type="button">Not for me</button>
+    </div>
+  </section>
+  <section class="card stack" aria-label="Something different">
+    <div class="row"><span class="tag">Something different</span></div>
+    <h2>Odd Taxi</h2>
+    <p class="reason">A mystery, like <em>Monster</em>, which you rated highly.</p>
+    <div class="row">
+      <button type="button">Seen it</button>
+      <button class="btn-quiet" type="button">Not for me</button>
+    </div>
+  </section>
+  <form class="stack" onsubmit="return false">
+    <div><label for="q">Rate a show you watched</label><input id="q" type="text" autocomplete="off"></div>
+  </form>
+  <details><summary>How picks work</summary><p>Picks come from your ratings. Shows you mark "Not for me" never come back.</p></details>
+</main>
+</body>
+</html>

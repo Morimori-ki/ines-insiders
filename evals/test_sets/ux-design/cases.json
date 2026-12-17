@@ -1,0 +1,27 @@
+{
+  "_note": "Planted problems in playbooks/ux-design/fixtures/bad.html and what the audit must report for each. good.html must have no Must or Should findings.",
+  "bad": [
+    { "id": "overlap", "rule": "CORE-06", "severity": "Must", "match": "Text overlaps" },
+    { "id": "viewport", "rule": "CORE-06", "severity": "Must", "match": "No mobile viewport" },
+    { "id": "overflow", "rule": "CORE-06", "severity": "Must", "match": "scrolls sideways" },
+    { "id": "pct-match", "rule": "CORE-09", "severity": "Must", "match": "92% match" },
+    { "id": "hit-rate", "rule": "CORE-09", "severity": "Must", "match": "Hit rate 67%" },
+    { "id": "decimal-score", "rule": "CORE-09", "severity": "Must", "match": "0.87" },
+    { "id": "contrast", "rule": "CORE-14", "severity": "Must", "match": "Contrast 2.1" },
+    { "id": "tiny-button", "rule": "CORE-17", "severity": "Must", "match": "20×20" },
+    { "id": "short-input", "rule": "CORE-17", "severity": "Must", "match": "input" },
+    { "id": "under-44", "rule": "CORE-17", "severity": "Should", "match": "Watch now" },
+    { "id": "img-alt", "rule": "CORE-18", "severity": "Must", "match": "Image without alt" },
+    { "id": "no-label", "rule": "CORE-18", "severity": "Must", "match": "Field without a label" },
+    { "id": "no-name", "rule": "CORE-18", "severity": "Must", "match": "Control with no name" },
+    { "id": "lang", "rule": "CORE-18", "severity": "Should", "match": "no lang" },
+    { "id": "small-text", "rule": "CORE-13", "severity": "Should", "match": "10 px" },
+    { "id": "fonts", "rule": "CORE-13", "severity": "Could", "match": "font families" },
+    { "id": "motion", "rule": "CORE-16", "severity": "Should", "match": "Reduce Motion" },
+    { "id": "many-primary", "rule": "CORE-02", "severity": "Should", "match": "filled buttons" }
+  ],
+  "fakePrecisionText": {
+    "flag": ["92% match", "Match: 88%", "confidence 0.81", "97% similar", "Hit rate 67%", "Taste score 74%", "Knows you 57%", "The feed is 49% personal now", "57% How well I know you", "Matches your taste: 81%"],
+    "allow": ["HK$1,200 of HK$6,000", "Save 30%", "5% cash back on dining", "26 episodes", "Battery 80%", "Rated 4 of 5"]
+  }
+}

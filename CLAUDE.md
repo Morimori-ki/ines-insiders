@@ -11,6 +11,7 @@
 | Uniqlo Hong Kong deals: sale and limited offers in her size (XS), what suits the Hong Kong weather, winter clothes to take back to the UK | **Uniqlo HK offers** | `playbooks/uniqlo-offers/CLAUDE.md` |
 | Her email: what needs her, a summary or triage of the inbox, what the digest shows or skips | **Email digest** | `playbooks/email-digest/CLAUDE.md` |
 | Grocery deals, shopping plan, which shops | **Groceries** *(planned, not built)* | Project doc `claude/grocery-agent-brief.md`; the morning brief already covers grocery deals |
+| How a page or app looks or works: a design review, "this looks off", a new app or page, before any page is published or redesigned | **UX design** | `playbooks/ux-design/CLAUDE.md` |
 | Anything else | No playbook yet | Answer normally. If it will recur, suggest it as a new playbook. |
 
 When a request needs several playbooks (for example "can I afford this trip, and which card should I book it on?"), follow each one and give a single answer.
@@ -22,7 +23,7 @@ When a request needs several playbooks (for example "can I afford this trip, and
 - **Never act for Ines** at a bank: no registering, paying, applying or logging in. Remind her and say exactly where to do it.
 - **Verification:** try every reasonable source (official first, then 2–3 alternatives, other phrasings, extended search). If something still can't be confirmed, say in one line what was tried and why it failed. If sources conflict, say which ones disagree.
 - **Who acts:** every open question is labelled `you` (only Ines can do it), `claude` (unconfirmed; the agent keeps checking) or `tip` (good to know).
-- **UI:** clean and minimal, one focus per screen, answer first, details on demand.
+- **UI:** clean and minimal, one focus per screen, answer first, details on demand. The UX design playbook holds the full, sourced rules; every new or redesigned page goes through its review first.
 
 ## Data
 
@@ -50,4 +51,5 @@ Create `playbooks/<name>/` with its `CLAUDE.md` (the jobs it handles and how to 
 | `playbooks/finance` | Spending log (typed, receipt photos, Cash Rebate, statements), monthly totals in HK$ and £, budgets with alerts, repeating payments, unusual spending | [Finance](https://claude.ai/artifact/FNXrAFxnL4fSBnch6YLYH8) | Live |
 | `playbooks/uniqlo-offers` | New Uniqlo HK sale and limited-offer items in XS, judged against the Hong Kong forecast and a UK winter; note every 3 days, only what's new | — (message) | Live |
 | `playbooks/email-digest` | Last 24 hours of Gmail sorted into Needs you, Money and dates, Worth a look and Skipped; reply drafts, never sends | [Email digest](https://claude.ai/artifact/U1cqsjDMh1yGA6YKRQiPbR) | Live |
+| `playbooks/ux-design` | UX designer for every app: sourced design rules by app type (recommendations, dashboards, money, AI features, messages, deals), reviews with an automatic audit, a bright clean starter style | — | New |
 | `playbooks/groceries` | Grocery deals and shopping plan | — | Planned |

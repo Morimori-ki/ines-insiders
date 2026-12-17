@@ -1,0 +1,67 @@
+/* Ines' Insiders: bright, clean starting styles.
+   Meets the core rules in guide/core.md out of the box. Change --accent per app; keep the rest.
+   Rule ids in comments say why each choice is here. */
+:root{
+  color-scheme:light dark;
+  /* CORE-12: white base, near-black ink, one accent, two meaning colours. CORE-14: every text pair ≥ 4.5:1. */
+  --bg:light-dark(#ffffff,#141516);
+  --ink:light-dark(#16181d,#ecedee);
+  --mute:light-dark(#5f636a,#a3a7ae);          /* secondary text, still ≥ 4.5:1 */
+  --line:light-dark(#e6e7e9,#2b2d30);          /* decorative dividers only */
+  --field:light-dark(#868b93,#6f747b);         /* input and control borders, ≥ 3:1 (CORE-14, WCAG 1.4.11) */
+  --soft:light-dark(#f5f6f7,#1d1f21);          /* quiet surfaces */
+  --accent:light-dark(#0f5c4c,#5ec2a8);        /* primary action and selection */
+  --on-accent:light-dark(#ffffff,#0b1f1a);
+  --act:light-dark(#b3261e,#f2a19b);           /* "needs you" / over limit: always with a word or icon (CORE-15) */
+  --money:light-dark(#8a5300,#e8b45c);         /* money and dates */
+  /* CORE-13: one family, 16–17 px body, 3 sizes, 2 weights */
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"PingFang HK","Microsoft JhengHei",sans-serif;
+  --text:17px; --small:14px; --big:24px;
+  /* 8 px spacing grid; CORE-05 groups by space */
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px;
+  --radius:12px;
+  --tap:44px;                                    /* CORE-17 */
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--text)/1.5 var(--font);
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:640px;margin:0 auto;padding:var(--s3) var(--s2) var(--s4)}   /* CORE-06: phone first, one readable column */
+h1,h2,h3{line-height:1.2;margin:0 0 var(--s1);font-weight:700}
+h1{font-size:var(--big)} h2{font-size:19px} h3{font-size:var(--text)}
+p{margin:0 0 var(--s2);max-width:65ch}
+small,.mute{font-size:var(--small);color:var(--mute)}
+.num{font-variant-numeric:tabular-nums}                                     /* FIN-10 */
+.answer{font-size:var(--big);font-weight:700;margin:0 0 var(--s1)}          /* CORE-01 / DASH-01 */
+/* Buttons: one filled primary per screen (CORE-02); others quiet. All ≥ 44 px (CORE-17). */
+button,.btn{font:inherit;font-size:16px;font-weight:600;min-height:var(--tap);min-width:var(--tap);padding:0 var(--s2);
+  border-radius:var(--radius);border:1px solid var(--field);background:transparent;color:var(--ink);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s1);text-decoration:none}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-quiet{border-color:transparent;color:var(--accent)}
+button:active,.btn:active{transform:translateY(1px)}                          /* CORE-19: instant response */
+/* CORE-18: visible focus */
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;min-height:var(--tap);padding:0 12px;border:1px solid var(--field);
+  border-radius:var(--radius);background:var(--bg);color:var(--ink);width:100%}
+label{display:block;font-size:var(--small);font-weight:600;margin:0 0 4px}
+/* Cards: space first, a hairline only where needed (CORE-05, CORE-12) */
+.card{padding:var(--s2);border:1px solid var(--line);border-radius:var(--radius);background:var(--bg)}
+.stack>*+*{margin-top:var(--s2)}
+.row{display:flex;gap:var(--s1);flex-wrap:wrap;align-items:center}
+/* Status: colour plus a word (CORE-15) */
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:var(--small);font-weight:600;padding:2px 8px;border-radius:999px;background:var(--soft)}
+.tag.act{color:var(--act)} .tag.money{color:var(--money)}
+.reason{color:var(--mute);font-size:15px}                                   /* REC-02: one plain reason line */
+/* Progress bars for limits and targets (FIN-08) */
+.bar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent)}
+details>summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-weight:600;list-style:none}  /* CORE-03 */
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";margin-left:auto;color:var(--mute);font-size:20px}
+details[open]>summary::after{content:"\2212"}
+/* CORE-16: short, purposeful motion, none when reduced */
+@media (prefers-reduced-motion:no-preference){button,.btn,.card{transition:background-color .15s,transform .1s}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
