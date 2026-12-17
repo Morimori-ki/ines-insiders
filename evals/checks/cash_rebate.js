@@ -71,6 +71,7 @@ for (const c of set.merchantCases || []) {
   if (x.best) { moBestTotal++; if (check(c.id, "best card", res[0].card === x.best, "got " + res[0].card + " (" + res[0].net + ")")) moBest++; }
   if (x.bestNet !== undefined) { moBestTotal++; if (check(c.id, "best net", Math.abs(res[0].net - x.bestNet) <= TOL, "got " + res[0].net)) moBest++; }
   for (const [card, v] of Object.entries(x.net || {})) check(c.id, "net " + card, by[card] && Math.abs(by[card].net - v) <= TOL, "want " + v + " got " + (by[card] && by[card].net));
+  for (const [card, v] of Object.entries(x.offerUnits || {})) { const o = (by[card].merchantOffers || [])[0]; check(c.id, "offer units " + card, o && o.registered && o.units === v, JSON.stringify(o)); }
   for (const [card, v] of Object.entries(x.offerIfRegistered || {})) { const o = (by[card].merchantOffers || [])[0]; check(c.id, "if registered " + card, o && !o.registered && o.units === v, JSON.stringify(o)); }
 }
 
@@ -87,7 +88,7 @@ for (const c of set.creditCases || []) {
 
 // Registered spend targets: which cards a purchase counts toward (hand-worked from the offer terms).
 for (const c of set.targetCases || []) {
-  const got = E.targetsFor(promos, c.history || [], c.wallet || set.wallet, c.registrations || {}, c.purchase);
+  const got = E.targetsFor(promos, c.history || [], c.wallet || set.wallet, c.registrations || {}, c.purchase, rules, 0.1);
   const by = Object.fromEntries(got.map((t) => [t.promo, t]));
   for (const [promo, want] of Object.entries(c.expect)) {
     const t = by[promo];
@@ -96,6 +97,7 @@ for (const c of set.targetCases || []) {
     if (!t) continue;
     if (want.req) check(c.id, promo + " req", t.req === want.req, "got " + t.req);
     if (want.spent !== undefined) check(c.id, promo + " spent", Math.abs(t.spent - want.spent) < 0.01, "got " + t.spent);
+    if (want.gain) check(c.id, promo + " gain", t.gain && t.gain.kind === want.gain.kind && Math.abs(t.gain.units - want.gain.units) < 0.01, "got " + JSON.stringify(t.gain));
     if (want.cards) check(c.id, promo + " cards", JSON.stringify([...t.cards].sort()) === JSON.stringify([...want.cards].sort()), "got " + JSON.stringify(t.cards));
   }
 }

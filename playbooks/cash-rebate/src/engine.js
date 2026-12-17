@@ -304,7 +304,7 @@
   // Returns the extra this purchase earns from one merchant offer on one card, given earlier purchases.
   // Types: perTxnTier (one-off amount per single purchase tier), pctThreshold (% once total spend passes
   // a threshold, optional weekend extra), tieredCumulative (% by total-spend tier, capped), instantDiscount (HK$ off).
-  function merchantOfferFor(mo, card, p, history, regDate) {
+  function merchantOfferFor(mo, card, p, history, regDate, rules0) {
     const date = DAY(p.date);
     if (!merchantHit(p.merchant, mo.merchant)) return null;
     if (!mo.cards.includes(card.id)) return null;
@@ -334,6 +334,16 @@
         const next = mo.tiers.filter((tr) => !tr.network || tr.network === card.network).find((tr) => p.amount < tr.min && !(mo.eachTierOnce && used.has(tr.id)));
         if (next) out.hint = "Spend HK$" + next.min.toLocaleString() + " in one purchase to get " + (next.hkd ? "HK$" + next.hkd + " off" : "+" + next.units + " " + (mo.unit === "FUN" ? "+FUN Dollars" : mo.unit)) + " from " + mo.title + ".";
       }
+      return out;
+    }
+    if (mo.type === "sameDayTier") {
+      // Same-day total on one card at this merchant; every tier reached that day pays once (tiers add up).
+      const day = prior.filter((t) => t.card === card.id && DAY(t.date) === date).reduce((a, t) => a + t.amount, 0);
+      const f = (S) => mo.tiers.filter((tr) => S >= tr.min && (!tr.network || tr.network === card.network)).reduce((a, tr) => a + tr.units, 0);
+      out.units = f(day + p.amount) - f(day);
+      const uname = (rules0 && rules0.units && rules0.units[mo.unit] && rules0.units[mo.unit].name) || mo.unit;
+      if (out.units) out.hint = "Also earns " + out.units.toLocaleString() + " " + uname + " from " + mo.title + (mo.claim ? " (" + mo.claim + ")" : "") + ".";
+      else { const next = mo.tiers.find((tr) => day + p.amount < tr.min); if (next) out.hint = "HK$" + (next.min - day - p.amount).toLocaleString() + " more here today unlocks " + next.units.toLocaleString() + " " + uname + " from " + mo.title + "."; }
       return out;
     }
     const cum = prior.reduce((a, t) => a + t.amount, 0);
@@ -366,7 +376,7 @@
       r.merchantOffers = [];
       for (const mo of promos.merchantOffers) {
         if (mo.unconfirmed) continue;
-        const o = merchantOfferFor(mo, cards[r.card], p, history, (registrations || {})[mo.id]);
+        const o = merchantOfferFor(mo, cards[r.card], p, history, (registrations || {})[mo.id], rules);
         if (!o) continue;
         r.merchantOffers.push(o);
         if (!o.registered) continue; // shown as "if you register", not counted
@@ -522,7 +532,30 @@
 
   // For a purchase: each registered, unfinished spend target, its progress, and which wallet cards would count toward it.
   // Lets the page say "this card doesn't count toward your Winter target; HS CUHK would".
-  function targetsFor(promos, history, wallet, registrations, purchase) {
+  // What this purchase itself would add from a target's offer, if it counts toward it.
+  //  rate:     the offer pays an extra % on matching spend (e.g. HSBC Winter Delight 3% on dining/overseas), up to a cap
+  //  complete: this purchase reaches the target, unlocking the fixed reward
+  //  share:    the purchase's share of a fixed reward (amount / target x reward); paid only if the target is reached
+  //  progress: counts toward the target but earns nothing extra by itself
+  function targetGain(req, r, p, history, cardsCounting, rules, mileValue) {
+    const unit = (req.reward && req.reward.unit) || null;
+    const val = (u) => (rules && unit ? round2(u * unitValue(rules, unit, mileValue || 0.1)) : round2(u));
+    if (req.bonus) {
+      if (!matches(req.bonus.when, p, {})) return { kind: "progress", units: 0, unit, value: 0, note: req.bonus.label || null };
+      const prior = (history || []).map(norm).filter((t) => cardsCounting.includes(t.card) && DAY(t.date) >= r.window.from && DAY(t.date) <= r.window.to && DAY(t.date) < DAY(p.date) && reqCounts(req, t) && matches(req.bonus.when, t, {}))
+        .reduce((a, t) => a + t.amount, 0);
+      const cap = req.bonus.capUnits || (req.reward && req.reward.units) || Infinity;
+      const left = Math.max(0, cap - Math.min(cap, prior * req.bonus.rate));
+      const u = round2(Math.min(left, p.amount * req.bonus.rate));
+      return { kind: "rate", rate: req.bonus.rate, units: u, unit, value: val(u), reached: p.amount >= r.left, note: req.bonus.label || null };
+    }
+    if (!req.reward) return { kind: "progress", units: 0, unit: null, value: 0 };
+    if (p.amount >= r.left) return { kind: "complete", units: req.reward.units, unit, value: val(req.reward.units) };
+    const u = round2(req.reward.units * Math.min(1, p.amount / r.target));
+    return { kind: "share", units: u, unit, value: val(u) };
+  }
+
+  function targetsFor(promos, history, wallet, registrations, purchase, rules, mileValue) {
     registrations = registrations || {};
     const date = DAY(purchase.date);
     const status = promoStatus(promos, history || [], wallet, registrations, date);
@@ -537,7 +570,8 @@
         const req = def.requirements.find((x) => x.id === r.id);
         const cards = wallet.filter((c) => reqCounts(req, Object.assign(norm(purchase), { card: c })));
         if (!cards.length) continue;
-        out.push({ promo: o.id, title: o.title, req: r.id, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards });
+        const gain = targetGain(req, r, norm(purchase), history, def.requirements.find((x) => x.id === r.id).cards || wallet, rules, mileValue);
+        out.push({ promo: o.id, title: o.title, req: r.id, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards, gain });
         break; // the next unmet target per offer is enough
       }
     }

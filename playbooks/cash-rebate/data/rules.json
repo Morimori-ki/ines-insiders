@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-09e",
-  "verifiedOn": "2026-12-09c",
+  "version": "2026-12-14",
+  "verifiedOn": "2026-12-14",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
@@ -25,6 +25,12 @@
       "cash": 0,
       "miles": 1,
       "note": "12 Citi points = 1 mile; Citi charges HK$200 per points transfer (not counted per purchase)"
+    },
+    "KD": {
+      "name": "K Dollars",
+      "cash": 0,
+      "miles": 0,
+      "note": "K11's KLUB 11 K Dollars, collected at the mall's service desk and spent at K11 shops. Shown but not counted in card rankings (worth to you not confirmed)."
     }
   },
   "cards": [
@@ -289,7 +295,7 @@
         {
           "id": "vs-extra-3x",
           "kind": "bonus",
-          "label": "Visa Signature extra 3X (+1.2%): overseas, HK dining and RYC designated merchants",
+          "label": "Visa Signature extra 3X (+1.2%): overseas, HK dining and RYC designated merchants (terms to 31 Dec 2026)",
           "rate": 0.012,
           "when": {
             "any": [
@@ -478,14 +484,20 @@
           },
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/visa-signature/",
-            "https://www.mrmiles.hk/hsbc-visa-signature/"
+            "https://www.mrmiles.hk/hsbc-visa-signature/",
+            "https://www.thepointsgeek.com/blog/hsbc-visa-signature",
+            "https://www.5news.com.hk/hsbc-2027-red-hot-rewards-of-your-choice-terms-guide/",
+            "https://www.hongkongcard.com/cards/content/hsbc-red-hot-rewards-of-your-choice"
           ],
-          "note": "Cap HK$100,000 a year comes from HSBC's 2024 Visa Signature terms; no 2026/27 edition found. Hong Kong branches only; department-store counters and banquets don't count, and restaurants inside hotels (category hoteldining) don't count as RYC dining. 2027 newcomers (Samsung, Jakewell, pet shops, gyms, wellness) not yet listed.",
+          "note": "Current terms run 1 Jan–31 Dec 2026 (The Points Geek, 5News quoting HSBC); 2027 terms not published as of 14 Dec 2026, so from 1 Jan 2027 Visa Signature is ranked without the extra 3X until they appear. Cap HK$100,000 a year; HongKongCard says it is shared with the 5X cap, MoneyHero and The Points Geek don't say. Hong Kong branches only; department-store counters and banquets don't count, and restaurants inside hotels (category hoteldining) don't count as RYC dining.",
           "cap": {
             "spend": 100000,
             "per": "year",
             "pool": "vs-3x",
             "label": "Visa Signature extra 1.2%"
+          },
+          "valid": {
+            "to": "2026-12-31"
           }
         }
       ],

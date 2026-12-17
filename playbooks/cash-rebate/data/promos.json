@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-09e",
-  "verifiedOn": "2026-12-09c",
+  "version": "2026-12-17",
+  "verifiedOn": "2026-12-17",
   "notes": [
     "Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.",
     "Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.",
@@ -39,7 +39,7 @@
         },
         {
           "who": "tip",
-          "text": "The 2026 allocation does not carry over. Until registration takes effect, Visa Signature overseas earns 1.6% instead of 3.6%."
+          "text": "The 2026 allocation does not carry over. Until registration takes effect, Visa Signature overseas earns 0.4% (1.6% if HSBC extends the extra 3X into 2027) instead of 2.4%–3.6%."
         }
       ]
     },
@@ -92,7 +92,33 @@
           },
           "short": "HK$15,000 → +3% dining & overseas",
           "spend": "HK$15,000",
-          "rebate": "3% on in-store dining & overseas (max $150 RC)"
+          "rebate": "3% on in-store dining & overseas (max $150 RC)",
+          "bonus": {
+            "rate": 0.03,
+            "capUnits": 150,
+            "when": {
+              "any": [
+                {
+                  "category": [
+                    "dining",
+                    "hoteldining"
+                  ],
+                  "region": [
+                    "hk"
+                  ],
+                  "channel": [
+                    "instore"
+                  ]
+                },
+                {
+                  "region": [
+                    "overseas"
+                  ]
+                }
+              ]
+            },
+            "label": "3% extra on in-store dining and overseas spend"
+          }
         },
         {
           "id": "t30k",
@@ -123,7 +149,33 @@
           },
           "short": "HK$30,000 → +5% dining & overseas",
           "spend": "HK$30,000",
-          "rebate": "5% on in-store dining & overseas (max $300 RC)"
+          "rebate": "5% on in-store dining & overseas (max $300 RC; replaces the 3%)",
+          "bonus": {
+            "rate": 0.05,
+            "capUnits": 300,
+            "when": {
+              "any": [
+                {
+                  "category": [
+                    "dining",
+                    "hoteldining"
+                  ],
+                  "region": [
+                    "hk"
+                  ],
+                  "channel": [
+                    "instore"
+                  ]
+                },
+                {
+                  "region": [
+                    "overseas"
+                  ]
+                }
+              ]
+            },
+            "label": "5% extra on in-store dining and overseas spend"
+          }
         },
         {
           "id": "visa58k",
@@ -160,12 +212,13 @@
       "credit": "Extra RC credited by 31 May 2027.",
       "sources": [
         "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/winter-delight/local-and-overseas/",
-        "https://www.mrmiles.hk/red-hot-winter/"
+        "https://www.mrmiles.hk/red-hot-winter/",
+        "https://www.spendwisehk.com/articles/hsbc-winter-promotion/"
       ],
       "flags": [
         {
           "who": "claude",
-          "text": "Whether the 3%/5% covers all dining/overseas spend or only spend above the target isn't clear; HSBC's terms PDF couldn't be read. Mr Miles says spend caps are HK$5,000 (3%) and HK$6,000 (5%)."
+          "text": "Mr Miles and SpendWiseHK agree: the extra 3% stops at $150 RC (about HK$5,000 of dining/overseas spend) and the 5% at $300 RC (about HK$6,000); the 5% replaces the 3%, so the most is $800 RC with the Visa $500. Still unclear whether dining/overseas spend made before you reach the target counts; HSBC's terms PDF couldn't be read."
         }
       ]
     },
@@ -560,25 +613,25 @@
     {
       "id": "hs-visa-tax-2026",
       "bank": "Hang Seng",
-      "title": "Hang Seng Visa online tax payment rewards 2026/27",
+      "title": "Hang Seng online tax payment rewards 2026/27",
       "cards": [
         "hs-cuhk"
       ],
       "period": {
-        "from": "2026-12-01",
+        "from": "2026-11-25",
         "to": "2027-03-31"
       },
       "register": {
         "required": true,
-        "where": "Hang Seng app (1-Click registration)",
+        "where": "Hang Seng app → +FUN Centre (once; covers all your cards)",
         "by": "2027-03-31",
         "beforeSpend": true,
-        "url": "https://www.hangseng.com"
+        "url": "https://cms.hangseng.com/cms/emkt/pmo/grp05/p65/chi/index.html"
       },
       "requirements": [
         {
           "id": "retail5k",
-          "label": "HK$5,000 of Visa retail spend in the period (needed as well as the tax)",
+          "label": "HK$5,000 of retail spend in the period (needed as well as the tax)",
           "short": "HK$5,000 retail spend",
           "target": 5000,
           "per": "period",
@@ -594,16 +647,17 @@
           "excludeCategory": [
             "tax",
             "tuition",
-            "insurance"
+            "insurance",
+            "bills"
           ],
           "spend": "HK$5,000 retail",
           "rebate": "Needed to unlock the tax rebate"
         },
         {
-          "id": "tax300k",
-          "label": "HK$300,000 of tax paid online with the Visa card and put on instalments → $850 +FUN Dollars ($300 basic + $400 extra + $100 early bird before 10 Jan + $50 first tax payment)",
-          "short": "Tax HK$300,000 → +$850",
-          "target": 300000,
+          "id": "tax10k",
+          "label": "Tax of HK$10,000+ paid with the card through Hang Seng e-Banking or the app → $80 +FUN Dollars on a Visa card ($30 base + $50 Visa extra). HK$50,000 → $150, HK$100,000 → $250, HK$200,000 → $350, HK$300,000 → $700",
+          "short": "Tax HK$10,000 → +$80",
+          "target": 10000,
           "per": "period",
           "cards": [
             "hs-cuhk"
@@ -612,25 +666,28 @@
             "tax"
           ],
           "reward": {
-            "units": 850,
+            "units": 80,
             "unit": "FUN"
           },
-          "spend": "HK$300,000 tax",
-          "rebate": "$850 +FUN"
+          "spend": "HK$10,000 tax",
+          "rebate": "$80 +FUN ($150 at 50k · $250 at 100k · $350 at 200k · $700 at 300k)"
         }
       ],
-      "credit": "Instalments of 12 months or more on HK$300,000+ of tax can add up to $1,500 more (total cap $2,350).",
+      "credit": "Spend must post by 15 Apr 2027. Visa extras: +$100 if HK$50,000+ tax is paid by 10 Jan 2027, +$50 if you haven't paid tax with a Hang Seng card from 25 Nov 2025 to 24 Nov 2026 (tax rewards capped at $850). Putting the tax on a 12-month+ instalment plan adds $200–$1,400 more (cap $1,500), but instalments carry fees.",
       "sources": [
-        "https://www.stheadline.com/investment/3644315/about:blank"
+        "https://www.mrmiles.hk/tax/",
+        "https://flyformiles.hk/89360/%E6%81%92%E7%94%9F%E4%BF%A1%E7%94%A8%E5%8D%A1%E4%BA%A4%E7%A8%85%E5%84%AA%E6%83%A02025-2026",
+        "https://cms.hangseng.com/cms/emkt/pmo/grp05/p65/chi/index.html",
+        "https://pandafreedom.com/hang-seng-card-tax-payment/"
       ],
       "flags": [
         {
           "who": "claude",
-          "text": "Only a newspaper summary (Sing Tao) was found: the start date, the rewards for less than HK$300,000 of tax and the exact registration page aren't confirmed."
+          "text": "Mr Miles and Siu C (flyformiles.hk) agree on the dates (25 Nov 2026–31 Mar 2027), the +FUN Centre registration, the HK$5,000 retail spend, HK$10,000 → $80 and the $850 cap, but differ on the middle tiers on a Visa card: HK$50,000 $150 vs $300, HK$100,000 $250 vs $400, HK$200,000 $350 vs $500. Hang Seng's own page couldn't be read (blocked to automated readers); last year's table (Pandafreedom) matches Mr Miles, so Mr Miles' lower figures are used."
         },
         {
           "who": "tip",
-          "text": "Needs both online tax payment and a card instalment plan; instalment fees may outweigh the reward."
+          "text": "The tax reward doesn't need an instalment plan; the instalment bonus is separate and instalment fees may outweigh it."
         }
       ]
     },
@@ -753,6 +810,14 @@
       "label": "HSBC mainland China dining extra 3% (HK$1,200+ mainland spend a month, max $80) ends today; register first in Reward+ if you're in the mainland.",
       "cards": [
         "hsbc-red",
+        "hsbc-vs"
+      ]
+    },
+    {
+      "id": "vs-3x-2027",
+      "date": "2027-01-01",
+      "label": "HSBC Visa Signature extra 3X (1.2%) terms end 31 Dec 2026. Check whether HSBC has published 2027 terms.",
+      "cards": [
         "hsbc-vs"
       ]
     }
@@ -977,53 +1042,6 @@
       ]
     },
     {
-      "id": "hsbc-xiaomi-2026",
-      "bank": "HSBC",
-      "title": "HSBC × Xiaomi (小米) instant discount",
-      "merchant": [
-        "xiaomi",
-        "小米"
-      ],
-      "cards": [
-        "hsbc-red",
-        "hsbc-vs"
-      ],
-      "unit": "HKD",
-      "period": {
-        "from": "2026-11-14",
-        "to": "2026-12-13"
-      },
-      "register": {
-        "required": false
-      },
-      "channel": "instore",
-      "type": "instantDiscount",
-      "eachTierOnce": true,
-      "tiers": [
-        {
-          "id": "t4k",
-          "min": 4000,
-          "max": 6999.99,
-          "hkd": 100
-        },
-        {
-          "id": "t7k",
-          "min": 7000,
-          "hkd": 300
-        }
-      ],
-      "sources": [
-        "https://www.mrmiles.hk/hsbc-xiaomi/",
-        "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-shopping-special/xiaomi/"
-      ],
-      "flags": [
-        {
-          "who": "tip",
-          "text": "Limited quantity, while stocks last: ask staff before paying. Physical card, Apple Pay or Google Pay only; Xiaomi online store excluded. Higher discounts apply if you use merchant interest-free instalments."
-        }
-      ]
-    },
-    {
       "id": "hsbc-sogo-2026",
       "bank": "HSBC",
       "title": "HSBC × SOGO (崇光)",
@@ -1064,6 +1082,108 @@
         {
           "who": "claude",
           "text": "Which HSBC cards qualify isn't shown on the offer page; Red and Visa Signature assumed."
+        }
+      ]
+    },
+    {
+      "bank": "HSBC",
+      "cards": [
+        "hsbc-vs"
+      ],
+      "unit": "KD",
+      "period": {
+        "from": "2026-11-02",
+        "to": "2027-01-31"
+      },
+      "register": {
+        "required": false,
+        "note": "No HSBC registration. Bring the same-day receipts and your HSBC Visa card to the mall's service desk to collect."
+      },
+      "type": "sameDayTier",
+      "minTxn": 50,
+      "sources": [
+        "https://www.redhotoffers.hsbc.com.hk/sc/latest-offers/red-hot-shopping-special/k11/",
+        "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-shopping-special/k11/lifestyle/"
+      ],
+      "id": "hsbc-k11-musea-2026",
+      "title": "HSBC × K11 MUSEA (Visa cards)",
+      "merchant": [
+        "k11 musea"
+      ],
+      "tiers": [
+        {
+          "id": "t3k",
+          "min": 3000,
+          "units": 100
+        },
+        {
+          "id": "t15k",
+          "min": 15000,
+          "units": 600
+        },
+        {
+          "id": "t40k",
+          "min": 40000,
+          "units": 1750
+        }
+      ],
+      "claim": "collect at the B1 service desk the same day, 10am–10pm",
+      "credit": "Up to 2,450 K Dollars a day per card: HK$3,000 → 100, HK$15,000 → +600, HK$40,000 → +1,750, from 1 to 4 same-day receipts of HK$50+ on the same HSBC Visa card. K Dollars earned to 31 Dec 2026 expire 31 Dec 2027.",
+      "flags": [
+        {
+          "who": "tip",
+          "text": "HSBC Visa cards only, so your Visa Signature counts and Red doesn't. Paid with K Dollars or K11 vouchers doesn't count. Not combinable with other mall promotions unless stated."
+        }
+      ]
+    },
+    {
+      "bank": "HSBC",
+      "cards": [
+        "hsbc-vs"
+      ],
+      "unit": "KD",
+      "period": {
+        "from": "2026-11-02",
+        "to": "2027-01-31"
+      },
+      "register": {
+        "required": false,
+        "note": "No HSBC registration. Bring the same-day receipts and your HSBC Visa card to the mall's service desk to collect."
+      },
+      "type": "sameDayTier",
+      "minTxn": 50,
+      "sources": [
+        "https://www.redhotoffers.hsbc.com.hk/sc/latest-offers/red-hot-shopping-special/k11/",
+        "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-shopping-special/k11/lifestyle/"
+      ],
+      "id": "hsbc-k11-artmall-2026",
+      "title": "HSBC × K11 Art Mall (Visa cards)",
+      "merchant": [
+        "k11 art mall"
+      ],
+      "tiers": [
+        {
+          "id": "t1800",
+          "min": 1800,
+          "units": 50
+        },
+        {
+          "id": "t3k",
+          "min": 3000,
+          "units": 100
+        },
+        {
+          "id": "t15k",
+          "min": 15000,
+          "units": 600
+        }
+      ],
+      "claim": "collect at the G/F service desk the same day",
+      "credit": "Up to 750 K Dollars a day per card: HK$1,800 → 50, HK$3,000 → +100, HK$15,000 → +600, from 1 to 4 same-day receipts of HK$50+ on the same HSBC Visa card.",
+      "flags": [
+        {
+          "who": "tip",
+          "text": "HSBC Visa cards only, so your Visa Signature counts and Red doesn't. Paid with K Dollars or K11 vouchers doesn't count."
         }
       ]
     }

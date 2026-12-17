@@ -387,7 +387,7 @@
     },
     {
       "id": "ryc-cap-new-year",
-      "why": "Caps reset in 2027 and she registered for RYC 2027",
+      "why": "Caps reset in 2027 and she registered for RYC 2027: VS earns 0.4% + 2% = HK$24 minus the 1.95% fee = HK$4.50 (the extra 3X has no 2027 terms yet). Citi HK$4/mile: 250 miles = HK$25 − 19.50 = HK$5.50 wins",
       "history": [
         {
           "date": "2026-06-01",
@@ -404,9 +404,10 @@
         "region": "overseas"
       },
       "expect": {
-        "best": "hsbc-vs",
+        "best": "citi-pm",
         "net": {
-          "hsbc-vs": 16.5
+          "hsbc-vs": 4.5,
+          "citi-pm": 5.5
         }
       },
       "settings": {
@@ -589,7 +590,7 @@
     },
     {
       "id": "ryc-2027-not-registered",
-      "why": "From 1 Jan 2027 the 5X needs registration; without it VS earns base + 3X only",
+      "why": "From 1 Jan 2027 the 5X needs registration, and the extra 3X has no 2027 terms yet: VS earns base 0.4% only, HK$4 − HK$19.50 fee",
       "purchase": {
         "date": "2027-01-10",
         "amount": 1000,
@@ -598,7 +599,7 @@
       },
       "expect": {
         "net": {
-          "hsbc-vs": -3.5
+          "hsbc-vs": -15.5
         }
       }
     },
@@ -827,6 +828,37 @@
         "net": {
           "hsbc-vs": 19.2,
           "citi-pm": 15
+        }
+      }
+    },
+    {
+      "id": "vs-3x-ends-2026",
+      "why": "HK dining on 31 Dec 2026 still gets the extra 3X (0.4% + 1.2% = HK$16 on HK$1,000); on 5 Jan 2027 VS earns 0.4% (HK$4) until HSBC publishes 2027 terms, so Citi's HK$8/mile (HK$12.50) wins",
+      "purchase": {
+        "date": "2027-01-05",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "best": "citi-pm",
+        "net": {
+          "hsbc-vs": 4,
+          "citi-pm": 12.5
+        }
+      }
+    },
+    {
+      "id": "vs-3x-last-day",
+      "why": "31 Dec 2026 is the last day of the current extra 3X terms: HK$1,000 HK dining on VS = 0.4% + 1.2% = HK$16",
+      "purchase": {
+        "date": "2026-12-31",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "best": "hsbc-vs",
+        "net": {
+          "hsbc-vs": 16
         }
       }
     }
@@ -1326,37 +1358,20 @@
       }
     },
     {
-      "id": "xiaomi-instore",
-      "why": "HSBC × Xiaomi: HK$7,500 in store = HK$300 off at the till, no registration; rewards accrue on the HK$7,200 actually charged",
+      "id": "xiaomi-ended",
+      "why": "HSBC × Xiaomi instant discount ended 13 Dec 2026: HK$7,500 at Xiaomi on 14 Dec gets no discount; VS/Red 0.4% = HK$30, Citi HK$8/mile = 937.5 miles = HK$93.75",
       "registrations": {},
       "purchase": {
-        "date": "2026-12-09",
+        "date": "2026-12-14",
         "amount": 7500,
         "merchant": "Xiaomi 小米"
       },
       "expect": {
-        "bestNet": 328.8,
+        "best": "citi-pm",
         "net": {
-          "hsbc-vs": 328.8,
+          "hsbc-vs": 30,
+          "hsbc-red": 30,
           "citi-pm": 93.75
-        }
-      }
-    },
-    {
-      "id": "xiaomi-online-excluded",
-      "why": "The Xiaomi discount is in-store only; online, Red's 4% wins",
-      "registrations": {},
-      "purchase": {
-        "date": "2026-12-09",
-        "amount": 7500,
-        "merchant": "Xiaomi online",
-        "channel": "online"
-      },
-      "expect": {
-        "best": "hsbc-red",
-        "net": {
-          "hsbc-red": 300,
-          "hsbc-vs": 30
         }
       }
     },
@@ -1396,6 +1411,97 @@
         "best": "hs-cuhk",
         "net": {
           "hs-cuhk": 400
+        }
+      }
+    },
+    {
+      "id": "k11-musea-16k",
+      "why": "HK$16,000 at K11 MUSEA on Visa Signature earns 100 + 600 = 700 K Dollars (tiers add up). K Dollars are shown, not ranked: VS still nets 0.4% = HK$64; Citi's HK$8/mile (2,000 miles = HK$200) wins",
+      "registrations": {},
+      "purchase": {
+        "date": "2026-12-10",
+        "merchant": "K11 MUSEA",
+        "category": "shopping",
+        "amount": 16000
+      },
+      "expect": {
+        "best": "citi-pm",
+        "offerUnits": {
+          "hsbc-vs": 700
+        },
+        "net": {
+          "hsbc-vs": 64,
+          "citi-pm": 200
+        }
+      }
+    },
+    {
+      "id": "k11-musea-same-day",
+      "why": "HK$3,500 earlier the same day on VS already paid the HK$3,000 tier (100); another HK$12,000 takes the day to HK$15,500 and adds only the HK$15,000 tier: 600",
+      "registrations": {},
+      "history": [
+        {
+          "date": "2026-12-10",
+          "card": "hsbc-vs",
+          "merchant": "K11 MUSEA",
+          "category": "shopping",
+          "amount": 3500
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-10",
+        "merchant": "K11 MUSEA",
+        "category": "shopping",
+        "amount": 12000
+      },
+      "expect": {
+        "offerUnits": {
+          "hsbc-vs": 600
+        }
+      }
+    },
+    {
+      "id": "k11-musea-next-day",
+      "why": "Yesterday's HK$3,500 doesn't count today: HK$3,000 today earns the HK$3,000 tier again (100)",
+      "registrations": {},
+      "history": [
+        {
+          "date": "2026-12-09",
+          "card": "hsbc-vs",
+          "merchant": "K11 MUSEA",
+          "category": "shopping",
+          "amount": 3500
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-10",
+        "merchant": "K11 MUSEA",
+        "category": "shopping",
+        "amount": 3000
+      },
+      "expect": {
+        "offerUnits": {
+          "hsbc-vs": 100
+        }
+      }
+    },
+    {
+      "id": "k11-artmall-2k",
+      "why": "HK$2,000 at K11 Art Mall reaches only the HK$1,800 tier: 50 K Dollars; Red is Mastercard so gets none",
+      "registrations": {},
+      "purchase": {
+        "date": "2026-12-10",
+        "merchant": "K11 Art Mall",
+        "category": "shopping",
+        "amount": 2000
+      },
+      "expect": {
+        "offerUnits": {
+          "hsbc-vs": 50
+        },
+        "net": {
+          "hsbc-vs": 8,
+          "hsbc-red": 8
         }
       }
     }
@@ -1581,6 +1687,184 @@
       "expect": {
         "hsbc-winter-2026": null,
         "hs-winter-2026": null
+      }
+    },
+    {
+      "id": "gain-winter-dining",
+      "why": "HK$800 dining in HK counts toward Winter Delight's HK$15,000 and would earn 3% extra = $24 RC once the target is reached; on Hang Seng it's 800/6,000 of the $100 December reward = $13.33",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "purchase": {
+        "date": "2026-12-10",
+        "amount": 800,
+        "category": "dining",
+        "merchant": "Tai Hing"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "rate",
+            "units": 24
+          }
+        },
+        "hs-winter-2026": {
+          "req": "r1-6k",
+          "gain": {
+            "kind": "share",
+            "units": 13.33
+          }
+        }
+      }
+    },
+    {
+      "id": "gain-winter-shopping",
+      "why": "Local shopping counts toward HK$15,000 but the 3% extra is only on dining and overseas: no extra on this purchase",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "purchase": {
+        "date": "2026-12-10",
+        "amount": 2000,
+        "category": "shopping",
+        "merchant": "Uniqlo"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "progress",
+            "units": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "gain-winter-cap",
+      "why": "HK$4,500 of earlier dining used $135 of the $150 cap (3%); HK$1,000 more dining can add only $15",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [
+        {
+          "date": "2026-12-01",
+          "card": "hsbc-vs",
+          "amount": 4500,
+          "category": "dining"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-10",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "rate",
+            "units": 15
+          }
+        }
+      }
+    },
+    {
+      "id": "gain-hs-complete",
+      "why": "HK$5,500 already on the CUHK card in December; HK$600 more reaches HK$6,000 and unlocks the $100 +FUN",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27",
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [
+        {
+          "date": "2026-12-09",
+          "card": "hs-cuhk",
+          "amount": 5500,
+          "category": "shopping"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-10",
+        "amount": 600,
+        "category": "shopping"
+      },
+      "expect": {
+        "hs-winter-2026": {
+          "req": "r1-6k",
+          "gain": {
+            "kind": "complete",
+            "units": 100
+          }
+        }
+      }
+    },
+    {
+      "id": "hs-tax-retail-before-start",
+      "why": "Hang Seng's 2026/27 tax offer starts 25 Nov 2026: a HK$800 dinner on the CUHK card on 30 Nov (registered 26 Nov) counts toward its HK$5,000 retail spend",
+      "registrations": {
+        "hs-visa-tax-2026": "2026-11-26"
+      },
+      "history": [
+        {
+          "date": "2026-11-30",
+          "card": "hs-cuhk",
+          "amount": 800,
+          "category": "dining"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-17",
+        "amount": 600,
+        "category": "shopping"
+      },
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "expect": {
+        "hs-visa-tax-2026": {
+          "req": "retail5k",
+          "spent": 800,
+          "cards": [
+            "hs-cuhk"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hs-tax-10k-gain",
+      "why": "With retail met (HK$5,200), HK$12,000 of tax paid with the CUHK card reaches the HK$10,000 tier: +$80 +FUN on a Visa card",
+      "registrations": {
+        "hs-visa-tax-2026": "2026-11-26"
+      },
+      "history": [
+        {
+          "date": "2026-12-01",
+          "card": "hs-cuhk",
+          "amount": 5200,
+          "category": "shopping"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-17",
+        "amount": 12000,
+        "category": "tax",
+        "payment": "billpay"
+      },
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "expect": {
+        "hs-visa-tax-2026": {
+          "req": "tax10k",
+          "gain": {
+            "kind": "complete",
+            "units": 80
+          }
+        }
       }
     }
   ]
