@@ -16,6 +16,8 @@ Page: [Email brief](https://claude.ai/artifact/U1cqsjDMh1yGA6YKRQiPbR). It reads
 | **Worth a look** | Newsletters and alerts that match her interests (Medium Daily Digest is always shown), and personal mail with no action. At most 8 senders. |
 | **Skipped** | Folded away, one line per sender with why: **Promo**, Social, Forums, Your rule, Not for you, Over the limit. LinkedIn job alerts and Plus500 are skipped by the playbook's rules. |
 
+**Reading aids (17 Dec 2026, grounded in the UX guide's digest rules):** the whole row opens the email in Gmail; Done, Draft a reply and Always skip appear on hover (always shown on touch screens); reply drafts are folded to their first line until "Edit and save"; Claude wraps the one to three key words of each line in `**bold**` (shown bold, stripped in text); NYT headlines are grouped by topic (`news.topics`); a dot marks rows and headlines that weren't there on her last visit (`state.seen`); ticked rows leave the list, with Undo.
+
 **One row per sender:** everything a sender sent in the window is summed up in one line (except the NYT, which gets its headlines). Rules that need no Claude (tabs, sender rules, news routing, grouping, caps, ordering) are code in `src/engine.js`. Claude writes each row's bucket, line, due date, whether a person needs a reply, rank and promo; the news stories; and the reply drafts. Its answers are checked: unknown ids dropped, bad buckets → Worth a look, missing rows → their subject, text clamped, only act rows from people get drafts, "always show" senders never skipped. Without Claude the page still works on Gmail tabs alone and says so.
 
 ## Where things are

@@ -153,6 +153,19 @@ check("text", "multi-email row", text.includes("Daily News (2): Rates held, and 
 check("text", "promo marked in skipped", text.includes("Shop (promo)"));
 check("text", "no line said twice", (() => { const ls = text.split("\n").filter((l) => l.trim()); return new Set(ls).size === ls.length; })());
 
+
+// 11. Reading aids
+check("bold", "plain drops marks", D.plain("**HK$4,210.50** due **5 Jan**") === "HK$4,210.50 due 5 Jan");
+const escF = (x) => x.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+check("bold", "bold html escapes first", D.boldHtml("**<b>x</b>** & **y**", escF) === "<b>&lt;b&gt;x&lt;/b&gt;</b> &amp; <b>y</b>", D.boldHtml("**<b>x</b>** & **y**", escF));
+check("bold", "unpaired mark dropped", D.boldHtml("a **b", escF) === "a b");
+check("bold", "prompt asks for bold", D.buildPrompt([], RULES, "x").includes("**double asterisks**"));
+check("topics", "topic kept, unknown → Other", nv.stories[0].topic === "Science and health" && nv.stories[1].topic === "World" && nv.stories[2].topic === "Other", nv.stories.map((x) => x.topic));
+check("topics", "grouped in the rules' order", same(D.newsByTopic(nv.stories, RULES).map((g) => g.topic), ["World", "Science and health", "Other"]));
+check("topics", "prompt lists topics", D.buildNewsPrompt(prep, RULES).includes('"Hong Kong and Asia"'));
+check("text", "no bold marks in text", !text.includes("**") && text.includes("HK$4,210.50 statement, minimum due 5 Jan"));
+check("text", "topic headings in text", text.includes("The New York Times\nWorld\n- Second story"));
+
 console.log("Email digest checks: " + passed + "/" + checks + " passed");
 for (const [a, [p, n]] of Object.entries(score)) console.log("  " + a.padEnd(10) + p + "/" + n);
 if (failures.length) { console.log("\nFailures:"); failures.forEach((f) => console.log("  ✗ " + f)); process.exit(1); }

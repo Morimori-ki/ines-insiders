@@ -74,6 +74,17 @@
     "batch": 6,
     "linkHosts": [
       "nytimes.com"
+    ],
+    "topics": [
+      "World",
+      "Hong Kong and Asia",
+      "US",
+      "Business",
+      "Tech",
+      "Science and health",
+      "Culture",
+      "Sport",
+      "Other"
     ]
   }
 }

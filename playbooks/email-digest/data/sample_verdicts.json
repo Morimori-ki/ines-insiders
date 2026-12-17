@@ -2,7 +2,7 @@
   {
     "id": "t01",
     "bucket": "act",
-    "line": "Asks if Friday 3pm works for a coffee chat about the PM role; reply by Thursday",
+    "line": "Asks if Friday 3pm works for a coffee chat about the PM role; **reply by Thursday**",
     "due": "2026-12-18",
     "needsReply": true,
     "rank": 5
@@ -10,7 +10,7 @@
   {
     "id": "t02",
     "bucket": "money",
-    "line": "HK$4,210.50 statement, minimum due 5 Jan",
+    "line": "**HK$4,210.50** statement, minimum due **5 Jan**",
     "due": "2027-01-05",
     "needsReply": false,
     "rank": 3

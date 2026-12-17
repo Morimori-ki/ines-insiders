@@ -5,7 +5,8 @@
       "link": "L1",
       "ids": [
         "t11"
-      ]
+      ],
+      "topic": "Science and health"
     },
     {
       "title": "Example storm hits the coast!",
@@ -34,7 +35,8 @@
       "ids": [
         "t11",
         "nope"
-      ]
+      ],
+      "topic": "World"
     },
     {
       "title": "Made-up link",
@@ -42,7 +44,8 @@
       "url": "https://evil.example.com/x",
       "ids": [
         "t11"
-      ]
+      ],
+      "topic": "Gossip"
     }
   ],
   "promo": [

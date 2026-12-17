@@ -31,8 +31,24 @@ button:disabled{opacity:.5;cursor:default}
 button.icon{width:44px;padding:0;display:inline-grid;place-items:center}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:8px}
 .status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.row .main{display:block;color:inherit;text-decoration:none;border-radius:8px}
+a.main:hover .gist{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.gist b{font-weight:700}
+.acts{align-items:center}
+@media (hover:hover) and (pointer:fine){.row .hov{opacity:0;transition:opacity .12s}.row:hover .hov,.row:focus-within .hov{opacity:1}}
+.new{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:2px;vertical-align:middle}
+.story .new{margin-right:8px}
+.topic{list-style:none;font-size:13px;font-weight:600;color:var(--mute);padding:14px 0 2px}
+.topic:first-child{padding-top:4px}
+.draft.fold{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 14px}
+.draft .first{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:16px;align-items:center;background:var(--ink);color:var(--bg);padding:6px 10px 6px 18px;border-radius:999px;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+#toast:empty{display:none}
+#toast .link{color:var(--bg);text-decoration:underline;min-height:40px;padding:0 8px}
+@media (prefers-reduced-motion:reduce){.row .hov{transition:none}}
 .story{padding:11px 0;border-top:1px solid var(--line);font-size:17px;font-weight:500;line-height:1.4}
 .story:last-child{border-bottom:1px solid var(--line)}
+.topic + .story{border-top:0}
 .story a{color:var(--ink);text-decoration:none}
 .story a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
 .story a::after{content:" ↗";color:var(--mute);font-size:14px}
@@ -84,6 +100,7 @@ footer{margin-top:56px;font-size:14px;color:var(--mute);display:flex;justify-con
     <div class="status mute small"><span id="status"></span><button id="refresh" class="primary" type="button">Refresh</button></div>
   </div>
   <div id="note" role="status"></div>
+  <div id="toast" role="status"></div>
 
   <section id="act"><h2><span class="dot" style="background:var(--act)"></span>Needs you</h2><ul class="rows"></ul></section>
   <section id="money"><h2><span class="dot" style="background:var(--money)"></span>Money and dates</h2><ul class="rows"></ul></section>
@@ -102,7 +119,6 @@ footer{margin-top:56px;font-size:14px;color:var(--mute);display:flex;justify-con
 
   <footer>
     <span>Reads your Gmail only. Replies are saved as drafts; nothing is ever sent, deleted or labelled.</span>
-    <button id="copy" type="button">Copy as text</button>
   </footer>
 </main>
 
@@ -112,14 +128,17 @@ footer{margin-top:56px;font-size:14px;color:var(--mute);display:flex;justify-con
 {
 const RULES = window.DIGEST_RULES;
 const D = window.Digest;
-const VERSION = 3;
+const VERSION = 4;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const safeUrl = (u) => (typeof u === "string" && /^https:\/\//i.test(u) ? u : "");
 
 let mcp = null, sample = null, db = null, uid = null;
 let latest = null;   // {version, builtAt, total, items, verdicts, news, drafts, problems, sorted}
-let state = { done: {}, alwaysShow: [], alwaysSkip: [] };
+let state = { done: {}, alwaysShow: [], alwaysSkip: [], seen: null };
+let prevSeen = null;         // what she saw on her last visit (null on the first visit: nothing is "new")
+const expanded = new Set();  // drafts unfolded
+let lastDone = null;
 let digest = null, building = false;
 const edits = new Map();     // draft text she is editing, by row id
 const busy = new Map();      // row id -> "writing" | "saving" | error text
@@ -141,7 +160,8 @@ async function loadStored() {
   if (!db || !uid) return;
   try {
     const [s, l] = await Promise.all([db.doc("data/users/" + uid + "/state").get(), db.doc("data/users/" + uid + "/latest").get()]);
-    if (s.exists) { const v = s.data(); state = { done: { ...(v.done || {}) }, alwaysShow: [...(v.alwaysShow || [])], alwaysSkip: [...(v.alwaysSkip || [])] }; }
+    if (s.exists) { const v = s.data(); state = { done: { ...(v.done || {}) }, alwaysShow: [...(v.alwaysShow || [])], alwaysSkip: [...(v.alwaysSkip || [])], seen: Array.isArray(v.seen) ? [...v.seen] : null }; }
+    prevSeen = state.seen ? new Set(state.seen) : null;
     if (l.exists) { const v = JSON.parse(JSON.stringify(l.data())); if (v.version === VERSION) latest = v; }
   } catch (e) { note("Couldn't load your saved digest (" + (e.code || e.message || "error") + "). Building a fresh one."); }
 }
@@ -334,38 +354,42 @@ function compute() {
   return D.assemble(groups, v, pre.skipped, { rules: RULES, done: state.done, problems: latest.problems, news, total: latest.total });
 }
 
+const isNew = (key) => !!prevSeen && !prevSeen.has(key);
 function rowHtml(r, kind) {
   const url = safeUrl(r.url);
-  const meta = '<div class="who"><strong>' + esc(r.fromName) + "</strong><span>" + esc(timeOf(r.date)) + "</span>" + (r.emails > 1 ? "<span>· " + r.emails + " emails</span>" : "") + "</div>";
-  const skipLink = kind === "read" ? '<div style="margin-top:4px"><button class="link" data-skip="' + esc(r.from) + '" type="button">Always skip</button></div>' : "";
+  const meta = '<div class="who">' + (isNew(r.id) ? '<span class="new" aria-label="New"></span>' : "") + "<strong>" + esc(r.fromName) + "</strong><span>" + esc(timeOf(r.date)) + "</span>" + (r.emails > 1 ? "<span>· " + r.emails + " emails</span>" : "") + "</div>";
+  const body = meta + '<div class="gist">' + D.boldHtml(r.line, esc) + "</div>";
+  const main = url ? '<a class="main" href="' + esc(url) + '" target="_blank" rel="noopener" title="Open in Gmail">' + body + "</a>" : '<div class="main">' + body + "</div>";
   const dr = latest.drafts && latest.drafts[r.id];
   const b = busy.get(r.id);
-  const askDraft = kind === "act" && !dr && !b && !r.automated && sample ? '<div style="margin-top:4px"><button class="link" data-write="' + esc(r.id) + '" data-from="' + esc(r.from) + '" type="button">Draft a reply</button></div>' : "";
-  return '<li class="row' + (r.done ? " done" : "") + '">' +
-    "<div>" + meta + '<div class="gist">' + esc(r.line) + "</div>" + skipLink + askDraft + "</div>" +
-    '<div class="acts">' +
-      (url ? '<a class="btn" href="' + esc(url) + '" target="_blank" rel="noopener">Open</a>' : "") +
-      (kind === "act" || kind === "money" ? '<button class="icon" type="button" data-done="' + esc(r.id) + '" aria-label="' + (r.done ? "Mark not done" : "Mark done") + '" title="' + (r.done ? "Mark not done" : "Done") + '">' + (r.done ? "↺" : "✓") + "</button>" : "") +
-    "</div>" +
-    (kind === "act" && !r.done ? draftHtml(r.id, dr, b) : "") +
-  "</li>";
+  const acts = [];
+  if (kind === "act" && !dr && !b && !r.automated && sample) acts.push('<button class="link hov" type="button" data-write="' + esc(r.id) + '" data-from="' + esc(r.from) + '">Draft a reply</button>');
+  if (kind === "read") acts.push('<button class="link hov" type="button" data-skip="' + esc(r.from) + '">Always skip</button>');
+  if (kind === "act" || kind === "money") acts.push('<button class="icon hov" type="button" data-done="' + esc(r.id) + '" aria-label="Done: ' + esc(r.fromName) + '" title="Done">✓</button>');
+  return '<li class="row">' + main + '<div class="acts">' + acts.join("") + "</div>" + (kind === "act" ? draftHtml(r.id, dr, b) : "") + "</li>";
 }
 
 function draftHtml(id, dr, b) {
   if (b === "writing") return '<div class="draft"><span class="spin"></span> Writing a reply…</div>';
   if (b && b !== "saving") return '<div class="draft">' + esc(b) + "</div>";
   if (!dr) return "";
-  if (dr.saved) return '<div class="draft">Reply saved to your Gmail drafts. <a href="https://mail.google.com/mail/#drafts" target="_blank" rel="noopener">Open drafts</a></div>';
+  if (dr.saved) return '<div class="draft fold">Reply saved to your Gmail drafts. <a href="https://mail.google.com/mail/#drafts" target="_blank" rel="noopener">Open drafts</a></div>';
   const text = edits.has(id) ? edits.get(id) : dr.text;
+  if (!expanded.has(id)) {
+    const first = text.split(/\n+/).map((l) => l.trim()).filter((l) => l && !/^(hi|hello|dear|hey)\b.{0,30},?$/i.test(l))[0] || text.trim().split("\n")[0] || "";
+    return '<div class="draft fold"><span class="first"><span class="mute">Reply ready:</span> ' + esc(first) + '</span><button class="link" type="button" data-expand="' + esc(id) + '">Edit and save</button></div>';
+  }
   return '<div class="draft"><label class="small mute" for="dt-' + esc(id) + '" style="display:block;margin-bottom:6px">Reply to ' + esc(dr.to) + "</label>" +
     '<textarea id="dt-' + esc(id) + '" data-text="' + esc(id) + '">' + esc(text) + "</textarea>" +
-    '<div class="btns"><button class="primary" type="button" data-save="' + esc(id) + '"' + (b === "saving" ? " disabled" : "") + ">" + (b === "saving" ? "Saving…" : "Save to Gmail drafts") + "</button></div></div>";
+    '<div class="btns"><button class="primary" type="button" data-save="' + esc(id) + '"' + (b === "saving" ? " disabled" : "") + ">" + (b === "saving" ? "Saving…" : "Save to Gmail drafts") + '</button><button type="button" data-fold="' + esc(id) + '">Fold</button></div></div>';
 }
 
+const storyKey = (s) => "n:" + s.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 function storyHtml(s) {
   const it = s.url ? null : latest.items.find((x) => x.id === s.ids[0]);
   const url = safeUrl(s.url) || (it ? safeUrl(it.url) : "");
-  return '<li class="story">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s.title) + "</a>" : esc(s.title)) + "</li>";
+  const dot = isNew(storyKey(s)) ? '<span class="new" aria-label="New"></span>' : "";
+  return '<li class="story">' + dot + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s.title) + "</a>" : esc(s.title)) + "</li>";
 }
 
 function render() {
@@ -386,13 +410,13 @@ function render() {
 
   const empty = { act: "Nothing needs you.", money: "", read: "" };
   for (const k of ["act", "money", "read"]) {
-    const list = k === "read" ? digest.read : [...digest[k].filter((r) => !r.done), ...digest[k].filter((r) => r.done)];
+    const list = k === "read" ? digest.read : digest[k].filter((r) => !r.done);
     $(k).hidden = !list.length && !empty[k];
     $(k).querySelector(".rows").innerHTML = list.length ? list.map((r) => rowHtml(r, k)).join("") : '<li class="empty">' + empty[k] + "</li>";
   }
   const n = digest.news;
   $("news").hidden = !n || !n.stories.length;
-  if (n) { $("newsname").textContent = n.label; $("news").querySelector(".rows").innerHTML = n.stories.map(storyHtml).join(""); }
+  if (n) { $("newsname").textContent = n.label; $("news").querySelector(".rows").innerHTML = D.newsByTopic(n.stories, RULES).map((g) => (g.topic ? '<li class="topic">' + esc(g.topic) + "</li>" : "") + g.stories.map(storyHtml).join("")).join(""); }
 
   $("skip").hidden = !digest.skipped.length;
   $("skipsum").textContent = digest.skipCount + (digest.skipCount === 1 ? " email" : " emails") + " from " + digest.skipped.length + (digest.skipped.length === 1 ? " sender" : " senders");
@@ -401,7 +425,17 @@ function render() {
     g.labels.map((l) => '<span class="chip' + (l === "Promo" ? " promo" : "") + '">' + esc(l) + "</span>").join(" ") + "</span>" +
     '<button class="link" type="button" data-show="' + esc(g.from) + '">Always show</button></li>').join("");
   renderRules();
+  rememberSeen();
   if (focused) { const ta = document.querySelector('[data-text="' + CSS.escape(focused) + '"]'); if (ta) ta.focus(); }
+}
+
+function rememberSeen() {
+  if (building || !digest || !db || !uid) return;
+  const keys = [...digest.act, ...digest.money, ...digest.read].map((r) => r.id).concat(((digest.news && digest.news.stories) || []).map(storyKey));
+  const now = new Set(keys);
+  if (state.seen && state.seen.length === now.size && state.seen.every((k) => now.has(k))) return;
+  state.seen = keys.slice(0, 400);
+  saveState();
 }
 
 function renderRules() {
@@ -415,13 +449,24 @@ document.addEventListener("input", (e) => { const id = e.target.dataset && e.tar
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   const d = b.dataset;
-  if (d.done) { if (state.done[d.done]) delete state.done[d.done]; else state.done[d.done] = Date.now(); saveState(); render(); }
+  if (d.done) { state.done[d.done] = Date.now(); lastDone = d.done; saveState(); render(); toast(); }
+  else if (d.undo) { delete state.done[d.undo]; lastDone = null; saveState(); render(); toast(); }
+  else if (d.expand) { expanded.add(d.expand); render(); const ta = document.querySelector('[data-text="' + CSS.escape(d.expand) + '"]'); if (ta) ta.focus(); }
+  else if (d.fold) { expanded.delete(d.fold); render(); }
   else if (d.write) writeDraft(d.write, d.from, false);
   else if (d.save) saveDraft(d.save);
   else if (d.skip) addRule("alwaysSkip", d.skip);
   else if (d.show) addRule("alwaysShow", d.show);
   else if (d.unrule) { state[d.unrule] = state[d.unrule].filter((p) => p !== d.p); saveState(); render(); }
 });
+let toastTimer = null;
+function toast() {
+  clearTimeout(toastTimer);
+  if (!lastDone || !latest) { $("toast").innerHTML = ""; return; }
+  const it = latest.items.find((x) => x.id === lastDone);
+  $("toast").innerHTML = "<span>Done: " + esc(it ? it.fromName : "email") + '</span><button class="link" type="button" data-undo="' + esc(lastDone) + '">Undo</button>';
+  toastTimer = setTimeout(() => { lastDone = null; $("toast").innerHTML = ""; }, 8000);
+}
 function addRule(kind, email) {
   const other = kind === "alwaysShow" ? "alwaysSkip" : "alwaysShow";
   state[other] = state[other].filter((p) => p !== email);
@@ -430,11 +475,6 @@ function addRule(kind, email) {
   note(kind === "alwaysShow" ? email + " will always be shown. Claude sorts it at the next Refresh." : email + " will always be skipped.");
 }
 $("refresh").addEventListener("click", () => build());
-$("copy").addEventListener("click", async () => {
-  if (!digest) return;
-  try { await navigator.clipboard.writeText(D.digestText(digest, RULES)); $("copy").textContent = "Copied"; setTimeout(() => ($("copy").textContent = "Copy as text"), 1500); }
-  catch (e) { note("Copy isn't allowed here."); }
-});
 
 // ---------- boot ----------
 render();
