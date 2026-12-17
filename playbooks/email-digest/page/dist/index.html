@@ -46,7 +46,12 @@ a.main:hover .gist{text-decoration:underline;text-decoration-color:var(--line);t
 #toast:empty{display:none}
 #toast .link{color:var(--bg);text-decoration:underline;min-height:40px;padding:0 8px}
 @media (prefers-reduced-motion:reduce){.row .hov{transition:none}}
-.story{padding:11px 0;border-top:1px solid var(--line);font-size:17px;font-weight:400;line-height:1.4}
+.story{padding:10px 0;border-top:1px solid var(--line);font-size:16px;font-weight:400;line-height:1.45}
+.story .tp{font-size:13px;color:var(--mute);margin-right:8px;white-space:nowrap}
+.more{list-style:none;border-top:1px solid var(--line)}
+.more summary{font-size:15px;color:var(--accent)}
+.more .rows{margin:0}
+.more .story:first-child{border-top:0}
 .story:last-child{border-bottom:1px solid var(--line)}
 .topic + .story{border-top:0}
 .story a{color:var(--ink);text-decoration:none}
@@ -122,7 +127,7 @@ footer{margin-top:56px;font-size:14px;color:var(--mute);display:flex;justify-con
   </footer>
 </main>
 
-<script>window.DIGEST_RULES = {"version":1,"window":{"query":"in:inbox","hours":24,"maxThreads":150,"pageSize":50},"buckets":[{"id":"act","label":"Needs you","hint":"A real person waiting on her; a deadline, form, appointment or decision; a security or account problem; anything that goes wrong if she ignores it."},{"id":"money","label":"Money and dates","hint":"Bills, payments, statements, refunds, orders and deliveries, bookings, renewals, appointments: anything with an amount or a date, which only needs noting."},{"id":"read","label":"Worth a look","hint":"Newsletters and alerts that match her interests (Medium Daily Digest always), and personal mail that needs no action."},{"id":"skip","label":"Skipped","hint":"Marketing, generic newsletters, social notifications and anything she can safely ignore today."}],"senders":{"alwaysShow":["medium.com"],"alwaysSkip":["plus500","jobalerts-noreply@linkedin.com"]},"autoSkip":{"labels":["CATEGORY_PROMOTIONS","CATEGORY_SOCIAL","CATEGORY_FORUMS"],"keepIfLabels":["IMPORTANT","STARRED"]},"interests":["Product manager roles, especially AI products (her job search starts in February 2027)","AI and Anthropic news","Hong Kong credit card offers and rebates","Medium Daily Digest: the stories worth reading"],"limits":{"read":8,"line":120,"snippet":300,"batch":40,"drafts":5},"notes":[],"news":{"label":"The New York Times","senders":["nytimes.com"],"maxEmails":12,"maxChars":3000,"maxStories":12,"titleChars":110,"batch":6,"linkHosts":["nytimes.com"],"topics":["World","Hong Kong and Asia","US","Business","Tech","Science and health","Culture","Sport","Other"]}};</script>
+<script>window.DIGEST_RULES = {"version":1,"window":{"query":"in:inbox","hours":24,"maxThreads":150,"pageSize":50},"buckets":[{"id":"act","label":"Needs you","hint":"A real person waiting on her; a deadline, form, appointment or decision; a security or account problem; anything that goes wrong if she ignores it."},{"id":"money","label":"Money and dates","hint":"Bills, payments, statements, refunds, orders and deliveries, bookings, renewals, appointments: anything with an amount or a date, which only needs noting."},{"id":"read","label":"Worth a look","hint":"Newsletters and alerts that match her interests (Medium Daily Digest always), and personal mail that needs no action."},{"id":"skip","label":"Skipped","hint":"Marketing, generic newsletters, social notifications and anything she can safely ignore today."}],"senders":{"alwaysShow":["medium.com"],"alwaysSkip":["plus500","jobalerts-noreply@linkedin.com"]},"autoSkip":{"labels":["CATEGORY_PROMOTIONS","CATEGORY_SOCIAL","CATEGORY_FORUMS"],"keepIfLabels":["IMPORTANT","STARRED"]},"interests":["Product manager roles, especially AI products (her job search starts in February 2027)","AI and Anthropic news","Hong Kong credit card offers and rebates","Medium Daily Digest: the stories worth reading"],"limits":{"read":8,"line":120,"snippet":300,"batch":40,"drafts":5},"notes":[],"news":{"label":"The New York Times","senders":["nytimes.com"],"maxEmails":12,"maxChars":3000,"maxStories":10,"titleChars":110,"batch":6,"linkHosts":["nytimes.com"],"topics":["World","Hong Kong and Asia","US","Business","Tech","Science and health","Culture","Sport","Other"],"show":5}};</script>
 <script>// Email digest engine. Pure functions, no I/O: the page and the CLI fetch Gmail and ask Claude,
 // this file decides everything else, and the evals test it (node evals/checks/email_digest.js).
 //
@@ -598,6 +603,7 @@ let state = { done: {}, alwaysShow: [], alwaysSkip: [], seen: null };
 let prevSeen = null;         // what she saw on her last visit (null on the first visit: nothing is "new")
 const expanded = new Set();  // drafts unfolded
 let lastDone = null;
+let newsOpen = false;
 let digest = null, building = false;
 const edits = new Map();     // draft text she is editing, by row id
 const busy = new Map();      // row id -> "writing" | "saving" | error text
@@ -848,7 +854,8 @@ function storyHtml(s) {
   const it = s.url ? null : latest.items.find((x) => x.id === s.ids[0]);
   const url = safeUrl(s.url) || (it ? safeUrl(it.url) : "");
   const dot = isNew(storyKey(s)) ? '<span class="new" aria-label="New"></span>' : "";
-  return '<li class="story">' + dot + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s.title) + "</a>" : esc(s.title)) + "</li>";
+  const topic = s.topic && s.topic !== "Other" ? '<span class="tp">' + esc(s.topic) + "</span>" : "";
+  return '<li class="story">' + dot + topic + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s.title) + "</a>" : esc(s.title)) + "</li>";
 }
 
 function render() {
@@ -875,7 +882,14 @@ function render() {
   }
   const n = digest.news;
   $("news").hidden = !n || !n.stories.length;
-  if (n) { $("newsname").textContent = n.label; $("news").querySelector(".rows").innerHTML = D.newsByTopic(n.stories, RULES).map((g) => (g.topic ? '<li class="topic">' + esc(g.topic) + "</li>" : "") + g.stories.map(storyHtml).join("")).join(""); }
+  if (n) {
+    $("newsname").textContent = n.label;
+    const top = RULES.news.show || 5;
+    const first = n.stories.slice(0, top), rest = n.stories.slice(top);
+    $("news").querySelector(".rows").innerHTML = first.map(storyHtml).join("") +
+      (rest.length ? '<li class="more"><details' + (newsOpen ? " open" : "") + ' id="newsmore"><summary>' + rest.length + " more " + (rest.length === 1 ? "headline" : "headlines") + '</summary><ul class="rows">' + rest.map(storyHtml).join("") + "</ul></details></li>" : "");
+    const dm = $("newsmore"); if (dm) dm.addEventListener("toggle", () => { newsOpen = dm.open; });
+  }
 
   $("skip").hidden = !digest.skipped.length;
   $("skipsum").textContent = digest.skipCount + (digest.skipCount === 1 ? " email" : " emails") + " from " + digest.skipped.length + (digest.skipped.length === 1 ? " sender" : " senders");

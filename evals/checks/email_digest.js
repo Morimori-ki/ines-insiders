@@ -115,7 +115,7 @@ check("news", "re-parsing merged batches keeps safe URLs", merged.stories[0].url
 check("news", "re-parsing never keeps an unsafe URL", D.parseNews({ stories: [{ title: "x y z", url: "https://evil.example.com" }] }, pre.news, RULES).stories[0].url === "");
 check("news", "string answer", D.parseNews('ok {"stories":[{"title":"A story","link":"L1","ids":["t11"]}],"promo":[]}', pre.news, RULES, prep.links).stories[0].url === "https://nl.nytimes.com/f/a1");
 check("news", "garbage → no stories", D.parseNews("sorry", pre.news, RULES, {}).stories.length === 0);
-check("news", "cap", D.parseNews({ stories: Array.from({ length: 30 }, (_, i) => ({ title: "Story number " + i })) }, pre.news, RULES, {}).stories.length === 12);
+check("news", "cap", D.parseNews({ stories: Array.from({ length: 30 }, (_, i) => ({ title: "Story number " + i })) }, pre.news, RULES, {}).stories.length === 10);
 const fb = D.fallbackNews(pre.news);
 check("news", "fallback: subject without 'Breaking news:', no link", fb.fallback && fb.stories[0].title === "Example storm hits coast" && fb.stories[0].url === "");
 
