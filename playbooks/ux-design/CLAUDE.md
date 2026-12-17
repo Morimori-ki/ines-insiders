@@ -8,7 +8,7 @@ Ines doesn't write the design rules. They come from established guidelines (Niel
 
 | Read | When |
 |---|---|
-| `guide/core.md` | Always. 23 rules for every app (focus, words, look, touch, control, trust). |
+| `guide/core.md` | Always. 24 rules for every app (focus, words, look, touch, control, trust). |
 | `guide/types/recommendations.md` | The app suggests things to try (anime recommender, any "for you" list) |
 | `guide/types/dashboards-and-digests.md` | The app shows the state of things at a glance (email digest, morning brief, summaries, overviews) |
 | `guide/types/money-and-trackers.md` | The app logs things and works out totals, limits or best choices (Cash rebate, Finance) |

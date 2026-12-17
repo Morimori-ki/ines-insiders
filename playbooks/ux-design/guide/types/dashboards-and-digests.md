@@ -6,7 +6,7 @@
 
 ## Rules
 
-- **DASH-01 · Headline first.** Top of the page: one sentence that says what matters now ("2 emails need you today; nothing urgent"). It's the summary, not a title. *Must.* `[APPLE-CHART]` (descriptive headline or summary, e.g. "Chance of light rain in the next hour") `[CORE-01]`
+- **DASH-01 · The first two lines give what she needs.** Top of the page: within the first two lines she knows what the page covers and whether anything needs her. The published default is one summary sentence ("2 emails need you today"). **Ines' digests:** a plain title with the date ("Email brief · 17 Dec") and one line of scope ("53 emails from the last 24 hours"), then the "Needs you" items straight after; no summary counts that repeat the sections. *Must.* `[APPLE-CHART]` (descriptive headline or summary, e.g. "Chance of light rain in the next hour") `[CORE-01]` `[CORE-24]` **Ines**
 - **DASH-02 · Sort by what needs action.** Sections go from "needs you" to "good to know" to "skipped"; inside a section, most important or soonest first. Empty sections collapse to one line ("Nothing needs you"). *Must.* `[NNG-HEUR]` (8 minimalist design) `[LAWS-UX]` (serial position effect) `[NNG-PROG]`
 - **DASH-03 · Each item is one line you can act on.** Who or what, the gist, the action or date, in one line; details expand on tap. *Should.* `[NNG-TXN]` (purpose first; concise but complete) `[NNG-PROG]`
 - **DASH-04 · Show freshness.** Say when it was last updated and give a Refresh; if a source couldn't be read, say which one rather than silently showing less. *Should.* `[NNG-HEUR]` (1 Visibility of system status) `[CORE-22]`
@@ -19,11 +19,11 @@
 
 ## Layout pattern
 
-1. Headline sentence + "Updated 08:02 · Refresh".
+1. Title with the date ("Email brief · 17 Dec") + one scope line ("53 emails from the last 24 hours · Updated 08:02 · Refresh").
 2. "Needs you" (red mark + word), one-line items with an action.
 3. "Money and dates" / "Good to know", collapsed after the first few.
 4. "Skipped" collapsed, count only.
 
 ## Common mistakes to flag
 
-A title instead of a summary (DASH-01) · equal weight for every section (DASH-02) · pie or donut charts (DASH-06) · status shown by a coloured dot alone (CORE-15) · no "last updated" (DASH-04).
+Counts, bars or summaries that repeat what the sections show (CORE-24) · the answer below the first two lines (DASH-01) · equal weight for every section (DASH-02) · pie or donut charts (DASH-06) · status shown by a coloured dot alone (CORE-15) · no "last updated" (DASH-04).

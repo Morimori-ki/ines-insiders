@@ -12,6 +12,12 @@ What Ines has said she likes, in her words where possible. These settle question
 | 17 Dec 2026 | Bright, super clean design | CORE-12 |
 | 17 Dec 2026 | Plain-language reasons over fake precision (for example, no "92% match") | CORE-09, REC-02 |
 | 17 Dec 2026 | She doesn't want to write design rules herself: the guide should come from established, reputable sources and say what's good for which type of app | This whole guide; `sources.md` |
+| 17 Dec 2026 | Email digest: "never repeated information. When I look at the first two sentences, I should already get what I need" | CORE-01, CORE-03, DASH-02, DASH-03, new CORE-24 |
+| 17 Dec 2026 | Email digest: remove the bar ("remove the bar at all") and the per-section counts ("Nothing needs you · 3 dates to note"); keep only the total | DASH-05, DASH-06 (no chart that repeats what the list already says) |
+| 17 Dec 2026 | Email digest: "Title should [be] email brief - date. Then subtitle 51 emails from the last 24 hours" | DASH-01: for her digests, a plain title with the date and a one-line count replaces the summary headline; the sections underneath carry the answer |
+| 17 Dec 2026 | Email digest: draft a reply before she asks for anything that truly needs her | AI-05 (still a draft she saves herself, never sent), DASH-03 |
+| 17 Dec 2026 | Email digest: several emails from one sender become one summarised row (except news she reads for content, such as NYT: one line per story with its headline and 2 or 3 punchlines) | DASH-03, MSG-04 |
+| 17 Dec 2026 | Email digest: skipped items say why they were skipped (Promo, Social, Your rule) | CORE-22, DASH-02 |
 
 ## Adding to this
 

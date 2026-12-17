@@ -44,6 +44,8 @@ Severity, used in reviews:
 - **CORE-21 · Good empty and error states.** A screen with no data says why and what to do ("Rate 3 shows to get picks"); errors say what went wrong in plain words and keep what the user typed. *Should.* `[NNG-HEUR]` (9) `[APPLE-ML]` (limitations: "suggest alternative ways … instead of showing no results")
 - **CORE-22 · Say where data comes from.** Any number or claim the app didn't get from the user says its source and date on demand (a "Source" link, "from HSBC terms, 12 Dec"). Anything unconfirmed is labelled as such. *Should.* `[PAIR]` (name data sources) **Ines** (verification rule)
 
+- **CORE-24 · Say each thing once.** No fact appears twice on a screen: not as a count and a list, a chart and a table, or a heading and its first line. If a count, chart or summary only repeats what the items below already show, remove it. *Should.* **Ines** ("never repeated information") `[NNG-HEUR]` (8 Aesthetic and minimalist design: every extra unit of information competes with the relevant ones) `[APPLE-CHART]` (not every collection of data needs a chart)
+
 ## 6. End well
 
 - **CORE-23 · Finish with a clear end.** After the main task, show that it's done and what (if anything) comes next; don't end on a spinner or an unexplained blank screen. *Could.* `[LAWS-UX]` (peak-end rule, goal-gradient)
