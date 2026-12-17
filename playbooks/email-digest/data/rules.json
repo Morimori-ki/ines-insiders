@@ -69,9 +69,11 @@
     ],
     "maxEmails": 12,
     "maxChars": 3000,
-    "maxStories": 25,
+    "maxStories": 12,
     "titleChars": 110,
-    "pointChars": 140,
-    "batch": 6
+    "batch": 6,
+    "linkHosts": [
+      "nytimes.com"
+    ]
   }
 }

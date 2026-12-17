@@ -12,11 +12,11 @@ Page: [Email brief](https://claude.ai/artifact/U1cqsjDMh1yGA6YKRQiPbR). It reads
 |---|---|
 | **Needs you** | A real person waiting on her; a deadline, form, appointment or decision; a security or account problem she didn't trigger. The line says what it is and what to do. **When a real person is waiting for her answer, a reply is drafted before she asks** (up to 5), ready to edit and save to Gmail drafts. Other rows have a small "Draft a reply" link. |
 | **Money and dates** | Bills, statements, refunds, orders, deliveries, bookings: the line is only the amount and the date. |
-| **The New York Times** | Every NYT email (`news.senders`) is read in full. Every story is listed once (alerts repeat stories), as its headline and 2–3 punchlines. NYT emails with no news are skipped as Promo. |
+| **The New York Times** | Every NYT email (`news.senders`) is read in full. **Headlines only**, each linked to its article, every story once (alerts repeat stories), at most 12, most important first. **No opinion pieces** (columns, guest essays, editorials), ads, games or recipes. NYT emails with no news are skipped as Promo. Links: the engine swaps each link in the email for a token (`[L3]`) before Claude reads it, Claude names the token, and only https links on `news.linkHosts` (nytimes.com) are used, so a link is never made up. |
 | **Worth a look** | Newsletters and alerts that match her interests (Medium Daily Digest is always shown), and personal mail with no action. At most 8 senders. |
 | **Skipped** | Folded away, one line per sender with why: **Promo**, Social, Forums, Your rule, Not for you, Over the limit. LinkedIn job alerts and Plus500 are skipped by the playbook's rules. |
 
-**One row per sender:** everything a sender sent in the window is summed up in one line (except the NYT, which gets its stories). Rules that need no Claude (tabs, sender rules, news routing, grouping, caps, ordering) are code in `src/engine.js`. Claude writes each row's bucket, line, due date, whether a person needs a reply, rank and promo; the news stories; and the reply drafts. Its answers are checked: unknown ids dropped, bad buckets → Worth a look, missing rows → their subject, text clamped, only act rows from people get drafts, "always show" senders never skipped. Without Claude the page still works on Gmail tabs alone and says so.
+**One row per sender:** everything a sender sent in the window is summed up in one line (except the NYT, which gets its headlines). Rules that need no Claude (tabs, sender rules, news routing, grouping, caps, ordering) are code in `src/engine.js`. Claude writes each row's bucket, line, due date, whether a person needs a reply, rank and promo; the news stories; and the reply drafts. Its answers are checked: unknown ids dropped, bad buckets → Worth a look, missing rows → their subject, text clamped, only act rows from people get drafts, "always show" senders never skipped. Without Claude the page still works on Gmail tabs alone and says so.
 
 ## Where things are
 
@@ -34,7 +34,7 @@ Page: [Email brief](https://claude.ai/artifact/U1cqsjDMh1yGA6YKRQiPbR). It reads
 ### "What's in my email?" / "anything need me?" (in chat)
 1. `node playbooks/email-digest/src/cli.js query` gives the Gmail search. Run `search_threads` with it, `view: THREAD_VIEW_SUMMARY`, `pageSize: 50`, following `nextPageToken` up to 150 threads. Save the payloads as `{"pages":[…]}` in `/tmp/ed-pages.json`.
 2. `cli.js prompt /tmp/ed-pages.json` prints the sorting prompt (one row per sender, 40 rows a prompt). Answer it yourself as the JSON array it asks for, in `/tmp/ed-verdicts.json`.
-3. `cli.js news /tmp/ed-pages.json` lists the NYT emails. Read each with `get_thread` (`PLAIN_TEXT`), save `[{id, subject, date, text}]` to `/tmp/ed-bodies.json`, run `cli.js news-prompt /tmp/ed-bodies.json`, answer it in `/tmp/ed-news.json`.
+3. `cli.js news /tmp/ed-pages.json` lists the NYT emails. Read each with `get_thread` (`PLAIN_TEXT`), save `[{id, subject, date, text}]` (text = `plaintextBody`, links kept) to `/tmp/ed-bodies.json`, run `cli.js news-prompt /tmp/ed-bodies.json`, answer it in `/tmp/ed-news.json`.
 4. `cli.js digest /tmp/ed-pages.json /tmp/ed-verdicts.json /tmp/ed-news.json` prints the digest. Reply with it, and link the page. For rows that need a reply, offer drafts (save with `create_draft` only when she says so).
    Before stating any address, read the thread with `get_thread` (search previews can alter addresses).
 

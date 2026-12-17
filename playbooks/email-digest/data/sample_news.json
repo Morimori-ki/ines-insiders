@@ -2,43 +2,46 @@
   "stories": [
     {
       "title": "Example storm hits the coast",
-      "points": [
-        "A made-up storm made landfall overnight.",
-        "Thousands are without power."
-      ],
+      "link": "L1",
       "ids": [
         "t11"
       ]
     },
     {
       "title": "Example storm hits the coast!",
-      "points": [
-        "duplicate"
-      ],
+      "link": "L9",
       "ids": [
         "t11"
       ]
     },
     {
       "title": "",
-      "points": [
-        "no title"
-      ],
+      "link": "L1",
+      "ids": [
+        "t11"
+      ]
+    },
+    {
+      "title": "Opinion: Why storms matter",
+      "link": "L2",
       "ids": [
         "t11"
       ]
     },
     {
       "title": "Second story",
-      "points": [
-        "One",
-        "Two",
-        "Three",
-        "Four"
-      ],
+      "link": "L3",
       "ids": [
         "t11",
         "nope"
+      ]
+    },
+    {
+      "title": "Made-up link",
+      "link": "https://evil.example.com/x",
+      "url": "https://evil.example.com/x",
+      "ids": [
+        "t11"
       ]
     }
   ],

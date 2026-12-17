@@ -3,7 +3,7 @@
 //   cli.js query                                    Gmail search for the last 24 hours
 //   cli.js prompt <pages.json>                      sorting prompt(s), one row per sender
 //   cli.js news <pages.json>                        ids of the news emails to read in full (get_thread)
-//   cli.js news-prompt <bodies.json>                news prompt; bodies = [{id, subject, date, text}]
+//   cli.js news-prompt <bodies.json>                news prompt; bodies = [{id, subject, date, text}]; saves link tokens to /tmp/ed-links.json
 //   cli.js digest <pages.json> <verdicts.json> [news.json]   the digest as text
 // <pages.json>: {"pages":[<search_threads payload>, …]} or one payload.
 const fs = require("fs");
@@ -19,11 +19,12 @@ const prep = (p) => { const items = D.collect(pagesOf(load(p)), RULES); const pr
 if (cmd === "query") console.log(D.buildQuery(RULES, Date.now()));
 else if (cmd === "prompt") D.batches(prep(a).groups, RULES.limits.batch).forEach((g, i) => console.log((i ? "\n=====BATCH=====\n" : "") + D.buildPrompt(g, RULES, today)));
 else if (cmd === "news") console.log(prep(a).pre.news.slice(0, RULES.news.maxEmails).map((e) => e.id).join("\n"));
-else if (cmd === "news-prompt") console.log(D.buildNewsPrompt(load(a), RULES));
+else if (cmd === "news-prompt") { const prep = D.prepareNews(load(a), RULES); fs.writeFileSync("/tmp/ed-links.json", JSON.stringify(prep.links)); console.log(D.buildNewsPrompt(prep, RULES)); }
 else if (cmd === "digest") {
   const { items, pre, groups } = prep(a);
   const pv = D.parseVerdicts(load(b), groups, RULES);
-  const nv = c ? D.parseNews(load(c), pre.news, RULES) : D.fallbackNews(pre.news);
+  const links = fs.existsSync("/tmp/ed-links.json") ? load("/tmp/ed-links.json") : {};
+  const nv = c ? D.parseNews(load(c), pre.news, RULES, links) : D.fallbackNews(pre.news);
   const news = { label: RULES.news.label, stories: nv.stories, emails: pre.news.length, promoEmails: pre.news.filter((e) => nv.promo.includes(e.id)) };
   const d = D.assemble(groups, pv.verdicts, pre.skipped, { rules: RULES, problems: pv.problems, news, total: items.length });
   console.log(D.digestText(d, RULES));

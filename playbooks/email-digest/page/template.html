@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Email brief</title>
-<meta name="claude:search" content="A daily email digest that reads a Gmail inbox and sorts the last day of mail into what needs you, money and dates, the day's New York Times stories with punchlines, worth a look, and skipped with promo labels. One bright, clean page with one line per sender, a done tick, and reply drafts written ahead and saved to Gmail without sending. Also called an inbox summary, morning mail brief or email triage.">
+<meta name="claude:search" content="A daily email digest that reads a Gmail inbox and sorts the last day of mail into what needs you, money and dates, the day's New York Times headlines linked to their articles, worth a look, and skipped with promo labels. One bright, clean page with one line per sender, a done tick, and reply drafts written ahead and saved to Gmail without sending. Also called an inbox summary, morning mail brief or email triage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -31,10 +31,11 @@ button:disabled{opacity:.5;cursor:default}
 button.icon{width:44px;padding:0;display:inline-grid;place-items:center}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;flex-wrap:wrap;margin-top:8px}
 .status{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
-#news .rows .row{grid-template-columns:minmax(0,1fr)}
-.story h3{font-size:17px;font-weight:600;margin:0;line-height:1.35}
-.story ul{margin:6px 0 0;padding-left:20px;color:var(--ink)}
-.story li{margin:3px 0;font-size:15px}
+.story{padding:11px 0;border-top:1px solid var(--line);font-size:17px;font-weight:500;line-height:1.4}
+.story:last-child{border-bottom:1px solid var(--line)}
+.story a{color:var(--ink);text-decoration:none}
+.story a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.story a::after{content:" ↗";color:var(--mute);font-size:14px}
 .chip.promo{background:light-dark(#ffe3e3,#4a1f21);color:light-dark(#a1191e,#ffb3b5)}
 section{margin-top:44px}
 .rows{list-style:none;margin:12px 0 0;padding:0}
@@ -111,7 +112,7 @@ footer{margin-top:56px;font-size:14px;color:var(--mute);display:flex;justify-con
 {
 const RULES = window.DIGEST_RULES;
 const D = window.Digest;
-const VERSION = 2;
+const VERSION = 3;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const safeUrl = (u) => (typeof u === "string" && /^https:\/\//i.test(u) ? u : "");
@@ -247,7 +248,7 @@ async function build() {
         const all = { stories: [], promo: [] };
         for (const part of D.batches(emails, RULES.news.batch)) {
           setStatus('<span class="spin"></span> Summing up the news…');
-          try { const ans = await sample(D.buildNewsPrompt(part, RULES), { cache: false }); const nv = D.parseNews(ans.text, part, RULES); all.stories.push(...nv.stories); all.promo.push(...nv.promo); }
+          try { const prep = D.prepareNews(part, RULES); const ans = await sample(D.buildNewsPrompt(prep, RULES), { cache: false }); const nv = D.parseNews(ans.text, part, RULES, prep.links); all.stories.push(...nv.stories); all.promo.push(...nv.promo); }
           catch (e) { const fb = D.fallbackNews(part); all.stories.push(...fb.stories); problems.push("Claude couldn't read some news emails (" + ((e && e.code) || "error") + ")"); }
         }
         news = D.parseNews(all, newsItems, RULES);
@@ -362,7 +363,9 @@ function draftHtml(id, dr, b) {
 }
 
 function storyHtml(s) {
-  return '<li class="row story"><div><h3>' + esc(s.title) + "</h3>" + (s.points.length ? "<ul>" + s.points.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul>" : "") + "</div></li>";
+  const it = s.url ? null : latest.items.find((x) => x.id === s.ids[0]);
+  const url = safeUrl(s.url) || (it ? safeUrl(it.url) : "");
+  return '<li class="story">' + (url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(s.title) + "</a>" : esc(s.title)) + "</li>";
 }
 
 function render() {

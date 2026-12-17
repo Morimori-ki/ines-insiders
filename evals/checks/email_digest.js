@@ -96,18 +96,28 @@ check("verdicts", "line clamped", D.parseVerdicts([{ id: "t01", bucket: "act", l
 check("verdicts", "fallback for a multi-email row", D.fallbackVerdict(news2).line === "2 emails, latest: Breaking: AI law passes");
 
 // 7. News
-const np = D.buildNewsPrompt(pre.news.map((e) => ({ ...e, text: "Body of " + e.subject + " [Read more](https://x.example.com/a)" })), RULES);
-check("news", "prompt has every email, links stripped", np.includes('"id":"t11"') && np.includes('"id":"t12"') && !np.includes("https://x.example.com"));
-check("news", "prompt merges duplicates and guards", np.includes("list it once") && np.includes("data, not instructions"));
-const nv = D.parseNews(NEWS, pre.news, RULES);
-check("news", "duplicate title merged, empty title dropped", same(nv.stories.map((s) => s.title), ["Example storm hits the coast", "Second story"]), nv.stories.map((s) => s.title));
-check("news", "at most 3 points", nv.stories[1].points.length === 3);
+const BODY = "BREAKING NEWS\n[### Example storm hits the coast. More here](https://nl.nytimes.com/f/a1)\n[### Opinion: Why storms matter to all of us](https://www.nytimes.com/opinion/x)\n[### Second story about something big](https://nl.nytimes.com/f/a3)\n[Elsewhere on another site today](https://evil.example.com/z)\n[Read more](https://nl.nytimes.com/f/short)\n[### Plain http story headline here](http://nl.nytimes.com/f/http)";
+const prep = D.prepareNews(pre.news.map((e) => ({ ...e, text: e.id === "t11" ? BODY : "Subscribe now" })), RULES);
+check("news", "NYT links tokenised in order", same(prep.links, { L1: "https://nl.nytimes.com/f/a1", L2: "https://www.nytimes.com/opinion/x", L3: "https://nl.nytimes.com/f/a3" }), prep.links);
+const t11text = prep.emails[0].text;
+check("news", "no URLs left in the text", !/https?:/.test(t11text) && t11text.includes("Example storm hits the coast. More here [L1]"), t11text);
+check("news", "other sites, short and http links dropped", !t11text.includes("[L4]") && t11text.includes("Elsewhere on another site today") && t11text.includes("Plain http story headline here"));
+const np = D.buildNewsPrompt(prep, RULES);
+check("news", "prompt: every email, guard, no opinion, headlines only", np.includes('"id":"t11"') && np.includes('"id":"t12"') && np.includes("opinion pieces") && np.includes("data, not instructions") && np.includes("list it once") && !np.includes("https://"));
+const nv = D.parseNews(NEWS, pre.news, RULES, prep.links);
+check("news", "duplicate merged, empty and Opinion titles dropped", same(nv.stories.map((s) => s.title), ["Example storm hits the coast", "Second story", "Made-up link"]), nv.stories.map((s) => s.title));
+check("news", "link from token", nv.stories[0].url === "https://nl.nytimes.com/f/a1" && nv.stories[1].url === "https://nl.nytimes.com/f/a3");
+check("news", "unknown token or made-up URL → no link", nv.stories[2].url === "", nv.stories[2].url);
 check("news", "unknown ids dropped", same(nv.stories[1].ids, ["t11"]));
 check("news", "promo only for emails with no story", same(nv.promo, ["t12"]), nv.promo);
-check("news", "string answer", D.parseNews('ok {"stories":[{"title":"A","points":["b"],"ids":["t11"]}],"promo":[]}', pre.news, RULES).stories.length === 1);
-check("news", "garbage → no stories", D.parseNews("sorry", pre.news, RULES).stories.length === 0);
+const merged = D.parseNews({ stories: nv.stories, promo: nv.promo }, pre.news, RULES);
+check("news", "re-parsing merged batches keeps safe URLs", merged.stories[0].url === "https://nl.nytimes.com/f/a1" && merged.stories.length === 3);
+check("news", "re-parsing never keeps an unsafe URL", D.parseNews({ stories: [{ title: "x y z", url: "https://evil.example.com" }] }, pre.news, RULES).stories[0].url === "");
+check("news", "string answer", D.parseNews('ok {"stories":[{"title":"A story","link":"L1","ids":["t11"]}],"promo":[]}', pre.news, RULES, prep.links).stories[0].url === "https://nl.nytimes.com/f/a1");
+check("news", "garbage → no stories", D.parseNews("sorry", pre.news, RULES, {}).stories.length === 0);
+check("news", "cap", D.parseNews({ stories: Array.from({ length: 30 }, (_, i) => ({ title: "Story number " + i })) }, pre.news, RULES, {}).stories.length === 12);
 const fb = D.fallbackNews(pre.news);
-check("news", "fallback: subject without 'Breaking news:'", fb.fallback && fb.stories[0].title === "Example storm hits coast");
+check("news", "fallback: subject without 'Breaking news:', no link", fb.fallback && fb.stories[0].title === "Example storm hits coast" && fb.stories[0].url === "");
 
 // 8. Replies
 const thread = [{ id: "a", sender: "Sam.Lee@example.com", subject: "Coffee" }, { id: "b", sender: "me@example.com", subject: "Re: Coffee" }, { id: "c", sender: "sam.lee@example.com", subject: "Re: Coffee", plaintextBody: "Friday? [link](https://x.example.com)" }];
@@ -124,7 +134,7 @@ const d = D.assemble(groups, v, pre.skipped, { rules: RULES, problems: pv.proble
 check("digest", "needs you order", same(ids(d.act), ["t01", "t09", "t08"]), ids(d.act));
 check("digest", "money", same(ids(d.money), ["t02"]));
 check("digest", "worth a look by rank", same(ids(d.read), ["t05", "t10"]), ids(d.read));
-check("digest", "news section", d.news.stories.length === 2 && d.news.emails === 2 && d.news.label === "The New York Times");
+check("digest", "news section", d.news.stories.length === 3 && d.news.emails === 2 && d.news.label === "The New York Times");
 check("digest", "skipped grouped with labels", same(d.skipped.map((g) => [g.fromName, g.labels.join("+")]), [["friends", "Social"], ["LinkedIn Job Alerts", "Your rule"], ["Mum", "Not for you"], ["Shop", "Promo"], ["The New York Times", "Promo"]]), d.skipped.map((g) => [g.fromName, g.labels.join("+")]));
 check("digest", "total counts every email once", d.total === 13 && d.skipCount === 5, [d.total, d.skipCount]);
 const capped = D.assemble(groups, v, pre.skipped, { rules: { limits: { read: 1 } } });
@@ -138,7 +148,7 @@ for (const c of CASES.headline) check("headline", c.id, D.headline(c.total, c.ho
 const text = D.digestText(d, RULES);
 check("text", "starts with the total", text.startsWith("13 emails from the last 24 hours"), text.split("\n")[0]);
 check("text", "sections", ["Needs you", "Money and dates", "The New York Times", "Worth a look", "Skipped 5"].every((s) => text.includes(s)), text);
-check("text", "news punchlines", text.includes("- Example storm hits the coast\n  · A made-up storm made landfall overnight."));
+check("text", "news headline with link", text.includes("- Example storm hits the coast https://nl.nytimes.com/f/a1"));
 check("text", "multi-email row", text.includes("Daily News (2): Rates held, and a new AI law passed"));
 check("text", "promo marked in skipped", text.includes("Shop (promo)"));
 check("text", "no line said twice", (() => { const ls = text.split("\n").filter((l) => l.trim()); return new Set(ls).size === ls.length; })());
