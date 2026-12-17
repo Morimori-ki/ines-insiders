@@ -133,7 +133,7 @@ footer{margin-top:56px;font-size:14px;color:var(--mute);display:flex;justify-con
 {
 const RULES = window.DIGEST_RULES;
 const D = window.Digest;
-const VERSION = 4;
+const VERSION = 5;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const safeUrl = (u) => (typeof u === "string" && /^https:\/\//i.test(u) ? u : "");
@@ -371,7 +371,7 @@ function rowHtml(r, kind) {
   const acts = [];
   if (kind === "act" && !dr && !b && !r.automated && sample) acts.push('<button class="link hov" type="button" data-write="' + esc(r.id) + '" data-from="' + esc(r.from) + '">Draft a reply</button>');
   if (kind === "read") acts.push('<button class="link hov" type="button" data-skip="' + esc(r.from) + '">Always skip</button>');
-  if (kind === "act" || kind === "money") acts.push('<button class="icon hov" type="button" data-done="' + esc(r.id) + '" aria-label="Done: ' + esc(r.fromName) + '" title="Done">✓</button>');
+  if (kind === "act" || (kind === "money" && r.todo)) acts.push('<button class="icon hov" type="button" data-done="' + esc(r.id) + '" aria-label="Done: ' + esc(r.fromName) + '" title="Done">✓</button>');
   return '<li class="row">' + main + '<div class="acts">' + acts.join("") + "</div>" + (kind === "act" ? draftHtml(r.id, dr, b) : "") + "</li>";
 }
 

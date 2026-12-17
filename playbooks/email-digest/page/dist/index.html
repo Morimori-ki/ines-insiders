@@ -343,6 +343,7 @@ footer{margin-top:56px;font-size:14px;color:var(--mute);display:flex;justify-con
       "   skip: a few words on what it is.",
       "   Wrap the one to three words she most needs (the action, an amount, a date) in **double asterisks**, once or twice per line at most.",
       ' "due": "YYYY-MM-DD" if there is a deadline or date, else null,',
+      ' "todo": for money, true only if she has to do something (pay a bill not on autopay, top up, confirm, register, collect); false for receipts, payment confirmations, statements on autopay and balance updates. Always true for act,',
       ' "needsReply": true only if a real person wrote to her and is waiting for her answer (not automated mail, not FYIs, not threads where nothing is asked),',
       ' "rank": 1 to 5, how much it matters to her today,',
       ' "promo": true if it is marketing or selling something}',
@@ -389,6 +390,7 @@ footer{margin-top:56px;font-size:14px;color:var(--mute);display:flex;justify-con
         needsReply: (v.needsReply === true || v.replyable === true) && !g.automated && bucket === "act",
         rank,
         promo: v.promo === true,
+        todo: bucket === "act" || (bucket === "money" && v.todo === true),
       };
     }
     for (const g of groups) if (!out[g.id]) {
@@ -401,7 +403,7 @@ footer{margin-top:56px;font-size:14px;color:var(--mute);display:flex;justify-con
   // Used when Claude is not available or skipped a row: nothing is hidden, nothing is guessed.
   function fallbackVerdict(g) {
     const emails = g.emails || 1;
-    return { bucket: "read", line: emails > 1 ? emails + " emails, latest: " + g.subject : g.subject, due: null, needsReply: false, rank: g.pinned || (g.labels || []).includes("IMPORTANT") ? 3 : 2, promo: false, fallback: true };
+    return { bucket: "read", line: emails > 1 ? emails + " emails, latest: " + g.subject : g.subject, due: null, needsReply: false, rank: g.pinned || (g.labels || []).includes("IMPORTANT") ? 3 : 2, promo: false, todo: false, fallback: true };
   }
 
   // ---------- 7. news ----------
@@ -592,7 +594,7 @@ footer{margin-top:56px;font-size:14px;color:var(--mute);display:flex;justify-con
 {
 const RULES = window.DIGEST_RULES;
 const D = window.Digest;
-const VERSION = 4;
+const VERSION = 5;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const safeUrl = (u) => (typeof u === "string" && /^https:\/\//i.test(u) ? u : "");
@@ -830,7 +832,7 @@ function rowHtml(r, kind) {
   const acts = [];
   if (kind === "act" && !dr && !b && !r.automated && sample) acts.push('<button class="link hov" type="button" data-write="' + esc(r.id) + '" data-from="' + esc(r.from) + '">Draft a reply</button>');
   if (kind === "read") acts.push('<button class="link hov" type="button" data-skip="' + esc(r.from) + '">Always skip</button>');
-  if (kind === "act" || kind === "money") acts.push('<button class="icon hov" type="button" data-done="' + esc(r.id) + '" aria-label="Done: ' + esc(r.fromName) + '" title="Done">✓</button>');
+  if (kind === "act" || (kind === "money" && r.todo)) acts.push('<button class="icon hov" type="button" data-done="' + esc(r.id) + '" aria-label="Done: ' + esc(r.fromName) + '" title="Done">✓</button>');
   return '<li class="row">' + main + '<div class="acts">' + acts.join("") + "</div>" + (kind === "act" ? draftHtml(r.id, dr, b) : "") + "</li>";
 }
 

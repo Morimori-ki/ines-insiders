@@ -213,6 +213,7 @@
       "   skip: a few words on what it is.",
       "   Wrap the one to three words she most needs (the action, an amount, a date) in **double asterisks**, once or twice per line at most.",
       ' "due": "YYYY-MM-DD" if there is a deadline or date, else null,',
+      ' "todo": for money, true only if she has to do something (pay a bill not on autopay, top up, confirm, register, collect); false for receipts, payment confirmations, statements on autopay and balance updates. Always true for act,',
       ' "needsReply": true only if a real person wrote to her and is waiting for her answer (not automated mail, not FYIs, not threads where nothing is asked),',
       ' "rank": 1 to 5, how much it matters to her today,',
       ' "promo": true if it is marketing or selling something}',
@@ -259,6 +260,7 @@
         needsReply: (v.needsReply === true || v.replyable === true) && !g.automated && bucket === "act",
         rank,
         promo: v.promo === true,
+        todo: bucket === "act" || (bucket === "money" && v.todo === true),
       };
     }
     for (const g of groups) if (!out[g.id]) {
@@ -271,7 +273,7 @@
   // Used when Claude is not available or skipped a row: nothing is hidden, nothing is guessed.
   function fallbackVerdict(g) {
     const emails = g.emails || 1;
-    return { bucket: "read", line: emails > 1 ? emails + " emails, latest: " + g.subject : g.subject, due: null, needsReply: false, rank: g.pinned || (g.labels || []).includes("IMPORTANT") ? 3 : 2, promo: false, fallback: true };
+    return { bucket: "read", line: emails > 1 ? emails + " emails, latest: " + g.subject : g.subject, due: null, needsReply: false, rank: g.pinned || (g.labels || []).includes("IMPORTANT") ? 3 : 2, promo: false, todo: false, fallback: true };
   }
 
   // ---------- 7. news ----------

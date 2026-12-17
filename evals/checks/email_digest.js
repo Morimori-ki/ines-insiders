@@ -95,6 +95,12 @@ check("verdicts", "unknown bucket → read", D.parseVerdicts([{ id: "t01", bucke
 check("verdicts", "line clamped", D.parseVerdicts([{ id: "t01", bucket: "act", line: "x ".repeat(300) }], groups, RULES).verdicts.t01.line.length <= 120);
 check("verdicts", "fallback for a multi-email row", D.fallbackVerdict(news2).line === "2 emails, latest: Breaking: AI law passes");
 
+check("verdicts", "money with no action has no tick", v.t02.todo === false);
+check("verdicts", "money to pay has a tick", D.parseVerdicts([{ id: "t02", bucket: "money", line: "Pay", todo: true }], groups, RULES).verdicts.t02.todo === true);
+check("verdicts", "act always has a tick", v.t01.todo === true && v.t09.todo === true);
+check("verdicts", "todo only for act and money", D.parseVerdicts([{ id: "t05", bucket: "read", todo: true }], groups, RULES).verdicts.t05.todo === false);
+check("prompt", "asks whether money needs action", prompt.includes('"todo"'));
+
 // 7. News
 const BODY = "BREAKING NEWS\n[### Example storm hits the coast. More here](https://nl.nytimes.com/f/a1)\n[### Opinion: Why storms matter to all of us](https://www.nytimes.com/opinion/x)\n[### Second story about something big](https://nl.nytimes.com/f/a3)\n[Elsewhere on another site today](https://evil.example.com/z)\n[Read more](https://nl.nytimes.com/f/short)\n[### Plain http story headline here](http://nl.nytimes.com/f/http)";
 const prep = D.prepareNews(pre.news.map((e) => ({ ...e, text: e.id === "t11" ? BODY : "Subscribe now" })), RULES);
