@@ -2,11 +2,11 @@
 
 Ines' Insiders follows this playbook when Ines asks what's in her email, what needs her, to sum up or triage her inbox, or to change what the digest shows. It reads **Gmail only** and sorts the last 24 hours of her inbox into four sections. Replying to a specific person stays a normal chat request (draft only); the morning brief keeps its own email section.
 
-Page: [Email digest](https://claude.ai/artifact/U1cqsjDMh1yGA6YKRQiPbR). It reads Gmail and asks Claude itself whenever Ines opens it: it rebuilds automatically on the first open after 05:00 or when the saved digest is over 6 hours old, and on **Refresh**.
+Page: [Email brief](https://claude.ai/artifact/U1cqsjDMh1yGA6YKRQiPbR). It reads Gmail and asks Claude itself whenever Ines opens it: it rebuilds automatically on the first open after 05:00 or when the saved digest is over 6 hours old, and on **Refresh**.
 
 ## What it decides
 
-**Principle (Ines, 17 Dec 2026): never say anything twice.** The top is only the date and "N emails from the last 24 hours". Each row is the sender's name, the time and **one line**; no subject under it, no counts beside headings, no chart.
+**Principle (Ines, 17 Dec 2026): never say anything twice.** The title is "Email brief – <date>" and the subtitle "N emails from the last 24 hours"; nothing else above the sections. Each row is the sender's name, the time and **one line**; no subject under it, no counts beside headings, no chart.
 
 | Section | What goes there |
 |---|---|
