@@ -1,0 +1,35 @@
+{
+  "clean": [
+    { "id": "entities", "in": "Tom &amp; Jerry&#39;s &quot;day&quot; &lt;3 &#x263A;", "out": "Tom & Jerry's \"day\" <3 ☺" },
+    { "id": "invisible", "in": "Hi ͏ ͏ ͏ ​there﻿", "out": "Hi there" },
+    { "id": "whitespace", "in": "  a\n\n b\t c ", "out": "a b c" },
+    { "id": "unknown entity kept", "in": "&bogus; ok", "out": "&bogus; ok" },
+    { "id": "cut at word", "in": "one two three four five", "max": 12, "out": "one two…" },
+    { "id": "empty", "in": null, "out": "" }
+  ],
+  "automated": [
+    { "email": "no-reply@revolut.com", "automated": true },
+    { "email": "noreply@medium.com", "automated": true },
+    { "email": "jobalerts-noreply@linkedin.com", "automated": true },
+    { "email": "breakingnews@nytimes.com", "automated": false },
+    { "email": "newsletters-noreply@linkedin.com", "automated": true },
+    { "email": "notifications@github.com", "automated": true },
+    { "email": "sam.lee@example.com", "automated": false },
+    { "email": "info@clinic.example.com", "automated": true },
+    { "email": "annie.newsome@example.com", "automated": false }
+  ],
+  "senderMatch": [
+    { "email": "a@mail.linkedin.com", "pattern": "linkedin.com", "match": true },
+    { "email": "a@notlinkedin.com", "pattern": "linkedin.com", "match": false },
+    { "email": "a@linkedin.com", "pattern": "LinkedIn", "match": true },
+    { "email": "bob@x.com", "pattern": "bob@x.com", "match": true },
+    { "email": "bob2@x.com", "pattern": "bob@x.com", "match": false },
+    { "email": "bob@x.com", "pattern": "  ", "match": false }
+  ],
+  "headline": [
+    { "id": "empty inbox", "counts": { "act": 0, "money": 0, "total": 0 }, "out": "No new email" },
+    { "id": "quiet day", "counts": { "act": 0, "money": 0, "total": 40 }, "out": "Nothing needs you today" },
+    { "id": "one", "counts": { "act": 1, "money": 2, "total": 40 }, "out": "1 email needs you" },
+    { "id": "dates only", "counts": { "act": 0, "money": 3, "total": 40 }, "out": "Nothing needs you · 3 dates to note" }
+  ]
+}

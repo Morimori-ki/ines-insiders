@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "window": { "query": "in:inbox", "hours": 24, "maxThreads": 150, "pageSize": 50 },
+  "buckets": [
+    { "id": "act", "label": "Needs you", "hint": "A real person waiting on her; a deadline, form, appointment or decision; a security or account problem; anything that goes wrong if she ignores it." },
+    { "id": "money", "label": "Money and dates", "hint": "Bills, payments, statements, refunds, orders and deliveries, bookings, renewals, appointments: anything with an amount or a date, which only needs noting." },
+    { "id": "read", "label": "Worth a look", "hint": "News, newsletters and alerts that match her interests, and personal mail that needs no action." },
+    { "id": "skip", "label": "Skipped", "hint": "Marketing, generic newsletters, social notifications and anything she can safely ignore today." }
+  ],
+  "senders": { "alwaysShow": [], "alwaysSkip": [] },
+  "autoSkip": { "labels": ["CATEGORY_PROMOTIONS", "CATEGORY_SOCIAL", "CATEGORY_FORUMS"], "keepIfLabels": ["IMPORTANT", "STARRED"] },
+  "interests": [
+    "Product manager roles, especially AI products (her job search starts in February 2027)",
+    "AI and Anthropic news",
+    "Hong Kong credit card offers and rebates",
+    "Major world news (one line is enough)"
+  ],
+  "limits": { "read": 8, "gist": 110, "action": 70, "snippet": 300, "batch": 40 },
+  "notes": []
+}

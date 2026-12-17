@@ -1,0 +1,12 @@
+[
+  { "id": "t01", "bucket": "act", "gist": "Sam asks if Friday 3pm works for a coffee chat about the PM role", "action": "Reply yes or suggest a time by Thursday", "due": "2026-12-18", "replyable": true, "rank": 5 },
+  { "id": "t02", "bucket": "money", "gist": "Card statement ready", "action": "HK$4,210.50, minimum due 5 Jan", "due": "2027-01-05", "replyable": false, "rank": 3 },
+  { "id": "t04", "bucket": "read", "gist": "Central bank held rates", "action": "should be dropped", "due": null, "replyable": false, "rank": 2 },
+  { "id": "t05", "bucket": "read", "gist": "A new AI law passed", "action": "", "due": "not a date", "replyable": false, "rank": 4 },
+  { "id": "t07", "bucket": "skip", "gist": "Mum sent photos from Sunday", "action": "", "due": null, "replyable": true, "rank": 3 },
+  { "id": "t08", "bucket": "read", "gist": "AI Product Manager role at Example AI", "action": "", "due": null, "replyable": true, "rank": 4 },
+  { "id": "t09", "bucket": "act", "gist": "Unknown sign-in from Lagos", "action": "Check it was you; if not, change your password", "due": null, "replyable": false, "rank": 9 },
+  { "id": "zzz", "bucket": "act", "gist": "invented", "rank": 5 },
+  { "id": "t02", "bucket": "skip", "gist": "duplicate answer", "rank": 1 },
+  "not an object"
+]
