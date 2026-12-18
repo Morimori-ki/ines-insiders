@@ -1,0 +1,55 @@
+{
+  "stories": [
+    {
+      "title": "Example storm hits the coast",
+      "link": "L1",
+      "ids": [
+        "t11"
+      ],
+      "topic": "Science and health"
+    },
+    {
+      "title": "Example storm hits the coast!",
+      "link": "L9",
+      "ids": [
+        "t11"
+      ]
+    },
+    {
+      "title": "",
+      "link": "L1",
+      "ids": [
+        "t11"
+      ]
+    },
+    {
+      "title": "Opinion: Why storms matter",
+      "link": "L2",
+      "ids": [
+        "t11"
+      ]
+    },
+    {
+      "title": "Second story",
+      "link": "L3",
+      "ids": [
+        "t11",
+        "nope"
+      ],
+      "topic": "World"
+    },
+    {
+      "title": "Made-up link",
+      "link": "https://evil.example.com/x",
+      "url": "https://evil.example.com/x",
+      "ids": [
+        "t11"
+      ],
+      "topic": "Gossip"
+    }
+  ],
+  "promo": [
+    "t12",
+    "nope"
+  ]
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "t01",
+    "bucket": "act",
+    "line": "Asks if Friday 3pm works for a coffee chat about the PM role; **reply by Thursday**",
+    "due": "2026-12-18",
+    "needsReply": true,
+    "rank": 5
+  },
+  {
+    "id": "t02",
+    "bucket": "money",
+    "line": "**HK$4,210.50** statement, minimum due **5 Jan**",
+    "due": "2027-01-05",
+    "needsReply": false,
+    "rank": 3
+  },
+  {
+    "id": "t04",
+    "bucket": "read",
+    "line": "stale id from before grouping",
+    "rank": 2
+  },
+  {
+    "id": "t05",
+    "bucket": "read",
+    "line": "Rates held, and a new AI law passed",
+    "due": "not a date",
+    "needsReply": true,
+    "rank": 4
+  },
+  {
+    "id": "t07",
+    "bucket": "skip",
+    "line": "Photos from Sunday",
+    "needsReply": true,
+    "rank": 3,
+    "promo": false
+  },
+  {
+    "id": "t08",
+    "bucket": "act",
+    "line": "AI Product Manager role at Example AI",
+    "needsReply": true,
+    "rank": 4
+  },
+  {
+    "id": "t09",
+    "bucket": "act",
+    "line": "Unknown sign-in from Lagos; check it was you, or change your password",
+    "needsReply": false,
+    "rank": 9
+  },
+  {
+    "id": "zzz",
+    "bucket": "act",
+    "line": "invented",
+    "rank": 5
+  },
+  {
+    "id": "t02",
+    "bucket": "skip",
+    "line": "duplicate answer",
+    "rank": 1
+  },
+  "not an object"
+]

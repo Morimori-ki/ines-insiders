@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "window": {
+    "query": "in:inbox",
+    "hours": 24,
+    "maxThreads": 150,
+    "pageSize": 50
+  },
+  "buckets": [
+    {
+      "id": "act",
+      "label": "Needs you",
+      "hint": "A real person waiting on her; a deadline, form, appointment or decision; a security or account problem; anything that goes wrong if she ignores it."
+    },
+    {
+      "id": "money",
+      "label": "Money and dates",
+      "hint": "Bills, payments, statements, refunds, orders and deliveries, bookings, renewals, appointments: anything with an amount or a date, which only needs noting."
+    },
+    {
+      "id": "read",
+      "label": "Worth a look",
+      "hint": "Newsletters and alerts that match her interests (Medium Daily Digest always), and personal mail that needs no action."
+    },
+    {
+      "id": "skip",
+      "label": "Skipped",
+      "hint": "Marketing, generic newsletters, social notifications and anything she can safely ignore today."
+    }
+  ],
+  "senders": {
+    "alwaysShow": [
+      "medium.com"
+    ],
+    "alwaysSkip": [
+      "plus500",
+      "jobalerts-noreply@linkedin.com"
+    ]
+  },
+  "autoSkip": {
+    "labels": [
+      "CATEGORY_PROMOTIONS",
+      "CATEGORY_SOCIAL",
+      "CATEGORY_FORUMS"
+    ],
+    "keepIfLabels": [
+      "IMPORTANT",
+      "STARRED"
+    ]
+  },
+  "interests": [
+    "Product manager roles, especially AI products (her job search starts in February 2027)",
+    "AI and Anthropic news",
+    "Hong Kong credit card offers and rebates",
+    "Medium Daily Digest: the stories worth reading"
+  ],
+  "limits": {
+    "read": 8,
+    "line": 120,
+    "snippet": 300,
+    "batch": 40,
+    "drafts": 5
+  },
+  "notes": [],
+  "news": {
+    "label": "The New York Times",
+    "senders": [
+      "nytimes.com"
+    ],
+    "maxEmails": 12,
+    "maxChars": 3000,
+    "maxStories": 10,
+    "titleChars": 110,
+    "batch": 6,
+    "linkHosts": [
+      "nytimes.com"
+    ],
+    "topics": [
+      "World",
+      "Hong Kong and Asia",
+      "US",
+      "Business",
+      "Tech",
+      "Science and health",
+      "Culture",
+      "Sport",
+      "Other"
+    ],
+    "show": 5
+  }
+}
