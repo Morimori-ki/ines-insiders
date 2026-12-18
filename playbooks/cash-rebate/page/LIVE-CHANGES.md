@@ -1,0 +1,49 @@
+# Live page changes not yet in template.html
+
+`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
+
+## 12 Dec 2026
+
+### New: Expenses tab (agent build #4)
+- One line, many entries: "lunch 68, taxi 45, coffee 38" becomes separate expenses with date, category and payment.
+- Paid with: Cash, Octopus, PayMe/Alipay/WeChat, or any card in the wallet (single "Paid with" dropdown; default remembered).
+- Payment per item by typing ("taxi 45 octopus", "lunch 68 hsbc red"); a payment on its own ("..., hsbc red") applies to earlier items.
+- "yesterday"/琴日 sets the date; Chinese items and separators work.
+- Keyword categories, with Claude filling in unknown ones; editable before and after logging.
+- Duplicate guard: same amount within a day of an existing entry is unticked and flagged.
+- Preview shows an item only once it has an amount (nothing pops up mid-word); Enter logs (no Log button) with a "Press Enter to log N entries" note; Undo after logging.
+- Monthly view: month header with arrows, "Spent HK$X", split by payment method/card, category breakdown behind a toggle (state remembered), day-by-day list with inline category edit and Delete.
+- Same database as the card log (me/profile/tx): card purchases and imported statements show here; nothing stored twice. Card top-ups of Octopus/e-wallets are left out of spending totals.
+- Rebate engine only sees card entries (cardTx()), so cash entries never affect caps or offers; card-paid expenses do.
+
+### App structure
+- Renamed to "Ines finance". Tabs: Cash rebate · Expenses · Offers · Wallet.
+- Spending merged into Wallet (cards and settings first, then caps, spend log, statement import, checks, purchases). Old #spending links open Wallet.
+
+### Cash rebate tab
+- Heading "What are you paying for today?".
+- Amount line shows "Edit details" beside it; "Validate" (Claude double-check) on the line below, only when there's an amount; old Check button and grey Edit details removed.
+- Big number = what you get after fees, plus any registered spend-target bonus; miles cards also show "or N Asia Miles".
+- Short sum under it: Rewards (x%) + / Foreign currency fee (x%) − / Discount at the till + / offer bonus (official offer name, e.g. "HSBC Red Hot Winter Delight (最紅冬日賞)*").
+- Reminder box when a bonus depends on reaching a target: amount to go, what you get otherwise, and which card would be better without it.
+- Cards are ranked with registered target bonuses included; only the best tier per offer counts (5% replaces 3%).
+- Fixed: "Merchant offer + HK$0.01" rounding line removed.
+- HSBC/Hang Seng/Citi app line keeps one sentence with a *; the explanation moved to the Appendix.
+- DCC tip: "Never pay in HKD: it costs about X% (HK$Y) more."
+- Appendix (was "How this is worked out"): full breakdown table, * note, all spend targets (shorter wording), calculation.
+- Buttons: "Paid with this card" and "Use another card" (matching style, dropdown sized to its text).
+
+### Design
+- Editorial look after euveka.com: warm ivory / deep warm dark, beige hairlines, square corners.
+- Fonts: Inter for everything; Cormorant Garamond only for the logo and page questions. Big figures in light Inter with lining numbers.
+- Tab bar: even weight, underline fits text, Offers count as a small badge.
+- Fixed: box inside the input pill; mismatched Paid with / date controls (both underline style, 14px).
+
+### Offers data
+- Removed the "check you re-registered for Red Hot Rewards of Your Choice 2027" to-do and the 1 Jan 2027 reminder: Agnes confirmed she re-registered.
+- Expenses: hint paragraph removed; the input's placeholder shows the example instead ("lunch 68, taxi 45 octopus, coffee 38 hsbc red"), which disappears as you type.
+
+## 17 Dec 2026
+
+- Restyled to the shared white design (UX review 17 Dec): white background, Hanken Grotesk, sentence-case tabs and labels, teal accent, 44 px tap targets. Added as a style block marked "UX review 17 Dec 2026" after the "EDITORIAL" block; logic unchanged. Version 1797510741-7415.
+- The "Checked by Claude" note clears whenever the entry is edited or cleared (`#fText` input handler empties `#parseMsg`). Version 1797511110-e5c5.

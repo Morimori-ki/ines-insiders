@@ -64,6 +64,8 @@ Check the bank's own offer page first, then Mr Miles and Siu C flymiles, then a 
 
 ## Changing code
 
+**Heads-up (18 Dec 2026):** `page/dist/index.html` is the live page, and it is ahead of `page/template.html` (Expenses tab, rename to Ines finance, white restyle; see `page/LIVE-CHANGES.md`). Don't rebuild and republish the page from the template until those changes are in it: change the live page with `edit_version` and copy it back to `page/dist/index.html`. Rules and offers still reach the page through its `config/*` database docs.
+
 ```
 node evals/checks/cash_rebate.js              # must stay all-pass; add a hand-worked case for every rule change
 node evals/independent/run_blind.js           # independent blind set (disagreements are explained in evals/independent/RESPONSE.md)
