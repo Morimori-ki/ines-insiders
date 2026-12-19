@@ -239,6 +239,22 @@
         "category": "shopping",
         "merchant": "Uniqlo"
       }
+    },
+    {
+      "text": "7000 agoda",
+      "expect": {
+        "region": "overseas",
+        "regionGuess": true,
+        "currency": "hkd"
+      }
+    },
+    {
+      "text": "7000 agoda.com Tokachigaw HK",
+      "expect": {
+        "region": "hk",
+        "currency": "hkd",
+        "merchant": "Agoda"
+      }
     }
   ]
 }

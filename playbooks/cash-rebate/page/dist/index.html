@@ -1120,7 +1120,11 @@ input,select{border-radius:10px;border-color:#868b93}
     } else {
       out.currency = "hkd";
       if (amt != null) out.amount = amt;
-      out.region = merch && merch[4] ? "overseas" : overseas ? "overseas" : "hk";
+      // Agoda, Booking.com, Amazon …: the country on the statement line decides ("AGODA.COM … HK" is local spend).
+      // Without "hk" we assume the usual overseas billing and say so (regionGuess).
+      const hkCoded = /\bhk\b(?!\s*\$)|hong kong|香港/i.test(t);
+      out.region = merch && merch[4] ? (hkCoded ? "hk" : "overseas") : overseas ? "overseas" : "hk";
+      if (merch && merch[4] && !hkCoded) out.regionGuess = true;
     }
     if (amt != null) out.found.push("amount");
     if (cur || placeCur) out.found.push("currency");
@@ -1196,7 +1200,7 @@ function applyParse(r, src) {
   syncSegs(); render();
 }
 let qt = null;
-$("#fText").addEventListener("input", () => { $("#parseMsg").textContent = ""; clearTimeout(qt); clearTimeout(ct); qt = setTimeout(() => { const text = $("#fText").value, r = quickRead(text); applyParse(r, "quick"); lookUpName(text, r); }, 120); });
+$("#fText").addEventListener("input", () => { $("#parseMsg").textContent = ""; clearTimeout(qt); clearTimeout(ct); qt = setTimeout(() => { const text = $("#fText").value, r = quickRead(text); applyParse(r, "quick"); if (r.regionGuess) $("#parseMsg").textContent = r.merchant + " can bill from Hong Kong or abroad. If the line on your statement ends in HK, add \u201chk\u201d: then it counts as local spend, with no overseas fee."; lookUpName(text, r); }, 120); });
 
 // A name the instant reading doesn't know ("Ho Lee Fook", "Mott 32"): Claude says what kind of place it is,
 // once per name, and the page remembers it (this device and the page's database), so restaurants get dining offers.
@@ -1849,7 +1853,7 @@ $("#bkFile").addEventListener("change", async (e) => {
 // ---------- Claude: describe a purchase, read a statement ----------
 let sample = null;
 claude.use("sample").then((s) => { sample = s; if (!s) $("#parseBtn").hidden = true; }).catch(() => { $("#parseBtn").hidden = true; });
-const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd", "fx" = charged in a foreign currency, or "dcc" = an overseas merchant charged in HKD), fxCurrency (ISO code like JPY if fx), region ("hk" or "overseas" incl. mainland China and Macau), channel ("instore" or "online"), category (one of dining, hoteldining = a restaurant inside a hotel, supermarket, shopping, travel, tuition, bills, insurance, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
+const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd", "fx" = charged in a foreign currency, or "dcc" = an overseas merchant charged in HKD), fxCurrency (ISO code like JPY if fx), region ("hk" or "overseas" incl. mainland China and Macau; on a statement the country code at the end of the merchant line decides, e.g. "AGODA.COM ... HK" is hk), channel ("instore" or "online"), category (one of dining, hoteldining = a restaurant inside a hotel, supermarket, shopping, travel, tuition, bills, insurance, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
 $("#askForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const text = $("#fText").value.trim(); const m = $("#parseMsg");

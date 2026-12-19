@@ -137,7 +137,11 @@
     } else {
       out.currency = "hkd";
       if (amt != null) out.amount = amt;
-      out.region = merch && merch[4] ? "overseas" : overseas ? "overseas" : "hk";
+      // Agoda, Booking.com, Amazon …: the country on the statement line decides ("AGODA.COM … HK" is local spend).
+      // Without "hk" we assume the usual overseas billing and say so (regionGuess).
+      const hkCoded = /\bhk\b(?!\s*\$)|hong kong|香港/i.test(t);
+      out.region = merch && merch[4] ? (hkCoded ? "hk" : "overseas") : overseas ? "overseas" : "hk";
+      if (merch && merch[4] && !hkCoded) out.regionGuess = true;
     }
     if (amt != null) out.found.push("amount");
     if (cur || placeCur) out.found.push("currency");

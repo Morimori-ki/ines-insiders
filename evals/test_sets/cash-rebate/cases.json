@@ -2027,6 +2027,32 @@
       "expect": {
         "hsbc-winter-2026": null
       }
+    },
+    {
+      "id": "winter-tnc-agoda-hk-coded",
+      "why": "Ines' statement: AGODA.COM ... HK is coded Hong Kong, so it is an Eligible Local Transaction (s35) and counts toward HK$15,000; online, so no extra %",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 7000,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "online",
+        "category": "travel",
+        "merchant": "Agoda"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "progress",
+            "units": 0
+          }
+        }
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Live page changes not yet in template.html
 
-`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797680788-b152` on 19 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
+`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797681030-e316` on 19 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
 ## 12 Dec 2026
 
@@ -57,3 +57,4 @@
 - Page: Claude looks up a name the parser couldn't place (quick model, about 0.7 s after typing stops), then sets the category and says so ("Ho Lee Fook: dining (looked up by Claude)"). Answers are remembered on the device and in `me/merchants`, so each name is looked up once. When Ines changes the category of a guessed name in Edit details, that is remembered too.
 - The target reminder now says by when: "HK$6,000 for Hang Seng Winter Spending Rewards by 31 Dec".
 - Winter Delight checked against HSBC's terms (Y26-U8-CAMH0106, PDF from Ines): HKD charged by overseas merchants (Agoda, DCC) and tax no longer count toward the target; the extra 3%/5% is only for Hong Kong restaurants (not in hotels) and overseas shops, in person, in foreign currency. Offer data `2026-12-19` embedded in the page and written to `config/promos`. Version 1797680788-b152.
+- Agoda, Booking.com, Amazon and other merchants that can bill from abroad: the country on the statement line decides. Typing "hk" ("agoda.com Tokachigaw HK") makes it local spend (no overseas fee; counts toward Winter Delight). Without it the page assumes overseas billing and says how to switch. Statement import asks Claude to use the line's country code. Version 1797681030-e316.
