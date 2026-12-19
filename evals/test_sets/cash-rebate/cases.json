@@ -1504,6 +1504,98 @@
           "hsbc-red": 8
         }
       }
+    },
+    {
+      "id": "mannings-tnc-weekend",
+      "why": "HSBC terms Y26-U8-CAMH0521: HK$600 Mon + HK$500 Fri on Red passes HK$1,000: 5% on HK$1,100 (55) + weekend 5% on HK$500 (25) + 0.4%",
+      "registrations": {
+        "hsbc-mannings-2026": "2026-12-19"
+      },
+      "history": [
+        {
+          "date": "2026-12-21",
+          "card": "hsbc-red",
+          "amount": 600,
+          "merchant": "Mannings",
+          "category": "shopping",
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-25",
+        "merchant": "Mannings",
+        "category": "shopping",
+        "amount": 500
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 82,
+          "hsbc-vs": 2
+        }
+      }
+    },
+    {
+      "id": "mannings-tnc-weekend-retro",
+      "why": "Terms s2b: the weekend 5% also covers an earlier Saturday purchase once HK$1,000 is reached: 55 + 30 + 2",
+      "registrations": {
+        "hsbc-mannings-2026": "2026-12-19"
+      },
+      "history": [
+        {
+          "date": "2026-12-19",
+          "card": "hsbc-red",
+          "amount": 600,
+          "merchant": "Mannings",
+          "category": "shopping",
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-21",
+        "merchant": "Mannings",
+        "category": "shopping",
+        "amount": 500
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 87
+        }
+      }
+    },
+    {
+      "id": "mannings-tnc-per-card",
+      "why": "Terms s6: each HSBC card is counted on its own; HK$600 on Visa Signature doesn't help Red reach HK$1,000 (Visa Signature: 5% on HK$1,100 + weekend 5% on the Saturday HK$600 + 0.4% = 87)",
+      "registrations": {
+        "hsbc-mannings-2026": "2026-12-19"
+      },
+      "history": [
+        {
+          "date": "2026-12-19",
+          "card": "hsbc-vs",
+          "amount": 600,
+          "merchant": "Mannings",
+          "category": "shopping",
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-21",
+        "merchant": "Mannings",
+        "category": "shopping",
+        "amount": 500
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 2,
+          "hsbc-vs": 87
+        }
+      }
     }
   ],
   "targetCases": [
@@ -1863,6 +1955,256 @@
           "gain": {
             "kind": "complete",
             "units": 80
+          }
+        }
+      }
+    },
+    {
+      "id": "winter-tnc-agoda-hkd",
+      "why": "HSBC terms Y26-U8-CAMH0106 s35: an overseas merchant charging HKD is neither an Eligible Local nor an Eligible Overseas Transaction",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 7000,
+        "currency": "hkd",
+        "region": "overseas",
+        "channel": "online",
+        "category": "travel",
+        "merchant": "Agoda"
+      },
+      "expect": {
+        "hsbc-winter-2026": null
+      }
+    },
+    {
+      "id": "winter-tnc-dcc",
+      "why": "s35: overseas spend in HKD (DCC) doesn't count",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 3000,
+        "currency": "dcc",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "dining"
+      },
+      "expect": {
+        "hsbc-winter-2026": null
+      }
+    },
+    {
+      "id": "winter-tnc-tokyo-fx",
+      "why": "s2a, s35: foreign-currency spend at a physical outlet abroad earns the extra 3%",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 1040,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "dining"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "rate",
+            "units": 31.2
+          }
+        }
+      }
+    },
+    {
+      "id": "winter-tnc-hk-dining",
+      "why": "s36: HKD restaurant in Hong Kong earns the extra 3%",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 200,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "instore",
+        "category": "dining"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "rate",
+            "units": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "winter-tnc-hotel-dining",
+      "why": "s36: hotel restaurants count toward the target but earn no extra %",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 800,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "instore",
+        "category": "hoteldining"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "progress",
+            "units": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "winter-tnc-delivery",
+      "why": "s2a: the extra % is for physical outlets; online food delivery only counts toward the target",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 150,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "online",
+        "category": "dining",
+        "merchant": "Keeta"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "progress",
+            "units": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "winter-tnc-tax",
+      "why": "s35 c xiii: tax payments don't count",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 20000,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "online",
+        "category": "tax",
+        "payment": "card"
+      },
+      "expect": {
+        "hsbc-winter-2026": null
+      }
+    },
+    {
+      "id": "winter-tnc-agoda-hk-coded",
+      "why": "Ines' statement: AGODA.COM ... HK is coded Hong Kong, so it is an Eligible Local Transaction (s35) and counts toward HK$15,000; online, so no extra %",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 7000,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "online",
+        "category": "travel",
+        "merchant": "Agoda"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "progress",
+            "units": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "hs-tnc-insurance",
+      "why": "Hang Seng terms s5: insurance company transactions don't count",
+      "registrations": {
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 8000,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "online",
+        "category": "insurance"
+      },
+      "expect": {
+        "hs-winter-2026": null
+      }
+    },
+    {
+      "id": "hs-tnc-under-500",
+      "why": "s5: single transactions under HK$500 don't count",
+      "registrations": {
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 200,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "instore",
+        "category": "dining"
+      },
+      "expect": {
+        "hs-winter-2026": null
+      }
+    },
+    {
+      "id": "hs-tnc-600-dining",
+      "why": "s5, s9: HK$600 restaurant counts toward Reward 1's HK$6,000 this month",
+      "registrations": {
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 600,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "instore",
+        "category": "dining"
+      },
+      "expect": {
+        "hs-winter-2026": {
+          "req": "r1-6k",
+          "gain": {
+            "kind": "share",
+            "units": 10
           }
         }
       }

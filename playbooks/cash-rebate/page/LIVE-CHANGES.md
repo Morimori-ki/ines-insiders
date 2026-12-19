@@ -1,6 +1,6 @@
 # Live page changes not yet in template.html
 
-`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
+`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685859-06c2` on 19 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
 ## 12 Dec 2026
 
@@ -47,3 +47,24 @@
 
 - Restyled to the shared white design (UX review 17 Dec): white background, Hanken Grotesk, sentence-case tabs and labels, teal accent, 44 px tap targets. Added as a style block marked "UX review 17 Dec 2026" after the "EDITORIAL" block; logic unchanged. Version 1797510741-7415.
 - The "Checked by Claude" note clears whenever the entry is edited or cleared (`#fText` input handler empties `#parseMsg`). Version 1797511110-e5c5.
+
+## 19 Dec 2026
+
+- Restaurants recognised (Ines: "200 温野菜" picked Citi because the page didn't know it was dining, so the Winter Delight bonus was missing). `src/parse.js`, which the page embeds:
+  - About 50 HK restaurant chains, in traditional and simplified spellings (溫野菜/温野菜, 大家樂, 太興, 一蘭, 鼎泰豐, 海底撈 …).
+  - Eatery words for names it doesn't know (小館, 酒家, 茶樓, 燒臘, 冰室, 野菜, 火鍋, shabu, bistro, pizzeria …): dining.
+  - A name it still can't place is kept as the merchant (`merchantGuess`).
+- Page: Claude looks up a name the parser couldn't place (quick model, about 0.7 s after typing stops), then sets the category and says so ("Ho Lee Fook: dining (looked up by Claude)"). Answers are remembered on the device and in `me/merchants`, so each name is looked up once. When Ines changes the category of a guessed name in Edit details, that is remembered too.
+- The target reminder now says by when: "HK$6,000 for Hang Seng Winter Spending Rewards by 31 Dec".
+- Winter Delight checked against HSBC's terms (Y26-U8-CAMH0106, PDF from Ines): HKD charged by overseas merchants (Agoda, DCC) and tax no longer count toward the target; the extra 3%/5% is only for Hong Kong restaurants (not in hotels) and overseas shops, in person, in foreign currency. Offer data `2026-12-19` embedded in the page and written to `config/promos`. Version 1797680788-b152.
+- Agoda, Booking.com, Amazon and other merchants that can bill from abroad: the country on the statement line decides. Typing "hk" ("agoda.com Tokachigaw HK") makes it local spend (no overseas fee; counts toward Winter Delight). Without it the page assumes overseas billing and says how to switch. Statement import asks Claude to use the line's country code. Version 1797681030-e316.
+- Hang Seng Winter Spending Rewards checked against its terms (T&C_EN 11/2026, PDF from Ines): insurance and tax no longer count; Reward 2 counts Hong Kong restaurants in person (not hotels) or online. Offer data `2026-12-19b` embedded and written to `config/promos`. Version 1797681873-f7b1.
+- Expenses tab: a card item is read like the Cash rebate tab (online, overseas, foreign currency, hotel dining) so caps and offers count it right; a known shop or restaurant sets the category (温野菜 is dining, not groceries; Agoda is travel). Version 1797682157-26b4.
+- Dates in the text: "12/12", "12 Dec", "Dec 12", "12月12日" (day first; a date later than today is last year's). Cash rebate tab sets the purchase date; in Expenses a date applies to its item and the ones after it ("12/12 lunch 68, taxi 45, 13/12 dinner 300"), shown beside each item. `QuickParse.dateIn` in `src/parse.js`. Version 1797682307-018b.
+- Slash dates are month first, as Ines writes them ("12/8" = 8 Dec); a first number over 12 is read day first ("25/12"). Version 1797683258-bf65.
+- Expenses: Edit beside Delete on each logged entry opens an inline form (name, amount, date, paid with); Enter saves, Escape cancels. Version 1797683440-e980.
+- Undo (after logging in Expenses or "Paid with this card") stays 5 seconds with a ring that empties, then goes away; the ring is still under reduced motion. Version 1797683827-9ecd.
+- HSBC × Mannings checked against its terms (Y26-U8-CAMH0521, PDF from Ines): GNC added; each HSBC card counted on its own (`perCard`); the weekend 5% also covers earlier Fri–Sun purchases once HK$1,000 is reached. Engine embedded again from `src/engine.js`; offers `2026-12-19c` in the page and `config/promos`. Ines registered 19 Dec (saved to `me/profile.registrations`). Version 1797685161-a245.
+- "Category breakdown" and "Appendix" are one control each: label plus a chevron that turns when open, no underline or separate +/−. Version 1797685272-d4e6.
+- The same chevron on every expandable row: "Your other cards" rows (had no sign they open) and Offers → Not registered (had a + on the right). Version 1797685639-3e2e.
+- RYC 2027 re-registration to-do removed again (Ines confirmed it is done, 19 Dec); kept as a tip so a refresh does not re-add it. Offers `2026-12-19d`. Version 1797685859-06c2.

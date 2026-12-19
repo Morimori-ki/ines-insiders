@@ -185,6 +185,98 @@
       "expect": {
         "category": "tuition"
       }
+    },
+    {
+      "text": "200 温野菜",
+      "expect": {
+        "amount": 200,
+        "category": "dining",
+        "merchant": "On-Yasai 溫野菜"
+      }
+    },
+    {
+      "text": "600 中華小館",
+      "expect": {
+        "amount": 600,
+        "category": "dining",
+        "merchant": "中華小館"
+      }
+    },
+    {
+      "text": "128 雞記燒臘",
+      "expect": {
+        "amount": 128,
+        "category": "dining"
+      }
+    },
+    {
+      "text": "320 Shabu Shabu Hana",
+      "expect": {
+        "amount": 320,
+        "category": "dining"
+      }
+    },
+    {
+      "text": "95 大家樂",
+      "expect": {
+        "amount": 95,
+        "category": "dining",
+        "merchant": "Café de Coral"
+      }
+    },
+    {
+      "text": "450 Ho Lee Fook",
+      "expect": {
+        "amount": 450,
+        "merchant": "Ho Lee Fook",
+        "merchantGuess": true
+      }
+    },
+    {
+      "text": "598 uniqlo hk",
+      "expect": {
+        "amount": 598,
+        "category": "shopping",
+        "merchant": "Uniqlo"
+      }
+    },
+    {
+      "text": "7000 agoda",
+      "expect": {
+        "region": "overseas",
+        "regionGuess": true,
+        "currency": "hkd"
+      }
+    },
+    {
+      "text": "7000 agoda.com Tokachigaw HK",
+      "expect": {
+        "region": "hk",
+        "currency": "hkd",
+        "merchant": "Agoda"
+      }
+    },
+    {
+      "text": "12/12/2026 lunch 8",
+      "expect": {
+        "date": "2026-12-12",
+        "amount": 8
+      }
+    },
+    {
+      "text": "2026年12月3日 晚飯 300",
+      "expect": {
+        "date": "2026-12-03",
+        "amount": 300,
+        "category": "dining"
+      }
+    },
+    {
+      "text": "dinner 450 on 5 Dec 2026",
+      "expect": {
+        "date": "2026-12-05",
+        "amount": 450
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-17",
-  "verifiedOn": "2026-12-17",
+  "version": "2026-12-19d",
+  "verifiedOn": "2026-12-19",
   "notes": [
     "Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.",
     "Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.",
@@ -34,8 +34,8 @@
       ],
       "flags": [
         {
-          "who": "you",
-          "text": "Check Reward+ to see if you re-registered (23 Nov–6 Dec), then fix the date with Edit. If not, register on 1 Jan 2027."
+          "who": "tip",
+          "text": "Done: Ines confirmed she re-registered for 2027 (12 Dec and 19 Dec 2026). No action needed; don't add a re-registration reminder again."
         },
         {
           "who": "tip",
@@ -92,7 +92,7 @@
           },
           "short": "HK$15,000 → +3% dining & overseas",
           "spend": "HK$15,000",
-          "rebate": "3% on in-store dining & overseas (max $150 RC)",
+          "rebate": "3% on HK restaurants & overseas shops, in person (max $150 RC)",
           "bonus": {
             "rate": 0.03,
             "capUnits": 150,
@@ -100,25 +100,56 @@
               "any": [
                 {
                   "category": [
-                    "dining",
-                    "hoteldining"
+                    "dining"
                   ],
                   "region": [
                     "hk"
                   ],
                   "channel": [
                     "instore"
+                  ],
+                  "currency": [
+                    "hkd"
                   ]
                 },
                 {
                   "region": [
                     "overseas"
+                  ],
+                  "currency": [
+                    "fx"
+                  ],
+                  "channel": [
+                    "instore"
                   ]
                 }
               ]
             },
-            "label": "3% extra on in-store dining and overseas spend"
-          }
+            "label": "3% extra on HK restaurants and overseas shops (in person, foreign currency)"
+          },
+          "onlyWhen": {
+            "any": [
+              {
+                "region": [
+                  "hk"
+                ],
+                "currency": [
+                  "hkd"
+                ]
+              },
+              {
+                "region": [
+                  "overseas"
+                ],
+                "currency": [
+                  "fx"
+                ]
+              }
+            ]
+          },
+          "excludeCategory": [
+            "tax"
+          ]
         },
         {
           "id": "t30k",
@@ -149,7 +180,7 @@
           },
           "short": "HK$30,000 → +5% dining & overseas",
           "spend": "HK$30,000",
-          "rebate": "5% on in-store dining & overseas (max $300 RC; replaces the 3%)",
+          "rebate": "5% on HK restaurants & overseas shops, in person (max $300 RC; replaces the 3%)",
           "bonus": {
             "rate": 0.05,
             "capUnits": 300,
@@ -157,25 +188,56 @@
               "any": [
                 {
                   "category": [
-                    "dining",
-                    "hoteldining"
+                    "dining"
                   ],
                   "region": [
                     "hk"
                   ],
                   "channel": [
                     "instore"
+                  ],
+                  "currency": [
+                    "hkd"
                   ]
                 },
                 {
                   "region": [
                     "overseas"
+                  ],
+                  "currency": [
+                    "fx"
+                  ],
+                  "channel": [
+                    "instore"
                   ]
                 }
               ]
             },
-            "label": "5% extra on in-store dining and overseas spend"
-          }
+            "label": "5% extra on HK restaurants and overseas shops (in person, foreign currency)"
+          },
+          "onlyWhen": {
+            "any": [
+              {
+                "region": [
+                  "hk"
+                ],
+                "currency": [
+                  "hkd"
+                ]
+              },
+              {
+                "region": [
+                  "overseas"
+                ],
+                "currency": [
+                  "fx"
+                ]
+              }
+            ]
+          },
+          "excludeCategory": [
+            "tax"
+          ]
         },
         {
           "id": "visa58k",
@@ -205,20 +267,56 @@
           },
           "short": "HK$58,000 on Visa → +$500",
           "spend": "HK$58,000 on Visa",
-          "rebate": "$500 RC"
+          "rebate": "$500 RC",
+          "onlyWhen": {
+            "any": [
+              {
+                "region": [
+                  "hk"
+                ],
+                "currency": [
+                  "hkd"
+                ]
+              },
+              {
+                "region": [
+                  "overseas"
+                ],
+                "currency": [
+                  "fx"
+                ]
+              }
+            ]
+          },
+          "excludeCategory": [
+            "tax"
+          ]
         }
       ],
       "draw": "One lucky-draw entry for each eligible spend of HK$250 or more.",
       "credit": "Extra RC credited by 31 May 2027.",
       "sources": [
+        "HSBC terms Y26-U8-CAMH0106 (PDF from Ines, read 19 Dec 2026)",
         "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/winter-delight/local-and-overseas/",
         "https://www.mrmiles.hk/red-hot-winter/",
         "https://www.spendwisehk.com/articles/hsbc-winter-promotion/"
       ],
       "flags": [
         {
-          "who": "claude",
-          "text": "Mr Miles and SpendWiseHK agree: the extra 3% stops at $150 RC (about HK$5,000 of dining/overseas spend) and the 5% at $300 RC (about HK$6,000); the 5% replaces the 3%, so the most is $800 RC with the Visa $500. Still unclear whether dining/overseas spend made before you reach the target counts; HSBC's terms PDF couldn't be read."
+          "who": "tip",
+          "text": "From HSBC's terms (read 19 Dec 2026): the extra % is worked out after 28 Feb on all your HK restaurant and overseas in-person spend in the period, once Red and Visa Signature together reach HK$15,000 (or HK$30,000). Spend before you reach the target counts too."
+        },
+        {
+          "who": "tip",
+          "text": "Counts toward the target: HKD spend at Hong Kong merchants (online too) and foreign-currency spend abroad. Doesn't count at all: HKD charged by an overseas merchant (Agoda, Booking.com, paying in HKD abroad), e-wallets, Octopus, bill payments in the HSBC app, tax, autopay and instalments."
+        },
+        {
+          "who": "tip",
+          "text": "Hotel restaurants, banquets, private rooms, and department-store or clubhouse dining count toward the target but earn no extra %. Same for online orders such as food delivery."
+        },
+        {
+          "who": "tip",
+          "text": "SOGO is left out until 3 Jan 2027 only; Broadway, Mannings and GNC for the whole offer. The extra RewardCash is credited by 31 May 2027 to whichever card spent more."
         }
       ]
     },
@@ -349,10 +447,11 @@
             "ewallet",
             "ewallet_topup",
             "octopus",
-            "billpay",
-            "tax"
+            "billpay"
           ],
           "excludeCategory": [
+            "insurance",
+            "tax",
             "tuition"
           ],
           "reward": {
@@ -376,10 +475,11 @@
             "ewallet",
             "ewallet_topup",
             "octopus",
-            "billpay",
-            "tax"
+            "billpay"
           ],
           "excludeCategory": [
+            "insurance",
+            "tax",
             "tuition"
           ],
           "reward": {
@@ -392,7 +492,7 @@
         },
         {
           "id": "r2-visa",
-          "label": "Reward 2 (Visa only): meet Reward 1 and spend HK$6,000 on local dining or online in the month → $200 +FUN Dollars",
+          "label": "Reward 2 (Visa only): meet Reward 1 and spend HK$6,000 at Hong Kong restaurants (not in hotels) or online in the month → $200 +FUN Dollars",
           "target": 6000,
           "per": "phase",
           "minTxn": 500,
@@ -403,10 +503,11 @@
             "ewallet",
             "ewallet_topup",
             "octopus",
-            "billpay",
-            "tax"
+            "billpay"
           ],
           "excludeCategory": [
+            "insurance",
+            "tax",
             "tuition"
           ],
           "reward": {
@@ -418,11 +519,13 @@
             "any": [
               {
                 "category": [
-                  "dining",
-                  "hoteldining"
+                  "dining"
                 ],
                 "region": [
                   "hk"
+                ],
+                "channel": [
+                  "instore"
                 ]
               },
               {
@@ -448,10 +551,11 @@
             "ewallet",
             "ewallet_topup",
             "octopus",
-            "billpay",
-            "tax"
+            "billpay"
           ],
           "excludeCategory": [
+            "insurance",
+            "tax",
             "tuition"
           ],
           "reward": {
@@ -465,6 +569,7 @@
       ],
       "credit": "Spend must post by 15 Mar 2027; +FUN Dollars credited by end of May 2027.",
       "sources": [
+        "Hang Seng terms 'Winter Spending Rewards' T&C_EN (11/2026) (PDF from Ines, read 19 Dec 2026)",
         "https://www.hangseng.com/cms/emkt/pmo/grp05/p52/chi/pdf/Winter%20Spending%20Rewards%20TnC%201126.pdf",
         "https://www.mrmiles.hk/hangseng-winter/"
       ],
@@ -472,6 +577,18 @@
         {
           "who": "tip",
           "text": "Up to $2,600 +FUN Dollars on a Visa card: $600 a month (Rewards 1 and 2) plus $800 for Reward 3. Reward 2 only pays in a month where Reward 1 is also met."
+        },
+        {
+          "who": "tip",
+          "text": "From Hang Seng's terms (read 19 Dec 2026): only purchases of HK$500 or more count, from your registration date (9 Dec). Insurance, tax, Alipay/WeChat Pay, e-wallets, Octopus, e-Banking bill payments, autopay, instalments and Jockey Club spending don't count, and with your CUHK card neither do tuition, exam fees or bookstores."
+        },
+        {
+          "who": "tip",
+          "text": "Reward 2 counts Hong Kong restaurants in person (not hotel, department-store or club dining, banquets or private rooms) and any online spending, in HKD or foreign currency, food delivery included."
+        },
+        {
+          "who": "you",
+          "text": "If you also registered for Fortress Wow Reward, Fortress spending from 1 to 31 Dec 2026 doesn't count toward Winter Spending Rewards."
         }
       ]
     },
@@ -932,10 +1049,11 @@
     {
       "id": "hsbc-mannings-2026",
       "bank": "HSBC",
-      "title": "HSBC × Mannings (萬寧)",
+      "title": "HSBC Red Hot Winter Rewards – Mannings (萬寧)",
       "merchant": [
         "mannings",
-        "萬寧"
+        "萬寧",
+        "gnc"
       ],
       "cards": [
         "hsbc-red",
@@ -969,19 +1087,25 @@
       },
       "credit": "Credited by 31 May 2027 to your HSBC card with the most eligible Mannings spend.",
       "sources": [
+        "HSBC terms Y26-U8-CAMH0521 (PDF from Ines, read 19 Dec 2026)",
         "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/mannings/",
         "https://www.mrmiles.hk/hsbc-mannings/"
       ],
       "flags": [
         {
           "who": "tip",
-          "text": "Only the HSBC card with the highest Mannings spend gets the extra RC: keep Mannings on one HSBC card."
+          "text": "From HSBC's terms (read 19 Dec 2026): each Mannings, Mannings Plus, Mannings Baby, mannings.com.hk or GNC purchase must be HK$500 or more, in HKD, after you register. Once one HSBC card reaches HK$1,000, it gets an extra 5% (up to $300 RC), plus another 5% on Friday to Sunday purchases (up to $150 RC)."
         },
         {
           "who": "tip",
-          "text": "Mannings spending does not count toward HSBC Winter Delight."
+          "text": "Each HSBC card is counted on its own, and only the card with the most Mannings spend gets the extra RewardCash: keep Mannings on one HSBC card."
+        },
+        {
+          "who": "tip",
+          "text": "Not counted: e-wallets, stage 1 infant milk powder and plastic bags. It can't be combined with other discounts unless stated. Mannings doesn't count toward Winter Delight. Credited by 31 May 2027."
         }
-      ]
+      ],
+      "perCard": true
     },
     {
       "id": "hsbc-broadway-2026",

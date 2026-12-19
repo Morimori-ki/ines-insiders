@@ -315,7 +315,8 @@
     const registered = !reg.required || !!regDate;
     const since = reg.required && reg.beforeSpend ? (regDate || date) : mo.period.from;
     const prior = (history || []).map(norm).filter((t) => mo.cards.includes(t.card) && DAY(t.date) >= mo.period.from && DAY(t.date) >= since && DAY(t.date) <= date && t !== p &&
-      merchantHit(t.merchant, mo.merchant) && !["ewallet", "ewallet_topup", "octopus", "billpay"].includes(t.payment) && (!mo.minTxn || t.amount >= mo.minTxn));
+      merchantHit(t.merchant, mo.merchant) && !["ewallet", "ewallet_topup", "octopus", "billpay"].includes(t.payment) && (!mo.minTxn || t.amount >= mo.minTxn) &&
+      (!mo.perCard || t.card === card.id));
     const out = { id: mo.id, title: mo.title, unit: mo.unit, units: 0, hkd: 0, registered, hint: null, credit: mo.credit || null };
     if (mo.minTxn && p.amount < mo.minTxn) { out.hint = "Purchases under HK$" + mo.minTxn + " don't count for " + mo.title + "."; return out; }
 
@@ -353,10 +354,13 @@
       const before = cum >= mo.threshold ? Math.min(mo.capUnits, cum * mo.rate) : 0;
       out.units = Math.min(mo.capUnits, after * mo.rate) - before;
       if (mo.weekend) {
+        // The weekend extra is also paid on earlier Fri–Sun purchases once the threshold is reached.
         const wd = new Date(date + "T00:00:00Z").getUTCDay();
         const wkPrior = prior.filter((t) => mo.weekend.days.includes(new Date(DAY(t.date) + "T00:00:00Z").getUTCDay())).reduce((a, t) => a + t.amount, 0);
-        if (mo.weekend.days.includes(wd)) out.units += Math.max(0, Math.min(mo.weekend.capUnits - Math.min(mo.weekend.capUnits, wkPrior * mo.weekend.rate), p.amount * mo.weekend.rate));
-        else out.hint = "Friday to Sunday adds another " + Math.round(mo.weekend.rate * 100) + "% at this merchant.";
+        const wkAfter = wkPrior + (mo.weekend.days.includes(wd) ? p.amount : 0);
+        const wkBefore = cum >= mo.threshold ? Math.min(mo.weekend.capUnits, wkPrior * mo.weekend.rate) : 0;
+        out.units += Math.max(0, Math.min(mo.weekend.capUnits, wkAfter * mo.weekend.rate) - wkBefore);
+        if (!mo.weekend.days.includes(wd)) out.hint = "Friday to Sunday adds another " + Math.round(mo.weekend.rate * 100) + "% at this merchant.";
       }
       return out;
     }
