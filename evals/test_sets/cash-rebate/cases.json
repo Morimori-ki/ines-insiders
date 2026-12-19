@@ -2053,6 +2053,69 @@
           }
         }
       }
+    },
+    {
+      "id": "hs-tnc-insurance",
+      "why": "Hang Seng terms s5: insurance company transactions don't count",
+      "registrations": {
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 8000,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "online",
+        "category": "insurance"
+      },
+      "expect": {
+        "hs-winter-2026": null
+      }
+    },
+    {
+      "id": "hs-tnc-under-500",
+      "why": "s5: single transactions under HK$500 don't count",
+      "registrations": {
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 200,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "instore",
+        "category": "dining"
+      },
+      "expect": {
+        "hs-winter-2026": null
+      }
+    },
+    {
+      "id": "hs-tnc-600-dining",
+      "why": "s5, s9: HK$600 restaurant counts toward Reward 1's HK$6,000 this month",
+      "registrations": {
+        "hs-winter-2026": "2026-12-09"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 600,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "instore",
+        "category": "dining"
+      },
+      "expect": {
+        "hs-winter-2026": {
+          "req": "r1-6k",
+          "gain": {
+            "kind": "share",
+            "units": 10
+          }
+        }
+      }
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-19",
+  "version": "2026-12-19b",
   "verifiedOn": "2026-12-19",
   "notes": [
     "Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.",
@@ -447,10 +447,11 @@
             "ewallet",
             "ewallet_topup",
             "octopus",
-            "billpay",
-            "tax"
+            "billpay"
           ],
           "excludeCategory": [
+            "insurance",
+            "tax",
             "tuition"
           ],
           "reward": {
@@ -474,10 +475,11 @@
             "ewallet",
             "ewallet_topup",
             "octopus",
-            "billpay",
-            "tax"
+            "billpay"
           ],
           "excludeCategory": [
+            "insurance",
+            "tax",
             "tuition"
           ],
           "reward": {
@@ -490,7 +492,7 @@
         },
         {
           "id": "r2-visa",
-          "label": "Reward 2 (Visa only): meet Reward 1 and spend HK$6,000 on local dining or online in the month → $200 +FUN Dollars",
+          "label": "Reward 2 (Visa only): meet Reward 1 and spend HK$6,000 at Hong Kong restaurants (not in hotels) or online in the month → $200 +FUN Dollars",
           "target": 6000,
           "per": "phase",
           "minTxn": 500,
@@ -501,10 +503,11 @@
             "ewallet",
             "ewallet_topup",
             "octopus",
-            "billpay",
-            "tax"
+            "billpay"
           ],
           "excludeCategory": [
+            "insurance",
+            "tax",
             "tuition"
           ],
           "reward": {
@@ -516,11 +519,13 @@
             "any": [
               {
                 "category": [
-                  "dining",
-                  "hoteldining"
+                  "dining"
                 ],
                 "region": [
                   "hk"
+                ],
+                "channel": [
+                  "instore"
                 ]
               },
               {
@@ -546,10 +551,11 @@
             "ewallet",
             "ewallet_topup",
             "octopus",
-            "billpay",
-            "tax"
+            "billpay"
           ],
           "excludeCategory": [
+            "insurance",
+            "tax",
             "tuition"
           ],
           "reward": {
@@ -563,6 +569,7 @@
       ],
       "credit": "Spend must post by 15 Mar 2027; +FUN Dollars credited by end of May 2027.",
       "sources": [
+        "Hang Seng terms 'Winter Spending Rewards' T&C_EN (11/2026) (PDF from Ines, read 19 Dec 2026)",
         "https://www.hangseng.com/cms/emkt/pmo/grp05/p52/chi/pdf/Winter%20Spending%20Rewards%20TnC%201126.pdf",
         "https://www.mrmiles.hk/hangseng-winter/"
       ],
@@ -570,6 +577,18 @@
         {
           "who": "tip",
           "text": "Up to $2,600 +FUN Dollars on a Visa card: $600 a month (Rewards 1 and 2) plus $800 for Reward 3. Reward 2 only pays in a month where Reward 1 is also met."
+        },
+        {
+          "who": "tip",
+          "text": "From Hang Seng's terms (read 19 Dec 2026): only purchases of HK$500 or more count, from your registration date (9 Dec). Insurance, tax, Alipay/WeChat Pay, e-wallets, Octopus, e-Banking bill payments, autopay, instalments and Jockey Club spending don't count, and with your CUHK card neither do tuition, exam fees or bookstores."
+        },
+        {
+          "who": "tip",
+          "text": "Reward 2 counts Hong Kong restaurants in person (not hotel, department-store or club dining, banquets or private rooms) and any online spending, in HKD or foreign currency, food delivery included."
+        },
+        {
+          "who": "you",
+          "text": "If you also registered for Fortress Wow Reward, Fortress spending from 1 to 31 Dec 2026 doesn't count toward Winter Spending Rewards."
         }
       ]
     },
