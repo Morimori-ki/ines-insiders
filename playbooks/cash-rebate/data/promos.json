@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-17",
-  "verifiedOn": "2026-12-17",
+  "version": "2026-12-19",
+  "verifiedOn": "2026-12-19",
   "notes": [
     "Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.",
     "Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.",
@@ -92,7 +92,7 @@
           },
           "short": "HK$15,000 → +3% dining & overseas",
           "spend": "HK$15,000",
-          "rebate": "3% on in-store dining & overseas (max $150 RC)",
+          "rebate": "3% on HK restaurants & overseas shops, in person (max $150 RC)",
           "bonus": {
             "rate": 0.03,
             "capUnits": 150,
@@ -100,25 +100,56 @@
               "any": [
                 {
                   "category": [
-                    "dining",
-                    "hoteldining"
+                    "dining"
                   ],
                   "region": [
                     "hk"
                   ],
                   "channel": [
                     "instore"
+                  ],
+                  "currency": [
+                    "hkd"
                   ]
                 },
                 {
                   "region": [
                     "overseas"
+                  ],
+                  "currency": [
+                    "fx"
+                  ],
+                  "channel": [
+                    "instore"
                   ]
                 }
               ]
             },
-            "label": "3% extra on in-store dining and overseas spend"
-          }
+            "label": "3% extra on HK restaurants and overseas shops (in person, foreign currency)"
+          },
+          "onlyWhen": {
+            "any": [
+              {
+                "region": [
+                  "hk"
+                ],
+                "currency": [
+                  "hkd"
+                ]
+              },
+              {
+                "region": [
+                  "overseas"
+                ],
+                "currency": [
+                  "fx"
+                ]
+              }
+            ]
+          },
+          "excludeCategory": [
+            "tax"
+          ]
         },
         {
           "id": "t30k",
@@ -149,7 +180,7 @@
           },
           "short": "HK$30,000 → +5% dining & overseas",
           "spend": "HK$30,000",
-          "rebate": "5% on in-store dining & overseas (max $300 RC; replaces the 3%)",
+          "rebate": "5% on HK restaurants & overseas shops, in person (max $300 RC; replaces the 3%)",
           "bonus": {
             "rate": 0.05,
             "capUnits": 300,
@@ -157,25 +188,56 @@
               "any": [
                 {
                   "category": [
-                    "dining",
-                    "hoteldining"
+                    "dining"
                   ],
                   "region": [
                     "hk"
                   ],
                   "channel": [
                     "instore"
+                  ],
+                  "currency": [
+                    "hkd"
                   ]
                 },
                 {
                   "region": [
                     "overseas"
+                  ],
+                  "currency": [
+                    "fx"
+                  ],
+                  "channel": [
+                    "instore"
                   ]
                 }
               ]
             },
-            "label": "5% extra on in-store dining and overseas spend"
-          }
+            "label": "5% extra on HK restaurants and overseas shops (in person, foreign currency)"
+          },
+          "onlyWhen": {
+            "any": [
+              {
+                "region": [
+                  "hk"
+                ],
+                "currency": [
+                  "hkd"
+                ]
+              },
+              {
+                "region": [
+                  "overseas"
+                ],
+                "currency": [
+                  "fx"
+                ]
+              }
+            ]
+          },
+          "excludeCategory": [
+            "tax"
+          ]
         },
         {
           "id": "visa58k",
@@ -205,20 +267,56 @@
           },
           "short": "HK$58,000 on Visa → +$500",
           "spend": "HK$58,000 on Visa",
-          "rebate": "$500 RC"
+          "rebate": "$500 RC",
+          "onlyWhen": {
+            "any": [
+              {
+                "region": [
+                  "hk"
+                ],
+                "currency": [
+                  "hkd"
+                ]
+              },
+              {
+                "region": [
+                  "overseas"
+                ],
+                "currency": [
+                  "fx"
+                ]
+              }
+            ]
+          },
+          "excludeCategory": [
+            "tax"
+          ]
         }
       ],
       "draw": "One lucky-draw entry for each eligible spend of HK$250 or more.",
       "credit": "Extra RC credited by 31 May 2027.",
       "sources": [
+        "HSBC terms Y26-U8-CAMH0106 (PDF from Ines, read 19 Dec 2026)",
         "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/winter-delight/local-and-overseas/",
         "https://www.mrmiles.hk/red-hot-winter/",
         "https://www.spendwisehk.com/articles/hsbc-winter-promotion/"
       ],
       "flags": [
         {
-          "who": "claude",
-          "text": "Mr Miles and SpendWiseHK agree: the extra 3% stops at $150 RC (about HK$5,000 of dining/overseas spend) and the 5% at $300 RC (about HK$6,000); the 5% replaces the 3%, so the most is $800 RC with the Visa $500. Still unclear whether dining/overseas spend made before you reach the target counts; HSBC's terms PDF couldn't be read."
+          "who": "tip",
+          "text": "From HSBC's terms (read 19 Dec 2026): the extra % is worked out after 28 Feb on all your HK restaurant and overseas in-person spend in the period, once Red and Visa Signature together reach HK$15,000 (or HK$30,000). Spend before you reach the target counts too."
+        },
+        {
+          "who": "tip",
+          "text": "Counts toward the target: HKD spend at Hong Kong merchants (online too) and foreign-currency spend abroad. Doesn't count at all: HKD charged by an overseas merchant (Agoda, Booking.com, paying in HKD abroad), e-wallets, Octopus, bill payments in the HSBC app, tax, autopay and instalments."
+        },
+        {
+          "who": "tip",
+          "text": "Hotel restaurants, banquets, private rooms, and department-store or clubhouse dining count toward the target but earn no extra %. Same for online orders such as food delivery."
+        },
+        {
+          "who": "tip",
+          "text": "SOGO is left out until 3 Jan 2027 only; Broadway, Mannings and GNC for the whole offer. The extra RewardCash is credited by 31 May 2027 to whichever card spent more."
         }
       ]
     },

@@ -1866,6 +1866,167 @@
           }
         }
       }
+    },
+    {
+      "id": "winter-tnc-agoda-hkd",
+      "why": "HSBC terms Y26-U8-CAMH0106 s35: an overseas merchant charging HKD is neither an Eligible Local nor an Eligible Overseas Transaction",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 7000,
+        "currency": "hkd",
+        "region": "overseas",
+        "channel": "online",
+        "category": "travel",
+        "merchant": "Agoda"
+      },
+      "expect": {
+        "hsbc-winter-2026": null
+      }
+    },
+    {
+      "id": "winter-tnc-dcc",
+      "why": "s35: overseas spend in HKD (DCC) doesn't count",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 3000,
+        "currency": "dcc",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "dining"
+      },
+      "expect": {
+        "hsbc-winter-2026": null
+      }
+    },
+    {
+      "id": "winter-tnc-tokyo-fx",
+      "why": "s2a, s35: foreign-currency spend at a physical outlet abroad earns the extra 3%",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 1040,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "dining"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "rate",
+            "units": 31.2
+          }
+        }
+      }
+    },
+    {
+      "id": "winter-tnc-hk-dining",
+      "why": "s36: HKD restaurant in Hong Kong earns the extra 3%",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 200,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "instore",
+        "category": "dining"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "rate",
+            "units": 6
+          }
+        }
+      }
+    },
+    {
+      "id": "winter-tnc-hotel-dining",
+      "why": "s36: hotel restaurants count toward the target but earn no extra %",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 800,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "instore",
+        "category": "hoteldining"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "progress",
+            "units": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "winter-tnc-delivery",
+      "why": "s2a: the extra % is for physical outlets; online food delivery only counts toward the target",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 150,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "online",
+        "category": "dining",
+        "merchant": "Keeta"
+      },
+      "expect": {
+        "hsbc-winter-2026": {
+          "req": "t15k",
+          "gain": {
+            "kind": "progress",
+            "units": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "winter-tnc-tax",
+      "why": "s35 c xiii: tax payments don't count",
+      "registrations": {
+        "hsbc-winter-2026": "2026-11-27"
+      },
+      "history": [],
+      "purchase": {
+        "date": "2026-12-19",
+        "amount": 20000,
+        "currency": "hkd",
+        "region": "hk",
+        "channel": "online",
+        "category": "tax",
+        "payment": "card"
+      },
+      "expect": {
+        "hsbc-winter-2026": null
+      }
     }
   ]
 }
