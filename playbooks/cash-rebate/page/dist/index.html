@@ -41,6 +41,13 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 @keyframes ucd{to{stroke-dashoffset:50.27}}
 @media (prefers-reduced-motion:reduce){.ucd circle{animation:none}}
 </style>
+<style>/* Expandable rows as one control: label + chevron, no underline (Ines, 19 Dec 2026) */
+html details.more>summary,html .excatd>summary{text-decoration:none;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--blue);min-height:44px;display:inline-flex;align-items:center;gap:8px;border:0}
+html details.more>summary::after,html .excatd>summary::after{content:"";display:inline-block;width:7px;height:7px;margin:0 0 3px 2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+html details.more[open]>summary::after,html .excatd[open]>summary::after{content:"";transform:rotate(-135deg);margin:3px 0 0 2px}
+html details.more>summary:hover,html .excatd>summary:hover{opacity:.8}
+@media (prefers-reduced-motion:reduce){html details.more>summary::after,html .excatd>summary::after{transition:none}}
+</style>
 </head>
 <body>
 
