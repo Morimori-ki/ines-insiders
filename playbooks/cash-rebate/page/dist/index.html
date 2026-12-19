@@ -1632,7 +1632,10 @@ function exParse(text, defPay, baseDate) {
     let desc = (carry ? carry + " + " : "") + a.rest, payment = null;
     for (const [p, re] of EXPAYKW) if (re.test(desc)) { payment = p; desc = desc.replace(re, " "); break; }
     desc = exTidy(desc) || "Expense";
-    items.push({ desc, amount: a.amount, category: exCategory(desc), payment: payment || defPay, paySaid: !!payment, src: (carry ? carry + ", " : "") + seg });
+    // a known shop or restaurant (温野菜, Agoda) beats the keyword guess ("野菜" alone reads as groceries)
+    let cat = exCategory(desc); const q = window.QuickParse.quickParse(seg);
+    if (q.category && (q.found.includes("merchant") || cat === "other")) cat = exCatOf(q.category);
+    items.push({ desc, amount: a.amount, category: cat, payment: payment || defPay, paySaid: !!payment, src: (carry ? carry + ", " : "") + seg });
     carry = "";
   }
   if (carry) items.push({ desc: exTidy(carry), amount: null, category: exCategory(carry), payment: defPay, src: carry });
@@ -1727,6 +1730,15 @@ $("#exForm").addEventListener("submit", async (e) => {
   const now = new Date().toISOString(), ids = [];
   for (const x of go) {
     const t = { id: uid(), date: exDate, amount: x.amount, currency: "hkd", region: "hk", channel: "instore", category: x.category, merchant: x.desc.slice(0, 80), payment: x.payment.startsWith("card:") ? "card" : x.payment, card: x.payment.startsWith("card:") ? x.payment.slice(5) : undefined, source: "chat", note: x.src.slice(0, 120), logged: now };
+    // A card purchase: read online / overseas / foreign currency the way the Cash rebate tab does, so caps and offers count it right
+    if (t.card) {
+      const q = window.QuickParse.quickParse(x.src);
+      if (q.channel) t.channel = q.channel;
+      if (q.region) t.region = q.region;
+      if (q.currency === "fx" && q.fxCurrency && q.fxAmount === x.amount) Object.assign(t, { currency: "fx", fxCurrency: q.fxCurrency, fxAmount: q.fxAmount, amount: q.amount });
+      else if (q.currency === "dcc") t.currency = "dcc";
+      if (q.category === "hoteldining" && t.category === "dining") t.category = "hoteldining";
+    }
     ids.push(t.id); await addTx(t);
   }
   exLast = ids;
