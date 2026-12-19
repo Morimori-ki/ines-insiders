@@ -82,10 +82,33 @@
     return big.length ? Math.max(...big) : null;
   }
 
+
+  // A date in the text: "12/12", "12/12/2026", "12 Dec", "Dec 12", "12月12日". Day first, as in Hong Kong.
+  // Without a year, a date later than today is last year's. Returns { date: "YYYY-MM-DD", rest: text without it } or null.
+  const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  const pad2 = (n) => String(n).padStart(2, "0");
+  function localToday() { const x = new Date(); return x.getFullYear() + "-" + pad2(x.getMonth() + 1) + "-" + pad2(x.getDate()); }
+  function dateIn(text, todayStr) {
+    const t = String(text || ""), base = todayStr || localToday();
+    let m, d, mo, y;
+    if ((m = t.match(/(?<![\d\/.$])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d\/])/))) { d = +m[1]; mo = +m[2]; y = m[3]; }
+    else if ((m = t.match(/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})[日號号]?/))) { y = m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s+(\d{4}))?(?![a-z])/i))) { d = +m[1]; mo = MON[m[2].toLowerCase()]; y = m[3]; }
+    else if ((m = t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4}))?/i))) { mo = MON[m[1].toLowerCase()]; d = +m[2]; y = m[3]; }
+    if (!m || !(mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return null;
+    const yr = y ? (+y < 100 ? 2000 + +y : +y) : +base.slice(0, 4);
+    let iso = yr + "-" + pad2(mo) + "-" + pad2(d);
+    if (new Date(iso + "T12:00:00Z").getUTCDate() !== d) return null; // 31/11
+    if (!y && iso > base) iso = yr - 1 + iso.slice(4);
+    return { date: iso, rest: (t.slice(0, m.index) + " " + t.slice(m.index + m[0].length)).replace(/\s+/g, " ").trim() };
+  }
+
   function quickParse(text) {
-    const t = String(text || "");
+    let t = String(text || "");
     const out = { found: [] };
     if (!t.trim()) return out;
+    const dt = dateIn(t);
+    if (dt) { out.date = dt.date; out.found.push("date"); t = dt.rest; }
 
     // currency + place
     let cur = null;
@@ -148,7 +171,7 @@
     return out;
   }
 
-  const api = { quickParse, APPROX };
+  const api = { quickParse, dateIn, APPROX };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuickParse = api;
 })(typeof window !== "undefined" ? window : globalThis);

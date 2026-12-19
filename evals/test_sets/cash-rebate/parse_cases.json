@@ -255,6 +255,28 @@
         "currency": "hkd",
         "merchant": "Agoda"
       }
+    },
+    {
+      "text": "12/12/2026 lunch 8",
+      "expect": {
+        "date": "2026-12-12",
+        "amount": 8
+      }
+    },
+    {
+      "text": "2026年12月3日 晚飯 300",
+      "expect": {
+        "date": "2026-12-03",
+        "amount": 300,
+        "category": "dining"
+      }
+    },
+    {
+      "text": "dinner 450 on 5 Dec 2026",
+      "expect": {
+        "date": "2026-12-05",
+        "amount": 450
+      }
     }
   ]
 }

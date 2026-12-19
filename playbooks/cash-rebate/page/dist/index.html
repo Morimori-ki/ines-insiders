@@ -1065,10 +1065,33 @@ input,select{border-radius:10px;border-color:#868b93}
     return big.length ? Math.max(...big) : null;
   }
 
+
+  // A date in the text: "12/12", "12/12/2026", "12 Dec", "Dec 12", "12月12日". Day first, as in Hong Kong.
+  // Without a year, a date later than today is last year's. Returns { date: "YYYY-MM-DD", rest: text without it } or null.
+  const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  const pad2 = (n) => String(n).padStart(2, "0");
+  function localToday() { const x = new Date(); return x.getFullYear() + "-" + pad2(x.getMonth() + 1) + "-" + pad2(x.getDate()); }
+  function dateIn(text, todayStr) {
+    const t = String(text || ""), base = todayStr || localToday();
+    let m, d, mo, y;
+    if ((m = t.match(/(?<![\d\/.$])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d\/])/))) { d = +m[1]; mo = +m[2]; y = m[3]; }
+    else if ((m = t.match(/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})[日號号]?/))) { y = m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s+(\d{4}))?(?![a-z])/i))) { d = +m[1]; mo = MON[m[2].toLowerCase()]; y = m[3]; }
+    else if ((m = t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4}))?/i))) { mo = MON[m[1].toLowerCase()]; d = +m[2]; y = m[3]; }
+    if (!m || !(mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return null;
+    const yr = y ? (+y < 100 ? 2000 + +y : +y) : +base.slice(0, 4);
+    let iso = yr + "-" + pad2(mo) + "-" + pad2(d);
+    if (new Date(iso + "T12:00:00Z").getUTCDate() !== d) return null; // 31/11
+    if (!y && iso > base) iso = yr - 1 + iso.slice(4);
+    return { date: iso, rest: (t.slice(0, m.index) + " " + t.slice(m.index + m[0].length)).replace(/\s+/g, " ").trim() };
+  }
+
   function quickParse(text) {
-    const t = String(text || "");
+    let t = String(text || "");
     const out = { found: [] };
     if (!t.trim()) return out;
+    const dt = dateIn(t);
+    if (dt) { out.date = dt.date; out.found.push("date"); t = dt.rest; }
 
     // currency + place
     let cur = null;
@@ -1131,7 +1154,7 @@ input,select{border-radius:10px;border-color:#868b93}
     return out;
   }
 
-  const api = { quickParse, APPROX };
+  const api = { quickParse, dateIn, APPROX };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuickParse = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -1187,6 +1210,7 @@ document.querySelectorAll("[data-k]").forEach((g) => g.addEventListener("click",
 // ----- description → fields -----
 let fxInfo = { amount: null, approx: false, assumed: false };
 let parseSrc = "";
+let dateFromText = false;
 function applyParse(r, src) {
   // the description is the source of truth: reset, then fill what was found
   Object.assign(state, { currency: "hkd", region: "hk", channel: "instore", category: "other" });
@@ -1196,6 +1220,8 @@ function applyParse(r, src) {
   for (const k of ["currency", "region", "channel", "category"]) if (r[k] && document.querySelector('[data-k="' + k + '"] [data-v="' + CSS.escape(r[k]) + '"]')) state[k] = r[k];
   if (r.fxCurrency && [...$("#fFx").options].some((o) => o.value === r.fxCurrency)) $("#fFx").value = r.fxCurrency;
   fxInfo = { amount: r.fxAmount ?? null, approx: !!r.approx, assumed: !!r.assumedCurrency };
+  // "12/12 dinner 300": the date in the text sets the purchase date; taking it out goes back to today
+  if (r.date) { $("#fDate").value = r.date; dateFromText = true; } else if (dateFromText) { $("#fDate").value = today(); dateFromText = false; }
   parseSrc = src;
   syncSegs(); render();
 }
@@ -1619,8 +1645,11 @@ function exParse(text, defPay, baseDate) {
   if (dm) { date = exShiftDay(baseDate, -1); t = t.replace(dm[0], " "); }
   t = t.replace(/\btoday\b|今日|今天/gi, " ");
   const parts = t.split(/\s*(?:(?<!\d),|,(?!\d{3}(?:\D|$))|[，、;；\n]|\s\+\s|\s(?:and|&)\s)\s*/i).map((s) => s.trim()).filter(Boolean);
-  const items = []; let carry = "";
-  for (const seg of parts) {
+  const items = []; let carry = "", cur = null;
+  for (let seg of parts) {
+    // "12/12 lunch 68, taxi 45, 13/12 dinner 300": a date applies to its item and the ones after it
+    const dt = window.QuickParse.dateIn(seg, today());
+    if (dt) { cur = dt.date; seg = dt.rest; if (!seg) continue; }
     const a = exAmount(seg);
     if (!a) {
       // "lunch 68, taxi 45, hsbc red": a payment on its own applies to the items before it that didn't name one.
@@ -1635,7 +1664,7 @@ function exParse(text, defPay, baseDate) {
     // a known shop or restaurant (温野菜, Agoda) beats the keyword guess ("野菜" alone reads as groceries)
     let cat = exCategory(desc); const q = window.QuickParse.quickParse(seg);
     if (q.category && (q.found.includes("merchant") || cat === "other")) cat = exCatOf(q.category);
-    items.push({ desc, amount: a.amount, category: cat, payment: payment || defPay, paySaid: !!payment, src: (carry ? carry + ", " : "") + seg });
+    items.push({ date: cur, desc, amount: a.amount, category: cat, payment: payment || defPay, paySaid: !!payment, src: (carry ? carry + ", " : "") + seg });
     carry = "";
   }
   if (carry) items.push({ desc: exTidy(carry), amount: null, category: exCategory(carry), payment: defPay, src: carry });
@@ -1671,7 +1700,7 @@ function exRead() {
   exItems = r.items.map((it) => {
     const k = exKey(it), ed = exEdits[k] || {};
     const cat = ed.category || (it.category === "other" && exAiCat[it.desc.toLowerCase()]) || it.category;
-    const dup = exDupOf(it, r.date);
+    const dup = exDupOf(it, it.date || r.date);
     return Object.assign(it, { key: k, category: cat, payment: ed.payment || (it.paySaid ? it.payment : exPay), dup, on: ed.on !== undefined ? ed.on : !dup && it.amount != null });
   });
   exRenderPreview();
@@ -1684,9 +1713,9 @@ function exRenderPreview() {
   const payOpts = (p) => exPayList().map(([k, v]) => '<option value="' + k + '"' + (k === p ? " selected" : "") + ">" + esc(v) + "</option>").join("");
   const on = exItems.filter((x) => x.on && x.amount != null);
   const tot = on.reduce((s, x) => s + x.amount, 0);
-  box.innerHTML = (exDate !== today() ? '<p class="small mute exday">For ' + esc(exNiceDate(exDate)) + "</p>" : "") + exItems.map((x, i) => x.amount == null ? "" :
+  box.innerHTML = (exDate !== today() && !exItems.some((x) => x.date) ? '<p class="small mute exday">For ' + esc(exNiceDate(exDate)) + "</p>" : "") + exItems.map((x, i) => x.amount == null ? "" :
     '<div class="exrow' + (x.on || x.amount == null ? "" : " off") + '">' + (x.amount == null ? '<span class="exck" style="width:20px"></span>' : '<label class="exck"><input type="checkbox" data-i="' + i + '" data-f="on"' + (x.on ? " checked" : "") + ' aria-label="Include ' + esc(x.desc) + '"></label>') +
-    '<div class="exd"><div class="exn">' + esc(x.desc) + "</div>" +
+    '<div class="exd"><div class="exn">' + esc(x.desc) + (x.date && x.date !== today() ? ' <span class="small mute">· ' + esc(exNiceDate(x.date)) + "</span>" : "") + "</div>" +
     '<div class="exmeta"><select data-i="' + i + '" data-f="category" aria-label="Category">' + catOpts(x.category) + '</select><select data-i="' + i + '" data-f="payment" aria-label="Paid with">' + payOpts(x.payment) + "</select></div>" +
     (x.dup ? '<div class="small warn">Already logged: ' + esc(x.dup.merchant || x.dup.note || "an entry") + " · " + esc(money(x.dup.amount)) + " · " + esc(exPayLabel(x.dup)) + " on " + esc(x.dup.date) + ". Tick to log it again.</div>" : "") +
     (x.amount == null ? '<div class="small mute">Now add the amount, e.g. “' + esc(x.desc.toLowerCase()) + ' 50”</div>' : "") +
@@ -1729,7 +1758,7 @@ $("#exForm").addEventListener("submit", async (e) => {
   if (!go.length) { msg.textContent = exItems.length ? "Nothing to log: add an amount, or tick an entry." : "Type what you spent, like “lunch 68, taxi 45”."; return; }
   const now = new Date().toISOString(), ids = [];
   for (const x of go) {
-    const t = { id: uid(), date: exDate, amount: x.amount, currency: "hkd", region: "hk", channel: "instore", category: x.category, merchant: x.desc.slice(0, 80), payment: x.payment.startsWith("card:") ? "card" : x.payment, card: x.payment.startsWith("card:") ? x.payment.slice(5) : undefined, source: "chat", note: x.src.slice(0, 120), logged: now };
+    const t = { id: uid(), date: x.date || exDate, amount: x.amount, currency: "hkd", region: "hk", channel: "instore", category: x.category, merchant: x.desc.slice(0, 80), payment: x.payment.startsWith("card:") ? "card" : x.payment, card: x.payment.startsWith("card:") ? x.payment.slice(5) : undefined, source: "chat", note: x.src.slice(0, 120), logged: now };
     // A card purchase: read online / overseas / foreign currency the way the Cash rebate tab does, so caps and offers count it right
     if (t.card) {
       const q = window.QuickParse.quickParse(x.src);
@@ -1744,7 +1773,7 @@ $("#exForm").addEventListener("submit", async (e) => {
   exLast = ids;
   const tot = go.reduce((s, x) => s + x.amount, 0);
   $("#exText").value = ""; exEdits = {}; exItems = []; exRenderPreview();
-  exMonth = exDate.slice(0, 7); renderExpenses();
+  exMonth = (go[go.length - 1].date || exDate).slice(0, 7); renderExpenses();
   msg.innerHTML = "Logged " + go.length + (go.length === 1 ? " expense" : " expenses") + " · " + esc(money(tot)) + '. <button type="button" class="undo" id="exUndo">Undo</button>';
   $("#exUndo").addEventListener("click", async () => { for (const id of exLast) await delTx(id); exLast = []; msg.textContent = "Removed."; });
   $("#exText").focus();
