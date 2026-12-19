@@ -29,6 +29,12 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .col{max-width:640px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>/* Edit an expense in place, 19 Dec 2026 */
+.exitem.exedit{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px 14px;align-items:end;padding:12px 0}
+.exedit label{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.exedit input,.exedit select{font-size:16px;min-height:44px}
+.exebtn{display:flex;gap:14px;align-items:center;grid-column:1/-1}
+</style>
 </head>
 <body>
 
@@ -1779,6 +1785,17 @@ $("#exForm").addEventListener("submit", async (e) => {
   $("#exText").focus();
 });
 
+// Edit a logged entry in place: name, amount, date and how it was paid
+let exEditing = null;
+function exEditForm(t) {
+  const key = t.card ? "card:" + t.card : (t.payment && t.payment !== "card" ? t.payment : "cash");
+  const opts = exPayList().map(([k, v]) => '<option value="' + esc(k) + '"' + (k === key ? " selected" : "") + ">" + esc(v) + "</option>").join("");
+  return '<div class="exitem exedit"><label>Name<input id="exeN" value="' + esc(t.merchant || t.note || "") + '"></label>' +
+    '<label>Amount (HK$)<input id="exeA" class="num" inputmode="decimal" value="' + esc(t.amount ?? "") + '"></label>' +
+    '<label>Date<input id="exeD" type="date" max="' + today() + '" value="' + esc(t.date || today()) + '"></label>' +
+    '<label>Paid with<select id="exeP">' + opts + "</select></label>" +
+    '<div class="exebtn"><button type="button" class="primary" data-exsave="' + esc(t.id) + '">Save</button><button type="button" class="link" data-excancel="1">Cancel</button></div></div>';
+}
 function renderExpenses() {
   const box = $("#exMonthBox"); if (!box) return;
   exSyncPay();
@@ -1799,8 +1816,8 @@ function renderExpenses() {
   if (tops.length) html += '<p class="small mute">Not counted: ' + tops.length + " Octopus / e-wallet top-up" + (tops.length === 1 ? "" : "s") + " by card (" + esc(money(tops.reduce((s, t) => s + (t.amount || 0), 0))) + "). The spending from them is logged on its own.</p>";
   html += Object.keys(days).sort().reverse().map((d) => {
     const list = days[d].sort((a, b) => ((a.logged || "") < (b.logged || "") ? 1 : -1));
-    return '<div class="exdayh"><span>' + esc(exNiceDate(d)) + '</span><span class="num">' + money(list.reduce((s, t) => s + (t.amount || 0), 0)) + "</span></div>" + list.map((t) =>
-      '<div class="exitem"><div class="exd"><div class="exn">' + esc(t.merchant || t.note || "—") + '</div><div class="exmeta"><select data-cat="' + esc(t.id) + '" aria-label="Category">' + catOpts(t.category) + '</select><span class="small mute">' + esc(exPayLabel(t)) + (t.source === "statement" ? " · statement" : "") + '</span></div></div><div class="exa num">' + money(t.amount || 0) + '</div><button type="button" class="link exdel" data-exdel="' + esc(t.id) + '" aria-label="Delete">Delete</button></div>').join("");
+    return '<div class="exdayh"><span>' + esc(exNiceDate(d)) + '</span><span class="num">' + money(list.reduce((s, t) => s + (t.amount || 0), 0)) + "</span></div>" + list.map((t) => t.id === exEditing ? exEditForm(t) :
+      '<div class="exitem"><div class="exd"><div class="exn">' + esc(t.merchant || t.note || "—") + '</div><div class="exmeta"><select data-cat="' + esc(t.id) + '" aria-label="Category">' + catOpts(t.category) + '</select><span class="small mute">' + esc(exPayLabel(t)) + (t.source === "statement" ? " · statement" : "") + '</span></div></div><div class="exa num">' + money(t.amount || 0) + '</div><button type="button" class="link exdel" data-exedit="' + esc(t.id) + '" aria-label="Edit ' + esc(t.merchant || "entry") + '">Edit</button><button type="button" class="link exdel" data-exdel="' + esc(t.id) + '" aria-label="Delete">Delete</button></div>').join("");
   }).join("") || '<p class="mute">Nothing logged this month yet.</p>';
   box.innerHTML = html;
 }
@@ -1808,7 +1825,20 @@ $("#exMonthBox").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.mo) { const [y, m] = exMonth.split("-").map(Number); const d = new Date(y, m - 1 + Number(b.dataset.mo), 1); exMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); renderExpenses(); }
   else if (b.dataset.exdel) delTx(b.dataset.exdel);
+  else if (b.dataset.exedit) { exEditing = b.dataset.exedit; renderExpenses(); const n = $("#exeN"); if (n) n.focus(); }
+  else if (b.dataset.excancel) { exEditing = null; renderExpenses(); }
+  else if (b.dataset.exsave) {
+    const t = txs.find((x) => x.id === b.dataset.exsave); if (!t) return;
+    const amt = parseFloat(String($("#exeA").value).replace(/[^\d.]/g, ""));
+    if (!(amt > 0)) { $("#exeA").focus(); return; }
+    const pay = $("#exeP").value, date = $("#exeD").value || t.date;
+    const u = Object.assign({}, t, { merchant: $("#exeN").value.trim().slice(0, 80) || t.merchant, amount: Math.round(amt * 100) / 100, date, edited: new Date().toISOString() });
+    if (pay.startsWith("card:")) { u.card = pay.slice(5); if (!t.card) u.payment = "card"; } else { u.card = undefined; u.payment = pay; }
+    if (u.amount !== t.amount && u.currency === "fx") { u.fxAmount = undefined; u.approx = undefined; } // the HK$ figure she typed is the real one
+    exEditing = null; exMonth = date.slice(0, 7); addTx(u);
+  }
 });
+$("#exMonthBox").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest(".exedit") && e.target.tagName === "INPUT") { e.preventDefault(); const s = $("[data-exsave]"); if (s) s.click(); } else if (e.key === "Escape" && exEditing) { exEditing = null; renderExpenses(); } });
 $("#exMonthBox").addEventListener("toggle", (e) => { if (e.target.classList && e.target.classList.contains("excatd")) { exCatOpen = e.target.open; try { localStorage.setItem("exCatOpen", exCatOpen ? "1" : ""); } catch (_) {} } }, true);
 $("#exMonthBox").addEventListener("change", (e) => {
   const s = e.target.closest("select[data-cat]"); if (!s) return;
