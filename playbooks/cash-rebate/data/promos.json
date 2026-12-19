@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-19c",
+  "version": "2026-12-19d",
   "verifiedOn": "2026-12-19",
   "notes": [
     "Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.",
@@ -34,8 +34,8 @@
       ],
       "flags": [
         {
-          "who": "you",
-          "text": "Check Reward+ to see if you re-registered (23 Nov–6 Dec), then fix the date with Edit. If not, register on 1 Jan 2027."
+          "who": "tip",
+          "text": "Done: Ines confirmed she re-registered for 2027 (12 Dec and 19 Dec 2026). No action needed; don't add a re-registration reminder again."
         },
         {
           "who": "tip",

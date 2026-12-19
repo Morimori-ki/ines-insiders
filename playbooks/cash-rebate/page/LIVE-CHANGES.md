@@ -1,6 +1,6 @@
 # Live page changes not yet in template.html
 
-`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685639-3e2e` on 19 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
+`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685859-06c2` on 19 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
 ## 12 Dec 2026
 
@@ -67,3 +67,4 @@
 - HSBC × Mannings checked against its terms (Y26-U8-CAMH0521, PDF from Ines): GNC added; each HSBC card counted on its own (`perCard`); the weekend 5% also covers earlier Fri–Sun purchases once HK$1,000 is reached. Engine embedded again from `src/engine.js`; offers `2026-12-19c` in the page and `config/promos`. Ines registered 19 Dec (saved to `me/profile.registrations`). Version 1797685161-a245.
 - "Category breakdown" and "Appendix" are one control each: label plus a chevron that turns when open, no underline or separate +/−. Version 1797685272-d4e6.
 - The same chevron on every expandable row: "Your other cards" rows (had no sign they open) and Offers → Not registered (had a + on the right). Version 1797685639-3e2e.
+- RYC 2027 re-registration to-do removed again (Ines confirmed it is done, 19 Dec); kept as a tip so a refresh does not re-add it. Offers `2026-12-19d`. Version 1797685859-06c2.
