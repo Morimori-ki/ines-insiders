@@ -1066,7 +1066,7 @@ input,select{border-radius:10px;border-color:#868b93}
   }
 
 
-  // A date in the text: "12/12", "12/12/2026", "12 Dec", "Dec 12", "12月12日". Day first, as in Hong Kong.
+  // A date in the text: "12/8" (month first, as Ines writes it: 8 Dec; "25/12" is read day first), "12/8/2026", "12 Dec", "Dec 12", "12月12日".
   // Without a year, a date later than today is last year's. Returns { date: "YYYY-MM-DD", rest: text without it } or null.
   const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
   const pad2 = (n) => String(n).padStart(2, "0");
@@ -1074,7 +1074,7 @@ input,select{border-radius:10px;border-color:#868b93}
   function dateIn(text, todayStr) {
     const t = String(text || ""), base = todayStr || localToday();
     let m, d, mo, y;
-    if ((m = t.match(/(?<![\d\/.$])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d\/])/))) { d = +m[1]; mo = +m[2]; y = m[3]; }
+    if ((m = t.match(/(?<![\d\/.$])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d\/])/))) { const a = +m[1], b = +m[2]; if (a > 12) { d = a; mo = b; } else { mo = a; d = b; } y = m[3]; }
     else if ((m = t.match(/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})[日號号]?/))) { y = m[1]; mo = +m[2]; d = +m[3]; }
     else if ((m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s+(\d{4}))?(?![a-z])/i))) { d = +m[1]; mo = MON[m[2].toLowerCase()]; y = m[3]; }
     else if ((m = t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4}))?/i))) { mo = MON[m[1].toLowerCase()]; d = +m[2]; y = m[3]; }
