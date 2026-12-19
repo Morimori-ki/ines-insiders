@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-19b",
+  "version": "2026-12-19c",
   "verifiedOn": "2026-12-19",
   "notes": [
     "Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.",
@@ -1049,10 +1049,11 @@
     {
       "id": "hsbc-mannings-2026",
       "bank": "HSBC",
-      "title": "HSBC × Mannings (萬寧)",
+      "title": "HSBC Red Hot Winter Rewards – Mannings (萬寧)",
       "merchant": [
         "mannings",
-        "萬寧"
+        "萬寧",
+        "gnc"
       ],
       "cards": [
         "hsbc-red",
@@ -1086,19 +1087,25 @@
       },
       "credit": "Credited by 31 May 2027 to your HSBC card with the most eligible Mannings spend.",
       "sources": [
+        "HSBC terms Y26-U8-CAMH0521 (PDF from Ines, read 19 Dec 2026)",
         "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/mannings/",
         "https://www.mrmiles.hk/hsbc-mannings/"
       ],
       "flags": [
         {
           "who": "tip",
-          "text": "Only the HSBC card with the highest Mannings spend gets the extra RC: keep Mannings on one HSBC card."
+          "text": "From HSBC's terms (read 19 Dec 2026): each Mannings, Mannings Plus, Mannings Baby, mannings.com.hk or GNC purchase must be HK$500 or more, in HKD, after you register. Once one HSBC card reaches HK$1,000, it gets an extra 5% (up to $300 RC), plus another 5% on Friday to Sunday purchases (up to $150 RC)."
         },
         {
           "who": "tip",
-          "text": "Mannings spending does not count toward HSBC Winter Delight."
+          "text": "Each HSBC card is counted on its own, and only the card with the most Mannings spend gets the extra RewardCash: keep Mannings on one HSBC card."
+        },
+        {
+          "who": "tip",
+          "text": "Not counted: e-wallets, stage 1 infant milk powder and plastic bags. It can't be combined with other discounts unless stated. Mannings doesn't count toward Winter Delight. Credited by 31 May 2027."
         }
-      ]
+      ],
+      "perCard": true
     },
     {
       "id": "hsbc-broadway-2026",

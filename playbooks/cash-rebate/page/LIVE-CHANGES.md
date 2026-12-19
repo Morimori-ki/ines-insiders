@@ -1,6 +1,6 @@
 # Live page changes not yet in template.html
 
-`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797683827-9ecd` on 19 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
+`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685161-a245` on 19 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
 ## 12 Dec 2026
 
@@ -64,3 +64,4 @@
 - Slash dates are month first, as Ines writes them ("12/8" = 8 Dec); a first number over 12 is read day first ("25/12"). Version 1797683258-bf65.
 - Expenses: Edit beside Delete on each logged entry opens an inline form (name, amount, date, paid with); Enter saves, Escape cancels. Version 1797683440-e980.
 - Undo (after logging in Expenses or "Paid with this card") stays 5 seconds with a ring that empties, then goes away; the ring is still under reduced motion. Version 1797683827-9ecd.
+- HSBC × Mannings checked against its terms (Y26-U8-CAMH0521, PDF from Ines): GNC added; each HSBC card counted on its own (`perCard`); the weekend 5% also covers earlier Fri–Sun purchases once HK$1,000 is reached. Engine embedded again from `src/engine.js`; offers `2026-12-19c` in the page and `config/promos`. Ines registered 19 Dec (saved to `me/profile.registrations`). Version 1797685161-a245.

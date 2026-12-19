@@ -1504,6 +1504,98 @@
           "hsbc-red": 8
         }
       }
+    },
+    {
+      "id": "mannings-tnc-weekend",
+      "why": "HSBC terms Y26-U8-CAMH0521: HK$600 Mon + HK$500 Fri on Red passes HK$1,000: 5% on HK$1,100 (55) + weekend 5% on HK$500 (25) + 0.4%",
+      "registrations": {
+        "hsbc-mannings-2026": "2026-12-19"
+      },
+      "history": [
+        {
+          "date": "2026-12-21",
+          "card": "hsbc-red",
+          "amount": 600,
+          "merchant": "Mannings",
+          "category": "shopping",
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-25",
+        "merchant": "Mannings",
+        "category": "shopping",
+        "amount": 500
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 82,
+          "hsbc-vs": 2
+        }
+      }
+    },
+    {
+      "id": "mannings-tnc-weekend-retro",
+      "why": "Terms s2b: the weekend 5% also covers an earlier Saturday purchase once HK$1,000 is reached: 55 + 30 + 2",
+      "registrations": {
+        "hsbc-mannings-2026": "2026-12-19"
+      },
+      "history": [
+        {
+          "date": "2026-12-19",
+          "card": "hsbc-red",
+          "amount": 600,
+          "merchant": "Mannings",
+          "category": "shopping",
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-21",
+        "merchant": "Mannings",
+        "category": "shopping",
+        "amount": 500
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 87
+        }
+      }
+    },
+    {
+      "id": "mannings-tnc-per-card",
+      "why": "Terms s6: each HSBC card is counted on its own; HK$600 on Visa Signature doesn't help Red reach HK$1,000 (Visa Signature: 5% on HK$1,100 + weekend 5% on the Saturday HK$600 + 0.4% = 87)",
+      "registrations": {
+        "hsbc-mannings-2026": "2026-12-19"
+      },
+      "history": [
+        {
+          "date": "2026-12-19",
+          "card": "hsbc-vs",
+          "amount": 600,
+          "merchant": "Mannings",
+          "category": "shopping",
+          "currency": "hkd",
+          "region": "hk",
+          "channel": "instore"
+        }
+      ],
+      "purchase": {
+        "date": "2026-12-21",
+        "merchant": "Mannings",
+        "category": "shopping",
+        "amount": 500
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 2,
+          "hsbc-vs": 87
+        }
+      }
     }
   ],
   "targetCases": [
