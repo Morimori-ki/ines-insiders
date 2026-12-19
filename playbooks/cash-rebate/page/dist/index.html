@@ -48,6 +48,12 @@ html details.more[open]>summary::after,html .excatd[open]>summary::after{content
 html details.more>summary:hover,html .excatd>summary:hover{opacity:.8}
 @media (prefers-reduced-motion:reduce){html details.more>summary::after,html .excatd>summary::after{transition:none}}
 </style>
+<style>/* Every expandable row shows the same chevron: offers not registered, your other cards (Ines, 19 Dec 2026) */
+html .oopen>summary::after,html details.other>summary::after{content:"";flex:none;align-self:center;width:7px;height:7px;margin:0 4px 3px 10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .15s;font-size:0}
+html .oopen[open]>summary::after,html details.other[open]>summary::after{content:"";transform:rotate(-135deg);margin:3px 4px 0 10px}
+html details.other>summary>span:last-of-type{margin-left:auto}
+@media (prefers-reduced-motion:reduce){html .oopen>summary::after,html details.other>summary::after{transition:none}}
+</style>
 </head>
 <body>
 
