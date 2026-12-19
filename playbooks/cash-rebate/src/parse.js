@@ -37,9 +37,30 @@
     [/xiaomi|小米/i, "Xiaomi", "shopping"], [/sogo|崇光/i, "SOGO", "shopping"], [/k11/i, "K11", "shopping"],
     [/clp|中電/i, "CLP", "bills"], [/hk ?electric|港燈/i, "HK Electric", "bills"], [/towngas|煤氣/i, "Towngas", "bills"],
   ];
+
+  // Hong Kong restaurant chains (traditional and simplified spellings), all dining
+  const DINING_CHAINS = [
+    [/on-?yasai|溫野菜|温野菜/i, "On-Yasai 溫野菜"], [/caf[eé] de coral|大家樂|大家乐/i, "Café de Coral"], [/fairwood|大快活/i, "Fairwood"],
+    [/yoshinoya|吉野家/i, "Yoshinoya"], [/sukiya|すき家/i, "Sukiya"], [/tai ?hing|太興|太兴/i, "Tai Hing"], [/tsui ?wah|翠華|翠华/i, "Tsui Wah"],
+    [/genki|元氣壽司|元气寿司/i, "Genki Sushi"], [/itamae|板長|板长/i, "Itamae Sushi"], [/sen-?ryo|千両|千兩|爭鮮|争鲜/i, "Sen-ryo"], [/kura sushi|藏壽司|藏寿司/i, "Kura Sushi"],
+    [/gyu-?kaku|牛角/i, "Gyu-Kaku"], [/ichiran|一蘭|一兰/i, "Ichiran"], [/ippudo|一風堂|一风堂/i, "Ippudo"], [/din tai fung|鼎泰豐|鼎泰丰/i, "Din Tai Fung"],
+    [/haidilao|海底撈|海底捞/i, "Haidilao"], [/tim ho wan|添好運|添好运/i, "Tim Ho Wan"], [/super star|稻香/i, "Super Star / Tao Heung"], [/敍福樓|敘福樓|叙福楼/i, "Chui Fook Lau"],
+    [/saizeriya|薩莉亞|萨莉亚/i, "Saizeriya"], [/pizza ?hut|必勝客|必胜客/i, "Pizza Hut"], [/domino'?s/i, "Domino's"], [/\bkfc\b|肯德基/i, "KFC"], [/burger king/i, "Burger King"],
+    [/mos burger/i, "MOS Burger"], [/shake ?shack/i, "Shake Shack"], [/\bsubway\b/i, "Subway"], [/pepper lunch/i, "Pepper Lunch"], [/pacific coffee/i, "Pacific Coffee"],
+    [/%? ?arabica/i, "% Arabica"], [/blue bottle/i, "Blue Bottle"], [/tim hortons/i, "Tim Hortons"], [/lan fong yuen|蘭芳園|兰芳园/i, "Lan Fong Yuen"],
+    [/australia dairy|澳洲牛奶公司/i, "Australia Dairy Company"], [/kam wah|金華冰廳/i, "Kam Wah Café"], [/honolulu|檀島/i, "Honolulu Café"], [/mak'?s noodle|麥奀/i, "Mak's Noodle"],
+    [/ho hung kee|何洪記/i, "Ho Hung Kee"], [/maxim'?s palace|美心皇宮/i, "Maxim's Palace"], [/simply life/i, "Simply Life"], [/jade garden|翠園/i, "Jade Garden"],
+    [/lady m\b/i, "Lady M"], [/mr\.? steak|steak ?house/i, "Steakhouse"], [/pret a manger|\bpret\b/i, "Pret A Manger"], [/watami|和民/i, "Watami"],
+    [/nan ?tei|南亭/i, "Nantei"], [/little sheep|小肥羊/i, "Little Sheep"], [/coco ?ichibanya|壹番屋/i, "CoCo Ichibanya"], [/hutong|胡同/i, "Hutong"],
+  ];
   // Restaurants inside hotels are their own category: HSBC's RYC dining (Visa Signature extra 3X) excludes them.
   const HOTEL = /st\.? ?regis|four seasons|mandarin oriental|landmark mandarin|peninsula|ritz[- ]?carlton|rosewood|grand hyatt|park hyatt|hyatt|conrad|shangri-?la|intercontinental|regent hong kong|\bregent\b|cordis|langham|marriott|\bw hong kong\b|upper house|the murray|hotel icon|eaton hk|harbour grand|sheraton|kerry hotel|the mira|hilton|半島|文華|四季|瑞吉|麗晶|香格里拉|萬豪|朗廷|君悅|酒店/i;
   const STAY = /\bstay\b|room|night|nights|booking|booked|agoda|booking\.com|trip\.com|expedia|hotels\.com|check[- ]?in|住宿|訂房|房間/i;
+
+  // Words that say a name is a place to eat ("中華小館", "XX Kitchen"), used only when nothing else set a category
+  const EATERY = /小館|小馆|菜館|菜馆|酒家|酒樓|酒楼|茶樓|茶楼|茶居|茶室|飯店|饭店|食堂|冰室|冰廳|冰厅|燒臘|烧腊|燒味|烧味|麵家|麵館|面馆|面家|粉麵|粉面|粥|點心|点心|甜品|糖水|餐室|餐廳|餐厅|小廚|小厨|私房菜|火鍋|火锅|打邊爐|鍋物|串燒|串烧|燒鳥|烧鸟|烤肉|燒肉|烧肉|野菜|拉麵|拉面|丼|定食|壽司|寿司|鮨|和食|洋食|居酒屋|料理|食府|美食|咖啡|酒吧|bistro|grill|trattoria|osteria|pizzeria|pizza|steak|bbq|barbecue|noodle|dumpling|burger|bakery|patisserie|tea ?house|eatery|diner|canteen|brasserie|tavern|\bpub\b|omakase|yakiniku|yakitori|shabu|hot ?pot|\bthai\b|vietnam|\bpho\b|curry|tapas|taqueria/i;
+  // What's left of the text once amounts, currencies, payment and time words are taken out: the name she typed
+  const NOISE = /hk\$|nt\$|us\$|s\$|a\$|hkd|rmb|cny|jpy|usd|eur|gbp|[¥￥$€£₩฿]|\d[\d,.]*\s*(?:萬|k\b)?|\b(?:online|in ?store|apple ?pay|google ?pay|samsung ?pay|card|credit card|octopus|alipay|wechat ?pay|wechat|payme|today|yesterday|paid|for|at|on|in|with|the|hk|hong kong)\b|琴日|昨日|今日|碌卡|信用卡|八達通|支付寶|微信|網購|網上|門市|[,.;:!?()\[\]\/+\-–—_·、，。；：！？「」]/gi;
   const CATS = [
     [/tax|交稅|稅單|稅款/i, "tax"], [/tuition|學費|exam fee|考試費|course fee|cuhk fee/i, "tuition"],
     [/dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|bar\b|食飯|晚飯|午餐|早餐|餐廳|茶餐廳|ramen|sushi|izakaya|居酒屋|拉麵|壽司|燒肉|火鍋|dim sum|飲茶|meal|dining/i, "dining"],
@@ -77,6 +98,7 @@
     // merchant
     let merch = null;
     for (const m of MERCHANTS) if (m[0].test(t)) { merch = m; break; }
+    if (!merch) for (const [re, name] of DINING_CHAINS) if (re.test(t)) { merch = [re, name, "dining"]; break; }
     if (merch) { out.merchant = merch[1]; out.category = merch[2]; if (merch[3]) out.channel = merch[3]; out.found.push("merchant"); }
 
     // channel / payment
@@ -91,6 +113,12 @@
     // category (merchant wins unless a stronger word appears)
     if (HOTEL.test(t) && !STAY.test(t) && !overseas && !/flight|機票/i.test(t)) { out.category = "hoteldining"; out.found.push("category"); }
     else for (const [re, c] of CATS) if (re.test(t)) { if (!out.category || c === "tax" || c === "tuition" || (c === "dining" && out.category !== "supermarket")) out.category = c; break; }
+    // a name nothing above knows: keep it as the merchant, and call it dining if it reads like a restaurant
+    if (!out.merchant) {
+      const rest = t.replace(NOISE, " ").replace(/\s+/g, " ").trim();
+      if (rest.length >= 2 && !out.category) { out.merchant = rest.slice(0, 40); out.merchantGuess = true; }
+    }
+    if (!out.category && EATERY.test(t)) { out.category = "dining"; out.categoryGuess = true; out.found.push("category"); }
     if (out.category === "tax" && !out.payment) out.payment = "billpay";
 
     // amount + currency mode

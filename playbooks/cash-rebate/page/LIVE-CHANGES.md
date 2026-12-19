@@ -1,6 +1,6 @@
 # Live page changes not yet in template.html
 
-`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
+`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797680589-2f0e` on 19 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
 ## 12 Dec 2026
 
@@ -47,3 +47,12 @@
 
 - Restyled to the shared white design (UX review 17 Dec): white background, Hanken Grotesk, sentence-case tabs and labels, teal accent, 44 px tap targets. Added as a style block marked "UX review 17 Dec 2026" after the "EDITORIAL" block; logic unchanged. Version 1797510741-7415.
 - The "Checked by Claude" note clears whenever the entry is edited or cleared (`#fText` input handler empties `#parseMsg`). Version 1797511110-e5c5.
+
+## 19 Dec 2026
+
+- Restaurants recognised (Ines: "200 温野菜" picked Citi because the page didn't know it was dining, so the Winter Delight bonus was missing). `src/parse.js`, which the page embeds:
+  - About 50 HK restaurant chains, in traditional and simplified spellings (溫野菜/温野菜, 大家樂, 太興, 一蘭, 鼎泰豐, 海底撈 …).
+  - Eatery words for names it doesn't know (小館, 酒家, 茶樓, 燒臘, 冰室, 野菜, 火鍋, shabu, bistro, pizzeria …): dining.
+  - A name it still can't place is kept as the merchant (`merchantGuess`).
+- Page: Claude looks up a name the parser couldn't place (quick model, about 0.7 s after typing stops), then sets the category and says so ("Ho Lee Fook: dining (looked up by Claude)"). Answers are remembered on the device and in `me/merchants`, so each name is looked up once. When Ines changes the category of a guessed name in Edit details, that is remembered too.
+- The target reminder now says by when: "HK$6,000 for Hang Seng Winter Spending Rewards by 31 Dec".
