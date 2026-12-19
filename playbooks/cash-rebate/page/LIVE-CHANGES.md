@@ -1,6 +1,6 @@
 # Live page changes not yet in template.html
 
-`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797683440-e980` on 19 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
+`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797683827-9ecd` on 19 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
 ## 12 Dec 2026
 
@@ -63,3 +63,4 @@
 - Dates in the text: "12/12", "12 Dec", "Dec 12", "12月12日" (day first; a date later than today is last year's). Cash rebate tab sets the purchase date; in Expenses a date applies to its item and the ones after it ("12/12 lunch 68, taxi 45, 13/12 dinner 300"), shown beside each item. `QuickParse.dateIn` in `src/parse.js`. Version 1797682307-018b.
 - Slash dates are month first, as Ines writes them ("12/8" = 8 Dec); a first number over 12 is read day first ("25/12"). Version 1797683258-bf65.
 - Expenses: Edit beside Delete on each logged entry opens an inline form (name, amount, date, paid with); Enter saves, Escape cancels. Version 1797683440-e980.
+- Undo (after logging in Expenses or "Paid with this card") stays 5 seconds with a ring that empties, then goes away; the ring is still under reduced motion. Version 1797683827-9ecd.

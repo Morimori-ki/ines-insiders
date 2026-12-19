@@ -35,6 +35,12 @@ label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
 .exedit input,.exedit select{font-size:16px;min-height:44px}
 .exebtn{display:flex;gap:14px;align-items:center;grid-column:1/-1}
 </style>
+<style>/* Undo countdown ring, 19 Dec 2026 */
+.ucd{vertical-align:middle;margin-left:6px;transform:rotate(-90deg)}
+.ucd circle{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-dasharray:50.27;stroke-dashoffset:0;animation:ucd 5s linear forwards}
+@keyframes ucd{to{stroke-dashoffset:50.27}}
+@media (prefers-reduced-motion:reduce){.ucd circle{animation:none}}
+</style>
 </head>
 <body>
 
@@ -1216,6 +1222,13 @@ document.querySelectorAll("[data-k]").forEach((g) => g.addEventListener("click",
 // ----- description → fields -----
 let fxInfo = { amount: null, approx: false, assumed: false };
 let parseSrc = "";
+// Undo stays 5 seconds, with a ring that empties as the time runs out, then goes away
+function undoFor5s(btn) {
+  if (!btn) return;
+  btn.insertAdjacentHTML("afterend", '<svg class="ucd" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="8"></circle></svg>');
+  const ring = btn.nextElementSibling;
+  setTimeout(() => { if (btn.isConnected) btn.remove(); if (ring && ring.isConnected) ring.remove(); }, 5000);
+}
 let dateFromText = false;
 function applyParse(r, src) {
   // the description is the source of truth: reset, then fill what was found
@@ -1435,6 +1448,7 @@ function logWith(card) {
   const m = $("#parseMsg");
   m.innerHTML = "Logged " + esc(money(t.amount)) + (t.merchant ? " at " + esc(t.merchant) : "") + " on " + esc(cardName(card)) + '. <button type="button" class="undo" id="undoLog">Undo</button>';
   $("#undoLog").addEventListener("click", () => { if (lastLogged) delTx(lastLogged); lastLogged = null; m.textContent = "Removed."; });
+  undoFor5s($("#undoLog"));
   $("#fText").focus();
 }
 $("#ledger").addEventListener("click", (e) => { const b = e.target.closest("[data-log]"); if (b) logWith(b.dataset.log); });
@@ -1782,6 +1796,7 @@ $("#exForm").addEventListener("submit", async (e) => {
   exMonth = (go[go.length - 1].date || exDate).slice(0, 7); renderExpenses();
   msg.innerHTML = "Logged " + go.length + (go.length === 1 ? " expense" : " expenses") + " · " + esc(money(tot)) + '. <button type="button" class="undo" id="exUndo">Undo</button>';
   $("#exUndo").addEventListener("click", async () => { for (const id of exLast) await delTx(id); exLast = []; msg.textContent = "Removed."; });
+  undoFor5s($("#exUndo"));
   $("#exText").focus();
 });
 
