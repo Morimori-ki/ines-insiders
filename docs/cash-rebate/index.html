@@ -438,6 +438,52 @@ input,select{border-radius:10px;border-color:#868b93}
 .pbar{height:8px;border-radius:4px;background:var(--soft);overflow:hidden}.pbar i{height:100%;margin-top:0;background:var(--blue)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Kalam:wght@400;700&family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* CHA CHAAN TENG (Ines picked it, 20 Dec 2026, from six directions; font: chalk handwriting).
+   Cream table, red-and-white tablecloth edge, and the answer chalked on a green menu board.
+   Handwriting (LXGW WenKai TC + Kalam) only for titles, the board and big figures; Figtree for everything you read. */
+:root{--bg:light-dark(#fbf6ec,#1b1411);--ink:light-dark(#2a1a12,#f6efe2);--mute:light-dark(#6b5444,#c9b8a4);--line:light-dark(#e6d9c3,#3b2d25);--soft:light-dark(#f3e9d6,#251b16);--blue:light-dark(#b8241c,#ff8f80);--green:light-dark(#1f6b45,#8fd1a8);--red:light-dark(#b8241c,#ff8f80);--amber:light-dark(#8a5300,#f0bf6a);--card:light-dark(#fffdf8,#221915);--onblue:light-dark(#fff,#2a0d0a);--board:#1f3b2d;--chalk:#fffbe8;--chalky:#ffd166;--wood:#8a5a32;--hand:"LXGW WenKai TC",Kalam,serif;--chalkf:Kalam,"LXGW WenKai TC",cursive} /* CORE-12, CORE-14 */
+body,button,input,select,textarea,.offer h3,.osec>h2,.exnav h2{font-family:Figtree,"Noto Sans HK",system-ui,sans-serif!important}
+body{background:var(--bg)}
+body::before{content:"";display:block;height:16px;background-image:linear-gradient(45deg,#d22f27 25%,transparent 25%,transparent 75%,#d22f27 75%),linear-gradient(45deg,#d22f27 25%,transparent 25%,transparent 75%,#d22f27 75%);background-size:16px 16px;background-position:0 0,8px 8px;background-color:#fbf6ec}
+.logo,.ql,h2,.osec>h2,.exnav h2,.ans .n{font-family:var(--hand)!important;font-weight:700}
+.logo{font-size:20px}.logo .mark{color:var(--blue)}
+.ql{font-size:clamp(28px,7vw,36px);line-height:1.2}
+h2,.osec>h2,.exnav h2{font-size:22px}
+.tabs a[aria-current=page]{color:var(--ink)}.tabs a[aria-current=page]::after{background:var(--blue);height:3px}
+.tabs .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--blue);color:var(--onblue);font-size:12px!important;vertical-align:1px} /* CORE-13 */
+.say{border:2px solid var(--ink);border-radius:8px;background:var(--card)}.say:focus-within{border-color:var(--blue)}
+input,select{background:var(--card)}
+.say button,button.primary,.logrow button.primary{border-radius:8px;font-weight:700}
+.say button{border-radius:0}
+button{border-radius:8px}.seg button,.chips button,input,select,.file,.btnlike,.logrow select{border-radius:8px}
+/* The answer: chalked on the menu board */
+.ans{margin-top:28px;background:var(--board);color:var(--chalk);border:6px solid var(--wood);border-radius:10px;padding:18px 18px 14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.07),0 8px 0 light-dark(#e6d9c3,#120d0b)}
+.ans .use{color:rgba(255,251,232,.8);font-family:var(--hand);font-size:15px;font-weight:400}
+.ans .n{font-size:26px;line-height:1.2;color:var(--chalk)}
+.ans .earn{font-family:var(--chalkf);font-size:18px;color:var(--chalk)}
+.ans .earn .v{font-family:var(--chalkf)!important;font-weight:700!important;color:var(--chalky);font-size:46px;letter-spacing:0}
+.ans .earn .orm{color:rgba(255,251,232,.85)}
+.ans .eq{border-color:rgba(255,251,232,.35);font-family:var(--chalkf);font-size:17px}
+.ans .eq td{color:var(--chalk)}
+.ans .eq tr td:first-child{background:linear-gradient(to right,transparent 0,transparent 100%)}
+.ans .eq tr+tr td{border-top:2px dotted rgba(255,251,232,.3)}
+.ans .tip,.ans .tg{border-left-color:var(--chalky);color:var(--chalk)}
+.ans strong,.ans b{color:var(--chalky)}
+.ans a,.ans summary,.ans button.link,.ans .link{color:var(--chalky)!important}
+.ans .mute,.ans .small{color:rgba(255,251,232,.8)}
+.ans .bd td{border-bottom-color:rgba(255,251,232,.25);color:var(--chalk)}.ans .bd tr.sub td,.ans .bd tr.tot td{border-color:rgba(255,251,232,.6)}
+.ans details.more summary::after,.ans summary::after{border-color:var(--chalky)}
+.ans button:not(.primary){background:transparent;color:var(--chalk);border:2px solid rgba(255,251,232,.7)}.ans button:not(.primary):hover{background:rgba(255,251,232,.1)}
+/* Money figures elsewhere in the same chalk hand */
+.extot{font-family:var(--chalkf)!important;font-weight:700!important;color:var(--blue);letter-spacing:0}
+.tip,.tg.miss{border-left:3px solid var(--blue)}
+.pbar{background:var(--soft)}.pbar i{background:var(--blue)}.pbar i.full{background:var(--green)}
+.offer,.oopen{border-top:2px dotted var(--line)}
+.exdayh{border-bottom:2px solid var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script>/*

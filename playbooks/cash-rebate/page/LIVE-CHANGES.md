@@ -1,6 +1,6 @@
 # Live page changes not yet in template.html
 
-`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685859-06c2` on 19 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
+`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685859-06c2` on 19 Dec 2026, and to `1797741336-c4e6` on 20 Dec 2026 for the cha chaan teng restyle), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
 ## 12 Dec 2026
 
@@ -68,3 +68,8 @@
 - "Category breakdown" and "Appendix" are one control each: label plus a chevron that turns when open, no underline or separate +/−. Version 1797685272-d4e6.
 - The same chevron on every expandable row: "Your other cards" rows (had no sign they open) and Offers → Not registered (had a + on the right). Version 1797685639-3e2e.
 - RYC 2027 re-registration to-do removed again (Ines confirmed it is done, 19 Dec); kept as a tip so a refresh does not re-add it. Offers `2026-12-19d`. Version 1797685859-06c2.
+
+## 20 Dec 2026
+
+- **Cha chaan teng restyle** (Ines picked it from six mock-ups; font: chalk handwriting). One `<style>` block before `rulesData`, after every other theme: cream ground, red-and-white tablecloth edge, red accent, and the answer chalked on a green menu board with a wood frame. LXGW WenKai TC and Kalam for titles, the board and big figures; Figtree for everything else. Dark mode keeps the board on a dark wood ground. No logic changed.
+- Offers badge text 9 px → 12 px (UX audit CORE-13).
