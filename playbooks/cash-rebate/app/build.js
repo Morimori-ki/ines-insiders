@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the installable Cash Rebate app from the same page the Claude artifact uses.
-// Run: node playbooks/cash-rebate/app/build.js  →  docs/cash-rebate/ (served by GitHub Pages)
+// Run: node playbooks/cash-rebate/app/build.js  →  docs/cash-rebate/ (served by GitHub Pages), from page/dist as it is
 const fs = require("fs");
 const path = require("path");
 const { execFileSync } = require("child_process");
@@ -8,7 +8,9 @@ const app = __dirname;
 const root = path.join(app, "..", "..", "..");
 const out = path.join(root, "docs", "cash-rebate");
 
-execFileSync(process.execPath, [path.join(app, "..", "page", "build.js")], { stdio: "inherit" });
+// page/dist/index.html is the live Claude page (see page/LIVE-CHANGES.md). template.html is behind it,
+// so the page is NOT rebuilt here unless asked with --rebuild-page; the app ships exactly what is live.
+if (process.argv.includes("--rebuild-page")) execFileSync(process.execPath, [path.join(app, "..", "page", "build.js")], { stdio: "inherit" });
 let html = fs.readFileSync(path.join(app, "..", "page", "dist", "index.html"), "utf8");
 const css = fs.readFileSync(path.join(app, "gate.css"), "utf8");
 const head = [

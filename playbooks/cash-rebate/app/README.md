@@ -3,7 +3,7 @@
 The same Cash Rebate screens as the Claude page, as an app that runs in any browser and installs on a phone's home screen. Your data syncs between devices through your own Supabase project, and every row is locked to your login.
 
 - **Address:** https://morimori-ki.github.io/ines-insiders/cash-rebate/ (GitHub Pages, from `docs/cash-rebate/`)
-- **Build:** `node playbooks/cash-rebate/app/build.js` rebuilds the Claude page and then `docs/cash-rebate/`.
+- **Build:** `node playbooks/cash-rebate/app/build.js` copies the live Claude page (`page/dist/index.html`) into `docs/cash-rebate/`.
 - **Storage:** `ines_docs` table in Supabase (`supabase/schema.sql`). Row Level Security means each row can only be read or changed by its owner, and the anonymous role has no access. The app also keeps a copy on the device, so it opens and logs purchases offline; changes sync when you're back online.
 - **Without Supabase** (`config.js` empty, or "Use on this device only"): data stays on that device.
 
