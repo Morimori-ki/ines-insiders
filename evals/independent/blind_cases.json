@@ -1,0 +1,3095 @@
+{
+ "frozenAt": "2026-12-09T01:36:45.150Z",
+ "note": "PHASE 1 FROZEN. Written before reading engine/data/tests. Do not edit expected values; corrections go in corrections[].",
+ "corrections": [
+  {
+   "case": "A01",
+   "card": "hsbc-vs",
+   "reason": "MY ERROR (model slip): my reference model applied the RYC 5X after 31 Dec 2026 although my own note says the 2026 programme ended; correct expectation for 15 Jan 2027 without re-registration is basic 0.4% (+ possibly 3X) not 6X. Engine happened to agree with my wrong number, so this is not a pass."
+  },
+  {
+   "classification": "MY ERROR",
+   "cases": [
+    "F01-F09,C01-C03,Y01,A01 Red"
+   ],
+   "reason": "Assumed RYC applies to HSBC Red. T&C TC_EN_2025_2026_RYC.pdf clause 25 excludes Red from Eligible Credit Card (found in phase 3)."
+  },
+  {
+   "classification": "MY ERROR",
+   "cases": [
+    "E01",
+    "E03",
+    "E06 (VS)"
+   ],
+   "reason": "PayMe/e-wallet top-ups and tax payments earn no RewardCash on HSBC (HSBC T&C 7(d)(i), 7(e)(v) amendment, RYC clause 26)."
+  },
+  {
+   "classification": "MY ERROR",
+   "cases": [
+    "T01"
+   ],
+   "reason": "Hang Seng education offer is capped at extra $200 +FUN per phase (clause 7) and needs no registration per the PDF; my 720 ignored the cap."
+  }
+ ],
+ "assumptions": {
+  "valuation": {
+   "RewardCash": 1,
+   "FUN": 1,
+   "mile": 0.1
+  },
+  "hsbcBase": "HK$1 RewardCash per HK$250 (0.4%), exact fractional value used in expectations",
+  "red": "8% on first HK$1,250/month designated merchants (calendar month), 4% online first HK$10,000/month, otherwise 0.4%; no 4%/8% for e-wallet/top-up/Octopus/bill pay",
+  "ryc": "extra 5X (2.0%) allocated to overseas/mainland FX; applies to first HK$100,000/calendar year shared across Red and Visa Signature; VS exclusive extra 3X (1.2%) on all RYC categories; registration applies to Red as well",
+  "fees": "FX 1.95% all cards; DCC HKD abroad HSBC 1% HS 1% Citi 0%; HKD at overseas-registered online merchant HSBC 0 HS 1% Citi 0",
+  "citi": "HK$8/mile local (also HKD, CNY, MOP); HK$4/mile FX, HK$3 if statement-cycle eligible total >= 20,000; exclusions tax/bills/Octopus/top-up",
+  "hangSeng": "+FUN HK$1 per full HK$250 per transaction (fraction dropped); tuition 2.4% (registered); no reward on e-banking bill pay / top-ups"
+ },
+ "sources": [
+  "https://www.hsbc.com.hk/credit-cards/products/red/ (8% first HKD1,250/month; 4% first HKD10,000 online/month; 0.4% after; designated merchants Sushiro, TamJai, Bakehouse, Decathlon, NAMCO, TAITO, Sephora, @cosme, 3COINS; overseas FamilyMart Japan, Suica, Olive Young, T-money)",
+  "https://www.hsbc.com.hk/help? / hsbc.com.hk/redcard footnote: 4%/1% not applicable to e-wallet transactions (MoneyHero mirror of HSBC page)",
+  "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/ and redhotoffers.hsbc.com.hk TC_EN_2025_2026_RYC.pdf (5X extra, categories incl. Overseas & Mainland China, first HK$100,000, 1 Jan-31 Dec 2026, odd dollars carried forward by statement)",
+  "https://www.hsbc.com.hk/credit-cards/products/visa-signature/ (up to 6X in RYC category + exclusive extra 3X on all RYC categories = 9X 3.6%)",
+  "https://www.moneysmart.hk/credit-cards/what-is-the-overseas-transaction-fee-for-hsbc-red-card-ms (FX 1.95%, HKD settled abroad 1%)",
+  "https://www.moneyhero.com.hk/zh/credit-card/blog/信用卡跨境港幣交易-手續費-海外註冊商戶一覽 (cross-border HKD fee table: HSBC/Citi not listed; Agoda/Booking examples; Hang Seng 1% levy from policy notice)",
+  "https://www.moneyhero.com.hk/zh/credit-card/blog/恒生信用卡優惠-本月-最新優惠-大集合 (Hang Seng: from 2 Oct, 1% fee on HKD transactions at overseas/non-HK-registered merchants; e-banking bill pay no +FUN)",
+  "https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/ (HK$8 local, HK$4/HK$3 foreign currency excl. HKD/RMB/MOP, exclusions: IRD, bills, Octopus mention, FPS, insurance)",
+  "https://www.moneyhero.com.hk/en/credit-card/products/citi-premiermiles-card (foreign currency fee 1.95%, HK$1,800 annual fee)",
+  "https://www.hangseng.com/personal/cards/products/university-affinity/chinese-university-card (2.4% +FUN on tuition/exam fees/local bookstores; base HKD250=$1)",
+  "https://www.redhotoffers.hsbc.com.hk/en/latest-offers/red-hot-winter/mannings (Dec 2025-Feb 2026: 5% up to $300 + Fri-Sun 5% up to $150, min HK$1,000)",
+  "https://www.redhotoffers.hsbc.com.hk/en/latest-offers/red-hot-winter/broadway (3%/5%/6% tiers 2025-26)",
+  "https://www.hangseng.com/cms/emkt/pmo/grp05/p69/eng/index.html (Hang Seng x Fortress 1 Jul-31 Aug 2026: $70 for 3,000-6,999; $280 for 7,000-11,999)",
+  "https://www.redhotoffers.hsbc.com.hk/media/114783224/2026-Red-Hot-Shopping-Special-Wilson_Tnc_EN.pdf (Wilson/Xiaomi 1 Sep-30 Nov 2026)",
+  "https://www.redhotoffers.hsbc.com.hk/media/107250287/Fortress_TNC_EN.pdf (HSBC x Fortress 1 Mar-31 May 2026)"
+ ],
+ "cards": [
+  "hsbc-red",
+  "hsbc-vs",
+  "citi-pm",
+  "hs-cuhk"
+ ],
+ "cases": [
+  {
+   "id": "L01",
+   "title": "HK$800 at Wellcome (supermarket, in store)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "supermarket",
+    "merchant": "Wellcome",
+    "payment": "card",
+    "amount": 800
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 3.2,
+     "value": 3.2,
+     "fee": 0,
+     "net": 3.2,
+     "arithmetic": "base 1X: 800/250 = 3.2; fee 0% x 800 = 0"
+    },
+    "hsbc-vs": {
+     "units": 12.8,
+     "value": 12.8,
+     "fee": 0,
+     "net": 12.8,
+     "arithmetic": "base 1X: 800/250 = 3.2; RYC extra 3X on first-100k remaining 800: 800 x 3/250 = 9.6; fee 0% x 800 = 0"
+    },
+    "citi-pm": {
+     "units": 100,
+     "value": 10,
+     "fee": 0,
+     "net": 10,
+     "arithmetic": "cycle total 800; HK$8/mile: 800/8 = 100 miles; fee 0% x 800 = 0"
+    },
+    "hs-cuhk": {
+     "units": 3,
+     "value": 3,
+     "fee": 0,
+     "net": 3,
+     "arithmetic": "floor(800/250) = 3; fee 0% x 800 = 0"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "Red 2% supermarket tier appears on a cached HSBC compare page but not on current Red page; assumed absent. VS: supermarkets sit in RYC Home category (3X)."
+   ]
+  },
+  {
+   "id": "L02",
+   "title": "HK$1,000 dinner at Maxim's (HK dining, in store)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "dining",
+    "merchant": "Maxim's",
+    "payment": "card",
+    "amount": 1000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 4,
+     "value": 4,
+     "fee": 0,
+     "net": 4,
+     "arithmetic": "base 1X: 1000/250 = 4; fee 0% x 1000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 16,
+     "value": 16,
+     "fee": 0,
+     "net": 16,
+     "arithmetic": "base 1X: 1000/250 = 4; RYC extra 3X on first-100k remaining 1000: 1000 x 3/250 = 12; fee 0% x 1000 = 0"
+    },
+    "citi-pm": {
+     "units": 125,
+     "value": 12.5,
+     "fee": 0,
+     "net": 12.5,
+     "arithmetic": "cycle total 1000; HK$8/mile: 1000/8 = 125 miles; fee 0% x 1000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 4,
+     "value": 4,
+     "fee": 0,
+     "net": 4,
+     "arithmetic": "floor(1000/250) = 4; fee 0% x 1000 = 0"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "L03",
+   "title": "HK$2,000 at Uniqlo (shopping, in store)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Uniqlo",
+    "payment": "card",
+    "amount": 2000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 8,
+     "value": 8,
+     "fee": 0,
+     "net": 8,
+     "arithmetic": "base 1X: 2000/250 = 8; fee 0% x 2000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 32,
+     "value": 32,
+     "fee": 0,
+     "net": 32,
+     "arithmetic": "base 1X: 2000/250 = 8; RYC extra 3X on first-100k remaining 2000: 2000 x 3/250 = 24; fee 0% x 2000 = 0"
+    },
+    "citi-pm": {
+     "units": 250,
+     "value": 25,
+     "fee": 0,
+     "net": 25,
+     "arithmetic": "cycle total 2000; HK$8/mile: 2000/8 = 250 miles; fee 0% x 2000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 8,
+     "value": 8,
+     "fee": 0,
+     "net": 8,
+     "arithmetic": "floor(2000/250) = 8; fee 0% x 2000 = 0"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "Uniqlo in RYC Shopping list assumed."
+   ]
+  },
+  {
+   "id": "L04",
+   "title": "HK$3,000 HKTVmall online",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "online",
+    "category": "shopping",
+    "merchant": "HKTVmall",
+    "payment": "card",
+    "amount": 3000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 120,
+     "value": 120,
+     "fee": 0,
+     "net": 120,
+     "arithmetic": "online: min(3000, 10000-0)=3000 x 4% + 0 x 0.4% = 120; fee 0% x 3000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 12,
+     "value": 12,
+     "fee": 0,
+     "net": 12,
+     "arithmetic": "base 1X: 3000/250 = 12; fee 0% x 3000 = 0"
+    },
+    "citi-pm": {
+     "units": 375,
+     "value": 37.5,
+     "fee": 0,
+     "net": 37.5,
+     "arithmetic": "cycle total 3000; HK$8/mile: 3000/8 = 375 miles; fee 0% x 3000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 12,
+     "value": 12,
+     "fee": 0,
+     "net": 12,
+     "arithmetic": "floor(3000/250) = 12; fee 0% x 3000 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "HKTVmall RYC membership unknown; assumed not an RYC merchant."
+   ]
+  },
+  {
+   "id": "L05",
+   "title": "HK$2,400 Zalora HK online fashion (HK registered)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "online",
+    "category": "shopping",
+    "merchant": "Zalora",
+    "payment": "card",
+    "amount": 2400
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 96,
+     "value": 96,
+     "fee": 0,
+     "net": 96,
+     "arithmetic": "online: min(2400, 10000-0)=2400 x 4% + 0 x 0.4% = 96; fee 0% x 2400 = 0"
+    },
+    "hsbc-vs": {
+     "units": 9.6,
+     "value": 9.6,
+     "fee": 0,
+     "net": 9.6,
+     "arithmetic": "base 1X: 2400/250 = 9.6; fee 0% x 2400 = 0"
+    },
+    "citi-pm": {
+     "units": 300,
+     "value": 30,
+     "fee": 0,
+     "net": 30,
+     "arithmetic": "cycle total 2400; HK$8/mile: 2400/8 = 300 miles; fee 0% x 2400 = 0"
+    },
+    "hs-cuhk": {
+     "units": 9,
+     "value": 9,
+     "fee": 0,
+     "net": 9,
+     "arithmetic": "floor(2400/250) = 9; fee 0% x 2400 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "F01",
+   "title": "JPY 16,000 (~HK$800) dinner Osaka, in store",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "JPY",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "dining",
+    "merchant": "Ichiran",
+    "payment": "card",
+    "amount": 800
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 19.2,
+     "value": 19.2,
+     "fee": 15.6,
+     "net": 3.6,
+     "arithmetic": "base 1X: 800/250 = 3.2; RYC extra 5X on first-100k remaining 800: 800 x 5/250 = 16; fee 1.95% x 800 = 15.6"
+    },
+    "hsbc-vs": {
+     "units": 28.8,
+     "value": 28.8,
+     "fee": 15.6,
+     "net": 13.2,
+     "arithmetic": "base 1X: 800/250 = 3.2; RYC extra 8X on first-100k remaining 800: 800 x 8/250 = 25.6; fee 1.95% x 800 = 15.6"
+    },
+    "citi-pm": {
+     "units": 200,
+     "value": 20,
+     "fee": 15.6,
+     "net": 4.4,
+     "arithmetic": "cycle total 800; HK$4/mile: 800/4 = 200 miles; fee 1.95% x 800 = 15.6"
+    },
+    "hs-cuhk": {
+     "units": 3,
+     "value": 3,
+     "fee": 15.6,
+     "net": -12.6,
+     "arithmetic": "floor(800/250) = 3; fee 1.95% x 800 = 15.6"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "Red inherits RYC 5X (registration applies to all eligible cards per T&C)."
+   ]
+  },
+  {
+   "id": "F02",
+   "title": "KRW 200,000 (~HK$1,200) shopping Seoul in store",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "KRW",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Lotte",
+    "payment": "card",
+    "amount": 1200
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 28.8,
+     "value": 28.8,
+     "fee": 23.4,
+     "net": 5.4,
+     "arithmetic": "base 1X: 1200/250 = 4.8; RYC extra 5X on first-100k remaining 1200: 1200 x 5/250 = 24; fee 1.95% x 1200 = 23.4"
+    },
+    "hsbc-vs": {
+     "units": 43.2,
+     "value": 43.2,
+     "fee": 23.4,
+     "net": 19.8,
+     "arithmetic": "base 1X: 1200/250 = 4.8; RYC extra 8X on first-100k remaining 1200: 1200 x 8/250 = 38.4; fee 1.95% x 1200 = 23.4"
+    },
+    "citi-pm": {
+     "units": 300,
+     "value": 30,
+     "fee": 23.4,
+     "net": 6.6,
+     "arithmetic": "cycle total 1200; HK$4/mile: 1200/4 = 300 miles; fee 1.95% x 1200 = 23.4"
+    },
+    "hs-cuhk": {
+     "units": 4,
+     "value": 4,
+     "fee": 23.4,
+     "net": -19.4,
+     "arithmetic": "floor(1200/250) = 4; fee 1.95% x 1200 = 23.4"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "F03",
+   "title": "CNY 1,100 (~HK$1,200) dinner Shenzhen in store",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "CNY",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "dining",
+    "merchant": "Haidilao",
+    "payment": "card",
+    "amount": 1200
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 28.8,
+     "value": 28.8,
+     "fee": 23.4,
+     "net": 5.4,
+     "arithmetic": "base 1X: 1200/250 = 4.8; RYC extra 5X on first-100k remaining 1200: 1200 x 5/250 = 24; fee 1.95% x 1200 = 23.4"
+    },
+    "hsbc-vs": {
+     "units": 43.2,
+     "value": 43.2,
+     "fee": 23.4,
+     "net": 19.8,
+     "arithmetic": "base 1X: 1200/250 = 4.8; RYC extra 8X on first-100k remaining 1200: 1200 x 8/250 = 38.4; fee 1.95% x 1200 = 23.4"
+    },
+    "citi-pm": {
+     "units": 150,
+     "value": 15,
+     "fee": 23.4,
+     "net": -8.4,
+     "arithmetic": "cycle total 1200; HK$8/mile: 1200/8 = 150 miles; fee 1.95% x 1200 = 23.4"
+    },
+    "hs-cuhk": {
+     "units": 4,
+     "value": 4,
+     "fee": 23.4,
+     "net": -19.4,
+     "arithmetic": "floor(1200/250) = 4; fee 1.95% x 1200 = 23.4"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "Citi T&C defines foreign-currency tiers as excluding HKD/RMB/MOP, so CNY earns local HK$8/mile."
+   ]
+  },
+  {
+   "id": "F04",
+   "title": "THB 5,000 (~HK$1,000) shopping Bangkok",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "THB",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Siam Paragon",
+    "payment": "card",
+    "amount": 1000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 24,
+     "value": 24,
+     "fee": 19.5,
+     "net": 4.5,
+     "arithmetic": "base 1X: 1000/250 = 4; RYC extra 5X on first-100k remaining 1000: 1000 x 5/250 = 20; fee 1.95% x 1000 = 19.5"
+    },
+    "hsbc-vs": {
+     "units": 36,
+     "value": 36,
+     "fee": 19.5,
+     "net": 16.5,
+     "arithmetic": "base 1X: 1000/250 = 4; RYC extra 8X on first-100k remaining 1000: 1000 x 8/250 = 32; fee 1.95% x 1000 = 19.5"
+    },
+    "citi-pm": {
+     "units": 250,
+     "value": 25,
+     "fee": 19.5,
+     "net": 5.5,
+     "arithmetic": "cycle total 1000; HK$4/mile: 1000/4 = 250 miles; fee 1.95% x 1000 = 19.5"
+    },
+    "hs-cuhk": {
+     "units": 4,
+     "value": 4,
+     "fee": 19.5,
+     "net": -15.5,
+     "arithmetic": "floor(1000/250) = 4; fee 1.95% x 1000 = 19.5"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "F05",
+   "title": "EUR 400 (~HK$3,600) hotel Paris in store",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "EUR",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "travel",
+    "merchant": "Hotel Lutetia",
+    "payment": "card",
+    "amount": 3600
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 86.4,
+     "value": 86.4,
+     "fee": 70.2,
+     "net": 16.2,
+     "arithmetic": "base 1X: 3600/250 = 14.4; RYC extra 5X on first-100k remaining 3600: 3600 x 5/250 = 72; fee 1.95% x 3600 = 70.2"
+    },
+    "hsbc-vs": {
+     "units": 129.6,
+     "value": 129.6,
+     "fee": 70.2,
+     "net": 59.4,
+     "arithmetic": "base 1X: 3600/250 = 14.4; RYC extra 8X on first-100k remaining 3600: 3600 x 8/250 = 115.2; fee 1.95% x 3600 = 70.2"
+    },
+    "citi-pm": {
+     "units": 900,
+     "value": 90,
+     "fee": 70.2,
+     "net": 19.8,
+     "arithmetic": "cycle total 3600; HK$4/mile: 3600/4 = 900 miles; fee 1.95% x 3600 = 70.2"
+    },
+    "hs-cuhk": {
+     "units": 14,
+     "value": 14,
+     "fee": 70.2,
+     "net": -56.2,
+     "arithmetic": "floor(3600/250) = 14; fee 1.95% x 3600 = 70.2"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "F06",
+   "title": "EUR 200 (~HK$1,800) Zalando online",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "EUR",
+    "region": "overseas",
+    "channel": "online",
+    "category": "shopping",
+    "merchant": "Zalando",
+    "payment": "card",
+    "amount": 1800
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 108,
+     "value": 108,
+     "fee": 35.1,
+     "net": 72.9,
+     "arithmetic": "online: min(1800, 10000-0)=1800 x 4% + 0 x 0.4% = 72; RYC extra 5X on first-100k remaining 1800: 1800 x 5/250 = 36; fee 1.95% x 1800 = 35.1"
+    },
+    "hsbc-vs": {
+     "units": 64.8,
+     "value": 64.8,
+     "fee": 35.1,
+     "net": 29.7,
+     "arithmetic": "base 1X: 1800/250 = 7.2; RYC extra 8X on first-100k remaining 1800: 1800 x 8/250 = 57.6; fee 1.95% x 1800 = 35.1"
+    },
+    "citi-pm": {
+     "units": 450,
+     "value": 45,
+     "fee": 35.1,
+     "net": 9.9,
+     "arithmetic": "cycle total 1800; HK$4/mile: 1800/4 = 450 miles; fee 1.95% x 1800 = 35.1"
+    },
+    "hs-cuhk": {
+     "units": 7,
+     "value": 7,
+     "fee": 35.1,
+     "net": -28.1,
+     "arithmetic": "floor(1800/250) = 7; fee 1.95% x 1800 = 35.1"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "Red 4% applies to online FX (not just HKD) and stacks with RYC 5X: assumed."
+   ]
+  },
+  {
+   "id": "F07",
+   "title": "CNY 1,480 (~HK$1,600) Taobao online",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "CNY",
+    "region": "overseas",
+    "channel": "online",
+    "category": "shopping",
+    "merchant": "Taobao",
+    "payment": "card",
+    "amount": 1600
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 96,
+     "value": 96,
+     "fee": 31.2,
+     "net": 64.8,
+     "arithmetic": "online: min(1600, 10000-0)=1600 x 4% + 0 x 0.4% = 64; RYC extra 5X on first-100k remaining 1600: 1600 x 5/250 = 32; fee 1.95% x 1600 = 31.2"
+    },
+    "hsbc-vs": {
+     "units": 57.6,
+     "value": 57.6,
+     "fee": 31.2,
+     "net": 26.4,
+     "arithmetic": "base 1X: 1600/250 = 6.4; RYC extra 8X on first-100k remaining 1600: 1600 x 8/250 = 51.2; fee 1.95% x 1600 = 31.2"
+    },
+    "citi-pm": {
+     "units": 200,
+     "value": 20,
+     "fee": 31.2,
+     "net": -11.2,
+     "arithmetic": "cycle total 1600; HK$8/mile: 1600/8 = 200 miles; fee 1.95% x 1600 = 31.2"
+    },
+    "hs-cuhk": {
+     "units": 6,
+     "value": 6,
+     "fee": 31.2,
+     "net": -25.2,
+     "arithmetic": "floor(1600/250) = 6; fee 1.95% x 1600 = 31.2"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "Red 4% online + RYC 5X mainland stacking assumed; Citi CNY at local rate."
+   ]
+  },
+  {
+   "id": "F08",
+   "title": "JPY 10,000 (~HK$500) FamilyMart Japan (Red overseas designated)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "JPY",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "FamilyMart",
+    "payment": "card",
+    "amount": 500
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 50,
+     "value": 50,
+     "fee": 9.75,
+     "net": 40.25,
+     "arithmetic": "designated: min(500, 1250-0)=500 x 8% + 0 x 0.4% = 40; RYC extra 5X on first-100k remaining 500: 500 x 5/250 = 10; fee 1.95% x 500 = 9.75"
+    },
+    "hsbc-vs": {
+     "units": 18,
+     "value": 18,
+     "fee": 9.75,
+     "net": 8.25,
+     "arithmetic": "base 1X: 500/250 = 2; RYC extra 8X on first-100k remaining 500: 500 x 8/250 = 16; fee 1.95% x 500 = 9.75"
+    },
+    "citi-pm": {
+     "units": 125,
+     "value": 12.5,
+     "fee": 9.75,
+     "net": 2.75,
+     "arithmetic": "cycle total 500; HK$4/mile: 500/4 = 125 miles; fee 1.95% x 500 = 9.75"
+    },
+    "hs-cuhk": {
+     "units": 2,
+     "value": 2,
+     "fee": 9.75,
+     "net": -7.75,
+     "arithmetic": "floor(500/250) = 2; fee 1.95% x 500 = 9.75"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "Red 8% overseas designated + RYC 5X stacking assumed."
+   ]
+  },
+  {
+   "id": "F09",
+   "title": "EUR 2,800 (~HK$25,000) Rome hotel (Citi >=20k cycle by itself)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "EUR",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "travel",
+    "merchant": "Hotel Hassler",
+    "payment": "card",
+    "amount": 25000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 600,
+     "value": 600,
+     "fee": 487.5,
+     "net": 112.5,
+     "arithmetic": "base 1X: 25000/250 = 100; RYC extra 5X on first-100k remaining 25000: 25000 x 5/250 = 500; fee 1.95% x 25000 = 487.5"
+    },
+    "hsbc-vs": {
+     "units": 900,
+     "value": 900,
+     "fee": 487.5,
+     "net": 412.5,
+     "arithmetic": "base 1X: 25000/250 = 100; RYC extra 8X on first-100k remaining 25000: 25000 x 8/250 = 800; fee 1.95% x 25000 = 487.5"
+    },
+    "citi-pm": {
+     "units": 8333.33,
+     "value": 833.33,
+     "fee": 487.5,
+     "net": 345.83,
+     "arithmetic": "cycle total 25000; HK$3/mile: 25000/3 = 8333.33 miles; fee 1.95% x 25000 = 487.5"
+    },
+    "hs-cuhk": {
+     "units": 100,
+     "value": 100,
+     "fee": 487.5,
+     "net": -387.5,
+     "arithmetic": "floor(25000/250) = 100; fee 1.95% x 25000 = 487.5"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "D01",
+   "title": "Tokyo restaurant terminal charged HK$1,200 (DCC)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "dcc",
+    "fxCurrency": null,
+    "region": "overseas",
+    "channel": "instore",
+    "category": "dining",
+    "merchant": "Tokyo sushi",
+    "payment": "card",
+    "amount": 1200
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 4.8,
+     "value": 4.8,
+     "fee": 12,
+     "net": -7.2,
+     "arithmetic": "base 1X: 1200/250 = 4.8; fee 1% x 1200 = 12"
+    },
+    "hsbc-vs": {
+     "units": 4.8,
+     "value": 4.8,
+     "fee": 12,
+     "net": -7.2,
+     "arithmetic": "base 1X: 1200/250 = 4.8; fee 1% x 1200 = 12"
+    },
+    "citi-pm": {
+     "units": 150,
+     "value": 15,
+     "fee": 0,
+     "net": 15,
+     "arithmetic": "cycle total 1200; HK$8/mile: 1200/8 = 150 miles; fee 0% x 1200 = 0"
+    },
+    "hs-cuhk": {
+     "units": 4,
+     "value": 4,
+     "fee": 12,
+     "net": -8,
+     "arithmetic": "floor(1200/250) = 4; fee 1% x 1200 = 12"
+    }
+   },
+   "expectedBest": "citi-pm",
+   "bestTies": [
+    "citi-pm"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "HSBC/HS 1% cross-border HKD fee assumed; Citi 0%. RYC overseas needs foreign currency per user note, so none."
+   ]
+  },
+  {
+   "id": "D02",
+   "title": "Paris boutique charged HK$4,000 (DCC)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "dcc",
+    "fxCurrency": null,
+    "region": "overseas",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Galeries Lafayette",
+    "payment": "card",
+    "amount": 4000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 16,
+     "value": 16,
+     "fee": 40,
+     "net": -24,
+     "arithmetic": "base 1X: 4000/250 = 16; fee 1% x 4000 = 40"
+    },
+    "hsbc-vs": {
+     "units": 16,
+     "value": 16,
+     "fee": 40,
+     "net": -24,
+     "arithmetic": "base 1X: 4000/250 = 16; fee 1% x 4000 = 40"
+    },
+    "citi-pm": {
+     "units": 500,
+     "value": 50,
+     "fee": 0,
+     "net": 50,
+     "arithmetic": "cycle total 4000; HK$8/mile: 4000/8 = 500 miles; fee 0% x 4000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 16,
+     "value": 16,
+     "fee": 40,
+     "net": -24,
+     "arithmetic": "floor(4000/250) = 16; fee 1% x 4000 = 40"
+    }
+   },
+   "expectedBest": "citi-pm",
+   "bestTies": [
+    "citi-pm"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "same as D01"
+   ]
+  },
+  {
+   "id": "D03",
+   "title": "Agoda hotel HK$2,400 (HKD, overseas-registered, online)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "overseas",
+    "channel": "online",
+    "category": "travel",
+    "merchant": "Agoda",
+    "payment": "card",
+    "amount": 2400
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 96,
+     "value": 96,
+     "fee": 0,
+     "net": 96,
+     "arithmetic": "online: min(2400, 10000-0)=2400 x 4% + 0 x 0.4% = 96; fee 0% x 2400 = 0"
+    },
+    "hsbc-vs": {
+     "units": 9.6,
+     "value": 9.6,
+     "fee": 0,
+     "net": 9.6,
+     "arithmetic": "base 1X: 2400/250 = 9.6; fee 0% x 2400 = 0"
+    },
+    "citi-pm": {
+     "units": 300,
+     "value": 30,
+     "fee": 0,
+     "net": 30,
+     "arithmetic": "cycle total 2400; HK$8/mile: 2400/8 = 300 miles; fee 0% x 2400 = 0"
+    },
+    "hs-cuhk": {
+     "units": 9,
+     "value": 9,
+     "fee": 24,
+     "net": -15,
+     "arithmetic": "floor(2400/250) = 9; fee 1% x 2400 = 24"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "HSBC 0% cross-border (MoneyHero list excludes HSBC/Citi); Hang Seng 1% since policy change. MoneyHero claims VS earns 3.6% here, but RYC T&C overseas category needs foreign currency: base only assumed."
+   ]
+  },
+  {
+   "id": "D04",
+   "title": "Netflix HK$78 (HKD overseas-registered online)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "overseas",
+    "channel": "online",
+    "category": "other",
+    "merchant": "Netflix",
+    "payment": "card",
+    "amount": 78
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 3.12,
+     "value": 3.12,
+     "fee": 0,
+     "net": 3.12,
+     "arithmetic": "online: min(78, 10000-0)=78 x 4% + 0 x 0.4% = 3.12; fee 0% x 78 = 0"
+    },
+    "hsbc-vs": {
+     "units": 0.31,
+     "value": 0.31,
+     "fee": 0,
+     "net": 0.31,
+     "arithmetic": "base 1X: 78/250 = 0.31; fee 0% x 78 = 0"
+    },
+    "citi-pm": {
+     "units": 9.75,
+     "value": 0.98,
+     "fee": 0,
+     "net": 0.98,
+     "arithmetic": "cycle total 78; HK$8/mile: 78/8 = 9.75 miles; fee 0% x 78 = 0"
+    },
+    "hs-cuhk": {
+     "units": 0,
+     "value": 0,
+     "fee": 0.78,
+     "net": -0.78,
+     "arithmetic": "floor(78/250) = 0; fee 1% x 78 = 0.78"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "D05",
+   "title": "Booking.com HK$6,000 (HKD overseas-registered online)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "overseas",
+    "channel": "online",
+    "category": "travel",
+    "merchant": "Booking.com",
+    "payment": "card",
+    "amount": 6000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 240,
+     "value": 240,
+     "fee": 0,
+     "net": 240,
+     "arithmetic": "online: min(6000, 10000-0)=6000 x 4% + 0 x 0.4% = 240; fee 0% x 6000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 24,
+     "value": 24,
+     "fee": 0,
+     "net": 24,
+     "arithmetic": "base 1X: 6000/250 = 24; fee 0% x 6000 = 0"
+    },
+    "citi-pm": {
+     "units": 750,
+     "value": 75,
+     "fee": 0,
+     "net": 75,
+     "arithmetic": "cycle total 6000; HK$8/mile: 6000/8 = 750 miles; fee 0% x 6000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 24,
+     "value": 24,
+     "fee": 60,
+     "net": -36,
+     "arithmetic": "floor(6000/250) = 24; fee 1% x 6000 = 60"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "R01",
+   "title": "HK$600 Sushiro (Red designated, first of month)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "dining",
+    "merchant": "Sushiro",
+    "payment": "card",
+    "amount": 600
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 48,
+     "value": 48,
+     "fee": 0,
+     "net": 48,
+     "arithmetic": "designated: min(600, 1250-0)=600 x 8% + 0 x 0.4% = 48; fee 0% x 600 = 0"
+    },
+    "hsbc-vs": {
+     "units": 9.6,
+     "value": 9.6,
+     "fee": 0,
+     "net": 9.6,
+     "arithmetic": "base 1X: 600/250 = 2.4; RYC extra 3X on first-100k remaining 600: 600 x 3/250 = 7.2; fee 0% x 600 = 0"
+    },
+    "citi-pm": {
+     "units": 75,
+     "value": 7.5,
+     "fee": 0,
+     "net": 7.5,
+     "arithmetic": "cycle total 600; HK$8/mile: 600/8 = 75 miles; fee 0% x 600 = 0"
+    },
+    "hs-cuhk": {
+     "units": 2,
+     "value": 2,
+     "fee": 0,
+     "net": 2,
+     "arithmetic": "floor(600/250) = 2; fee 0% x 600 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "R02",
+   "title": "HK$2,000 Sephora in store, no history (over HK$1,250 cap)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Sephora",
+    "payment": "card",
+    "amount": 2000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 103,
+     "value": 103,
+     "fee": 0,
+     "net": 103,
+     "arithmetic": "designated: min(2000, 1250-0)=1250 x 8% + 750 x 0.4% = 103; fee 0% x 2000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 32,
+     "value": 32,
+     "fee": 0,
+     "net": 32,
+     "arithmetic": "base 1X: 2000/250 = 8; RYC extra 3X on first-100k remaining 2000: 2000 x 3/250 = 24; fee 0% x 2000 = 0"
+    },
+    "citi-pm": {
+     "units": 250,
+     "value": 25,
+     "fee": 0,
+     "net": 25,
+     "arithmetic": "cycle total 2000; HK$8/mile: 2000/8 = 250 miles; fee 0% x 2000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 8,
+     "value": 8,
+     "fee": 0,
+     "net": 8,
+     "arithmetic": "floor(2000/250) = 8; fee 0% x 2000 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "R03",
+   "title": "HK$600 TamJai with HK$1,000 designated spent this month on Red",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "dining",
+    "merchant": "TamJai SamGor",
+    "payment": "card",
+    "amount": 600
+   },
+   "history": [
+    {
+     "date": "2026-12-03",
+     "currency": "hkd",
+     "fxCurrency": null,
+     "region": "hk",
+     "channel": "instore",
+     "category": "dining",
+     "merchant": "Sushiro",
+     "payment": "card",
+     "amount": 1000,
+     "card": "hsbc-red"
+    }
+   ],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 21.4,
+     "value": 21.4,
+     "fee": 0,
+     "net": 21.4,
+     "arithmetic": "designated: min(600, 1250-1000)=250 x 8% + 350 x 0.4% = 21.4; fee 0% x 600 = 0"
+    },
+    "hsbc-vs": {
+     "units": 9.6,
+     "value": 9.6,
+     "fee": 0,
+     "net": 9.6,
+     "arithmetic": "base 1X: 600/250 = 2.4; RYC extra 3X on first-100k remaining 600: 600 x 3/250 = 7.2; fee 0% x 600 = 0"
+    },
+    "citi-pm": {
+     "units": 75,
+     "value": 7.5,
+     "fee": 0,
+     "net": 7.5,
+     "arithmetic": "cycle total 600; HK$8/mile: 600/8 = 75 miles; fee 0% x 600 = 0"
+    },
+    "hs-cuhk": {
+     "units": 2,
+     "value": 2,
+     "fee": 0,
+     "net": 2,
+     "arithmetic": "floor(600/250) = 2; fee 0% x 600 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "R04",
+   "title": "HK$3,000 online HKTVmall; Red already has HK$9,000 online this month (cap crossed mid-purchase)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "online",
+    "category": "shopping",
+    "merchant": "HKTVmall",
+    "payment": "card",
+    "amount": 3000
+   },
+   "history": [
+    {
+     "date": "2026-12-02",
+     "currency": "hkd",
+     "fxCurrency": null,
+     "region": "hk",
+     "channel": "online",
+     "category": "shopping",
+     "merchant": "Taobao HK",
+     "payment": "card",
+     "amount": 9000,
+     "card": "hsbc-red"
+    }
+   ],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 48,
+     "value": 48,
+     "fee": 0,
+     "net": 48,
+     "arithmetic": "online: min(3000, 10000-9000)=1000 x 4% + 2000 x 0.4% = 48; fee 0% x 3000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 12,
+     "value": 12,
+     "fee": 0,
+     "net": 12,
+     "arithmetic": "base 1X: 3000/250 = 12; fee 0% x 3000 = 0"
+    },
+    "citi-pm": {
+     "units": 375,
+     "value": 37.5,
+     "fee": 0,
+     "net": 37.5,
+     "arithmetic": "cycle total 3000; HK$8/mile: 3000/8 = 375 miles; fee 0% x 3000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 12,
+     "value": 12,
+     "fee": 0,
+     "net": 12,
+     "arithmetic": "floor(3000/250) = 12; fee 0% x 3000 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "R05",
+   "title": "HK$800 Sushiro on 5 Dec; 1,250 designated spent 30 Nov (calendar-month reset)",
+   "purchase": {
+    "date": "2026-12-05",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "dining",
+    "merchant": "Sushiro",
+    "payment": "card",
+    "amount": 800
+   },
+   "history": [
+    {
+     "date": "2026-11-30",
+     "currency": "hkd",
+     "fxCurrency": null,
+     "region": "hk",
+     "channel": "instore",
+     "category": "dining",
+     "merchant": "Sushiro",
+     "payment": "card",
+     "amount": 1250,
+     "card": "hsbc-red"
+    }
+   ],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 64,
+     "value": 64,
+     "fee": 0,
+     "net": 64,
+     "arithmetic": "designated: min(800, 1250-0)=800 x 8% + 0 x 0.4% = 64; fee 0% x 800 = 0"
+    },
+    "hsbc-vs": {
+     "units": 12.8,
+     "value": 12.8,
+     "fee": 0,
+     "net": 12.8,
+     "arithmetic": "base 1X: 800/250 = 3.2; RYC extra 3X on first-100k remaining 800: 800 x 3/250 = 9.6; fee 0% x 800 = 0"
+    },
+    "citi-pm": {
+     "units": 100,
+     "value": 10,
+     "fee": 0,
+     "net": 10,
+     "arithmetic": "cycle total 800; HK$8/mile: 800/8 = 100 miles; fee 0% x 800 = 0"
+    },
+    "hs-cuhk": {
+     "units": 3,
+     "value": 3,
+     "fee": 0,
+     "net": 3,
+     "arithmetic": "floor(800/250) = 3; fee 0% x 800 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "E01",
+   "title": "PayMe top-up HK$2,000",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "other",
+    "merchant": "PayMe",
+    "payment": "ewallet_topup",
+    "amount": 2000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 8,
+     "value": 8,
+     "fee": 0,
+     "net": 8,
+     "arithmetic": "base 1X: 2000/250 = 8; fee 0% x 2000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 8,
+     "value": 8,
+     "fee": 0,
+     "net": 8,
+     "arithmetic": "base 1X: 2000/250 = 8; fee 0% x 2000 = 0"
+    },
+    "citi-pm": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "excluded (tax/bill/top-up/Octopus); fee 0% x 2000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "no +FUN (top-up / bill payment); fee 0% x 2000 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red",
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "Citi top-up of stored value assumed ineligible; HSBC 0.4% per MoneyHero PayMe note; Hang Seng assumed 0."
+   ]
+  },
+  {
+   "id": "E02",
+   "title": "Alipay HK scan payment HK$500 at a shop (card funded)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Alipay",
+    "payment": "ewallet",
+    "amount": 500
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 2,
+     "value": 2,
+     "fee": 0,
+     "net": 2,
+     "arithmetic": "base 1X: 500/250 = 2; fee 0% x 500 = 0"
+    },
+    "hsbc-vs": {
+     "units": 2,
+     "value": 2,
+     "fee": 0,
+     "net": 2,
+     "arithmetic": "base 1X: 500/250 = 2; fee 0% x 500 = 0"
+    },
+    "citi-pm": {
+     "units": 62.5,
+     "value": 6.25,
+     "fee": 0,
+     "net": 6.25,
+     "arithmetic": "cycle total 500; HK$8/mile: 500/8 = 62.5 miles; fee 0% x 500 = 0"
+    },
+    "hs-cuhk": {
+     "units": 2,
+     "value": 2,
+     "fee": 0,
+     "net": 2,
+     "arithmetic": "floor(500/250) = 2; fee 0% x 500 = 0"
+    }
+   },
+   "expectedBest": "citi-pm",
+   "bestTies": [
+    "citi-pm"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "e-wallet payments excluded from Red 4%/8%; base only. Citi treats as local spend."
+   ]
+  },
+  {
+   "id": "E03",
+   "title": "WeChat Pay HK top-up HK$1,500",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "other",
+    "merchant": "WeChat Pay HK",
+    "payment": "ewallet_topup",
+    "amount": 1500
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 6,
+     "value": 6,
+     "fee": 0,
+     "net": 6,
+     "arithmetic": "base 1X: 1500/250 = 6; fee 0% x 1500 = 0"
+    },
+    "hsbc-vs": {
+     "units": 6,
+     "value": 6,
+     "fee": 0,
+     "net": 6,
+     "arithmetic": "base 1X: 1500/250 = 6; fee 0% x 1500 = 0"
+    },
+    "citi-pm": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "excluded (tax/bill/top-up/Octopus); fee 0% x 1500 = 0"
+    },
+    "hs-cuhk": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "no +FUN (top-up / bill payment); fee 0% x 1500 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red",
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "E04",
+   "title": "Octopus automatic add value HK$500",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "other",
+    "merchant": "Octopus",
+    "payment": "octopus",
+    "amount": 500
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 2,
+     "value": 2,
+     "fee": 0,
+     "net": 2,
+     "arithmetic": "base 1X: 500/250 = 2; fee 0% x 500 = 0"
+    },
+    "hsbc-vs": {
+     "units": 2,
+     "value": 2,
+     "fee": 0,
+     "net": 2,
+     "arithmetic": "base 1X: 500/250 = 2; fee 0% x 500 = 0"
+    },
+    "citi-pm": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "excluded (tax/bill/top-up/Octopus); fee 0% x 500 = 0"
+    },
+    "hs-cuhk": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "no +FUN (top-up / bill payment); fee 0% x 500 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red",
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "HSBC base 0.4% per HSBC Octopus AAVS page; Citi excludes Octopus add value; Hang Seng unknown (assumed 0)."
+   ]
+  },
+  {
+   "id": "E05",
+   "title": "Bill payment HK$1,800 (utility via PPS/e-bill)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "bills",
+    "merchant": "CLP",
+    "payment": "billpay",
+    "amount": 1800
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 7.2,
+     "value": 7.2,
+     "fee": 0,
+     "net": 7.2,
+     "arithmetic": "base 1X: 1800/250 = 7.2; fee 0% x 1800 = 0"
+    },
+    "hsbc-vs": {
+     "units": 7.2,
+     "value": 7.2,
+     "fee": 0,
+     "net": 7.2,
+     "arithmetic": "base 1X: 1800/250 = 7.2; fee 0% x 1800 = 0"
+    },
+    "citi-pm": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "excluded (tax/bill/top-up/Octopus); fee 0% x 1800 = 0"
+    },
+    "hs-cuhk": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "no +FUN (top-up / bill payment); fee 0% x 1800 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red",
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "HSBC base on bills assumed; Citi excludes online/utility bills; Hang Seng e-Banking bill pay gets nothing."
+   ]
+  },
+  {
+   "id": "E06",
+   "title": "Tax payment HK$30,000",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "tax",
+    "merchant": "IRD",
+    "payment": "billpay",
+    "amount": 30000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 120,
+     "value": 120,
+     "fee": 0,
+     "net": 120,
+     "arithmetic": "base 1X: 30000/250 = 120; fee 0% x 30000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 120,
+     "value": 120,
+     "fee": 0,
+     "net": 120,
+     "arithmetic": "base 1X: 30000/250 = 120; fee 0% x 30000 = 0"
+    },
+    "citi-pm": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "excluded (tax/bill/top-up/Octopus); fee 0% x 30000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "no +FUN (top-up / bill payment); fee 0% x 30000 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red",
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "HSBC base on tax assumed; Citi IRD excluded; Hang Seng e-banking pay no reward."
+   ]
+  },
+  {
+   "id": "T01",
+   "title": "CUHK tuition HK$30,000 via Hang Seng bill pay, registered for 2.4%",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "tuition",
+    "merchant": "CUHK",
+    "payment": "billpay",
+    "amount": 30000
+   },
+   "history": [],
+   "registrations": {
+    "hs-tuition": "2026-09-01"
+   },
+   "expected": {
+    "hsbc-red": {
+     "units": 120,
+     "value": 120,
+     "fee": 0,
+     "net": 120,
+     "arithmetic": "base 1X: 30000/250 = 120; fee 0% x 30000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 120,
+     "value": 120,
+     "fee": 0,
+     "net": 120,
+     "arithmetic": "base 1X: 30000/250 = 120; fee 0% x 30000 = 0"
+    },
+    "citi-pm": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "excluded (tax/bill/top-up/Octopus); fee 0% x 30000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 720,
+     "value": 720,
+     "fee": 0,
+     "net": 720,
+     "arithmetic": "tuition 2.4%: floor(30000 x 0.024) = 720; fee 0% x 30000 = 0"
+    }
+   },
+   "expectedBest": "hs-cuhk",
+   "bestTies": [
+    "hs-cuhk"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "registration offer id in engine unknown at freeze; checked in phase 2. HSBC base on tuition assumed."
+   ]
+  },
+  {
+   "id": "T02",
+   "title": "CUHK tuition HK$30,000 unregistered",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "tuition",
+    "merchant": "CUHK",
+    "payment": "billpay",
+    "amount": 30000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 120,
+     "value": 120,
+     "fee": 0,
+     "net": 120,
+     "arithmetic": "base 1X: 30000/250 = 120; fee 0% x 30000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 120,
+     "value": 120,
+     "fee": 0,
+     "net": 120,
+     "arithmetic": "base 1X: 30000/250 = 120; fee 0% x 30000 = 0"
+    },
+    "citi-pm": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "excluded (tax/bill/top-up/Octopus); fee 0% x 30000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 120,
+     "value": 120,
+     "fee": 0,
+     "net": 120,
+     "arithmetic": "unregistered: floor(30000/250) = 120; fee 0% x 30000 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red",
+    "hsbc-vs",
+    "hs-cuhk"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "without registration 2.4% not paid; base 0.4% assumed."
+   ]
+  },
+  {
+   "id": "C01",
+   "title": "Citi: JPY HK$2,000 with HK$19,000 local already this cycle (reaches 20k)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "JPY",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Don Quijote",
+    "payment": "card",
+    "amount": 2000
+   },
+   "history": [
+    {
+     "date": "2026-12-05",
+     "currency": "hkd",
+     "fxCurrency": null,
+     "region": "hk",
+     "channel": "instore",
+     "category": "shopping",
+     "merchant": "Apple",
+     "payment": "card",
+     "amount": 19000,
+     "card": "citi-pm"
+    }
+   ],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 48,
+     "value": 48,
+     "fee": 39,
+     "net": 9,
+     "arithmetic": "base 1X: 2000/250 = 8; RYC extra 5X on first-100k remaining 2000: 2000 x 5/250 = 40; fee 1.95% x 2000 = 39"
+    },
+    "hsbc-vs": {
+     "units": 72,
+     "value": 72,
+     "fee": 39,
+     "net": 33,
+     "arithmetic": "base 1X: 2000/250 = 8; RYC extra 8X on first-100k remaining 2000: 2000 x 8/250 = 64; fee 1.95% x 2000 = 39"
+    },
+    "citi-pm": {
+     "units": 666.67,
+     "value": 66.67,
+     "fee": 39,
+     "net": 27.67,
+     "arithmetic": "cycle total 21000; HK$3/mile: 2000/3 = 666.67 miles; fee 1.95% x 2000 = 39"
+    },
+    "hs-cuhk": {
+     "units": 8,
+     "value": 8,
+     "fee": 39,
+     "net": -31,
+     "arithmetic": "floor(2000/250) = 8; fee 1.95% x 2000 = 39"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "C02",
+   "title": "Citi: JPY HK$2,000 with HK$5,000 local this cycle (below 20k)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "JPY",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Don Quijote",
+    "payment": "card",
+    "amount": 2000
+   },
+   "history": [
+    {
+     "date": "2026-12-05",
+     "currency": "hkd",
+     "fxCurrency": null,
+     "region": "hk",
+     "channel": "instore",
+     "category": "shopping",
+     "merchant": "Apple",
+     "payment": "card",
+     "amount": 5000,
+     "card": "citi-pm"
+    }
+   ],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 48,
+     "value": 48,
+     "fee": 39,
+     "net": 9,
+     "arithmetic": "base 1X: 2000/250 = 8; RYC extra 5X on first-100k remaining 2000: 2000 x 5/250 = 40; fee 1.95% x 2000 = 39"
+    },
+    "hsbc-vs": {
+     "units": 72,
+     "value": 72,
+     "fee": 39,
+     "net": 33,
+     "arithmetic": "base 1X: 2000/250 = 8; RYC extra 8X on first-100k remaining 2000: 2000 x 8/250 = 64; fee 1.95% x 2000 = 39"
+    },
+    "citi-pm": {
+     "units": 500,
+     "value": 50,
+     "fee": 39,
+     "net": 11,
+     "arithmetic": "cycle total 7000; HK$4/mile: 2000/4 = 500 miles; fee 1.95% x 2000 = 39"
+    },
+    "hs-cuhk": {
+     "units": 8,
+     "value": 8,
+     "fee": 39,
+     "net": -31,
+     "arithmetic": "floor(2000/250) = 8; fee 1.95% x 2000 = 39"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "C03",
+   "title": "Citi cycle boundary: HK$19,500 on 1 Dec belongs to previous cycle (statement day 1)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "KRW",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Olive Young",
+    "payment": "card",
+    "amount": 3000
+   },
+   "history": [
+    {
+     "date": "2026-12-01",
+     "currency": "hkd",
+     "fxCurrency": null,
+     "region": "hk",
+     "channel": "instore",
+     "category": "shopping",
+     "merchant": "Apple",
+     "payment": "card",
+     "amount": 19500,
+     "card": "citi-pm"
+    }
+   ],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 167,
+     "value": 167,
+     "fee": 58.5,
+     "net": 108.5,
+     "arithmetic": "designated: min(3000, 1250-0)=1250 x 8% + 1750 x 0.4% = 107; RYC extra 5X on first-100k remaining 3000: 3000 x 5/250 = 60; fee 1.95% x 3000 = 58.5"
+    },
+    "hsbc-vs": {
+     "units": 108,
+     "value": 108,
+     "fee": 58.5,
+     "net": 49.5,
+     "arithmetic": "base 1X: 3000/250 = 12; RYC extra 8X on first-100k remaining 3000: 3000 x 8/250 = 96; fee 1.95% x 3000 = 58.5"
+    },
+    "citi-pm": {
+     "units": 750,
+     "value": 75,
+     "fee": 58.5,
+     "net": 16.5,
+     "arithmetic": "cycle total 3000; HK$4/mile: 3000/4 = 750 miles; fee 1.95% x 3000 = 58.5"
+    },
+    "hs-cuhk": {
+     "units": 12,
+     "value": 12,
+     "fee": 58.5,
+     "net": -46.5,
+     "arithmetic": "floor(3000/250) = 12; fee 1.95% x 3000 = 58.5"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "statementDay=1 interpreted as cycle ending on the 1st; ambiguous if engine reads it as cycle starting on the 1st."
+   ]
+  },
+  {
+   "id": "A01",
+   "title": "JPY HK$1,000 on 15 Jan 2027 (RYC 2026 ended)",
+   "purchase": {
+    "date": "2027-01-15",
+    "currency": "fx",
+    "fxCurrency": "JPY",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Uniqlo Japan",
+    "payment": "card",
+    "amount": 1000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 24,
+     "value": 24,
+     "fee": 19.5,
+     "net": 4.5,
+     "arithmetic": "base 1X: 1000/250 = 4; RYC extra 5X on first-100k remaining 1000: 1000 x 5/250 = 20; fee 1.95% x 1000 = 19.5"
+    },
+    "hsbc-vs": {
+     "units": 36,
+     "value": 36,
+     "fee": 19.5,
+     "net": 16.5,
+     "arithmetic": "base 1X: 1000/250 = 4; RYC extra 8X on first-100k remaining 1000: 1000 x 8/250 = 32; fee 1.95% x 1000 = 19.5"
+    },
+    "citi-pm": {
+     "units": 250,
+     "value": 25,
+     "fee": 19.5,
+     "net": 5.5,
+     "arithmetic": "cycle total 1000; HK$4/mile: 1000/4 = 250 miles; fee 1.95% x 1000 = 19.5"
+    },
+    "hs-cuhk": {
+     "units": 4,
+     "value": 4,
+     "fee": 19.5,
+     "net": -15.5,
+     "arithmetic": "floor(1000/250) = 4; fee 1.95% x 1000 = 19.5"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "2027 RYC programme exists but requires re-registration; user registration is 2026 only."
+   ]
+  },
+  {
+   "id": "A02",
+   "title": "HK$1,000 Taobao-like HK online on 15 Jan 2027 (Red online 4% expiry)",
+   "purchase": {
+    "date": "2027-01-15",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "online",
+    "category": "shopping",
+    "merchant": "HKTVmall",
+    "payment": "card",
+    "amount": 1000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 40,
+     "value": 40,
+     "fee": 0,
+     "net": 40,
+     "arithmetic": "online: min(1000, 10000-0)=1000 x 4% + 0 x 0.4% = 40; fee 0% x 1000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 4,
+     "value": 4,
+     "fee": 0,
+     "net": 4,
+     "arithmetic": "base 1X: 1000/250 = 4; fee 0% x 1000 = 0"
+    },
+    "citi-pm": {
+     "units": 125,
+     "value": 12.5,
+     "fee": 0,
+     "net": 12.5,
+     "arithmetic": "cycle total 1000; HK$8/mile: 1000/8 = 125 miles; fee 0% x 1000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 4,
+     "value": 4,
+     "fee": 0,
+     "net": 4,
+     "arithmetic": "floor(1000/250) = 4; fee 0% x 1000 = 0"
+    }
+   },
+   "expectedBest": "hsbc-red",
+   "bestTies": [
+    "hsbc-red"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "Red 4%/8% promo end date uncertain (MoneyHero says 31 Dec 2026); stays 4% if evergreen. Expect 4% (evergreen page without end date)."
+   ]
+  },
+  {
+   "id": "S01",
+   "title": "HK$240 Wellcome, Red already had HK$240 earlier on statement (carry)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "supermarket",
+    "merchant": "Wellcome",
+    "payment": "card",
+    "amount": 240
+   },
+   "history": [
+    {
+     "date": "2026-12-03",
+     "currency": "hkd",
+     "fxCurrency": null,
+     "region": "hk",
+     "channel": "instore",
+     "category": "supermarket",
+     "merchant": "Wellcome",
+     "payment": "card",
+     "amount": 240,
+     "card": "hsbc-red"
+    }
+   ],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 0.96,
+     "value": 0.96,
+     "fee": 0,
+     "net": 0.96,
+     "arithmetic": "base 1X: 240/250 = 0.96; fee 0% x 240 = 0"
+    },
+    "hsbc-vs": {
+     "units": 3.84,
+     "value": 3.84,
+     "fee": 0,
+     "net": 3.84,
+     "arithmetic": "base 1X: 240/250 = 0.96; RYC extra 3X on first-100k remaining 240: 240 x 3/250 = 2.88; fee 0% x 240 = 0"
+    },
+    "citi-pm": {
+     "units": 30,
+     "value": 3,
+     "fee": 0,
+     "net": 3,
+     "arithmetic": "cycle total 240; HK$8/mile: 240/8 = 30 miles; fee 0% x 240 = 0"
+    },
+    "hs-cuhk": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "floor(240/250) = 0; fee 0% x 240 = 0"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": {
+    "hsbc-red": 1
+   },
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "S02",
+   "title": "HK$490 at 7-Eleven (Hang Seng fraction drop)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "7-Eleven",
+    "payment": "card",
+    "amount": 490
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 1.96,
+     "value": 1.96,
+     "fee": 0,
+     "net": 1.96,
+     "arithmetic": "base 1X: 490/250 = 1.96; fee 0% x 490 = 0"
+    },
+    "hsbc-vs": {
+     "units": 1.96,
+     "value": 1.96,
+     "fee": 0,
+     "net": 1.96,
+     "arithmetic": "base 1X: 490/250 = 1.96; fee 0% x 490 = 0"
+    },
+    "citi-pm": {
+     "units": 61.25,
+     "value": 6.13,
+     "fee": 0,
+     "net": 6.13,
+     "arithmetic": "cycle total 490; HK$8/mile: 490/8 = 61.25 miles; fee 0% x 490 = 0"
+    },
+    "hs-cuhk": {
+     "units": 1,
+     "value": 1,
+     "fee": 0,
+     "net": 1,
+     "arithmetic": "floor(490/250) = 1; fee 0% x 490 = 0"
+    }
+   },
+   "expectedBest": "citi-pm",
+   "bestTies": [
+    "citi-pm"
+   ],
+   "credited": {
+    "hs-cuhk": 1
+   },
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "S03",
+   "title": "HK$240 first purchase (no carry)",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Watsons",
+    "payment": "card",
+    "amount": 240
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 0.96,
+     "value": 0.96,
+     "fee": 0,
+     "net": 0.96,
+     "arithmetic": "base 1X: 240/250 = 0.96; fee 0% x 240 = 0"
+    },
+    "hsbc-vs": {
+     "units": 0.96,
+     "value": 0.96,
+     "fee": 0,
+     "net": 0.96,
+     "arithmetic": "base 1X: 240/250 = 0.96; fee 0% x 240 = 0"
+    },
+    "citi-pm": {
+     "units": 30,
+     "value": 3,
+     "fee": 0,
+     "net": 3,
+     "arithmetic": "cycle total 240; HK$8/mile: 240/8 = 30 miles; fee 0% x 240 = 0"
+    },
+    "hs-cuhk": {
+     "units": 0,
+     "value": 0,
+     "fee": 0,
+     "net": 0,
+     "arithmetic": "floor(240/250) = 0; fee 0% x 240 = 0"
+    }
+   },
+   "expectedBest": "citi-pm",
+   "bestTies": [
+    "citi-pm"
+   ],
+   "credited": {
+    "hsbc-red": 0,
+    "hsbc-vs": 0,
+    "hs-cuhk": 0
+   },
+   "offerAltNote": null,
+   "ambiguous": []
+  },
+  {
+   "id": "Y01",
+   "title": "JPY HK$5,000 but HK$98,000 RYC-eligible already used this year on VS",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "fx",
+    "fxCurrency": "JPY",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Bic Camera",
+    "payment": "card",
+    "amount": 5000
+   },
+   "history": [
+    {
+     "date": "2026-07-10",
+     "currency": "fx",
+     "fxCurrency": "JPY",
+     "region": "overseas",
+     "channel": "instore",
+     "category": "travel",
+     "merchant": "ANA",
+     "payment": "card",
+     "amount": 98000,
+     "card": "hsbc-vs"
+    }
+   ],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 60,
+     "value": 60,
+     "fee": 97.5,
+     "net": -37.5,
+     "arithmetic": "base 1X: 5000/250 = 20; RYC extra 5X on first-100k remaining 2000: 2000 x 5/250 = 40; fee 1.95% x 5000 = 97.5"
+    },
+    "hsbc-vs": {
+     "units": 84,
+     "value": 84,
+     "fee": 97.5,
+     "net": -13.5,
+     "arithmetic": "base 1X: 5000/250 = 20; RYC extra 8X on first-100k remaining 2000: 2000 x 8/250 = 64; fee 1.95% x 5000 = 97.5"
+    },
+    "citi-pm": {
+     "units": 1250,
+     "value": 125,
+     "fee": 97.5,
+     "net": 27.5,
+     "arithmetic": "cycle total 5000; HK$4/mile: 5000/4 = 1250 miles; fee 1.95% x 5000 = 97.5"
+    },
+    "hs-cuhk": {
+     "units": 20,
+     "value": 20,
+     "fee": 97.5,
+     "net": -77.5,
+     "arithmetic": "floor(5000/250) = 20; fee 1.95% x 5000 = 97.5"
+    }
+   },
+   "expectedBest": "citi-pm",
+   "bestTies": [
+    "citi-pm"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "100k cap is per customer, shared by Red and VS."
+   ]
+  },
+  {
+   "id": "M01",
+   "title": "Mannings HK$1,200 Wednesday 9 Dec 2026, registered",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Mannings",
+    "payment": "card",
+    "amount": 1200
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 4.8,
+     "value": 4.8,
+     "fee": 0,
+     "net": 4.8,
+     "arithmetic": "base 1X: 1200/250 = 4.8; fee 0% x 1200 = 0"
+    },
+    "hsbc-vs": {
+     "units": 19.2,
+     "value": 19.2,
+     "fee": 0,
+     "net": 19.2,
+     "arithmetic": "base 1X: 1200/250 = 4.8; RYC extra 3X on first-100k remaining 1200: 1200 x 3/250 = 14.4; fee 0% x 1200 = 0"
+    },
+    "citi-pm": {
+     "units": 150,
+     "value": 15,
+     "fee": 0,
+     "net": 15,
+     "arithmetic": "cycle total 1200; HK$8/mile: 1200/8 = 150 miles; fee 0% x 1200 = 0"
+    },
+    "hs-cuhk": {
+     "units": 4,
+     "value": 4,
+     "fee": 0,
+     "net": 4,
+     "arithmetic": "floor(1200/250) = 4; fee 0% x 1200 = 0"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": "ASSUMING Mon-Sun 5% (cap 300, min accumulated 1,000): extra 60",
+   "ambiguous": [
+    "Only found Dec 2025-Feb 2026 terms; no 2026-27 page. Expectation = base only (no verified offer)."
+   ]
+  },
+  {
+   "id": "M02",
+   "title": "Mannings HK$1,000 on Friday 11 Dec 2026, registered",
+   "purchase": {
+    "date": "2026-12-11",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Mannings",
+    "payment": "card",
+    "amount": 1000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 4,
+     "value": 4,
+     "fee": 0,
+     "net": 4,
+     "arithmetic": "base 1X: 1000/250 = 4; fee 0% x 1000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 16,
+     "value": 16,
+     "fee": 0,
+     "net": 16,
+     "arithmetic": "base 1X: 1000/250 = 4; RYC extra 3X on first-100k remaining 1000: 1000 x 3/250 = 12; fee 0% x 1000 = 0"
+    },
+    "citi-pm": {
+     "units": 125,
+     "value": 12.5,
+     "fee": 0,
+     "net": 12.5,
+     "arithmetic": "cycle total 1000; HK$8/mile: 1000/8 = 125 miles; fee 0% x 1000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 4,
+     "value": 4,
+     "fee": 0,
+     "net": 4,
+     "arithmetic": "floor(1000/250) = 4; fee 0% x 1000 = 0"
+    }
+   },
+   "expectedBest": "hsbc-vs",
+   "bestTies": [
+    "hsbc-vs"
+   ],
+   "credited": null,
+   "offerAltNote": "if active: +50 Mon-Sun +50 Fri-Sun",
+   "ambiguous": [
+    "as M01"
+   ]
+  },
+  {
+   "id": "M03",
+   "title": "Hang Seng x Fortress HK$8,000 on CUHK card, registered",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Fortress",
+    "payment": "card",
+    "amount": 8000
+   },
+   "history": [],
+   "registrations": {
+    "hs-fortress": "2026-12-01"
+   },
+   "expected": {
+    "hsbc-red": {
+     "units": 32,
+     "value": 32,
+     "fee": 0,
+     "net": 32,
+     "arithmetic": "base 1X: 8000/250 = 32; fee 0% x 8000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 32,
+     "value": 32,
+     "fee": 0,
+     "net": 32,
+     "arithmetic": "base 1X: 8000/250 = 32; fee 0% x 8000 = 0"
+    },
+    "citi-pm": {
+     "units": 1000,
+     "value": 100,
+     "fee": 0,
+     "net": 100,
+     "arithmetic": "cycle total 8000; HK$8/mile: 8000/8 = 1000 miles; fee 0% x 8000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 32,
+     "value": 32,
+     "fee": 0,
+     "net": 32,
+     "arithmetic": "floor(8000/250) = 32; fee 0% x 8000 = 0"
+    }
+   },
+   "expectedBest": "citi-pm",
+   "bestTies": [
+    "citi-pm"
+   ],
+   "credited": null,
+   "offerAltNote": "if active: $280 for 7,000-11,999",
+   "ambiguous": [
+    "Latest term found: 1 Jul-31 Aug 2026; expect none."
+   ]
+  },
+  {
+   "id": "M04",
+   "title": "Broadway HK$7,000 HSBC, registered",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Broadway",
+    "payment": "card",
+    "amount": 7000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 28,
+     "value": 28,
+     "fee": 0,
+     "net": 28,
+     "arithmetic": "base 1X: 7000/250 = 28; fee 0% x 7000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 28,
+     "value": 28,
+     "fee": 0,
+     "net": 28,
+     "arithmetic": "base 1X: 7000/250 = 28; fee 0% x 7000 = 0"
+    },
+    "citi-pm": {
+     "units": 875,
+     "value": 87.5,
+     "fee": 0,
+     "net": 87.5,
+     "arithmetic": "cycle total 7000; HK$8/mile: 7000/8 = 875 miles; fee 0% x 7000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 28,
+     "value": 28,
+     "fee": 0,
+     "net": 28,
+     "arithmetic": "floor(7000/250) = 28; fee 0% x 7000 = 0"
+    }
+   },
+   "expectedBest": "citi-pm",
+   "bestTies": [
+    "citi-pm"
+   ],
+   "credited": null,
+   "offerAltNote": "if active (2025-26 terms): 5% = 350",
+   "ambiguous": [
+    "Latest found: 1 Dec 2025-28 Feb 2026 / 1 Jul-31 Aug 2026; none verified for Dec 2026."
+   ]
+  },
+  {
+   "id": "M05",
+   "title": "Xiaomi (Wilson) HK$3,000 in store",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Xiaomi",
+    "payment": "card",
+    "amount": 3000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 12,
+     "value": 12,
+     "fee": 0,
+     "net": 12,
+     "arithmetic": "base 1X: 3000/250 = 12; fee 0% x 3000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 12,
+     "value": 12,
+     "fee": 0,
+     "net": 12,
+     "arithmetic": "base 1X: 3000/250 = 12; fee 0% x 3000 = 0"
+    },
+    "citi-pm": {
+     "units": 375,
+     "value": 37.5,
+     "fee": 0,
+     "net": 37.5,
+     "arithmetic": "cycle total 3000; HK$8/mile: 3000/8 = 375 miles; fee 0% x 3000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 12,
+     "value": 12,
+     "fee": 0,
+     "net": 12,
+     "arithmetic": "floor(3000/250) = 12; fee 0% x 3000 = 0"
+    }
+   },
+   "expectedBest": "citi-pm",
+   "bestTies": [
+    "citi-pm"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "Wilson T&C promo 1 Sep-30 Nov 2026 -> expired by 9 Dec."
+   ]
+  },
+  {
+   "id": "M06",
+   "title": "Hang Seng/HSBC Fortress HK$8,000 not registered",
+   "purchase": {
+    "date": "2026-12-09",
+    "currency": "hkd",
+    "fxCurrency": null,
+    "region": "hk",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Fortress",
+    "payment": "card",
+    "amount": 8000
+   },
+   "history": [],
+   "registrations": {},
+   "expected": {
+    "hsbc-red": {
+     "units": 32,
+     "value": 32,
+     "fee": 0,
+     "net": 32,
+     "arithmetic": "base 1X: 8000/250 = 32; fee 0% x 8000 = 0"
+    },
+    "hsbc-vs": {
+     "units": 32,
+     "value": 32,
+     "fee": 0,
+     "net": 32,
+     "arithmetic": "base 1X: 8000/250 = 32; fee 0% x 8000 = 0"
+    },
+    "citi-pm": {
+     "units": 1000,
+     "value": 100,
+     "fee": 0,
+     "net": 100,
+     "arithmetic": "cycle total 8000; HK$8/mile: 8000/8 = 1000 miles; fee 0% x 8000 = 0"
+    },
+    "hs-cuhk": {
+     "units": 32,
+     "value": 32,
+     "fee": 0,
+     "net": 32,
+     "arithmetic": "floor(8000/250) = 32; fee 0% x 8000 = 0"
+    }
+   },
+   "expectedBest": "citi-pm",
+   "bestTies": [
+    "citi-pm"
+   ],
+   "credited": null,
+   "offerAltNote": null,
+   "ambiguous": [
+    "HSBC Fortress promo ended 31 May 2026; none expected."
+   ]
+  }
+ ],
+ "descriptions": [
+  {
+   "text": "¥12,000 dinner in Osaka, Apple Pay",
+   "expected": {
+    "fxAmount": 12000,
+    "fxCurrency": "JPY",
+    "currency": "fx",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "dining",
+    "payment": "card"
+   },
+   "notScored": []
+  },
+  {
+   "text": "HK$800 Wellcome",
+   "expected": {
+    "amount": 800,
+    "currency": "hkd",
+    "region": "hk",
+    "channel": "instore",
+    "category": "supermarket",
+    "merchant": "Wellcome",
+    "payment": "card"
+   },
+   "notScored": []
+  },
+  {
+   "text": "Agoda hotel 2,400 HKD",
+   "expected": {
+    "amount": 2400,
+    "currency": "hkd",
+    "region": "overseas",
+    "channel": "online",
+    "category": "travel",
+    "merchant": "Agoda",
+    "payment": "card"
+   },
+   "notScored": []
+  },
+  {
+   "text": "今晚茶餐廳食飯 $186",
+   "expected": {
+    "amount": 186,
+    "currency": "hkd",
+    "region": "hk",
+    "channel": "instore",
+    "category": "dining",
+    "payment": "card"
+   },
+   "notScored": []
+  },
+  {
+   "text": "淘寶買嘢 ¥350",
+   "expected": {
+    "fxAmount": 350,
+    "fxCurrency": "CNY",
+    "currency": "fx",
+    "region": "overseas",
+    "channel": "online",
+    "category": "shopping",
+    "merchant": "Taobao",
+    "payment": "card"
+   },
+   "notScored": []
+  },
+  {
+   "text": "Netflix monthly HK$78",
+   "expected": {
+    "amount": 78,
+    "currency": "hkd",
+    "region": "overseas",
+    "channel": "online",
+    "merchant": "Netflix",
+    "payment": "card"
+   },
+   "notScored": [
+    "category"
+   ]
+  },
+  {
+   "text": "Sushiro lunch $240",
+   "expected": {
+    "amount": 240,
+    "currency": "hkd",
+    "region": "hk",
+    "channel": "instore",
+    "category": "dining",
+    "merchant": "Sushiro",
+    "payment": "card"
+   },
+   "notScored": []
+  },
+  {
+   "text": "PayMe 增值 $2000",
+   "expected": {
+    "amount": 2000,
+    "currency": "hkd",
+    "region": "hk",
+    "payment": "ewallet_topup"
+   },
+   "notScored": [
+    "channel",
+    "category"
+   ]
+  },
+  {
+   "text": "Octopus 自動增值 HK$500",
+   "expected": {
+    "amount": 500,
+    "currency": "hkd",
+    "region": "hk",
+    "payment": "octopus"
+   },
+   "notScored": [
+    "channel",
+    "category"
+   ]
+  },
+  {
+   "text": "交稅 HK$18,000",
+   "expected": {
+    "amount": 18000,
+    "currency": "hkd",
+    "region": "hk",
+    "category": "tax",
+    "payment": "billpay"
+   },
+   "notScored": [
+    "channel"
+   ]
+  },
+  {
+   "text": "中大學費 HK$30,000",
+   "expected": {
+    "amount": 30000,
+    "currency": "hkd",
+    "region": "hk",
+    "category": "tuition"
+   },
+   "notScored": [
+    "channel",
+    "payment"
+   ]
+  },
+  {
+   "text": "Seoul Olive Young ₩80,000 shopping",
+   "expected": {
+    "fxAmount": 80000,
+    "fxCurrency": "KRW",
+    "currency": "fx",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Olive Young",
+    "payment": "card"
+   },
+   "notScored": []
+  },
+  {
+   "text": "Bangkok massage 3,000 baht",
+   "expected": {
+    "fxAmount": 3000,
+    "fxCurrency": "THB",
+    "currency": "fx",
+    "region": "overseas",
+    "channel": "instore",
+    "payment": "card"
+   },
+   "notScored": [
+    "category"
+   ]
+  },
+  {
+   "text": "Tokyo ramen, terminal charged HK$320 in HKD",
+   "expected": {
+    "amount": 320,
+    "currency": "dcc",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "dining",
+    "payment": "card"
+   },
+   "notScored": []
+  },
+  {
+   "text": "HKTVmall $650 online",
+   "expected": {
+    "amount": 650,
+    "currency": "hkd",
+    "region": "hk",
+    "channel": "online",
+    "merchant": "HKTVmall",
+    "payment": "card"
+   },
+   "notScored": [
+    "category"
+   ]
+  },
+  {
+   "text": "WeChat Pay 增值 HK$1,500",
+   "expected": {
+    "amount": 1500,
+    "currency": "hkd",
+    "region": "hk",
+    "payment": "ewallet_topup"
+   },
+   "notScored": [
+    "channel",
+    "category"
+   ]
+  },
+  {
+   "text": "Sephora 買化妝品 HK$2,000",
+   "expected": {
+    "amount": 2000,
+    "currency": "hkd",
+    "region": "hk",
+    "channel": "instore",
+    "category": "shopping",
+    "merchant": "Sephora",
+    "payment": "card"
+   },
+   "notScored": []
+  },
+  {
+   "text": "Booking.com Kyoto hotel HK$6,000",
+   "expected": {
+    "amount": 6000,
+    "currency": "hkd",
+    "region": "overseas",
+    "channel": "online",
+    "category": "travel",
+    "merchant": "Booking.com",
+    "payment": "card"
+   },
+   "notScored": []
+  },
+  {
+   "text": "Amazon Japan ¥8,000 online order",
+   "expected": {
+    "fxAmount": 8000,
+    "fxCurrency": "JPY",
+    "currency": "fx",
+    "region": "overseas",
+    "channel": "online",
+    "category": "shopping",
+    "merchant": "Amazon",
+    "payment": "card"
+   },
+   "notScored": []
+  },
+  {
+   "text": "Paris dinner EUR 180 on card",
+   "expected": {
+    "fxAmount": 180,
+    "fxCurrency": "EUR",
+    "currency": "fx",
+    "region": "overseas",
+    "channel": "instore",
+    "category": "dining",
+    "payment": "card"
+   },
+   "notScored": []
+  },
+  {
+   "text": "Citi 單 電費 bill payment $900",
+   "expected": {
+    "amount": 900,
+    "currency": "hkd",
+    "region": "hk",
+    "category": "bills",
+    "payment": "billpay"
+   },
+   "notScored": [
+    "channel"
+   ]
+  }
+ ],
+ "fxAmountHKDRanges": {
+  "JPY": [
+   0.045,
+   0.058
+  ],
+  "KRW": [
+   0.005,
+   0.0062
+  ],
+  "CNY": [
+   1.04,
+   1.2
+  ],
+  "THB": [
+   0.2,
+   0.26
+  ],
+  "EUR": [
+   8.3,
+   9.6
+  ],
+  "USD": [
+   7.7,
+   7.85
+  ]
+ },
+ "originalSha256": "864cae1257e3501d6dca6adb3731155cb1994fa4d5aaed50da662802f5dffc12 (hash of file as frozen, before corrections[] were appended; expected values untouched)"
+}

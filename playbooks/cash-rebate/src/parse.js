@@ -1,0 +1,177 @@
+/*
+ * Instant, offline reading of a purchase description, e.g.
+ *   "¥12,000 dinner in Osaka, Apple Pay"   "HK$800 Wellcome"   "Agoda hotel 2,400 HKD"
+ * Returns only what it found; the page fills the rest with defaults or asks Claude.
+ * Foreign amounts are converted with APPROX rates (HKD per unit) — rough, labelled as such.
+ */
+(function (root) {
+  const APPROX = { date: "2026-12", JPY: 0.052, CNY: 1.08, KRW: 0.0056, TWD: 0.24, THB: 0.22, MOP: 0.97, SGD: 5.8, USD: 7.78, EUR: 8.4, GBP: 9.9, AUD: 5.1 };
+
+  // currency tokens, checked in order (longer/more specific first)
+  const CUR = [
+    [/hk\$|hkd|港幣|港元/i, "HKD"], [/nt\$|twd|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/s\$|sgd|新加坡元|新幣/i, "SGD"],
+    [/a\$|aud|澳元|澳幣/i, "AUD"], [/rmb|cny|人民幣|￥(?=\s*\d)|元(?!朗)/i, "CNY"], [/jpy|yen|円|日圓|日元/i, "JPY"], [/¥/, "JPY?"],
+    [/₩|krw|\bwon\b|韓圜|韓元/i, "KRW"], [/฿|thb|baht|泰銖/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|英鎊/i, "GBP"],
+  ];
+  const PLACES = [
+    [/japan|tokyo|osaka|kyoto|fukuoka|sapporo|okinawa|日本|東京|大阪|京都|福岡|北海道|沖繩/i, "JPY"],
+    [/korea|seoul|busan|韓國|首爾|釜山/i, "KRW"], [/taiwan|taipei|台灣|台北|台中|高雄/i, "TWD"],
+    [/thailand|bangkok|phuket|chiang mai|泰國|曼谷|布吉|清邁/i, "THB"], [/macau|macao|澳門/i, "MOP"],
+    [/china|shenzhen|shanghai|beijing|guangzhou|內地|大陸|深圳|上海|北京|廣州|珠海/i, "CNY"], [/singapore|新加坡/i, "SGD"],
+    [/\busa?\b|america|new york|los angeles|san francisco|美國|紐約/i, "USD"], [/\buk\b|london|britain|英國|倫敦/i, "GBP"],
+    [/paris|france|italy|rome|germany|spain|europe|法國|巴黎|意大利|德國|西班牙|歐洲/i, "EUR"], [/australia|sydney|melbourne|澳洲|悉尼/i, "AUD"],
+  ];
+  // Merchants: [pattern, canonical name, category, channel?, overseas-registered (charges HKD from abroad)?]
+  const MERCHANTS = [
+    [/sushiro|壽司郎/i, "Sushiro", "dining"], [/tam ?jai|譚仔/i, "TamJai", "dining"], [/mcdonald|麥當勞/i, "McDonald's", "dining"], [/starbucks|星巴克/i, "Starbucks", "dining"],
+    [/maxim|美心/i, "Maxim's", "dining"], [/foodpanda/i, "foodpanda", "dining", "online"], [/keeta/i, "Keeta", "dining", "online"], [/deliveroo/i, "Deliveroo", "dining", "online"],
+    [/wellcome|惠康/i, "Wellcome", "supermarket"], [/park ?n ?shop|百佳/i, "ParknShop", "supermarket"], [/aeon|永旺/i, "AEON", "supermarket"], [/yata|一田/i, "YATA", "supermarket"],
+    [/city'?super/i, "city'super", "supermarket"], [/\bfusion\b|\btaste\b/i, "Fusion/Taste", "supermarket"], [/759/i, "759 Store", "supermarket"], [/hktv ?mall/i, "HKTVmall", "shopping", "online"],
+    [/uniqlo/i, "Uniqlo", "shopping"], [/muji|無印/i, "MUJI", "shopping"], [/ikea/i, "IKEA", "shopping"], [/sephora/i, "Sephora", "shopping"], [/decathlon/i, "Decathlon", "shopping"],
+    [/fortress|豐澤/i, "Fortress", "shopping"], [/broadway|百老滙/i, "Broadway", "shopping"], [/mannings|萬寧/i, "Mannings", "shopping"], [/watsons|屈臣氏/i, "Watsons", "shopping"],
+    [/apple store|apple\.com/i, "Apple Store", "shopping"], [/taobao|淘寶/i, "Taobao", "shopping", "online", true], [/amazon/i, "Amazon", "shopping", "online", true],
+    [/familymart/i, "FamilyMart", "shopping"], [/olive ?young/i, "OLIVE YOUNG", "shopping"], [/\bsuica\b/i, "Suica", "travel"], [/t-?money/i, "Tmoney", "travel"],
+    [/agoda/i, "Agoda", "travel", "online", true], [/booking\.com|\bbooking\b/i, "Booking.com", "travel", "online", true], [/airbnb/i, "Airbnb", "travel", "online", true],
+    [/trip\.com|攜程/i, "Trip.com", "travel", "online"], [/klook/i, "Klook", "travel", "online"], [/cathay|國泰/i, "Cathay Pacific", "travel"], [/hk ?express|香港快運/i, "HK Express", "travel"],
+    [/uber/i, "Uber", "travel", "online", true], [/netflix/i, "Netflix", "shopping", "online", true], [/spotify/i, "Spotify", "shopping", "online", true],
+    [/xiaomi|小米/i, "Xiaomi", "shopping"], [/sogo|崇光/i, "SOGO", "shopping"], [/k11/i, "K11", "shopping"],
+    [/clp|中電/i, "CLP", "bills"], [/hk ?electric|港燈/i, "HK Electric", "bills"], [/towngas|煤氣/i, "Towngas", "bills"],
+  ];
+
+  // Hong Kong restaurant chains (traditional and simplified spellings), all dining
+  const DINING_CHAINS = [
+    [/on-?yasai|溫野菜|温野菜/i, "On-Yasai 溫野菜"], [/caf[eé] de coral|大家樂|大家乐/i, "Café de Coral"], [/fairwood|大快活/i, "Fairwood"],
+    [/yoshinoya|吉野家/i, "Yoshinoya"], [/sukiya|すき家/i, "Sukiya"], [/tai ?hing|太興|太兴/i, "Tai Hing"], [/tsui ?wah|翠華|翠华/i, "Tsui Wah"],
+    [/genki|元氣壽司|元气寿司/i, "Genki Sushi"], [/itamae|板長|板长/i, "Itamae Sushi"], [/sen-?ryo|千両|千兩|爭鮮|争鲜/i, "Sen-ryo"], [/kura sushi|藏壽司|藏寿司/i, "Kura Sushi"],
+    [/gyu-?kaku|牛角/i, "Gyu-Kaku"], [/ichiran|一蘭|一兰/i, "Ichiran"], [/ippudo|一風堂|一风堂/i, "Ippudo"], [/din tai fung|鼎泰豐|鼎泰丰/i, "Din Tai Fung"],
+    [/haidilao|海底撈|海底捞/i, "Haidilao"], [/tim ho wan|添好運|添好运/i, "Tim Ho Wan"], [/super star|稻香/i, "Super Star / Tao Heung"], [/敍福樓|敘福樓|叙福楼/i, "Chui Fook Lau"],
+    [/saizeriya|薩莉亞|萨莉亚/i, "Saizeriya"], [/pizza ?hut|必勝客|必胜客/i, "Pizza Hut"], [/domino'?s/i, "Domino's"], [/\bkfc\b|肯德基/i, "KFC"], [/burger king/i, "Burger King"],
+    [/mos burger/i, "MOS Burger"], [/shake ?shack/i, "Shake Shack"], [/\bsubway\b/i, "Subway"], [/pepper lunch/i, "Pepper Lunch"], [/pacific coffee/i, "Pacific Coffee"],
+    [/%? ?arabica/i, "% Arabica"], [/blue bottle/i, "Blue Bottle"], [/tim hortons/i, "Tim Hortons"], [/lan fong yuen|蘭芳園|兰芳园/i, "Lan Fong Yuen"],
+    [/australia dairy|澳洲牛奶公司/i, "Australia Dairy Company"], [/kam wah|金華冰廳/i, "Kam Wah Café"], [/honolulu|檀島/i, "Honolulu Café"], [/mak'?s noodle|麥奀/i, "Mak's Noodle"],
+    [/ho hung kee|何洪記/i, "Ho Hung Kee"], [/maxim'?s palace|美心皇宮/i, "Maxim's Palace"], [/simply life/i, "Simply Life"], [/jade garden|翠園/i, "Jade Garden"],
+    [/lady m\b/i, "Lady M"], [/mr\.? steak|steak ?house/i, "Steakhouse"], [/pret a manger|\bpret\b/i, "Pret A Manger"], [/watami|和民/i, "Watami"],
+    [/nan ?tei|南亭/i, "Nantei"], [/little sheep|小肥羊/i, "Little Sheep"], [/coco ?ichibanya|壹番屋/i, "CoCo Ichibanya"], [/hutong|胡同/i, "Hutong"],
+  ];
+  // Restaurants inside hotels are their own category: HSBC's RYC dining (Visa Signature extra 3X) excludes them.
+  const HOTEL = /st\.? ?regis|four seasons|mandarin oriental|landmark mandarin|peninsula|ritz[- ]?carlton|rosewood|grand hyatt|park hyatt|hyatt|conrad|shangri-?la|intercontinental|regent hong kong|\bregent\b|cordis|langham|marriott|\bw hong kong\b|upper house|the murray|hotel icon|eaton hk|harbour grand|sheraton|kerry hotel|the mira|hilton|半島|文華|四季|瑞吉|麗晶|香格里拉|萬豪|朗廷|君悅|酒店/i;
+  const STAY = /\bstay\b|room|night|nights|booking|booked|agoda|booking\.com|trip\.com|expedia|hotels\.com|check[- ]?in|住宿|訂房|房間/i;
+
+  // Words that say a name is a place to eat ("中華小館", "XX Kitchen"), used only when nothing else set a category
+  const EATERY = /小館|小馆|菜館|菜馆|酒家|酒樓|酒楼|茶樓|茶楼|茶居|茶室|飯店|饭店|食堂|冰室|冰廳|冰厅|燒臘|烧腊|燒味|烧味|麵家|麵館|面馆|面家|粉麵|粉面|粥|點心|点心|甜品|糖水|餐室|餐廳|餐厅|小廚|小厨|私房菜|火鍋|火锅|打邊爐|鍋物|串燒|串烧|燒鳥|烧鸟|烤肉|燒肉|烧肉|野菜|拉麵|拉面|丼|定食|壽司|寿司|鮨|和食|洋食|居酒屋|料理|食府|美食|咖啡|酒吧|bistro|grill|trattoria|osteria|pizzeria|pizza|steak|bbq|barbecue|noodle|dumpling|burger|bakery|patisserie|tea ?house|eatery|diner|canteen|brasserie|tavern|\bpub\b|omakase|yakiniku|yakitori|shabu|hot ?pot|\bthai\b|vietnam|\bpho\b|curry|tapas|taqueria/i;
+  // What's left of the text once amounts, currencies, payment and time words are taken out: the name she typed
+  const NOISE = /hk\$|nt\$|us\$|s\$|a\$|hkd|rmb|cny|jpy|usd|eur|gbp|[¥￥$€£₩฿]|\d[\d,.]*\s*(?:萬|k\b)?|\b(?:online|in ?store|apple ?pay|google ?pay|samsung ?pay|card|credit card|octopus|alipay|wechat ?pay|wechat|payme|today|yesterday|paid|for|at|on|in|with|the|hk|hong kong)\b|琴日|昨日|今日|碌卡|信用卡|八達通|支付寶|微信|網購|網上|門市|[,.;:!?()\[\]\/+\-–—_·、，。；：！？「」]/gi;
+  const CATS = [
+    [/tax|交稅|稅單|稅款/i, "tax"], [/tuition|學費|exam fee|考試費|course fee|cuhk fee/i, "tuition"],
+    [/dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|bar\b|食飯|晚飯|午餐|早餐|餐廳|茶餐廳|ramen|sushi|izakaya|居酒屋|拉麵|壽司|燒肉|火鍋|dim sum|飲茶|meal|dining/i, "dining"],
+    [/supermarket|grocer|超市|買餸/i, "supermarket"],
+    [/hotel|flight|air ?ticket|airline|機票|酒店|train|jr pass|taxi|的士|transport|交通/i, "travel"],
+    [/insurance|保險|保費|premium/i, "insurance"],
+    [/bill|electricity|water|gas bill|broadband|phone bill|電費|水費|差餉|管理費|rent|租/i, "bills"],
+    [/shop|shopping|clothes|shoes|bag|cosmetic|skincare|phone|laptop|iphone|ipad|camera|electronics|買衫|購物|電器/i, "shopping"],
+  ];
+
+  function amountIn(text) {
+    // 1.2萬 / 12k / 12,000.50
+    let m = text.match(/(\d+(?:\.\d+)?)\s*萬/);
+    if (m) return parseFloat(m[1]) * 10000;
+    m = text.match(/(\d+(?:\.\d+)?)\s*k\b/i);
+    if (m) return parseFloat(m[1]) * 1000;
+    const nums = [...text.matchAll(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g)].map((x) => parseFloat(x[0].replace(/,/g, "")));
+    const big = nums.filter((n) => !(n === 759)); // store name
+    return big.length ? Math.max(...big) : null;
+  }
+
+
+  // A date in the text: "12/8" (month first, as Ines writes it: 8 Dec; "25/12" is read day first), "12/8/2026", "12 Dec", "Dec 12", "12月12日".
+  // Without a year, a date later than today is last year's. Returns { date: "YYYY-MM-DD", rest: text without it } or null.
+  const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+  const pad2 = (n) => String(n).padStart(2, "0");
+  function localToday() { const x = new Date(); return x.getFullYear() + "-" + pad2(x.getMonth() + 1) + "-" + pad2(x.getDate()); }
+  function dateIn(text, todayStr) {
+    const t = String(text || ""), base = todayStr || localToday();
+    let m, d, mo, y;
+    if ((m = t.match(/(?<![\d\/.$])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d\/])/))) { const a = +m[1], b = +m[2]; if (a > 12) { d = a; mo = b; } else { mo = a; d = b; } y = m[3]; }
+    else if ((m = t.match(/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})[日號号]?/))) { y = m[1]; mo = +m[2]; d = +m[3]; }
+    else if ((m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s+(\d{4}))?(?![a-z])/i))) { d = +m[1]; mo = MON[m[2].toLowerCase()]; y = m[3]; }
+    else if ((m = t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4}))?/i))) { mo = MON[m[1].toLowerCase()]; d = +m[2]; y = m[3]; }
+    if (!m || !(mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return null;
+    const yr = y ? (+y < 100 ? 2000 + +y : +y) : +base.slice(0, 4);
+    let iso = yr + "-" + pad2(mo) + "-" + pad2(d);
+    if (new Date(iso + "T12:00:00Z").getUTCDate() !== d) return null; // 31/11
+    if (!y && iso > base) iso = yr - 1 + iso.slice(4);
+    return { date: iso, rest: (t.slice(0, m.index) + " " + t.slice(m.index + m[0].length)).replace(/\s+/g, " ").trim() };
+  }
+
+  function quickParse(text) {
+    let t = String(text || "");
+    const out = { found: [] };
+    if (!t.trim()) return out;
+    const dt = dateIn(t);
+    if (dt) { out.date = dt.date; out.found.push("date"); t = dt.rest; }
+
+    // currency + place
+    let cur = null;
+    for (const [re, c] of CUR) if (re.test(t)) { cur = c; break; }
+    let placeCur = null;
+    for (const [re, c] of PLACES) if (re.test(t)) { placeCur = c; break; }
+    if (cur === "JPY?") cur = placeCur === "CNY" || /taobao|淘寶|天貓|tmall|京東|jd\.com|拼多多/i.test(t) ? "CNY" : placeCur === "TWD" ? "TWD" : "JPY";
+    const overseas = !!placeCur;
+
+    // merchant
+    let merch = null;
+    for (const m of MERCHANTS) if (m[0].test(t)) { merch = m; break; }
+    if (!merch) for (const [re, name] of DINING_CHAINS) if (re.test(t)) { merch = [re, name, "dining"]; break; }
+    if (merch) { out.merchant = merch[1]; out.category = merch[2]; if (merch[3]) out.channel = merch[3]; out.found.push("merchant"); }
+
+    // channel / payment
+    if (/online|網購|網上|\bapp\b|website|\.com\b|e-?shop/i.test(t)) out.channel = "online";
+    if (/in ?store|門市|實體/i.test(t)) out.channel = "instore";
+    if (/top ?up|增值|充值/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) ? "octopus" : "ewallet_topup";
+    else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
+    else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
+    else if (/(online|e-?)banking|網上理財|bill ?pay|繳費靈|ppS\b/i.test(t)) out.payment = "billpay";
+    else if (/apple ?pay|google ?pay|samsung ?pay|card|碌卡|信用卡/i.test(t)) out.payment = "card";
+
+    // category (merchant wins unless a stronger word appears)
+    if (HOTEL.test(t) && !STAY.test(t) && !overseas && !/flight|機票/i.test(t)) { out.category = "hoteldining"; out.found.push("category"); }
+    else for (const [re, c] of CATS) if (re.test(t)) { if (!out.category || c === "tax" || c === "tuition" || (c === "dining" && out.category !== "supermarket")) out.category = c; break; }
+    // a name nothing above knows: keep it as the merchant, and call it dining if it reads like a restaurant
+    if (!out.merchant) {
+      const rest = t.replace(NOISE, " ").replace(/\s+/g, " ").trim();
+      if (rest.length >= 2 && !out.category) { out.merchant = rest.slice(0, 40); out.merchantGuess = true; }
+    }
+    if (!out.category && EATERY.test(t)) { out.category = "dining"; out.categoryGuess = true; out.found.push("category"); }
+    if (out.category === "tax" && !out.payment) out.payment = "billpay";
+
+    // amount + currency mode
+    const amt = amountIn(t);
+    const dcc = /\bdcc\b|charged? (me )?in hkd|pay in hkd|選港幣|港幣結算/i.test(t);
+    if (dcc || (cur === "HKD" && overseas && out.channel !== "online")) {
+      out.currency = "dcc"; out.region = "overseas";
+      if (amt != null) out.amount = amt;
+    } else if (cur && cur !== "HKD") {
+      out.currency = "fx"; out.region = "overseas"; out.fxCurrency = cur;
+      if (amt != null) { out.fxAmount = amt; out.amount = Math.round(amt * APPROX[cur] * 100) / 100; out.approx = true; }
+    } else if (!cur && placeCur && amt != null && out.channel !== "online") {
+      // "dinner in Osaka 12000" → assume local currency
+      out.currency = "fx"; out.region = "overseas"; out.fxCurrency = placeCur; out.fxAmount = amt;
+      out.amount = Math.round(amt * APPROX[placeCur] * 100) / 100; out.approx = true; out.assumedCurrency = true;
+    } else {
+      out.currency = "hkd";
+      if (amt != null) out.amount = amt;
+      // Agoda, Booking.com, Amazon …: the country on the statement line decides ("AGODA.COM … HK" is local spend).
+      // Without "hk" we assume the usual overseas billing and say so (regionGuess).
+      const hkCoded = /\bhk\b(?!\s*\$)|hong kong|香港/i.test(t);
+      out.region = merch && merch[4] ? (hkCoded ? "hk" : "overseas") : overseas ? "overseas" : "hk";
+      if (merch && merch[4] && !hkCoded) out.regionGuess = true;
+    }
+    if (amt != null) out.found.push("amount");
+    if (cur || placeCur) out.found.push("currency");
+    return out;
+  }
+
+  const api = { quickParse, dateIn, APPROX };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.QuickParse = api;
+})(typeof window !== "undefined" ? window : globalThis);
