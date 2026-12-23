@@ -188,7 +188,7 @@ button.link{border:0;background:none;color:var(--blue);min-height:32px;padding:0
   <form id="exForm" autocomplete="off">
     <label for="exText" class="ql">What did you spend?</label>
     <div class="say"><input id="exText" enterkeyhint="go" placeholder="lunch 68, taxi 45 octopus, coffee 38 hsbc red"><button type="submit" id="exGo">Log</button></div>
-    <div class="exopts"><div class="seg" id="exPay" aria-label="Paid with"><button type="button" data-v="cash">Cash</button><button type="button" data-v="octopus_spend">Octopus</button><button type="button" data-v="ewallet">PayMe / Alipay / WeChat</button></div><input type="date" id="exDate" aria-label="Date"></div>
+    <div class="exopts"><div class="seg" id="exPay" aria-label="Paid with"><button type="button" data-v="cash">Cash</button><button type="button" data-v="octopus_spend">Octopus</button><button type="button" data-v="ewallet">PayMe / Alipay / WeChat</button><button type="button" data-v="uk_chase">UK Chase</button></div><input type="date" id="exDate" aria-label="Date"></div>
   </form>
   <div id="exPreview" aria-live="polite"></div>
   <p class="small" id="exMsg"></p>
@@ -1680,7 +1680,7 @@ function renderFlags() {
 
 // ---------- Expenses: one line → many entries (cash, Octopus, e-wallets), saved in the same log as card purchases ----------
 const EXCAT = { dining: "Food & drink", supermarket: "Groceries", transport: "Transport", shopping: "Shopping", entertainment: "Fun", health: "Health", personal: "Personal care", bills: "Bills", travel: "Travel", tuition: "Tuition", insurance: "Insurance", tax: "Tax", other: "Other" };
-const EXPAY = { cash: "Cash", octopus_spend: "Octopus", ewallet: "PayMe / Alipay / WeChat" };
+const EXPAY = { cash: "Cash", octopus_spend: "Octopus", ewallet: "PayMe / Alipay / WeChat", uk_chase: "UK Chase" };
 // Cash-type methods, then the credit cards in your wallet (as "card:<id>").
 function exPayList() { return [...Object.entries(EXPAY), ...profile.wallet.map((id) => ["card:" + id, cardName(id)])]; }
 function exCatOf(c) { return c === "hoteldining" ? "dining" : EXCAT[c] ? c : "other"; }
@@ -1700,6 +1700,7 @@ const EXPAYKW = [
   ["card:hsbc-vs", /(?:\b(?:paid\s+)?(?:by|with|on)\s+)?\b(?:visa\s+signature|hsbc\s+vs)\b/i],
   ["card:citi-pm", /(?:\b(?:paid\s+)?(?:by|with|on)\s+)?\b(?:citi(?:\s+pm)?|premiermiles)\b/i],
   ["card:hs-cuhk", /(?:\b(?:paid\s+)?(?:by|with|on)\s+)?\b(?:cuhk(?:\s+card)?|hang\s+seng)\b/i],
+  ["uk_chase", /(?:\b(?:paid\s+)?(?:by|with|on|via)\s+)?\b(?:uk\s+chase|chase(?:\s+uk)?)\b/i],
   ["cash", /(?:\b(?:paid\s+)?(?:by|with|in|via)\s+)?(?:\bcash\b|現金)/i],
   ["octopus_spend", /(?:\b(?:paid\s+)?(?:by|with|via|on)\s+)?(?:\b(?:octopus|oct|8dt)\b|八達通)/i],
   ["ewallet", /(?:\b(?:paid\s+)?(?:by|with|via|on)\s+)?(?:\b(?:payme|alipay ?hk|alipay|wechat ?pay|wechat|fps)\b|支付寶|微信)/i],
