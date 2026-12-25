@@ -29,9 +29,10 @@
       "miles": 0,
       "milesBasis": "absent",
       "cashBasis": "bank",
-      "note": "$1 +FUN Dollar = HK$1 at Hang Seng's partner shops.",
-      "limits": "Hang Seng's terms offer no way to turn +FUN Dollars into miles.",
+      "note": "$1 +FUN Dollar = HK$1 off your card bill (from $10) or at Hang Seng's partner shops.",
+      "limits": "No way to turn +FUN Dollars into miles was found in Hang Seng's terms or its +FUN Centre.",
       "sources": [
+        "https://www.hangseng.com/zh-hk/personal/cards/plus-fun-centre/",
         "https://www.hangseng.com/content/dam/hase/config/personal/cards/pdfs/en_HK/agreement_generic_eng.pdf",
         "https://www.mrmiles.hk/fun-dollar/"
       ],
@@ -44,8 +45,8 @@
       "transferFee": 200,
       "milesBasis": "bank",
       "cashBasis": "absent",
-      "note": "12 Citi points = 1 Asia Mile. Citi publishes no cash rate.",
-      "limits": "Citi converts at least 18,000 points (1,500 miles) at a time and charges HK$200 per transfer. That fee isn't taken off here.",
+      "note": "12 Citi points = 1 Asia Mile. Citi doesn't publish what the points are worth as cash back.",
+      "limits": "Citi moves points in blocks of 18,000 (1,500 miles) and charges HK$200 per transfer, waived for Citigold and Prestige customers. That fee isn't taken off here.",
       "sources": [
         "https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/",
         "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
@@ -72,7 +73,7 @@
       "milesBasis": "bank",
       "cashBasis": "example",
       "note": "15 Citi points = 1 Asia Mile. 270 points = HK$1 comes from an example in Citi's FAQ (81,000 points = HK$300); Citi can change it.",
-      "limits": "Citi converts at least 18,000 points (1,200 miles) at a time and charges HK$200 per transfer. That fee isn't taken off here. Citi's cash rate can change.",
+      "limits": "Citi moves points in blocks of 18,000 (1,200 miles) and charges HK$200 per transfer, waived for Citigold and Prestige customers. That fee isn't taken off here. Citi's cash rate can change.",
       "sources": [
         "https://www.citibank.com.hk/english/credit-cards/thankyou-rewards/",
         "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
@@ -485,9 +486,9 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629193/TC_TC_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "Counts when 賞世界 is the chosen category. Cap: first HK$100,000 a calendar year across eligible HSBC cards (Red not eligible).",
+          "note": "Counts when 賞世界 is the chosen category. Cap: first HK$100,000 a calendar year across eligible HSBC cards (Red not eligible). HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered.",
           "choice": {
             "key": "ryc",
             "value": "world"
@@ -559,9 +560,9 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "vs-ryc-dining-2027",
@@ -593,7 +594,7 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining.",
           "registration": "hsbc-ryc-2027",
@@ -715,9 +716,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "vs-ryc-home-2027",
@@ -851,7 +852,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
@@ -987,9 +988,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "vs-ryc-shopping-2027",
@@ -1126,7 +1127,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
@@ -1236,9 +1237,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "vs-ryc-lifestyle-2027",
@@ -1359,7 +1360,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
@@ -1806,10 +1807,16 @@
         },
         {
           "payment": [
-            "ewallet",
+            "ewallet"
+          ],
+          "rate": 0.004,
+          "label": "Paying through an e-wallet (PayMe, AlipayHK, WeChat Pay) earns basic 0.4% only"
+        },
+        {
+          "payment": [
             "ewallet_topup"
           ],
-          "label": "E-wallet payments and top-ups earn nothing"
+          "label": "E-wallet top-ups earn nothing"
         },
         {
           "payment": [
@@ -1874,7 +1881,7 @@
         {
           "id": "pm-cny-mop",
           "kind": "base",
-          "label": "RMB / MOP spend HK$8 = 1 mile (not counted as foreign currency)",
+          "label": "RMB / MOP spend HK$8 = 1 mile (Citi leaves both out of the foreign rate)",
           "rate": 0.125,
           "when": {
             "currency": [
@@ -1963,7 +1970,7 @@
         {
           "regionCurrency": "overseas-hkd",
           "rate": 0,
-          "label": "Paying in HKD at an overseas merchant earns no points (and a 1% fee)"
+          "label": "Paying in HKD at an overseas merchant: treated as no points, because Citi's terms don't say (and a 1% fee)"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Citi fee schedule, 1 Dec 2025).",
@@ -2135,11 +2142,11 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-world-2027",
@@ -2171,7 +2178,7 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2209,11 +2216,11 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-dining-2027",
@@ -2245,7 +2252,7 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2369,11 +2376,11 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-home-2027",
@@ -2507,7 +2514,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2645,11 +2652,11 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-shopping-2027",
@@ -2786,7 +2793,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2898,11 +2905,11 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-lifestyle-2027",
@@ -3023,7 +3030,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -3165,10 +3172,16 @@
         },
         {
           "payment": [
-            "ewallet",
+            "ewallet"
+          ],
+          "rate": 0.004,
+          "label": "Paying through an e-wallet (PayMe, AlipayHK, WeChat Pay) earns basic 0.4% only"
+        },
+        {
+          "payment": [
             "ewallet_topup"
           ],
-          "label": "E-wallet payments and top-ups (PayMe, Alipay, WeChat Pay) earn nothing"
+          "label": "E-wallet top-ups earn nothing"
         },
         {
           "payment": [
@@ -3337,19 +3350,19 @@
         },
         {
           "payment": [
-            "billpay",
-            "octopus"
+            "billpay"
           ],
           "rate": 0,
-          "label": "Bill payments and Octopus auto top-up earn nothing in this programme"
+          "label": "Bill payments earn nothing"
         },
         {
           "payment": [
             "ewallet",
-            "ewallet_topup"
+            "ewallet_topup",
+            "octopus"
           ],
           "rate": 0.004,
-          "label": "E-wallets: counted at the basic 0.4% (DBS only counts the first HK$5,000 a month)"
+          "label": "E-wallets and Octopus top-ups: counted at the basic 0.4%, on DBS's first HK$5,000 a month"
         },
         {
           "regionCurrency": "overseas-hkd",
@@ -3499,19 +3512,19 @@
         },
         {
           "payment": [
-            "billpay",
-            "octopus"
+            "billpay"
           ],
           "rate": 0,
-          "label": "Bill payments and Octopus auto top-up earn nothing in this programme"
+          "label": "Bill payments earn nothing"
         },
         {
           "payment": [
             "ewallet",
-            "ewallet_topup"
+            "ewallet_topup",
+            "octopus"
           ],
           "rate": 0.004,
-          "label": "E-wallets: counted at the basic 0.4% (DBS only counts the first HK$5,000 a month)"
+          "label": "E-wallets and Octopus top-ups: counted at the basic 0.4%, on DBS's first HK$5,000 a month"
         },
         {
           "regionCurrency": "overseas-hkd",
@@ -4097,6 +4110,10 @@
   "mileValue": {
     "default": 0.1,
     "basis": "assumption",
-    "note": "No bank publishes what a mile is worth in HK$. HK$0.10 is this app's estimate, and it equals HSBC's own choice of HK$1 or 10 miles. Change it to what your flights are worth."
+    "note": "We found no bank that says what a mile is worth when you spend it. HK$0.10 is this app's estimate, and it equals HSBC's own choice of HK$1 or 10 miles. Change it to what your flights are worth.",
+    "sources": [
+      "https://av.sc.com/hk/content/docs/hk-amtd-tnc.pdf"
+    ],
+    "sourceNote": "Standard Chartered charges HK$0.1 for each mile taken back on its Asia Miles time deposit (clause 5, from 1 Dec 2026). A penalty, not a value when spent."
   }
 }

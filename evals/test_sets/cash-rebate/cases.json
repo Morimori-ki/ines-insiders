@@ -1246,6 +1246,64 @@
       }
     },
     {
+      "id": "hsbc-ewallet-basic",
+      "why": "RewardCash clause 7(e)(v) excludes only buying or reloading e-wallets; the extras exclude paying with one. 1,000 dining x 0.4% = 4 on both",
+      "wallet": [
+        "hsbc-vs",
+        "hsbc-premier"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining",
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 4,
+          "hsbc-premier": 4
+        }
+      }
+    },
+    {
+      "id": "hsbc-ewallet-topup",
+      "why": "E-wallet reloads earn nothing (clause 7(e)(v))",
+      "wallet": [
+        "hsbc-red",
+        "hsbc-vs",
+        "hsbc-premier"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "payment": "ewallet_topup"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 0,
+          "hsbc-vs": 0,
+          "hsbc-premier": 0
+        }
+      }
+    },
+    {
+      "id": "eminent-octopus",
+      "why": "DBS terms 3.4 count Octopus top-ups with e-wallets: DBS$2 on HK$500 = 27.8 miles x 0.08 = 2.22",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 500,
+        "payment": "octopus"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 2.22
+        }
+      }
+    },
+    {
       "id": "black-local",
       "why": "DBS$2 per HK$250: 9.6 DBS$ = 200 miles = HK$20",
       "wallet": [
