@@ -66,7 +66,7 @@ Check the bank's own offer page first, then Mr Miles and Siu C flymiles, then a 
 
 ## The page
 
-Two tabs. **Pay** has one input: no payment in the text compares cards; a card, cash, Octopus or wallet in the text logs it. **Wallet** runs cards, offers, caps, statement import, with Settings and backup behind a link.
+Two tabs. **Pay** has one input: no payment in the text compares cards; a card, cash, Octopus or wallet in the text logs it. Below it, the month is one closed line that opens upward to the wheel, then to each category's log. **Wallet** runs cards, offers, caps, statement import, with Settings and backup behind a link.
 
 The look is the forest (Agnes, 25 Dec 2026): one theme block marked `FOREST` in the page, scenery drawn by `sceneSvg()`. The scenery is fixed: it does not count days or expenses until Agnes approves the tree rule.
 

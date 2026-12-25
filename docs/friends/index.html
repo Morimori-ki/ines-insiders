@@ -71,7 +71,7 @@ html details.other>summary>span:last-of-type{margin-left:auto}
 #crGate button{margin-top:6px}
 #crGate .link{border:0;background:none;color:var(--ink);text-decoration:underline;min-height:44px;margin-top:14px}
 @media (display-mode: standalone){body{padding-top:env(safe-area-inset-top)}}
-#crInstall{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:22px;padding:0 18px}
+#crInstall{position:fixed;right:16px;top:calc(8px + env(safe-area-inset-top));z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:22px;padding:0 18px}
 #crGate button:disabled{opacity:.6}
 .crAct{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#crPwForm{display:grid;gap:8px;max-width:360px}#crPwForm[hidden],#crInv[hidden]{display:none}
 </style>
@@ -502,7 +502,7 @@ html details.more>summary,.offer details summary,details.od summary{color:var(--
 .scene{position:relative;z-index:-1;height:214px;margin:8px calc(50% - 50vw) 0;pointer-events:none}
 .scene.home{clip-path:inset(0 0 -20000px)}
 /* the picture takes whatever room is left, so the month's line rests at the foot of the first screen */
-#v-pay{padding-bottom:0}#v-pay>.col{display:flex;flex-direction:column;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);padding-bottom:16px}#exMonthBox:not([hidden]){flex:1;display:flex;flex-direction:column}#exMonthBox .scene{flex:1 0 214px}#ledger:not(:empty){padding-bottom:24px}
+#v-pay{padding-bottom:0}#v-pay>.col{display:flex;flex-direction:column;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px - env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}#exMonthBox:not([hidden]){flex:1;display:flex;flex-direction:column}#exMonthBox .scene{flex:1 0 214px}#ledger:not(:empty){padding-bottom:24px}
 .scene svg{position:absolute;left:50%;bottom:0;width:390px;height:214px;margin-left:-195px;overflow:visible}
 .scene::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:20000px;background:var(--ground)}
 #v-wallet .scene{height:112px;margin-top:24px}#v-wallet .scene svg{height:112px}#v-wallet{padding-bottom:0}
@@ -532,9 +532,16 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 .mlist{background:var(--card);border-radius:18px;padding:4px 16px 14px;margin-top:12px}.mlist .logrow{margin-top:14px}
 /* the month: one closed line on the ground; opens to the wheel, then each category to its log (Agnes, 25 Dec 2026) */
 .panel{background:var(--card);border-radius:20px;padding:0 16px;margin:0 -8px}
+/* open: a panel that rises from the foot of the screen, with the forest still showing behind it; the list scrolls inside */
+#v-pay.sheet>.col{height:calc(100vh - 64px);height:calc(100svh - 64px - env(safe-area-inset-top));min-height:500px;padding-bottom:0}.sheet #exMonthBox{min-height:0}
+.sheet #exMonthBox .scene{flex:0 0 130px;margin-top:4px}.sheet #exMonthBox .scene.up{flex-basis:78px}.sheet .scene svg{top:0;bottom:auto}
+.sheet .panel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -22px;padding:0 22px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
+.sheet .fold.top{position:sticky;top:0;z-index:2;background:var(--card);margin:0 -4px;padding:0 4px;width:calc(100% + 8px);touch-action:none}
+.sheet .wheel svg{width:196px;height:196px}@media(max-width:359px){.fold.top{font-size:15px;gap:8px}.fold.top .num{font-size:16px}.sheet .wheel svg{width:170px;height:170px}}
+.panel.rise{animation:rise .28s ease-out}@keyframes rise{from{transform:translateY(55%)}}
 .panel button{border:0;background:none;border-radius:6px}.fold{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:0;font-weight:500}.panel .fold:hover{background:none}
 .fold>span:first-of-type{flex:1}.fold .num{font-weight:700}.fold::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 5px 2px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}.fold[aria-expanded=true]::after{transform:rotate(-135deg);margin-bottom:-5px}
-.fold{scroll-margin-top:64px}.fold.top{min-height:60px;font-weight:700}.fold.top .num{font-size:18px;font-weight:800}
+.panel .fold.top:hover{background:var(--card)}.fold.top::after{transform:rotate(-135deg);margin-bottom:-5px}.fold.top[aria-expanded=true]::after{transform:rotate(45deg);margin-bottom:5px}.fold.top{min-height:60px;font-weight:700}.fold.top .num{font-size:18px;font-weight:800}
 .cat{border-top:1px solid var(--line)}.cat .fold{min-height:54px}.cat .fold[aria-expanded=true]{font-weight:700}.cat svg{flex:none;width:34px;height:42px}
 .log{list-style:none;margin:0 -8px 12px;padding:4px 12px;background:light-dark(#eef6e8,#23392d);border-radius:14px}.log li+li{border-top:1px solid var(--line)}
 .panel .log .ent{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:6px 0;text-align:left;font-size:16px;line-height:1.35}.panel .log .ent:hover{background:none;text-decoration:underline}.ent>span:first-child{flex:1;overflow-wrap:anywhere}.ent .small{display:block;font-weight:500}
@@ -1790,15 +1797,16 @@ function sceneSvg(front) {
   const back = GROVE.filter((t) => t[2] < 466), near = GROVE.filter((t) => t[2] >= 466);
   const front1 = front === "card"
     ? '<ellipse cx="196" cy="562" rx="68" ry="8" fill="var(--shade)"/>' + at(196, 524, 1, '<rect x="-52" y="-33" width="104" height="66" rx="9" fill="#f0a03c"/><path d="M-52 10H52V24A9 9 0 0 1 43 33H-43A9 9 0 0 1 -52 24Z" fill="#d58220"/><rect x="-41" y="-19" width="19" height="15" rx="3.5" fill="#ffd98a"/><path d="M28 -19q5 6 0 13M34 -22q8 9 0 19" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>', 4) + at(198, 462, 1, BIRD)
-    : at(196, 530, 1, BIRD);
+    : at(196, front === "up" ? 424 : front ? 466 : 530, 1, BIRD);
   const cloud = '<path d="M-36 14a13 13 0 0 1 2-26 20 20 0 0 1 36-6 15 15 0 0 1 24 9 12 12 0 0 1 8 23Z" fill="var(--cloud)"/>';
-  return '<div class="scene' + (front ? "" : " home") + '" aria-hidden="true"><svg viewBox="0 370 390 214">' + (front ? "" : at(74, 292, 1, cloud) + at(318, 338, .72, cloud)) + hills(410, 22, "--hillA", 0) + hills(440, 14, "--hillB", 150) + '<g class="trees">' + row(back) + (front === "card" ? "" : at(143, 465, .82, HUT)) + "</g>" + hills(486, 8, "--ground", 60) + '<g class="trees">' + row(near) + "</g>" + front1 + "</svg></div>";
+  return '<div class="scene' + (!front ? " home" : front === "up" ? " up" : "") + '" aria-hidden="true"><svg viewBox="0 370 390 214">' + (front ? "" : at(74, 292, 1, cloud) + at(318, 338, .72, cloud)) + hills(410, 22, "--hillA", 0) + hills(440, 14, "--hillB", 150) + '<g class="trees">' + row(back) + (front === "card" ? "" : at(143, 465, .82, HUT)) + "</g>" + hills(486, 8, "--ground", 60) + '<g class="trees">' + row(near) + "</g>" + front1 + "</svg></div>";
 }
 
 $("#walletScene").innerHTML = sceneSvg("wallet");
 function renderLedger() {
   const p = purchase();
   const L = $("#ledger");
+  if ($("#v-pay").classList.contains("sheet") !== (exOpen && mode === "idle")) renderExpenses();
   $("#exMonthBox").hidden = mode === "compare" && !!p.amount; // one thing at a time: the comparison, or the month
   if (mode !== "compare") { L.innerHTML = ""; $("#sum").innerHTML = ""; $("#det").hidden = true; return; }
   $("#parseBtn").style.display = "none"; // Check now sits beside the amount line
@@ -2396,8 +2404,10 @@ function renderExpenses() {
   const rows = txs.filter((t) => (t.date || "").startsWith(exMonth));
   const spend = rows.filter((t) => !exIsTopup(t)), tops = rows.filter(exIsTopup);
   const total = spend.reduce((s, t) => s + (t.amount || 0), 0);
-  let html = sceneSvg() + '<div class="panel"><button type="button" class="fold top" data-exopen="1" aria-expanded="' + exOpen + '"><span>' + esc(name(0)) + " spending</span>" + '<span class="' + (spend.length ? 'num">HK$' + Math.round(total).toLocaleString("en-HK") : 'mute small">Nothing logged yet') + "</span></button>";
-  if (exOpen) {
+  const open = exOpen && mode === "idle", old = $(".sheet .panel"), top = old ? old.scrollTop : 0; // typing a purchase puts the panel away until it's saved
+  $("#v-pay").classList.toggle("sheet", open);
+  let html = sceneSvg(open ? (exPick ? "up" : "open") : "") + '<div class="panel' + (open && !old ? " rise" : "") + '"><button type="button" class="fold top" data-exopen="1" aria-expanded="' + open + '"><span>' + esc(name(0)) + " spending</span>" + '<span class="' + (spend.length ? 'num">HK$' + Math.round(total).toLocaleString("en-HK") : 'mute small">Nothing logged yet') + "</span></button>";
+  if (open) {
     const sum = (key) => { const o = {}; for (const t of spend) { const k = key(t); o[k] = (o[k] || 0) + (t.amount || 0); } return Object.entries(o).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]); };
     const byPay = sum((t) => t.card ? cardName(t.card) : EXPAY[t.payment] || "Cash");
     html += exWheel(sum((t) => exCatOf(t.category)), total, spend) + '<div class="exfoot">' +
@@ -2406,7 +2416,13 @@ function renderExpenses() {
       '<div><button type="button" class="link" data-mo="-1">‹ ' + esc(name(-1)) + "</button>" + (exMonth < now ? '<button type="button" class="link" data-mo="1">' + esc(name(1)) + " ›</button>" : "") + "</div></div>";
   }
   box.innerHTML = html + "</div>";
+  if (top && open) $(".panel").scrollTop = top;
 }
+// Swipe the panel's title down, or press Escape, to close it.
+const exClose = () => { exOpen = false; exPick = exEditing = null; exAll = false; renderExpenses(); $("[data-exopen]").focus({ preventScroll: true }); };
+let exY = null;
+$("#exMonthBox").addEventListener("touchstart", (e) => { exY = exOpen && e.target.closest(".fold.top") ? e.touches[0].clientY : null; }, { passive: true });
+$("#exMonthBox").addEventListener("touchend", (e) => { if (exY != null && e.changedTouches[0].clientY - exY > 40) { e.preventDefault(); exClose(); } exY = null; });
 // Deleting happens at once; the note at the foot of the screen can put it back.
 function exToast(t) {
   let b = $("#exToast"); if (!b) { b = document.createElement("div"); b.id = "exToast"; b.setAttribute("role", "status"); document.body.append(b); }
@@ -2416,9 +2432,9 @@ function exToast(t) {
 }
 $("#exMonthBox").addEventListener("click", (e) => {
   const pk = e.target.closest("[data-pick]"); // tap a slice or its line: that category opens to its log
-  if (pk) { const k = pk.dataset.pick; exPick = exPick === k ? null : k; exAll = false; exEditing = null; renderExpenses(); const n = $('#exMonthBox button[data-pick="' + k + '"]'); if (n) { n.focus({ preventScroll: true }); if (!e.target.closest("button")) n.scrollIntoView({ block: "center" }); } return; }
+  if (pk) { const k = pk.dataset.pick; exPick = exPick === k ? null : k; exAll = false; exEditing = null; renderExpenses(); const n = $('#exMonthBox button[data-pick="' + k + '"]'); if (n) { n.focus({ preventScroll: true }); const p = $(".panel"); if (exPick) p.scrollTop = n.offsetTop - p.offsetTop - 60; } return; }
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.exopen) { exOpen = !exOpen; exPick = exEditing = null; exAll = false; renderExpenses(); const n = $("[data-exopen]"); n.focus({ preventScroll: true }); if (exOpen) n.scrollIntoView({ block: "start" }); }
+  if (b.dataset.exopen) { exOpen = !exOpen; exPick = exEditing = null; exAll = false; renderExpenses(); const n = $("[data-exopen]"); n.focus({ preventScroll: true }); scrollTo(0, 0); }
   else if (b.dataset.exall) { exAll = true; const i = document.querySelectorAll(".log .ent").length; renderExpenses(); const n = document.querySelectorAll(".log .ent")[i]; if (n) n.focus({ preventScroll: true }); }
   else if (b.dataset.mo) { exPick = exEditing = null; exAll = false; const [y, m] = exMonth.split("-").map(Number); const d = new Date(y, m - 1 + Number(b.dataset.mo), 1); exMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); renderExpenses(); }
   else if (b.dataset.exdel) { const t = txs.find((x) => x.id === b.dataset.exdel); exEditing = null; delTx(b.dataset.exdel); if (t) exToast(t); }
@@ -2436,7 +2452,7 @@ $("#exMonthBox").addEventListener("click", (e) => {
     exEditing = null; exMonth = date.slice(0, 7); addTx(u);
   }
 });
-$("#exMonthBox").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest(".exedit") && e.target.tagName === "INPUT") { e.preventDefault(); const s = $("[data-exsave]"); if (s) s.click(); } else if (e.key === "Escape" && exEditing) { exEditing = null; renderExpenses(); } });
+$("#exMonthBox").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest(".exedit") && e.target.tagName === "INPUT") { e.preventDefault(); const s = $("[data-exsave]"); if (s) s.click(); } else if (e.key === "Escape" && exEditing) { exEditing = null; renderExpenses(); } else if (e.key === "Escape" && exOpen) exClose(); });
 
 $("#exDate").value = today(); $("#exDate").max = today();
 
