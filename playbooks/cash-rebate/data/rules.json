@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25f",
+  "version": "2026-12-25g",
   "verifiedOn": "2026-12-25",
   "market": "HK",
   "notes": [
@@ -198,13 +198,14 @@
           },
           "cap": {
             "spend": 16666.67,
-            "per": "year",
+            "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +3%"
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2026-12-31"
+            "to": "2027-03-31",
+            "published": "2026-12-31"
           },
           "choice": {
             "key": "tg",
@@ -215,7 +216,7 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards. HSBC counts it over your level's own 12 months; the app counts the calendar year. Online purchases don't count. HSBC's terms end 31 Dec 2026; no 2027 terms found on 25 Dec 2026.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
           "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too"
         },
         {
@@ -236,13 +237,14 @@
           },
           "cap": {
             "spend": 30000.0,
-            "per": "year",
+            "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2026-12-31"
+            "to": "2027-03-31",
+            "published": "2026-12-31"
           },
           "choice": {
             "key": "tg",
@@ -253,7 +255,7 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards. HSBC counts it over your level's own 12 months; the app counts the calendar year. Online purchases don't count. HSBC's terms end 31 Dec 2026; no 2027 terms found on 25 Dec 2026."
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
         },
         {
           "id": "red-tg-guru",
@@ -273,13 +275,14 @@
           },
           "cap": {
             "spend": 36666.67,
-            "per": "year",
+            "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +6%"
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2026-12-31"
+            "to": "2027-03-31",
+            "published": "2026-12-31"
           },
           "choice": {
             "key": "tg",
@@ -290,7 +293,7 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards. HSBC counts it over your level's own 12 months; the app counts the calendar year. Online purchases don't count. HSBC's terms end 31 Dec 2026; no 2027 terms found on 25 Dec 2026."
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
         }
       ],
       "exclude": [
@@ -1595,13 +1598,14 @@
           },
           "cap": {
             "spend": 16666.67,
-            "per": "year",
+            "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +3%"
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2026-12-31"
+            "to": "2027-03-31",
+            "published": "2026-12-31"
           },
           "choice": {
             "key": "tg",
@@ -1612,7 +1616,7 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards. HSBC counts it over your level's own 12 months; the app counts the calendar year. Online purchases don't count. HSBC's terms end 31 Dec 2026; no 2027 terms found on 25 Dec 2026.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
           "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too"
         },
         {
@@ -1633,13 +1637,14 @@
           },
           "cap": {
             "spend": 30000.0,
-            "per": "year",
+            "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2026-12-31"
+            "to": "2027-03-31",
+            "published": "2026-12-31"
           },
           "choice": {
             "key": "tg",
@@ -1650,7 +1655,7 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards. HSBC counts it over your level's own 12 months; the app counts the calendar year. Online purchases don't count. HSBC's terms end 31 Dec 2026; no 2027 terms found on 25 Dec 2026."
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
         },
         {
           "id": "vs-tg-guru",
@@ -1670,13 +1675,14 @@
           },
           "cap": {
             "spend": 36666.67,
-            "per": "year",
+            "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +6%"
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2026-12-31"
+            "to": "2027-03-31",
+            "published": "2026-12-31"
           },
           "choice": {
             "key": "tg",
@@ -1687,7 +1693,7 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards. HSBC counts it over your level's own 12 months; the app counts the calendar year. Online purchases don't count. HSBC's terms end 31 Dec 2026; no 2027 terms found on 25 Dec 2026."
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
         }
       ],
       "exclude": [
@@ -2941,13 +2947,14 @@
           },
           "cap": {
             "spend": 16666.67,
-            "per": "year",
+            "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +3%"
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2026-12-31"
+            "to": "2027-03-31",
+            "published": "2026-12-31"
           },
           "choice": {
             "key": "tg",
@@ -2958,7 +2965,7 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards. HSBC counts it over your level's own 12 months; the app counts the calendar year. Online purchases don't count. HSBC's terms end 31 Dec 2026; no 2027 terms found on 25 Dec 2026.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
           "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too"
         },
         {
@@ -2979,13 +2986,14 @@
           },
           "cap": {
             "spend": 30000.0,
-            "per": "year",
+            "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2026-12-31"
+            "to": "2027-03-31",
+            "published": "2026-12-31"
           },
           "choice": {
             "key": "tg",
@@ -2996,7 +3004,7 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards. HSBC counts it over your level's own 12 months; the app counts the calendar year. Online purchases don't count. HSBC's terms end 31 Dec 2026; no 2027 terms found on 25 Dec 2026."
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
         },
         {
           "id": "premier-tg-guru",
@@ -3016,13 +3024,14 @@
           },
           "cap": {
             "spend": 36666.67,
-            "per": "year",
+            "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +6%"
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2026-12-31"
+            "to": "2027-03-31",
+            "published": "2026-12-31"
           },
           "choice": {
             "key": "tg",
@@ -3033,7 +3042,7 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards. HSBC counts it over your level's own 12 months; the app counts the calendar year. Online purchases don't count. HSBC's terms end 31 Dec 2026; no 2027 terms found on 25 Dec 2026."
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
         }
       ],
       "exclude": [

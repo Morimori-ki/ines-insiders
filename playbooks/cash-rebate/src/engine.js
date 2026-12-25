@@ -57,6 +57,7 @@
   function periodKey(date, per, statementDay) {
     const d = DAY(date);
     if (per === "year") return d.slice(0, 4);
+    if (per === "april") return "apr" + (Number(d.slice(0, 4)) - (d.slice(5, 7) < "04" ? 1 : 0)); // 1 April to 31 March
     if (per === "promo") return "promo";
     if (per === "half") return d.slice(0, 4) + (Number(d.slice(5, 7)) <= 6 ? "-H1" : "-H2");
     if (per === "statement") {

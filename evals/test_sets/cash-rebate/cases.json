@@ -1834,8 +1834,37 @@
       ]
     },
     {
-      "id": "tg-2027",
-      "why": "Terms end 31 Dec 2026: no Travel Guru extra in 2027, Red earns 0.4%",
+      "id": "tg-2027-march",
+      "why": "GURU until 31 Mar 2027, assumed past HSBC's 31 Dec 2026 terms: 0.4 + 6 = 64, minus 19.50",
+      "wallet": [
+        "hsbc-red"
+      ],
+      "purchase": {
+        "date": "2027-03-31",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 44.5
+        },
+        "warning": {
+          "hsbc-red": "assumed to continue in 2027"
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "world",
+          "tg": "guru"
+        }
+      }
+    },
+    {
+      "id": "tg-cap-over-new-year",
+      "why": "The cap runs April to March: $2,200 used in December leaves nothing in January",
       "wallet": [
         "hsbc-red"
       ],
@@ -1850,6 +1879,45 @@
       "expect": {
         "net": {
           "hsbc-red": -15.5
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "world",
+          "tg": "guru"
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-10",
+          "card": "hsbc-red",
+          "amount": 37000,
+          "currency": "fx",
+          "region": "overseas",
+          "channel": "instore"
+        }
+      ]
+    },
+    {
+      "id": "tg-ended",
+      "why": "The assumption ends 31 Mar 2027: Red earns 0.4% on 1 April",
+      "wallet": [
+        "hsbc-red"
+      ],
+      "purchase": {
+        "date": "2027-04-01",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": -15.5
+        },
+        "warning": {
+          "hsbc-red": "ended on 2027-03-31"
         }
       },
       "settings": {
