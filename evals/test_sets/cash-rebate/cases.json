@@ -1009,7 +1009,7 @@
     },
     {
       "id": "eminent-registered",
-      "why": "5% on dining of HK$300+, both versions",
+      "why": "DBS$50 = 694 miles x HK$0.08 (HK$0.10 less DBS's HK$0.02 a mile fee) = 55.56",
       "wallet": [
         "dbs-eminent-vs",
         "dbs-eminent-pt"
@@ -1021,8 +1021,8 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 50,
-          "dbs-eminent-pt": 50
+          "dbs-eminent-vs": 55.56,
+          "dbs-eminent-pt": 55.56
         }
       },
       "settings": {
@@ -1033,7 +1033,7 @@
     },
     {
       "id": "eminent-not-registered",
-      "why": "Without registration only 0.4%",
+      "why": "Without registration only 0.4%: DBS$4 = 55.6 miles x 0.08 = 4.44",
       "wallet": [
         "dbs-eminent-vs",
         "dbs-eminent-pt"
@@ -1045,14 +1045,14 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 4,
-          "dbs-eminent-pt": 4
+          "dbs-eminent-vs": 4.44,
+          "dbs-eminent-pt": 4.44
         }
       }
     },
     {
       "id": "eminent-under-300",
-      "why": "Under HK$300 the 5% does not apply: 1% of 200",
+      "why": "Under HK$300 the 5% does not apply: 1% of 200 = DBS$2 = 27.8 miles x 0.08 = 2.22",
       "wallet": [
         "dbs-eminent-vs",
         "dbs-eminent-pt"
@@ -1064,8 +1064,8 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 2,
-          "dbs-eminent-pt": 2
+          "dbs-eminent-vs": 2.22,
+          "dbs-eminent-pt": 2.22
         }
       },
       "settings": {
@@ -1076,7 +1076,7 @@
     },
     {
       "id": "eminent-cap",
-      "why": "Signature 7,500 of 8,000 used: 500 x 4.6% + 4 = 27",
+      "why": "Signature 7,500 of 8,000 used: 500 x 4.6% + 4 = DBS$27 = 375 miles x 0.08 = 30",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -1087,7 +1087,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 27
+          "dbs-eminent-vs": 30
         }
       },
       "settings": {
@@ -1106,7 +1106,7 @@
     },
     {
       "id": "eminent-gym",
-      "why": "A gym counts as 5%, by name",
+      "why": "A gym counts as 5%, by name: DBS$50 = 694 miles x 0.08",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -1118,7 +1118,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 50
+          "dbs-eminent-vs": 55.56
         }
       },
       "settings": {
@@ -1146,6 +1146,102 @@
       "settings": {
         "registrations": {
           "dbs-eminent-2026": "2026-12-01"
+        }
+      }
+    },
+    {
+      "id": "miles-eminent-low-value",
+      "why": "At HK$0.05 a mile the miles are worth 694 x 0.03 = 20.83, so the DBS$50 counts as cash",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 50
+        }
+      },
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        },
+        "mileValue": 0.05
+      }
+    },
+    {
+      "id": "miles-eminent-15c",
+      "why": "At HK$0.15 a mile: 694.4 miles x 0.13 = 90.28",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 90.28
+        }
+      },
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        },
+        "mileValue": 0.15
+      }
+    },
+    {
+      "id": "miles-all-cards-6000",
+      "why": "HK$6,000 in a local shop, HK$0.10 a mile. Red 24 RC = 240 miles = 24. Eminent unregistered DBS$24 = 333 miles x 0.08 = 26.67. Black DBS$48 = 1,000 miles = 100. PremierMiles 6000/8 = 750 miles = 75. SC Cathay 6000/6 = 1,000 miles = 100. Citi Rewards 6,000 points / 15 = 400 miles = 40. CUHK 24 +FUN = 24. Simply Cash 1.5% = 90",
+      "wallet": [
+        "hsbc-red",
+        "dbs-eminent-vs",
+        "dbs-black",
+        "citi-pm",
+        "sc-cathay",
+        "citi-rewards",
+        "hs-cuhk",
+        "sc-simply"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 6000,
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 24,
+          "dbs-eminent-vs": 26.67,
+          "dbs-black": 100,
+          "citi-pm": 75,
+          "sc-cathay": 100,
+          "citi-rewards": 40,
+          "hs-cuhk": 24,
+          "sc-simply": 90
+        }
+      }
+    },
+    {
+      "id": "red-ewallet-payment",
+      "why": "HSBC Red terms, note to clause 4: a card used inside an e-wallet earns the basic reward only, even online: 1,000 x 0.4% = 4",
+      "wallet": [
+        "hsbc-red"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "channel": "online",
+        "category": "shopping",
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 4
         }
       }
     },

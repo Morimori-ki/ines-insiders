@@ -70,9 +70,10 @@
     return d.slice(0, 7); // calendar month
   }
 
+  // HK$ one unit is worth: its cash value or its miles, whichever is more. mileFee = the bank's charge per mile, when it grows with the miles.
   function unitValue(rules, unit, mileValue) {
     const u = rules.units[unit] || { cash: 1, miles: 0 };
-    return Math.max(u.cash || 0, (u.miles || 0) * mileValue);
+    return Math.max(u.cash || 0, (u.miles || 0) * (mileValue - (u.mileFee || 0)));
   }
 
   // Some bonuses depend on a category the cardholder picked at the bank (rules.choices), e.g. HSBC's extra 5X.
@@ -599,7 +600,7 @@
     return out;
   }
 
-  const api = { recommend, targetsFor, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
+  const api = { unitValue, recommend, targetsFor, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CardEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

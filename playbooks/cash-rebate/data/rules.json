@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25h",
+  "version": "2026-12-25i",
   "verifiedOn": "2026-12-25",
   "market": "HK",
   "notes": [
@@ -12,56 +12,131 @@
       "name": "HSBC RewardCash",
       "cash": 1,
       "miles": 10,
-      "note": "1 RC = HK$1 off a bill, or 10 Asia Miles (no conversion fee)"
+      "milesBasis": "bank",
+      "cashBasis": "bank",
+      "note": "$1 RewardCash = 10 Asia Miles, or HK$1 off your bill.",
+      "limits": "HSBC turns RewardCash into miles from $40 at a time.",
+      "sources": [
+        "https://www.hsbc.com.hk/credit-cards/rewards/mileage-programme/",
+        "https://www.hsbc.com.hk/credit-cards/rewards/terms/",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/hsbc.html"
+      ],
+      "checked": "2026-12-25"
     },
     "FUN": {
       "name": "Hang Seng +FUN Dollars",
       "cash": 1,
       "miles": 0,
-      "note": "1 +FUN Dollar = HK$1 at +FUN merchants. Can't be converted to miles (Mr Miles, Miss Card, read 25 Dec 2026)."
+      "milesBasis": "absent",
+      "cashBasis": "bank",
+      "note": "$1 +FUN Dollar = HK$1 at Hang Seng's partner shops.",
+      "limits": "Hang Seng's terms offer no way to turn +FUN Dollars into miles.",
+      "sources": [
+        "https://www.hangseng.com/content/dam/hase/config/personal/cards/pdfs/en_HK/agreement_generic_eng.pdf",
+        "https://www.mrmiles.hk/fun-dollar/"
+      ],
+      "checked": "2026-12-25"
     },
     "MILE": {
       "name": "Citi points as Asia Miles",
       "cash": 0,
       "miles": 1,
-      "note": "12 Citi points = 1 mile; Citi charges HK$200 per points transfer (not counted per purchase)"
+      "transferFee": 200,
+      "milesBasis": "bank",
+      "cashBasis": "absent",
+      "note": "12 Citi points = 1 Asia Mile. Citi publishes no cash rate.",
+      "limits": "Citi converts at least 18,000 points (1,500 miles) at a time and charges HK$200 per transfer. That fee isn't taken off here.",
+      "sources": [
+        "https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/",
+        "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
+        "https://www.citibank.com.hk/english/credit-cards/thankyou-rewards/",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/citibank.html"
+      ],
+      "checked": "2026-12-25"
     },
     "KD": {
       "name": "K Dollars",
       "cash": 0,
       "miles": 0,
-      "note": "K11's KLUB 11 K Dollars, collected at the mall's service desk and spent at K11 shops. Shown but not counted in card rankings (worth to you not confirmed)."
+      "note": "K11's KLUB 11 K Dollars, collected at the mall's service desk and spent at K11 shops. Shown but not counted in card rankings (worth to you not confirmed).",
+      "milesBasis": "absent",
+      "cashBasis": "absent",
+      "sources": [],
+      "checked": "2026-12-25"
     },
     "CPT": {
       "name": "Citi points",
       "cash": 0.003703703703703704,
       "miles": 0.06666666666666667,
-      "note": "Citi Rewards card: 15 points = 1 Asia Mile (Cathay's Citibank page); 270 points = HK$1 cash (worked out from Citi's own FAQ: 81,000 points = HK$300). Citi can change the cash rate. HK$200 per points transfer."
+      "transferFee": 200,
+      "milesBasis": "bank",
+      "cashBasis": "example",
+      "note": "15 Citi points = 1 Asia Mile. 270 points = HK$1 comes from an example in Citi's FAQ (81,000 points = HK$300); Citi can change it.",
+      "limits": "Citi converts at least 18,000 points (1,200 miles) at a time and charges HK$200 per transfer. That fee isn't taken off here. Citi's cash rate can change.",
+      "sources": [
+        "https://www.citibank.com.hk/english/credit-cards/thankyou-rewards/",
+        "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/citibank.html",
+        "https://www.citibank.com.hk/chinese/credit-cards/pdf/rewards-card/faq.pdf"
+      ],
+      "checked": "2026-12-25"
     },
     "DBSB": {
       "name": "DBS$",
       "cash": 1,
       "miles": 20.833333333333332,
-      "note": "Black World Mastercard: DBS$48 = 1,000 Asia Miles, no conversion fee (DBS); DBS$1 = HK$1."
+      "milesBasis": "bank",
+      "cashBasis": "bank",
+      "note": "DBS$48 = 1,000 Asia Miles, or DBS$1 = HK$1.",
+      "limits": "DBS converts in steps of 1,000 miles, with no fee on this card. Miles need DBS's Redemption Scheme, not its Cash Rebate Scheme.",
+      "sources": [
+        "https://www.dbs.com.hk/personal/support/card-redeem-asia-miles-with-new-dbs-dollar-conversion-rate.html",
+        "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/dbs.html"
+      ],
+      "checked": "2026-12-25"
     },
     "DBSE": {
       "name": "DBS$",
       "cash": 1,
-      "miles": 0,
-      "milesShown": 13.88888888888889,
-      "note": "DBS$1 = HK$1. Miles shown at DBS$72 = 1,000 (Debitbaba only; DBS's own table leaves other cards blank), HK$100 per 5,000 miles. Ranked on cash until confirmed."
+      "miles": 13.88888888888889,
+      "mileFee": 0.02,
+      "milesBasis": "bank",
+      "cashBasis": "bank",
+      "note": "DBS$72 = 1,000 Asia Miles, or DBS$1 = HK$1.",
+      "limits": "DBS charges HK$100 for every 5,000 miles or part of it, so small transfers cost more than the HK$0.02 a mile taken off here. Miles need DBS's Redemption Scheme, not its Cash Rebate Scheme.",
+      "sources": [
+        "https://www.dbs.com.hk/personal/support/card-redeem-asia-miles-with-new-dbs-dollar-conversion-rate.html",
+        "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/dbs.html"
+      ],
+      "checked": "2026-12-25"
     },
     "CXM": {
       "name": "Asia Miles",
       "cash": 0,
       "miles": 1,
-      "note": "Standard Chartered Cathay Mastercard earns Asia Miles directly, no conversion fee."
+      "milesBasis": "bank",
+      "cashBasis": "absent",
+      "note": "The card earns Asia Miles directly, with no fee.",
+      "limits": "Miles can't be turned into cash.",
+      "sources": [
+        "https://av.sc.com/hk/content/docs/hk-cx-t0-tnc.pdf"
+      ],
+      "checked": "2026-12-25"
     },
     "SCC": {
       "name": "Standard Chartered CashBack",
       "cash": 1,
       "miles": 0,
-      "note": "Not paid out by itself: redeem it in 360° Rewards in steps of HK$50. Can't be turned into miles."
+      "milesBasis": "absent",
+      "cashBasis": "bank",
+      "note": "$1 CashBack = HK$1.",
+      "limits": "Redeem CashBack yourself, from HK$50. The bank's terms offer no way to turn it into miles.",
+      "sources": [
+        "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf"
+      ],
+      "checked": "2026-12-25"
     }
   },
   "cards": [
@@ -81,6 +156,7 @@
           "rate": 0.004,
           "when": {},
           "sources": [
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/reward-scheme-terms-and-conditions.pdf",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
           ]
         },
@@ -320,10 +396,16 @@
         },
         {
           "payment": [
-            "ewallet",
+            "ewallet"
+          ],
+          "rate": 0.004,
+          "label": "Paying through an e-wallet (PayMe, AlipayHK, WeChat Pay) earns basic 0.4% only"
+        },
+        {
+          "payment": [
             "ewallet_topup"
           ],
-          "label": "E-wallet payments and top-ups (PayMe, Alipay, WeChat Pay) earn nothing"
+          "label": "E-wallet top-ups earn nothing"
         },
         {
           "payment": [
@@ -340,7 +422,10 @@
           "label": "Octopus auto top-up earns basic 0.4% only"
         }
       ],
-      "feeNote": "HSBC fee schedule via MoneyHero/MoneySmart: 1.95% foreign currency (includes the network fee); 1% on HKD transactions outside HK or with non-HK merchants.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
+      "feeSources": [
+        "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/key-fact-statement.pdf"
+      ],
       "crediting": {
         "basis": "block-carry",
         "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
@@ -1569,13 +1654,14 @@
             ]
           },
           "sources": [
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/visa-signature/special-reward-tnc.pdf",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/visa-signature/",
             "https://www.mrmiles.hk/hsbc-visa-signature/",
             "https://www.thepointsgeek.com/blog/hsbc-visa-signature",
             "https://www.5news.com.hk/hsbc-2027-red-hot-rewards-of-your-choice-terms-guide/",
             "https://www.hongkongcard.com/cards/content/hsbc-red-hot-rewards-of-your-choice"
           ],
-          "note": "Current terms run 1 Jan–31 Dec 2026 (The Points Geek, 5News quoting HSBC); 2027 terms not published as of 14 Dec 2026, so from 1 Jan 2027 Visa Signature is ranked without the extra 3X until they appear. Cap HK$100,000 a year; HongKongCard says it is shared with the 5X cap, MoneyHero and The Points Geek don't say. Hong Kong branches only; department-store counters and banquets don't count, and restaurants inside hotels (category hoteldining) don't count as RYC dining.",
+          "note": "HSBC's terms (read 25 Dec 2026): 1 Jan to 31 Dec 2026, first HK$100,000 of eligible spending, Visa Signature only. No 2027 terms found, so from 1 Jan 2027 the card is ranked without the extra 3X until they appear. The terms don't mention sharing the cap with the 5X, so it is counted separately. Hong Kong branches only; hotel restaurants, banquets and department-store counters don't count.",
           "cap": {
             "spend": 100000,
             "per": "year",
@@ -1740,7 +1826,10 @@
           "label": "Octopus auto top-up earns basic 0.4% only"
         }
       ],
-      "feeNote": "HSBC fee schedule via MoneyHero: 1.95% foreign currency; 1% on HKD transactions outside HK or with non-HK merchants.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
+      "feeSources": [
+        "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/key-fact-statement.pdf"
+      ],
       "crediting": {
         "basis": "block-carry",
         "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
@@ -1877,7 +1966,10 @@
           "label": "Paying in HKD at an overseas merchant earns no points (and a 1% fee)"
         }
       ],
-      "feeNote": "Citi: 1.95% foreign currency and 1% cross-border HKD fee (MoneySmart fee table for Citi cards); PremierMiles assumed the same.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Citi fee schedule, 1 Dec 2025).",
+      "feeSources": [
+        "https://www.citibank.com.hk/english/credit-cards/pdf/fee-schedule.pdf"
+      ],
       "crediting": {
         "basis": "round-points",
         "pointsPerUnit": 12,
@@ -1909,6 +2001,7 @@
           "rate": 0.004,
           "when": {},
           "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
           ]
         },
@@ -1936,7 +2029,7 @@
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
           ],
-          "note": "2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per card account (whether per phase is not clear). One-time registration at hangseng.com/aupromo. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
+          "note": "2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). One-time registration at hangseng.com/aupromo. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
           "roundDown": true
         }
       ],
@@ -1969,7 +2062,10 @@
           ]
         }
       ],
-      "feeNote": "Hang Seng fee schedule via MoneyHero: 1.95% foreign currency for ordinary cards; 1% levy on HKD transactions with overseas / non-HK-registered merchants.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Hang Seng CUHK key facts statement).",
+      "feeSources": [
+        "https://www.hangseng.com/content/dam/wpb/hase/config/personal/cards/pdfs/en_HK/cuhk_eng.pdf"
+      ],
       "networkNote": "Visa. Hang Seng's site says university cards move to World Mastercard from 2 Nov 2026; a replacement card may be a Mastercard.",
       "crediting": {
         "basis": "floor",
@@ -3089,7 +3185,10 @@
           "label": "Octopus auto top-up earns basic 0.4% only"
         }
       ],
-      "feeNote": "HSBC fee schedule via MoneyHero/MoneySmart: 1.95% foreign currency (includes the network fee); 1% on HKD transactions outside HK or with non-HK merchants.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
+      "feeSources": [
+        "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/key-fact-statement.pdf"
+      ],
       "crediting": {
         "basis": "block-carry",
         "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
@@ -3234,7 +3333,7 @@
             "insurance"
           ],
           "rate": 0,
-          "label": "Bill payments earn nothing; tax and insurance treated the same (not confirmed in the terms)"
+          "label": "Tax, bill payments and insurance earn nothing (DBS terms 3.3)"
         },
         {
           "payment": [
@@ -3258,7 +3357,10 @@
           "label": "HKD charged by a merchant outside Hong Kong earns nothing"
         }
       ],
-      "feeNote": "DBS key facts statement: 1.95% foreign currency; the 1% card-network charge on HKD transactions outside Hong Kong is passed on.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
+      "feeSources": [
+        "https://dbs.com.hk/personal/credit-cards/key-statement-tnc.htm"
+      ],
       "aliases": [
         "Eminent Visa Signature",
         "DBS Eminent Visa Signature",
@@ -3393,7 +3495,7 @@
             "insurance"
           ],
           "rate": 0,
-          "label": "Bill payments earn nothing; tax and insurance treated the same (not confirmed in the terms)"
+          "label": "Tax, bill payments and insurance earn nothing (DBS terms 3.3)"
         },
         {
           "payment": [
@@ -3417,7 +3519,10 @@
           "label": "HKD charged by a merchant outside Hong Kong earns nothing"
         }
       ],
-      "feeNote": "DBS key facts statement: 1.95% foreign currency; the 1% card-network charge on HKD transactions outside Hong Kong is passed on.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
+      "feeSources": [
+        "https://dbs.com.hk/personal/credit-cards/key-statement-tnc.htm"
+      ],
       "aliases": [
         "Eminent Visa Platinum",
         "DBS Eminent Visa Platinum",
@@ -3506,7 +3611,7 @@
             "insurance"
           ],
           "rate": 0,
-          "label": "Tax, bills and insurance treated as earning nothing (excluded from the extra reward; basic not confirmed)"
+          "label": "Tax, bill payments and insurance earn nothing (DBS terms 3.3)"
         },
         {
           "payment": [
@@ -3525,10 +3630,13 @@
         {
           "regionCurrency": "overseas-hkd",
           "rate": 0,
-          "label": "HKD charged by a merchant outside Hong Kong: treated as earning nothing (not confirmed)"
+          "label": "HKD charged by a merchant outside Hong Kong earns nothing (DBS terms 3.3)"
         }
       ],
-      "feeNote": "DBS key facts statement: 1.95% foreign currency; the 1% card-network charge on HKD transactions outside Hong Kong is passed on.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
+      "feeSources": [
+        "https://dbs.com.hk/personal/credit-cards/key-statement-tnc.htm"
+      ],
       "aliases": [
         "DBS Black World Mastercard",
         "DBS Black World",
@@ -3683,7 +3791,10 @@
           "label": "Bill payments and top-ups earn no points"
         }
       ],
-      "feeNote": "Citi: 1.95% foreign currency and 1% on HKD transactions abroad (MoneySmart fee table for Citi cards).",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Citi fee schedule, 1 Dec 2025).",
+      "feeSources": [
+        "https://www.citibank.com.hk/english/credit-cards/pdf/fee-schedule.pdf"
+      ],
       "crediting": {
         "basis": "round-points",
         "pointsPerUnit": 1,
@@ -3716,6 +3827,7 @@
           "rate": 0.16666666666666666,
           "when": {},
           "sources": [
+            "https://av.sc.com/hk/content/docs/hk-cx-t0-tnc.pdf",
             "https://www.sc.com/hk/credit-cards/asiamiles/",
             "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms",
             "https://www.mrmiles.hk/scb/",
@@ -3824,7 +3936,10 @@
           "label": "E-wallet top-ups (Alipay, Octopus Wallet, FPS) earn no miles"
         }
       ],
-      "feeNote": "1.95% foreign currency (MoneySmart). The 1% on HKD transactions abroad is assumed from other Hong Kong banks.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Standard Chartered key facts statement, 27 Apr 2025).",
+      "feeSources": [
+        "https://av.sc.com/hk/content/docs/hk-cc-cathaycard-kfs.pdf"
+      ],
       "aliases": [
         "Standard Chartered Cathay Mastercard",
         "Standard Chartered Cathay",
@@ -3853,6 +3968,7 @@
           "rate": 0.015,
           "when": {},
           "sources": [
+            "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf",
             "https://www.sc.com/hk/credit-cards/simplycash/",
             "https://www.mrmiles.hk/scb-simply-cash-back/",
             "https://flyformiles.hk/7975"
@@ -3869,6 +3985,7 @@
             ]
           },
           "sources": [
+            "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf",
             "https://www.sc.com/hk/credit-cards/simplycash/",
             "https://www.mrmiles.hk/scb-simply-cash-back/",
             "https://flyformiles.hk/7975"
@@ -3913,7 +4030,10 @@
           "label": "E-wallet top-ups and transfers earn nothing"
         }
       ],
-      "feeNote": "1.95% foreign currency (Mr Miles, HongKongCard, MoneySmart). Paying in HKD abroad earns 1.5% (MilesMap); the 1% fee on it is assumed from other Hong Kong banks.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Standard Chartered key facts statement, 27 Apr 2025).",
+      "feeSources": [
+        "https://av.sc.com/hk/content/docs/hk-cc-simplycashcard-kfs.pdf"
+      ],
       "aliases": [
         "Standard Chartered Simply Cash Visa Card",
         "Standard Chartered Simply Cash card",
@@ -3973,5 +4093,10 @@
         "guru": "GURU: 6% extra overseas"
       }
     }
+  },
+  "mileValue": {
+    "default": 0.1,
+    "basis": "assumption",
+    "note": "No bank publishes what a mile is worth in HK$. HK$0.10 is this app's estimate, and it equals HSBC's own choice of HK$1 or 10 miles. Change it to what your flights are worth."
   }
 }
