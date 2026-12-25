@@ -1,11 +1,11 @@
 {
  "L01|hsbc-vs": {
-  "class": "RULE DATA ERROR",
-  "why": "VS extra 3X applies in RYC Home category (supermarkets); engine only lists overseas FX and HK dining (README admits the gap)"
+  "class": "MY ERROR",
+  "why": "Fixed: Wellcome is not on HSBC's RYC list (nor Siu C's copy of it, read 25 Dec 2026), so no extra 3X. Engine correct"
  },
  "L01|(best)": {
-  "class": "RULE DATA ERROR",
-  "why": "consequence of L01 hsbc-vs"
+  "class": "MY ERROR",
+  "why": "Fixed: Wellcome is not on HSBC's RYC list (nor Siu C's copy of it, read 25 Dec 2026), so no extra 3X. Engine correct"
  },
  "L03|hsbc-vs": {
   "class": "AMBIGUOUS TERMS",
@@ -20,12 +20,12 @@
   "why": "Sephora RYC list membership unverified (same gap)"
  },
  "S01|hsbc-vs": {
-  "class": "RULE DATA ERROR",
-  "why": "supermarket 3X missing, as L01"
+  "class": "MY ERROR",
+  "why": "Fixed: Wellcome is not on HSBC's RYC list (nor Siu C's copy of it, read 25 Dec 2026), so no extra 3X. Engine correct"
  },
  "S01|(best)": {
-  "class": "RULE DATA ERROR",
-  "why": "consequence of S01 hsbc-vs"
+  "class": "MY ERROR",
+  "why": "Fixed: Wellcome is not on HSBC's RYC list (nor Siu C's copy of it, read 25 Dec 2026), so no extra 3X. Engine correct"
  },
  "F01|hsbc-red": {
   "class": "MY ERROR",
@@ -84,8 +84,8 @@
   "why": "same as F03 (CNY via Taobao)"
  },
  "F08|hsbc-red": {
-  "class": "ENGINE BUG",
-  "why": "Red overseas-designated key is 'familymart japan' but parse.js emits 'FamilyMart', so 8% never fires (my RYC part is MY ERROR)"
+  "class": "MY ERROR",
+  "why": "The 8% now fires (engine fixed); what is left is the blind answer adding RYC, which excludes Red"
  },
  "F08|(best)": {
   "class": "ENGINE BUG",
@@ -220,8 +220,8 @@
   "why": "as E05 (bill payment base)"
  },
  "T01|hs-cuhk": {
-  "class": "ENGINE BUG",
-  "why": "billpay exclusion pre-empts tuition bonus although e-banking bill payment is the qualifying route; true value base 120 + extra capped $200 = 320 (my 720 ignored the $200/phase cap: MY ERROR in part)"
+  "class": "MY ERROR",
+  "why": "Engine fixed: base 120 + extra capped at $200 = 320. The blind answer ignored the cap (T01) or assumed registration is needed (T02)"
  },
  "T01|(best)": {
   "class": "ENGINE BUG",
@@ -232,16 +232,16 @@
   "why": "as E05"
  },
  "T02|hs-cuhk": {
-  "class": "ENGINE BUG",
-  "why": "as T01; T&C PDF lists no registration so unregistered also 320"
+  "class": "MY ERROR",
+  "why": "Engine fixed: base 120 + extra capped at $200 = 320. The blind answer ignored the cap (T01) or assumed registration is needed (T02)"
  },
  "C03|citi-pm": {
   "class": "ENGINE BUG",
   "why": "statementDay=1: engine treats 1 Dec as first day of the new cycle (day<sd rule); a statement dated the 1st closes the cycle on the 1st"
  },
  "C03|(best)": {
-  "class": "ENGINE BUG",
-  "why": "consequence of C03 citi"
+  "class": "MY ERROR",
+  "why": "Citi cycle bug fixed; what is left is the blind answer adding RYC to Red"
  },
  "A02|hsbc-red": {
   "class": "AMBIGUOUS TERMS",
@@ -302,5 +302,49 @@
  "A01|hsbc-red": {
   "class": "MY ERROR",
   "why": "Red excluded from RYC"
+ },
+ "L04|hsbc-vs": {
+  "class": "MY ERROR",
+  "why": "Shop is on HSBC's own RYC list, so Visa Signature's extra 3X applies; the blind answer assumed it was not. Engine correct"
+ },
+ "L05|hsbc-vs": {
+  "class": "MY ERROR",
+  "why": "Shop is on HSBC's own RYC list, so Visa Signature's extra 3X applies; the blind answer assumed it was not. Engine correct"
+ },
+ "R04|hsbc-vs": {
+  "class": "MY ERROR",
+  "why": "Shop is on HSBC's own RYC list, so Visa Signature's extra 3X applies; the blind answer assumed it was not. Engine correct"
+ },
+ "S03|hsbc-vs": {
+  "class": "MY ERROR",
+  "why": "Shop is on HSBC's own RYC list, so Visa Signature's extra 3X applies; the blind answer assumed it was not. Engine correct"
+ },
+ "S03|(best)": {
+  "class": "MY ERROR",
+  "why": "Shop is on HSBC's own RYC list, so Visa Signature's extra 3X applies; the blind answer assumed it was not. Engine correct"
+ },
+ "M03|hsbc-vs": {
+  "class": "MY ERROR",
+  "why": "Shop is on HSBC's own RYC list, so Visa Signature's extra 3X applies; the blind answer assumed it was not. Engine correct"
+ },
+ "M06|hsbc-vs": {
+  "class": "MY ERROR",
+  "why": "Shop is on HSBC's own RYC list, so Visa Signature's extra 3X applies; the blind answer assumed it was not. Engine correct"
+ },
+ "M06|(best)": {
+  "class": "MY ERROR",
+  "why": "Shop is on HSBC's own RYC list, so Visa Signature's extra 3X applies; the blind answer assumed it was not. Engine correct"
+ },
+ "E06|hsbc-red": {
+  "class": "MY ERROR",
+  "why": "HSBC terms 7(d)(i) exclude tax payments; engine correct"
+ },
+ "A01|hsbc-vs": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "Blind answer assumed 2027 5X without registration and the 3X past its published end (31 Dec 2026); engine counts neither"
+ },
+ "A01|(best)": {
+  "class": "AMBIGUOUS TERMS",
+  "why": "Blind answer assumed 2027 5X without registration and the 3X past its published end (31 Dec 2026); engine counts neither"
  }
 }
