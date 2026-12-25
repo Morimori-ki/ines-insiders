@@ -1926,6 +1926,208 @@
           "tg": "guru"
         }
       }
+    },
+    {
+      "id": "simply-local",
+      "why": "HKD 1.5%: 15",
+      "wallet": [
+        "sc-simply"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "sc-simply": 15
+        }
+      }
+    },
+    {
+      "id": "simply-online",
+      "why": "Online in HKD is also 1.5%",
+      "wallet": [
+        "sc-simply"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other",
+        "channel": "online"
+      },
+      "expect": {
+        "net": {
+          "sc-simply": 15
+        }
+      }
+    },
+    {
+      "id": "simply-large",
+      "why": "No cap: 1.5% of HK$100,000 = 1,500",
+      "wallet": [
+        "sc-simply"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 100000,
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "sc-simply": 1500
+        }
+      }
+    },
+    {
+      "id": "simply-overseas",
+      "why": "2% = 20, minus the 1.95% fee 19.50 = 0.50",
+      "wallet": [
+        "sc-simply"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other",
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "sc-simply": 0.5
+        }
+      }
+    },
+    {
+      "id": "simply-hkd-abroad",
+      "why": "HKD at an overseas shop online: 1.5% = 15, minus the 1% fee = 5",
+      "wallet": [
+        "sc-simply"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other",
+        "region": "overseas",
+        "channel": "online"
+      },
+      "expect": {
+        "net": {
+          "sc-simply": 5
+        }
+      }
+    },
+    {
+      "id": "simply-octopus",
+      "why": "Octopus auto top-up stopped earning on 28 June 2026",
+      "wallet": [
+        "sc-simply"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other",
+        "payment": "octopus"
+      },
+      "expect": {
+        "net": {
+          "sc-simply": 0
+        }
+      }
+    },
+    {
+      "id": "simply-tax",
+      "why": "Tax earns nothing",
+      "wallet": [
+        "sc-simply"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "tax"
+      },
+      "expect": {
+        "net": {
+          "sc-simply": 0
+        }
+      }
+    },
+    {
+      "id": "simply-insurance",
+      "why": "Insurance earns nothing",
+      "wallet": [
+        "sc-simply"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "insurance"
+      },
+      "expect": {
+        "net": {
+          "sc-simply": 0
+        }
+      }
+    },
+    {
+      "id": "simply-topup",
+      "why": "E-wallet top-ups earn nothing",
+      "wallet": [
+        "sc-simply"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other",
+        "payment": "ewallet_topup"
+      },
+      "expect": {
+        "net": {
+          "sc-simply": 0
+        }
+      }
+    },
+    {
+      "id": "simply-vs-cathay-local",
+      "why": "Local, other: Cathay's HK$6 = 1 mile is worth 16.67 at HK$0.10 a mile, a little more than 15 in cash",
+      "wallet": [
+        "sc-simply",
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other"
+      },
+      "expect": {
+        "best": "sc-cathay",
+        "net": {
+          "sc-simply": 15,
+          "sc-cathay": 16.67
+        }
+      }
+    },
+    {
+      "id": "simply-best-shop",
+      "why": "A shop on no card's list: 1.5% = 15 beats Citi PremierMiles (HK$8 = 1 mile, 12.50) and HSBC Red (0.4%)",
+      "wallet": [
+        "sc-simply",
+        "citi-pm",
+        "hsbc-red",
+        "hs-cuhk"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other"
+      },
+      "expect": {
+        "best": "sc-simply",
+        "net": {
+          "sc-simply": 15,
+          "citi-pm": 12.5
+        }
+      }
     }
   ],
   "promoCases": [
