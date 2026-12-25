@@ -116,7 +116,7 @@ const PUBLISHED = { RC: [10, 1], MILE: [1500, 1500], CPT: [1200, 18000], DBSB: [
 for (const [id, u] of Object.entries(rules.units)) {
   const [miles, units] = PUBLISHED[id] || [];
   check("unit " + id, "miles rate", units > 0 && Math.abs(u.miles * units - miles) < 0.001, "got " + u.miles);
-  check("unit " + id, "says where each rate comes from", ["bank", "absent"].includes(u.milesBasis) && ["bank", "example", "absent"].includes(u.cashBasis) && !!u.checked && (id === "KD" || (u.sources || []).length > 0));
+  check("unit " + id, "says where each rate comes from", ["bank", "absent"].includes(u.milesBasis) && ["bank", "example", "blog", "absent"].includes(u.cashBasis) && !!u.checked && (id === "KD" || (u.sources || []).length > 0));
 }
 
 const summary = {

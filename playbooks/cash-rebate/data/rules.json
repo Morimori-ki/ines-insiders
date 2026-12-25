@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25i",
+  "version": "2026-12-25j",
   "verifiedOn": "2026-12-25",
   "market": "HK",
   "notes": [
@@ -30,28 +30,30 @@
       "milesBasis": "absent",
       "cashBasis": "bank",
       "note": "$1 +FUN Dollar = HK$1 off your card bill (from $10) or at Hang Seng's partner shops.",
-      "limits": "No way to turn +FUN Dollars into miles was found in Hang Seng's terms or its +FUN Centre.",
+      "limits": "No way to turn +FUN Dollars into miles was found, in Hang Seng's pages or on card sites.",
       "sources": [
         "https://www.hangseng.com/zh-hk/personal/cards/plus-fun-centre/",
         "https://www.hangseng.com/content/dam/hase/config/personal/cards/pdfs/en_HK/agreement_generic_eng.pdf",
-        "https://www.mrmiles.hk/fun-dollar/"
+        "https://www.mrmiles.hk/fun-dollar/",
+        "https://miss-card.com/hangseng-travelplus-fun-dollars/"
       ],
       "checked": "2026-12-25"
     },
     "MILE": {
       "name": "Citi points as Asia Miles",
-      "cash": 0,
+      "cash": 0.05853658536585366,
       "miles": 1,
       "transferFee": 200,
       "milesBasis": "bank",
-      "cashBasis": "absent",
-      "note": "12 Citi points = 1 Asia Mile. Citi doesn't publish what the points are worth as cash back.",
-      "limits": "Citi moves points in blocks of 18,000 (1,500 miles) and charges HK$200 per transfer, waived for Citigold and Prestige customers. That fee isn't taken off here.",
+      "cashBasis": "blog",
+      "note": "12 Citi points = 1 Asia Mile. 205 points = HK$1 as cash comes from FlyAsia (Dec 2025); it fits Citi's own page, where 165 points = HK$1 on travel purchases is called 20% off. Citi's terms print no cash rate.",
+      "limits": "Citi moves points in blocks of 18,000 (1,500 miles) and charges HK$200 per transfer, waived for Citigold and Prestige customers. That fee isn't taken off here. The cash rate comes from FlyAsia, not Citi's terms. Points used on flights and hotels go further: 165 = HK$1.",
       "sources": [
         "https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/",
         "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
         "https://www.citibank.com.hk/english/credit-cards/thankyou-rewards/",
-        "https://www.cathaypacific.com/cx/en_HK/our-partners/citibank.html"
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/citibank.html",
+        "https://www.flyasia.co/2026/citi-thankyou-points/"
       ],
       "checked": "2026-12-25"
     },
@@ -72,13 +74,15 @@
       "transferFee": 200,
       "milesBasis": "bank",
       "cashBasis": "example",
-      "note": "15 Citi points = 1 Asia Mile. 270 points = HK$1 comes from an example in Citi's FAQ (81,000 points = HK$300); Citi can change it.",
+      "note": "15 Citi points = 1 Asia Mile. 270 points = HK$1: Citi's FAQ gives 81,000 points = HK$300, and its card page calls 8.1 points per HK$1 a 3% rebate. Citi can change it.",
       "limits": "Citi moves points in blocks of 18,000 (1,200 miles) and charges HK$200 per transfer, waived for Citigold and Prestige customers. That fee isn't taken off here. Citi's cash rate can change.",
       "sources": [
         "https://www.citibank.com.hk/english/credit-cards/thankyou-rewards/",
         "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
         "https://www.cathaypacific.com/cx/en_HK/our-partners/citibank.html",
-        "https://www.citibank.com.hk/chinese/credit-cards/pdf/rewards-card/faq.pdf"
+        "https://www.citibank.com.hk/chinese/credit-cards/pdf/rewards-card/faq.pdf",
+        "https://citibank.com.hk/english/credit-cards/rewards-card",
+        "https://debitbaba.com/citi-rewards/"
       ],
       "checked": "2026-12-25"
     },
@@ -135,7 +139,8 @@
       "note": "$1 CashBack = HK$1.",
       "limits": "Redeem CashBack yourself, from HK$50. The bank's terms offer no way to turn it into miles.",
       "sources": [
-        "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf"
+        "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf",
+        "https://www.sc.com/hk/credit-cards/360rewards/"
       ],
       "checked": "2026-12-25"
     }
