@@ -68,7 +68,11 @@ Check the bank's own offer page first, then Mr Miles and Siu C flymiles, then a 
 
 Two tabs. **Pay** has one input: no payment in the text compares cards; a card, cash, Octopus or wallet in the text logs it. Below it, the month is one closed line that opens upward to the wheel, then to each category's log. **Wallet** runs cards, offers, caps, statement import, with Settings and backup behind a link.
 
-The look is the forest (Agnes, 25 Dec 2026): one theme block marked `FOREST` in the page, scenery drawn by `sceneSvg()`. The scenery is fixed: it does not count days or expenses until Agnes approves the tree rule.
+The look is the forest (Agnes, 25 Dec 2026): one theme block marked `FOREST` in the page, scenery drawn by `sceneSvg()`. The scenery is a garden that counts days, not money:
+- One plant for each day logged this month, in the fixed order of `PLANTS`: 8 small trees, 8 big trees, 8 flowers, 7 cherry blossoms. A missed day leaves no hole. A shorter month starts with its missing days planted.
+- A sprout marks the next place. Today's first expense grows the plant there; nothing else moves, and later expenses that day add none. Removing a day's only expense removes the last plant.
+- The bird stays in its birdhouse, except on the recommended card. No plant count on screen; the screen-reader label says it.
+- Categories use the plain icons in `CATICON`.
 
 ## Changing code
 

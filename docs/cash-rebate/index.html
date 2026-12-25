@@ -124,6 +124,7 @@ details.more ul{margin:2px 0 8px;padding-left:18px;font-size:13px;color:var(--mu
 details.other{border-bottom:1px solid var(--line)}details.other>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:48px;align-items:center}details.other>summary::-webkit-details-marker{display:none}details.other[open]{padding-bottom:12px}.neg{color:var(--mute)}
 </style>
 <main>
+<i id="tall" aria-hidden="true"></i>
 <section class="view" id="v-pay" data-view="pay"><div class="col">
   <form id="askForm" autocomplete="off" role="search">
     <label for="fText" class="ql">What are you paying for?</label>
@@ -468,7 +469,7 @@ input,select{border-radius:10px;border-color:#868b93}
 /* FOREST (picked 25 Dec 2026). The one theme block: it replaced the menu-board look of 20 Dec.
    Pale sky, green ground, one rounded typeface. One picture per screen: the bird, on the card to use.
    Scenery is drawn by sceneSvg() below. */
-:root{--bg:light-dark(#eaf4e2,#12241b);--ink:light-dark(#173a2c,#edf5e6);--mute:light-dark(#44624f,#b3c9b6);--line:light-dark(#c3d6b6,#365443);--soft:light-dark(#dcebd1,#1d3528);--blue:light-dark(#173a2c,#d7efc6);--green:light-dark(#1f6b45,#8fd1a8);--red:light-dark(#a92e22,#ffa394);--amber:light-dark(#8a4400,#f3be78);--card:light-dark(#fff,#1b2f25);--onblue:light-dark(#fff,#12241b);--edge:light-dark(#44624f,#8fae96);--hillA:light-dark(#d3e8c5,#1b3527);--hillB:light-dark(#bcdcab,#23422f);--ground:light-dark(#a3cc92,#2b4e38);--shade:light-dark(#7fae70,#1d3a29);--cloud:light-dark(#fff,#1e3a2b)} /* CORE-12, CORE-14 */
+:root{--bg:light-dark(#eaf4e2,#12241b);--ink:light-dark(#173a2c,#edf5e6);--mute:light-dark(#44624f,#b3c9b6);--line:light-dark(#c3d6b6,#365443);--soft:light-dark(#dcebd1,#1d3528);--blue:light-dark(#173a2c,#d7efc6);--green:light-dark(#1f6b45,#8fd1a8);--red:light-dark(#a92e22,#ffa394);--amber:light-dark(#8a4400,#f3be78);--card:light-dark(#fff,#1b2f25);--onblue:light-dark(#fff,#12241b);--edge:light-dark(#44624f,#8fae96);--hillA:light-dark(#cfe6c0,#1a3426);--hillB:light-dark(#bcdcab,#1f3d2b);--hillC:light-dark(#aed39a,#254532);--hillE:light-dark(#94c281,#31573f);--ground:light-dark(#a3cc92,#2b4e38);--shade:light-dark(#7fae70,#1d3a29);--cloud:light-dark(#fff,#1e3a2b)} /* CORE-12, CORE-14 */
 body,h1,h2,h3,button,input,select,textarea,label,th,td,.logo,.ql,.tabs a,.tabs .badge,.say input,.ans .n,.ans .use,.earn .v,.extot,.offer h3,.osec>h2,.exnav h2,.others>p,.targets .th,.exdayh,.kind,.bankh,.oreb,.flagh,.file,.btnlike,.logrow select,.logrow button.primary,.exdef select,.exopts input[type=date]{font-family:"M PLUS Rounded 1c","Noto Sans HK",system-ui,-apple-system,sans-serif!important;letter-spacing:0} /* CORE-13: one family */
 body{background:var(--bg);font-size:16px;font-weight:500;line-height:1.45}
 h2,.osec>h2,.exnav h2{font-size:20px;font-weight:700}h3,.osec>h3,.offer h3,strong,b,.val b,.meter strong{font-weight:700}
@@ -500,11 +501,15 @@ html details.more>summary,.offer details summary,details.od summary{color:var(--
 /* scenery: hills run off both sides, the ground carries on to the foot of the page */
 #v-pay,#v-wallet{position:relative;isolation:isolate;overflow:clip}
 .scene{position:relative;z-index:-1;height:214px;margin:8px calc(50% - 50vw) 0;pointer-events:none}
-.scene.home{clip-path:inset(0 0 -20000px)}
+#tall{position:fixed;width:0;height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));visibility:hidden}
 /* the picture takes whatever room is left, so the month's line rests at the foot of the first screen */
-#v-pay{padding-bottom:0}#v-pay>.col{display:flex;flex-direction:column;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px - env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}#exMonthBox:not([hidden]){flex:1;display:flex;flex-direction:column}#exMonthBox .scene{flex:1 0 214px}#ledger:not(:empty){padding-bottom:24px}
+#v-pay{padding-bottom:0}#v-pay>.col{display:flex;flex-direction:column;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px - env(safe-area-inset-top));padding-bottom:calc(16px + env(safe-area-inset-bottom))}#exMonthBox:not([hidden]){flex:1;display:flex;flex-direction:column}#exMonthBox .scene{flex:1 0 185px}#ledger:not(:empty){padding-bottom:24px}
+.scene.home svg{height:385px}.scene.card,.scene.strip,.scene.card svg,.scene.strip svg{height:240px}
+/* a new plant grows once; with reduced motion it is simply there */
+.grow{animation:grow .55s ease-out both}@keyframes grow{from{transform:scale(0)}65%{transform:scale(1.1)}85%{transform:scale(.98)}to{transform:scale(1)}}
 .scene svg{position:absolute;left:50%;bottom:0;width:390px;height:214px;margin-left:-195px;overflow:visible}
-.scene::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:20000px;background:var(--ground)}
+.pine{--k:#2f7a55}.blossom{--k:#dd6e7f}.ic{fill:none;stroke:#173a2c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic circle,.ic rect{stroke:none}
+.scene.home::after{background:var(--hillE)}.scene::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:20000px;background:var(--ground)}
 #v-wallet .scene{height:112px;margin-top:24px}#v-wallet .scene svg{height:112px}#v-wallet{padding-bottom:0}
 @media(prefers-color-scheme:dark){.scene g.trees{filter:brightness(.78)}}
 /* the answer: one card, one number, one button */
@@ -523,7 +528,7 @@ details.more ul,details.more li{font-size:14px;color:var(--mute)}main details.mo
 .others{margin-top:20px}.others>p{color:var(--ink);font-size:16px;margin:0}
 details.other{border-color:var(--line)}details.other>summary{min-height:52px}html details.other>summary::after{border-color:currentColor}.val{line-height:1.25}
 /* logging: white slips on the sky */
-#exPreview:not(:empty){background:var(--card);border-radius:18px;padding:4px 16px 14px;margin-top:12px}.exrow{border-color:var(--line)}
+#exPreview:not(:empty){background:var(--card);border-radius:18px;padding:4px 16px 14px;margin-top:12px}#exPreview:not(:empty):has(+#exWhen:not([hidden])){border-radius:18px 18px 0 0;padding-bottom:0}#exPreview:not(:empty)+#exWhen{background:var(--card);border-radius:0 0 18px 18px;margin:0;padding:4px 16px 8px}.exrow{border-color:var(--line)}
 .exmeta select{min-height:44px;font-size:15px;background-color:transparent;border:0;border-bottom:1px dotted var(--mute);color:var(--mute);border-radius:0}.exmeta select.ask{color:var(--red);border-bottom-color:var(--red)}
 .exn,.exa{font-weight:700}.exmeta{margin:0;gap:0 12px}
 #exPreview .exrow .exd{display:contents}#exPreview .exrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:8px 0}#exPreview .exck{grid-area:1/1}#exPreview .exn{grid-area:1/2}#exPreview .exa{grid-area:1/3;padding:0}#exPreview .exmeta{grid-area:2/2/3/4}#exPreview .exrow .warn{grid-area:3/2/4/4}.exck{min-height:44px;width:44px;margin:0 -12px 0 -12px;display:flex;align-items:center;justify-content:center;padding:0}.exck input{width:22px;height:22px}.exlog{margin-top:12px}.mbest{font-size:15px}
@@ -534,15 +539,15 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 .panel{background:var(--card);border-radius:20px;padding:0 16px;margin:0 -8px}
 /* open: a panel that rises from the foot of the screen, with the forest still showing behind it; the list scrolls inside */
 #v-pay.sheet>.col{height:calc(100vh - 64px);height:calc(100svh - 64px - env(safe-area-inset-top));min-height:500px;padding-bottom:0}.sheet #exMonthBox{min-height:0}
-.sheet #exMonthBox .scene{flex:0 0 130px;margin-top:4px}.sheet #exMonthBox .scene.up{flex-basis:78px}.sheet .scene svg{top:0;bottom:auto}
+.sheet #exMonthBox .scene{flex:0 0 130px;margin-top:4px}.sheet #exMonthBox .scene.up{flex-basis:78px}.sheet .scene svg{top:0;bottom:auto;height:385px}
 .sheet .panel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -22px;padding:0 22px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
 .sheet .fold.top{position:sticky;top:0;z-index:2;background:var(--card);margin:0 -4px;padding:0 4px;width:calc(100% + 8px);touch-action:none}
-.sheet .wheel svg{width:196px;height:196px}@media(max-width:359px){.fold.top{font-size:15px;gap:8px}.fold.top .num{font-size:16px}.sheet .wheel svg{width:170px;height:170px}}
+.sheet .wheel svg{width:196px;height:196px}@media(max-width:359px){.fold.top{font-size:14px;gap:6px;white-space:nowrap}.fold.top .num{font-size:16px}.sheet .wheel svg{width:170px;height:170px}}
 .panel.rise{animation:rise .28s ease-out}@keyframes rise{from{transform:translateY(55%)}}
 .panel button{border:0;background:none;border-radius:6px}.fold{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:0;font-weight:500}.panel .fold:hover{background:none}
 .fold>span:first-of-type{flex:1}.fold .num{font-weight:700}.fold::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 5px 2px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}.fold[aria-expanded=true]::after{transform:rotate(-135deg);margin-bottom:-5px}
 .panel .fold.top:hover{background:var(--card)}.fold.top::after{transform:rotate(-135deg);margin-bottom:-5px}.fold.top[aria-expanded=true]::after{transform:rotate(45deg);margin-bottom:5px}.fold.top{min-height:60px;font-weight:700}.fold.top .num{font-size:18px;font-weight:800}
-.cat{border-top:1px solid var(--line)}.cat .fold{min-height:54px}.cat .fold[aria-expanded=true]{font-weight:700}.cat svg{flex:none;width:34px;height:42px}
+.cat{border-top:1px solid var(--line)}.cat .fold{min-height:54px}.cat .fold[aria-expanded=true]{font-weight:700}.cat svg{flex:none;width:32px;height:32px}
 .log{list-style:none;margin:0 -8px 12px;padding:4px 12px;background:light-dark(#eef6e8,#23392d);border-radius:14px}.log li+li{border-top:1px solid var(--line)}
 .panel .log .ent{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:6px 0;text-align:left;font-size:16px;line-height:1.35}.panel .log .ent:hover{background:none;text-decoration:underline}.ent>span:first-child{flex:1;overflow-wrap:anywhere}.ent .small{display:block;font-weight:500}
 .panel .log .all{width:100%;min-height:48px;text-decoration:underline;text-underline-offset:3px;font-size:15px}
@@ -551,7 +556,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 #exToast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:16px;padding:4px 10px 4px 18px;font-size:15px}#exToast[hidden]{display:none}#exToast button{color:inherit}
 .wheel{display:block;margin:2px 0 0}.wheel svg{width:216px;height:216px;margin:0 auto 10px}
 .wheel text{font-family:inherit}.wheel .c1{font-size:14px;font-weight:500;fill:var(--ink)}.wheel .c2{font-size:21px;font-weight:800}.wheel .c2.long{font-size:17px}
-.wheel .s{stroke-width:36;stroke:var(--k)}.wheel .ic{pointer-events:none}.wheel .ic>circle{fill:light-dark(#fff,#edf5e6)}
+.wheel .s{stroke-width:36;stroke:var(--k)}.wheel .ic{pointer-events:none}.ic>circle{fill:light-dark(#fff,#edf5e6)}
 .k1{--k:light-dark(#1f8050,#35a06c)}.k2{--k:light-dark(#4f5fc8,#7486ea)}.k3{--k:light-dark(#c0600f,#e07a2a)}.k4{--k:light-dark(#0a7799,#2a9cc0)}.k5{--k:light-dark(#7a9a10,#86a823)}.k6{--k:light-dark(#8447ad,#a86fd0)}.k7{--k:light-dark(#d4596f,#e06c80)}.k8{--k:light-dark(#a88400,#b59212)}.k9{--k:light-dark(#5c6b61,#a9b8ad)}.k0{--k:light-dark(#8b9a8f,#7c8f82)}
 /* wallet */
 #v-wallet h2.sp{margin:32px calc(50% - 50vw) 0;padding:22px calc(50vw - 50%) 0;border-top:1px solid var(--line)}
@@ -1775,31 +1780,76 @@ const TREES = (() => {
   const trunk = '<rect x="-4" y="-18" width="8" height="19" rx="2" fill="#7c5238"/>', limbs = (d) => '<path d="' + d + '" fill="#7c5238" stroke="#7c5238" stroke-width="3.5" stroke-linecap="round"/>', lit = (d, o) => '<path d="' + d + '" fill="#fff" opacity="' + o + '"/>';
   return {
     pine: trunk + '<g fill="var(--k)"><path d="M0 -58Q11 -34 31 -17Q16 -8 0 -8T-31 -17Q-11 -34 0 -58Z"/><path d="M0 -74Q9 -53 25 -39Q12 -30 0 -30T-25 -39Q-9 -53 0 -74Z"/><path d="M0 -100Q6 -77 18 -61Q9 -52 0 -52T-18 -61Q-6 -77 0 -100Z"/></g>' + lit("M0 -58Q11 -34 31 -17Q16 -8 4 -8Q9 -32 0 -58Z", .1) + lit("M0 -74Q9 -53 25 -39Q12 -30 3 -30Q8 -51 0 -74Z", .14) + lit("M0 -100Q6 -77 18 -61Q9 -52 2 -52Q5 -75 0 -100Z", .18),
-    round: limbs("M-4 1L-3 -40H3L4 1ZM0 -26L16 -44M0 -32L-14 -48") + '<g fill="var(--k)"><circle cx="-14" cy="-52" r="20"/><circle cx="15" cy="-50" r="19"/><circle cx="0" cy="-74" r="25"/></g><g fill="#fff"><circle cx="0" cy="-74" r="25" opacity=".14"/><circle cx="-8" cy="-82" r="9" opacity=".25"/></g>',
     blossom: limbs("M-4 1Q-1 -20 -3 -38H3Q3 -20 4 1ZM0 -22L18 -40M0 -28L-18 -42") + '<g fill="var(--k)"><ellipse cx="-19" cy="-50" rx="20" ry="17"/><ellipse cx="20" cy="-48" rx="19" ry="16"/><ellipse cx="0" cy="-70" rx="26" ry="23"/></g><ellipse cx="0" cy="-70" rx="26" ry="23" fill="#fff" opacity=".18"/><g fill="#fff">' + [[-22, -54], [-8, -78], [9, -66], [24, -50], [2, -90], [-10, -56], [12, -82]].map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="2.8"/>').join("") + "</g>",
-    cypress: '<rect x="-3.5" y="-16" width="7" height="17" rx="2" fill="#7c5238"/><path d="M0 -100C17 -72 21 -46 17 -24Q14 -10 0 -10T-17 -24C-21 -46 -17 -72 0 -100Z" fill="var(--k)"/>' + lit("M0 -100C17 -72 21 -46 17 -24Q14 -10 2 -10C10 -36 10 -66 0 -100Z", .16),
+    small: '<path d="M-3 1L-2 -34H2L3 1Z" fill="#7c5238"/><circle cx="-11" cy="-44" r="17" fill="#7dba58"/><circle cx="12" cy="-42" r="16" fill="#6dab4b"/><circle cy="-60" r="20" fill="#8cc765"/><circle cx="-7" cy="-66" r="6.5" fill="#a9da85"/>',
+    flowers: [[-14, -10, 44], [-6, -3, 66], [3, 2, 48], [8, 8, 70], [15, 14, 46]].map(([x, d, h]) => '<path d="M' + x + " 0Q" + (x + d) + " " + -h / 2 + " " + (x + d) + " " + -h + '" fill="none" stroke="#4c9163" stroke-width="3" stroke-linecap="round"/>').join("") + '<path d="M-20 0Q-34 -12 -30 -24Q-16 -18 -12 0ZM20 0Q34 -10 32 -22Q17 -18 12 0ZM-4 0Q-8 -20 0 -30Q8 -18 4 0Z" fill="#4c9163"/>' +
+      [[-24, -46, "#e5533d", "#ffd98a"], [-9, -70, "#ffc53d", "#b45a10"], [5, -49, "#fff", "#ffb43a"], [16, -74, "#8d6fc9", "#ffd98a"], [29, -48, "#f0776a", "#fff3d6"]].map(([x, y, c, m]) => '<g transform="translate(' + x + "," + y + ')" fill="' + c + '">' + [0, 1, 2, 3, 4].map((k) => '<circle cx="' + (7.5 * Math.sin(k * 1.2566)).toFixed(1) + '" cy="' + (-7.5 * Math.cos(k * 1.2566)).toFixed(1) + '" r="6.2"/>').join("") + '<circle r="4.6" fill="' + m + '"/></g>').join(""),
   };
 })();
-const TREEKIND = ["pine", "pine", "blossom", "round", "cypress", "pine", "cypress", "blossom", "round", "round"]; // by colour slot k0–k9
-const treeIcon = (slot) => '<svg class="k' + slot + '" aria-hidden="true" viewBox="-34 -104 68 108">' + TREES[TREEKIND[slot]] + "</svg>";
+// Category icons, drawn from -10 to 10. The same one marks a slice of the wheel and its line in the list.
+const CATICON = {
+  dining: "M-6 -8V-3Q-6 0 -3.5 0T-1 -3V-8M-3.5 -8V8M5.5 8V-8Q2 -6 2 0H5.5",
+  supermarket: "M-9 -7H-6L-4 3H6L8 -4H-5.4M-3 7.2V7.3M5 7.2V7.3",
+  transport: "M-7 4V-5Q-7 -8 -4 -8H4Q7 -8 7 -5V4ZM-7 -1H7M-4.5 4V7.5M4.5 4V7.5",
+  shopping: "M-7 -3H7L6 8H-6ZM-3.5 -3V-5A3.5 3.5 0 0 1 3.5 -5V-3",
+  entertainment: "M-8 -5H8V-2A2 2 0 0 0 8 2V5H-8V2A2 2 0 0 0 -8 -2ZM2.5 -2.5V2.5",
+  health: "M-2.5 -8H2.5V-2.5H8V2.5H2.5V8H-2.5V2.5H-8V-2.5H-2.5Z",
+  personal: "M0 -8Q1 -1 8 0Q1 1 0 8Q-1 1 -8 0Q-1 -1 0 -8Z",
+  bills: "M-6 -8H6V8L3 6L0 8L-3 6L-6 8ZM-3 -3.5H3M-3 .5H3",
+  tax: "M-8 -3L0 -8L8 -3ZM-5 0V5M0 0V5M5 0V5M-8 8H8",
+  travel: "M-8 -4H8V7H-8ZM-3 -4V-7.5H3V-4M-4 -4V7M4 -4V7",
+  tuition: "M0 -5Q-4 -7.5 -8 -6V6Q-4 4.5 0 7Q4 4.5 8 6V-6Q4 -7.5 0 -5V7",
+  insurance: "M0 -8L7 -5.5V0Q7 5.5 0 8Q-7 5.5 -7 0V-5.5Z",
+  other: "M-6 0V.1M0 0V.1M6 0V.1",
+};
+const catMark = (c) => '<circle r="13"/><path d="' + (CATICON[c] || CATICON.other) + '" transform="scale(.82)"/>';
+const catIcon = (c, slot) => '<svg class="ic k' + slot + '" aria-hidden="true" viewBox="-18 -18 36 36"><rect x="-18" y="-18" width="36" height="36" rx="10" fill="var(--k)"/>' + catMark(c) + "</svg>";
 const BIRD = '<path d="M16 4 47 -15Q53 -17 53 -11L24 16Z" fill="#3a3440"/><path d="M-9 20V29M5 20V29" stroke="#3a3440" stroke-width="2.6" stroke-linecap="round"/><path d="M-27 1C-27 -17 -15 -26 -1 -26C14 -26 27 -16 27 1C27 16 15 23 0 23S-27 16 -27 1Z" fill="#fff"/><path d="M8 -5C20 -9 30 -2 31 9C21 14 9 10 8 -5Z" fill="#8d7f86"/><g fill="#2b2630"><circle cx="-15" cy="-6" r="2.7"/><circle cx="1" cy="-6" r="2.7"/><path d="M-10 -3.5H-4L-7 1Z"/></g>';
-const HUT = '<path d="M-25 0V-28H25V0Z" fill="#fff3de"/><path d="M-34 -25 0 -56 34 -25Q0 -31 -34 -25Z" fill="#c4553b"/><rect x="13" y="-60" width="8" height="18" fill="#a8452f"/><path d="M-6 0V-15A6 6 0 0 1 6 -15V0Z" fill="#8a5f42"/><rect x="-19" y="-21" width="9" height="9" rx="2" fill="#ffc85c"/><rect x="11" y="-21" width="9" height="9" rx="2" fill="#ffc85c"/>';
+const SPROUT = '<ellipse rx="25" ry="6.5" fill="#8a5f42"/><ellipse cy="-2" rx="19.5" ry="5" fill="#a3734f"/><g transform="scale(.95)"><path d="M0 -4V-20" stroke="#2f7a55" stroke-width="3" stroke-linecap="round"/><path d="M0 -17Q2 -29 15 -29Q14 -16 0 -17ZM0 -13Q-2 -23 -13 -23Q-12 -12 0 -13Z" fill="#4c9b6b"/></g>';
 const at = (x, y, s, g, r) => '<g transform="translate(' + x + "," + y + ")" + (r ? " rotate(" + r + ")" : "") + " scale(" + s + ')">' + g + "</g>";
-// Where trees stand, [colour slot, x, y, height]. Fixed scenery for now: nothing here counts days or expenses yet.
-const GROVE = [[3, 112, 432, 54], [4, 330, 438, 60], [7, 68, 440, 60], [1, 200, 450, 64], [1, 248, 450, 62], [3, 22, 452, 68], [4, 374, 452, 68], [1, 292, 470, 80], [7, 86, 474, 84], [1, 42, 492, 104], [4, 350, 494, 106]];
-const tree = ([k, x, y, h]) => '<g class="k' + k + '"><ellipse cx="' + x + '" cy="' + y + '" rx="' + h * .24 + '" ry="' + h * .045 + '" fill="var(--shade)" opacity=".55"/>' + at(x, y, h / 100, TREES[TREEKIND[k]]) + "</g>";
+// The garden (Agnes, 25 Dec 2026): one plant for each day logged this month, one kind finished before the next begins,
+// so a month with every day logged ends as the full garden. A missed day leaves no hole.
+// A sprout marks the next place until today's first expense is saved; saving it grows the plant there, and nothing else moves.
+// Places in planting order: [kind, x, foot y, height, mirrored], for a screen 390 wide with 385 between the first and last foot.
+const PLANTS = [["small", 118, 452, 70], ["small", 268, 446, 64, 1], ["small", 40, 464, 74], ["small", 340, 468, 76, 1], ["small", 196, 474, 72], ["small", 78, 500, 80, 1], ["small", 300, 506, 82], ["small", 156, 512, 84, 1], ["pine", 96, 376, 98], ["pine", 226, 372, 104, 1], ["pine", 316, 378, 96], ["pine", 160, 382, 108, 1], ["pine", 40, 398, 126], ["pine", 272, 400, 120, 1], ["pine", 352, 404, 132], ["pine", 196, 402, 124], ["flowers", 30, 744, 54], ["flowers", 228, 740, 50, 1], ["flowers", 128, 754, 56], ["flowers", 362, 746, 54, 1], ["flowers", 76, 756, 50, 1], ["flowers", 272, 755, 55], ["flowers", 180, 748, 52, 1], ["flowers", 318, 757, 50], ["blossom", 132, 586, 100], ["blossom", 46, 594, 108, 1], ["blossom", 224, 592, 106], ["blossom", 318, 584, 102, 1], ["blossom", 84, 674, 118, 1], ["blossom", 250, 678, 112], ["blossom", 168, 690, 126]];
+let exReady = false; // true once the saved log has loaded, so opening the app never looks like planting
+const GROW = 600, grown = { month: "", n: 0, from: 0, at: 0 };
+function garden() {
+  const now = today(), month = now.slice(0, 7), [y, m] = month.split("-").map(Number), days = new Set();
+  for (const t of txs) if ((t.date || "").startsWith(month) && t.date <= now && !exIsTopup(t)) days.add(t.date);
+  const n = days.size + 31 - new Date(y, m, 0).getDate(); // a shorter month starts with its missing days planted
+  if (exReady) { if (grown.month === month && n > grown.n) { grown.from = grown.n; grown.at = Date.now(); } Object.assign(grown, { month, n }); }
+  return { n, logged: days.has(now), month: new Date(y, m - 1, 1).toLocaleDateString("en-GB", { month: "long" }) };
+}
+let holes = 0;
+function birdhouse(inside) {
+  const id = "hole" + ++holes;
+  return '<ellipse cy="1" rx="22" ry="5" fill="var(--shade)"/><rect x="-5" y="-62" width="10" height="63" rx="2" fill="#7c5238"/><path d="M-33 -56V-106L0 -134L33 -106V-56Q33 -52 29 -52H-29Q-33 -52 -33 -56Z" fill="#f2c777"/><path d="M-43 -101L0 -138L43 -101" fill="none" stroke="#a8643a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cy="-90" r="18.5" fill="#5a3a28"/>' +
+    (inside ? '<clipPath id="' + id + '"><circle cy="-90" r="18.5"/></clipPath><g clip-path="url(#' + id + ')">' + at(6.5, -88, .92, BIRD) + "</g>" : "") + '<rect x="-12" y="-67" width="24" height="5" rx="2.5" fill="#a8643a"/>';
+}
 // Hills repeat every 390 units, so they run off both sides of any screen.
-const hills = (y, a, fill, dx) => { let d = "M" + (-3900 + dx) + " 700V" + y; for (let i = -10; i < 11; i++) d += "q97 " + -a + " 195 0t195 0"; return '<path d="' + d + 'V700Z" fill="var(' + fill + ')"/>'; };
+const hills = (y, a, fill, dx) => { let d = "M" + (-3900 + dx) + " 1100V" + y; for (let i = -10; i < 11; i++) d += "q97 " + -a + " 195 0t195 0"; return '<path d="' + d + 'V1100Z" fill="var(' + fill + ')"/>'; };
+// front: nothing = the month's garden; "open" and "up" = the strip above the open month; "card" = the bird on the card to use;
+// "strip" = a low garden under a list; "wallet" = the foot of Wallet
 function sceneSvg(front) {
-  if (front === "wallet") return '<div class="scene" aria-hidden="true"><svg viewBox="0 0 390 112"><path d="M-3000 92H3400V130H-3000Z" fill="var(--ground)"/><g class="trees">' + tree([1, 42, 98, 74]) + tree([3, 88, 100, 58]) + at(330, 68, .9, BIRD) + "</g></svg></div>";
-  const wide = innerWidth > 420 ? [-390, 390, -780, 780, -1170, 1170].filter((d) => Math.abs(d) - 195 < innerWidth / 2) : [];
-  const row = (t) => t.map(tree).join("") + wide.map((d) => at(d, 0, 1, t.map(tree).join(""))).join("");
-  const back = GROVE.filter((t) => t[2] < 466), near = GROVE.filter((t) => t[2] >= 466);
-  const front1 = front === "card"
-    ? '<ellipse cx="196" cy="562" rx="68" ry="8" fill="var(--shade)"/>' + at(196, 524, 1, '<rect x="-52" y="-33" width="104" height="66" rx="9" fill="#f0a03c"/><path d="M-52 10H52V24A9 9 0 0 1 43 33H-43A9 9 0 0 1 -52 24Z" fill="#d58220"/><rect x="-41" y="-19" width="19" height="15" rx="3.5" fill="#ffd98a"/><path d="M28 -19q5 6 0 13M34 -22q8 9 0 19" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>', 4) + at(198, 462, 1, BIRD)
-    : at(196, front === "up" ? 424 : front ? 466 : 530, 1, BIRD);
+  const plant = (kind, x, y, h, flip, anim) => { const z = h / (kind === "flowers" ? 80 : 100); return at(x, y, 1, '<g class="' + kind + (anim || '"') + '><ellipse rx="' + h * (kind === "flowers" ? .36 : .23) + '" ry="' + h * .05 + '" fill="var(--shade)" opacity=".6"/><g transform="scale(' + (flip ? -z : z) + "," + z + ')">' + TREES[kind] + "</g></g>"); };
+  if (front === "wallet") return '<div class="scene" aria-hidden="true"><svg viewBox="0 0 390 112"><path d="M-3000 92H3400V130H-3000Z" fill="var(--ground)"/><g class="trees">' + plant("pine", 42, 98, 74) + plant("small", 88, 100, 58) + at(330, 68, .9, BIRD) + "</g></svg></div>";
+  const G = garden(), home = !front, low = front === "card" || front === "strip";
+  // On a shorter screen the rows stand closer and the plants are a little smaller; on a wider one they spread out.
+  const span = home ? Math.round(Math.min(385, Math.max(150, 385 - (844 - $("#tall").offsetHeight) * .82))) : 385, Y = (y) => 372 + (y - 372) * span / 385;
+  const f = Math.min(2.4, Math.max(.82, innerWidth / 390)), X = (x) => 195 + (x - 195) * f, q = Math.min(1, Math.max(.6, span / 385 * .55 + .45)) * Math.min(1, f + .08);
+  const age = Date.now() - grown.at, all = PLANTS.slice(0, G.n).map(([kind, x, y, h, flip], i) => [y, plant(kind, X(x), Y(y), h * q, flip, i >= grown.from && age < GROW ? ' grow" style="animation-delay:' + -age + 'ms"' : "")]);
+  if (exReady && !G.logged && G.n < 31) { const [, x, y] = PLANTS[G.n]; all.push([y, at(X(x), Y(y), q, SPROUT)]); }
+  if (home) all.push([722, at(X(326), Y(722), .8 * q, birdhouse(true))]);
+  const seen = low ? all.filter((t) => t[0] <= 410) : all; // only the back row fits behind the card
   const cloud = '<path d="M-36 14a13 13 0 0 1 2-26 20 20 0 0 1 36-6 15 15 0 0 1 24 9 12 12 0 0 1 8 23Z" fill="var(--cloud)"/>';
-  return '<div class="scene' + (!front ? " home" : front === "up" ? " up" : "") + '" aria-hidden="true"><svg viewBox="0 370 390 214">' + (front ? "" : at(74, 292, 1, cloud) + at(318, 338, .72, cloud)) + hills(410, 22, "--hillA", 0) + hills(440, 14, "--hillB", 150) + '<g class="trees">' + row(back) + (front === "card" ? "" : at(143, 465, .82, HUT)) + "</g>" + hills(486, 8, "--ground", 60) + '<g class="trees">' + row(near) + "</g>" + front1 + "</svg></div>";
+  // The open month shows the newest kind of tree: the tall row once there is one, the small trees before that.
+  const top = front === "open" || front === "up" ? (G.n > 8 ? 270 : front === "up" ? 412 : 392) : low ? 266 : 372 + span + 7 - 385;
+  const hill = [[336, 24, "--hillA", 0], [372, 14, "--hillB", 150], [424, 10, "--hillC", 60], [low ? 462 : 548, low ? 6 : 12, "--ground", 190]].concat(low ? [] : [[716, 8, "--hillE", 90]]);
+  return '<div class="scene ' + (front || "home") + '"' + (front === "card" ? ' aria-hidden="true"' : ' role="img" aria-label="Your ' + G.month + " garden: " + G.n + (G.n === 1 ? " plant" : " plants") + ", today " + (G.logged ? "logged" : "not logged yet") + '"') + '><svg aria-hidden="true" viewBox="0 ' + top + " 390 " + (low ? 240 : 385) + '">' +
+    (home && span === 385 ? at(70, 222, .65, cloud) + at(X(322), 208, .48, cloud) : "") + hill.map(([y, a, c, d]) => hills(home ? Y(y) : y, a, c, d)).join("") +
+    '<g class="trees">' + seen.sort((a, b) => a[0] - b[0]).map((t) => t[1]).join("") + "</g>" +
+    (front === "strip" ? at(326, 498, .9, birdhouse(true)) : front === "card" ? at(70, 498, 1, birdhouse(false)) + '<ellipse cx="232" cy="488" rx="66" ry="8" fill="var(--shade)"/>' + at(232, 450, 1, '<rect x="-52" y="-33" width="104" height="66" rx="9" fill="#f0a03c"/><path d="M-52 10H52V24A9 9 0 0 1 43 33H-43A9 9 0 0 1 -52 24Z" fill="#d58220"/><rect x="-41" y="-19" width="19" height="15" rx="3.5" fill="#ffd98a"/><path d="M28 -19q5 6 0 13M34 -22q8 9 0 19" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>', 4) + at(234, 388, 1, BIRD) : "") + "</svg></div>";
 }
 
 $("#walletScene").innerHTML = sceneSvg("wallet");
@@ -1813,7 +1863,7 @@ function renderLedger() {
   renderSum();
   if (!p.amount) { L.innerHTML = ""; return; }
   if (isList()) { $("#sum").innerHTML = ""; $("#det").hidden = true; renderList(L); return; }
-  if (!profile.wallet.length) { L.innerHTML = '<p class="empty">Add the cards you hold in <a href="#wallet">Wallet</a> to compare them.</p><div class="logrow">' + paidSelect("", "Already paid with…") + "</div>" + sceneSvg(); return; }
+  if (!profile.wallet.length) { L.innerHTML = '<p class="empty">Add the cards you hold in <a href="#wallet">Wallet</a> to compare them.</p><div class="logrow">' + paidSelect("", "Already paid with…") + "</div>" + sceneSvg("strip"); return; }
   $("#fxRow").hidden = state.currency !== "fx";
   const S = effSettings();
   const mv = S.mileValue ?? 0.1;
@@ -1957,7 +2007,7 @@ function renderList(L) {
   const items = exItems.filter((x) => x.amount != null);
   L.innerHTML = '<div class="mlist">' + items.map((x) => { const b = profile.wallet.length ? bestFor(x) : null; x.best = b && b.card;
     return '<div class="exrow"><div class="exd"><div class="exn">' + esc(x.desc) + '</div><div class="mbest">' + (b ? "<strong>" + esc(b.name) + "</strong> · " + (b.net < 0 ? "costs " : "you get ") + money(Math.abs(b.net)) + ", " + milesTxt(b.unit, b.units) : "Add your cards in Wallet to compare them") + '</div></div><div class="exa num">' + esc(exAmtTxt(x)) + "</div></div>"; }).join("") +
-    '<div class="logrow">' + paidSelect("", "Already paid with…", profile.wallet.length ? '<option value="best">The best card for each</option>' : "") + '</div><p class="small mute">Offers you still need to spend toward aren’t counted here. Type one purchase on its own to see them.</p></div>' + sceneSvg();
+    '<div class="logrow">' + paidSelect("", "Already paid with…", profile.wallet.length ? '<option value="best">The best card for each</option>' : "") + '</div><p class="small mute">Offers you still need to spend toward aren’t counted here. Type one purchase on its own to see them.</p></div>' + sceneSvg("strip");
 }
 let lastLogged = null;
 function logWith(card) {
@@ -2377,18 +2427,18 @@ function exWheel(cats, total, spend) {
   exRest = rest.map(([c]) => c);
   // Slices go round in colour order, so neighbours are easy to tell apart; the names beside them go by size. Two that share a colour: the smaller turns grey.
   const used = new Set();
-  const parts = top.map(([c, v]) => { const n = EXSLOT[c], o = used.has(n) ? 9 : n; used.add(n); return { k: c, n: o, name: EXCAT[c], v }; }).sort((a, b) => a.n - b.n);
-  if (restV) parts.push({ k: "rest", n: 0, name: rest.length === 1 ? EXCAT[rest[0][0]] : "Everything else", v: restV });
+  const parts = top.map(([c, v]) => { const n = EXSLOT[c], o = used.has(n) ? 9 : n; used.add(n); return { k: c, n: o, name: EXCAT[c], icon: c, v }; }).sort((a, b) => a.n - b.n);
+  if (restV) parts.push({ k: "rest", n: 0, name: rest.length === 1 ? EXCAT[rest[0][0]] : "Everything else", icon: rest.length === 1 ? rest[0][0] : "other", v: restV });
   const pct = (v) => { const x = v / total * 100; return x < 1 ? "<1%" : Math.round(x) + "%"; };
   const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
   const R = 86, C = 2 * Math.PI * R, gap = parts.length > 1 ? 2.5 : 0; let at0 = 0;
   if (!parts.some((x) => x.k === exPick)) exPick = null;
   const arcs = parts.map((x) => { const len = x.v / total * C, a = '<circle class="s k' + x.n + (x.k === exPick ? " hi" : "") + '" data-pick="' + x.k + '" cx="108" cy="108" r="' + R + '" transform="rotate(-90 108 108)" stroke-dasharray="' + Math.max(0.8, len - gap).toFixed(2) + " " + C.toFixed(2) + '" stroke-dashoffset="' + (-at0).toFixed(2) + '"><title>' + esc(x.name + ": " + money(x.v) + ", " + pct(x.v)) + "</title></circle>"; x.mid = (at0 + len / 2) / R - Math.PI / 2; at0 += len; return a; }).join("");
-  // The tree on each slice that has room is the same one as in the list, so a slice never depends on colour alone.
-  const icons = parts.filter((x) => x.v / total >= 0.07).map((x) => { const px = 108 + R * Math.cos(x.mid), py = 108 + R * Math.sin(x.mid); return '<g class="ic k' + x.n + '" transform="translate(' + px.toFixed(1) + "," + py.toFixed(1) + ')"><circle r="13"/><g transform="translate(0,9.5) scale(.19)">' + TREES[TREEKIND[x.n]] + "</g></g>"; }).join("");
+  // Each slice that has room carries the icon from its line in the list, so a slice never depends on colour alone.
+  const icons = parts.filter((x) => x.v / total >= 0.07).map((x) => { const px = 108 + R * Math.cos(x.mid), py = 108 + R * Math.sin(x.mid); return '<g class="ic k' + x.n + '" transform="translate(' + px.toFixed(1) + "," + py.toFixed(1) + ')">' + catMark(x.icon) + "</g>"; }).join("");
   const on = parts.find((x) => x.k === exPick);
   const svg = '<div class="wheel' + (on ? " on" : "") + '"><svg viewBox="0 0 216 216" role="img" aria-label="Spending by category: ' + esc(parts.map((x) => x.name + " " + pct(x.v)).join(", ")) + '">' + arcs + icons + (on ? '<text class="c2" x="108" y="115">' + pct(on.v) + "</text>" : "") + "</svg></div>";
-  return svg + parts.sort((a, b) => (a.k === "rest") - (b.k === "rest") || b.v - a.v).map((x) => '<div class="cat"><button type="button" class="fold" data-pick="' + x.k + '" aria-expanded="' + (x === on) + '">' + treeIcon(x.n) + "<span>" + esc(x.name) + '</span><span class="num">' + m0(x.v) + "</span></button>" + (x === on ? exLogList(spend.filter((t) => (x.k === "rest" ? exRest : [x.k]).includes(exCatOf(t.category))), x.k === "rest" && rest.length > 1) : "") + "</div>").join("");
+  return svg + parts.sort((a, b) => (a.k === "rest") - (b.k === "rest") || b.v - a.v).map((x) => '<div class="cat"><button type="button" class="fold" data-pick="' + x.k + '" aria-expanded="' + (x === on) + '">' + catIcon(x.icon, x.n) + "<span>" + esc(x.name) + '</span><span class="num">' + m0(x.v) + "</span></button>" + (x === on ? exLogList(spend.filter((t) => (x.k === "rest" ? exRest : [x.k]).includes(exCatOf(t.category))), x.k === "rest" && rest.length > 1) : "") + "</div>").join("");
 }
 // One category's expenses, newest first: ten, then the rest on request. Tap one to change or delete it.
 let exOpen = false, exAll = false;
@@ -2456,6 +2506,10 @@ $("#exMonthBox").addEventListener("click", (e) => {
 $("#exMonthBox").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest(".exedit") && e.target.tagName === "INPUT") { e.preventDefault(); const s = $("[data-exsave]"); if (s) s.click(); } else if (e.key === "Escape" && exEditing) { exEditing = null; renderExpenses(); } else if (e.key === "Escape" && exOpen) exClose(); });
 
 $("#exDate").value = today(); $("#exDate").max = today();
+// Left open overnight, or turned sideways: draw the garden again for the new day or the new size.
+let exDay = today(), exWide = innerWidth;
+document.addEventListener("visibilitychange", () => { if (document.hidden || exDay === today()) return; if (exMonth === exDay.slice(0, 7)) exMonth = today().slice(0, 7); exDay = today(); $("#exDate").max = exDay; if (exEditing == null) render(); });
+addEventListener("resize", () => { if (innerWidth !== exWide && exEditing == null) { exWide = innerWidth; renderExpenses(); } });
 
 function render() { renderLedger(); renderCaps(); renderOffers(); renderExpenses(); }
 
@@ -2483,13 +2537,13 @@ async function delTx(id) {
 (async () => {
   const timer = setTimeout(() => { if (!db) saveErr("Your saved data is taking a while to load. Purchases you log now may not be saved."); }, 10000);
   try { db = await claude.use("db"); } catch (e) { db = null; }
-  if (!db) { clearTimeout(timer); $("#saveState").textContent = "Saving is unavailable here."; saveErr("Nothing you log here is saved: you may be signed out."); return; }
+  if (!db) { exReady = true; render(); clearTimeout(timer); $("#saveState").textContent = "Saving is unavailable here."; saveErr("Nothing you log here is saved: you may be signed out."); return; }
   let gotProfile = false, gotTx = false;
   const done = () => { if (gotProfile && gotTx) { clearTimeout(timer); saveErr(""); $("#saveState").textContent = txs.length + " purchases logged. " + (window.CR_SAVED_TEXT || "Saved privately to this page."); } };
   db.doc("me/profile").onSnapshot((s) => { if (s.exists) { profile = toProfile(s.data()); } gotProfile = true; renderWallet(); render(); done(); }, (e) => { saveErr("Could not load your settings: " + (e.message || e)); });
   db.doc("me/merchants").onSnapshot((s) => { if (s.exists && s.data().cats) mcat = Object.assign({}, s.data().cats, mcat); }, () => {});
   db.collection("me/profile/recon").onSnapshot((s) => { recons = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); renderRecons(); }, () => {});
-  db.collection("me/profile/tx").onSnapshot((s) => { txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); gotTx = true; render(); done(); }, (e) => { saveErr("Could not load your log: " + (e.message || e)); });
+  db.collection("me/profile/tx").onSnapshot((s) => { txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); gotTx = exReady = true; render(); done(); }, (e) => { saveErr("Could not load your log: " + (e.message || e)); });
   db.doc("config/rules").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.rules && d.rules.version >= RULES.version) { RULES = JSON.parse(JSON.stringify(d.rules)); renderWallet(); render(); } } }, () => {});
   db.doc("config/promos").onSnapshot((s) => { if (s.exists) { const d = s.data(); if (d.promos && d.promos.version >= PROMOS.version) { PROMOS = JSON.parse(JSON.stringify(d.promos)); render(); } } }, () => {});
   db.doc("config/fxrates").onSnapshot((s) => { if (s.exists) { FXRATES = JSON.parse(JSON.stringify(s.data())); $("#fxInfo").textContent = "Measured network rates from " + (FXRATES.date || "?") + " are used per currency where available; your % applies to other currencies."; render(); } }, () => {});
