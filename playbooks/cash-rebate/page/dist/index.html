@@ -1474,7 +1474,7 @@ function lookUpName(text, r) {
       rememberCat(r.merchant, cat);
       if (cat === "other") { if (!r.category) m.textContent = ""; return; }
       applyParse(quickRead(text), "quick");
-      m.textContent = String((a && a.name) || r.merchant).slice(0, 60) + ": " + CATN[cat].toLowerCase() + " (looked up by Claude). Tap Edit details to change it.";
+      m.textContent = String((a && a.name) || r.merchant).slice(0, 60) + ": " + CATN[cat].toLowerCase() + ". Not right? Tap Edit details.";
     } catch (e) { if ($("#fText").value === text && !r.category) m.textContent = ""; }
   }, 700);
 }
@@ -2332,7 +2332,7 @@ $("#askForm").addEventListener("submit", async (e) => {
     if (typeof r.amount === "number") r.amount = Math.round(r.amount * 100) / 100;
     if (r.currency === "fx") r.approx = true;
     applyParse(r, "claude");
-    m.textContent = "Checked by Claude." + (r.currency === "fx" ? " The HK$ amount uses an estimated exchange rate; your statement will show the real one." : "") + " Tap any detail to change it.";
+    m.textContent = "Checked." + (r.currency === "fx" ? " The HK$ amount uses an estimated exchange rate; your statement will show the real one." : "") + " Tap any detail to change it.";
   } catch (err) { m.textContent = err.code === "not_granted" ? "Claude isn't available here; the instant reading above stays." : "Claude couldn't check that; the instant reading above stays."; }
 });
 
