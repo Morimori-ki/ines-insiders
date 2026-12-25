@@ -171,6 +171,8 @@
         // Some banks credit bonuses per transaction in whole units, dropping the fraction.
         const u = r.roundDown ? Math.floor(eligible * r.rate) : eligible * r.rate;
         const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolKey, capLeft, cap: r.cap };
+        // Rates kept past the bank's published end date (valid.published) are assumed: say so.
+        if (r.valid && r.valid.published && date > r.valid.published) warnings.push(r.label + ": assumed to continue in " + date.slice(0, 4) + " (the bank has not published new terms).");
         if (r.capUnknown) warnings.push(r.label + ": HSBC does not publish a cap. Check your statement.");
         if (r.needsRegistration) notes.push(r.label + " needs registration.");
         const g = r.group || r.id;
@@ -450,7 +452,7 @@
         if (seen.has(c.id + "|" + key)) continue; // rules sharing one cap (e.g. Red 8% HK + Japan/Korea) show once
         seen.add(c.id + "|" + key);
         const u = used[key] || 0;
-        out.push({ card: c.id, name: c.name, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).to || null });
+        out.push({ card: c.id, name: c.name, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).published || (r.valid || {}).to || null, assumedTo: (r.valid || {}).published ? r.valid.to : null });
       }
     }
     return out;

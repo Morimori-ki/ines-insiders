@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25b",
+  "version": "2026-12-25c",
   "verifiedOn": "2026-12-25",
   "market": "HK",
   "notes": [
@@ -96,13 +96,14 @@
             "label": "Online 4%"
           },
           "valid": {
-            "to": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2026-12-31"
           },
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
             "https://www.mrmiles.hk/hsbc-red-mastercard/"
           ],
-          "note": "Online is decided by the merchant's transaction code. Bill payments, insurance, securities, rent and e-wallet transactions are excluded. 2027 terms not yet published."
+          "note": "Online is decided by the merchant's transaction code. Bill payments, insurance, securities, rent and e-wallet transactions are excluded. HSBC has not published 2027 terms: the app assumes the 2026 rate and cap carry on through 2027."
         },
         {
           "id": "red-merchants",
@@ -137,12 +138,13 @@
             "label": "Designated merchants 8% (HK, Japan, Korea)"
           },
           "valid": {
-            "to": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2026-12-31"
           },
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
           ],
-          "note": "HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney."
+          "note": "HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. HSBC has not published 2027 terms: the app assumes the 2026 rate, cap and shops carry on through 2027."
         },
         {
           "id": "red-merchants-overseas",
@@ -170,12 +172,13 @@
             "pool": "red-merchants"
           },
           "valid": {
-            "to": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2026-12-31"
           },
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
           ],
-          "note": "Overseas list from 15 Jul 2026: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. Only Japan/Korea outlets count."
+          "note": "Overseas list from 15 Jul 2026: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. Only Japan/Korea outlets count. The app assumes this carries on through 2027; HSBC has not published 2027 terms."
         }
       ],
       "exclude": [

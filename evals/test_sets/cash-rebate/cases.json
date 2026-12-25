@@ -272,21 +272,80 @@
       }
     },
     {
-      "id": "red-online-expired",
-      "why": "Red online 4% has no published 2027 terms yet",
+      "id": "red-online-2027",
+      "why": "Ines keeps Red's online 4% through 2027 (assumed; HSBC terms end 31 Dec 2026): HK$40, and the answer says it is assumed",
       "purchase": {
         "date": "2027-01-05",
         "amount": 1000,
         "channel": "online"
       },
       "expect": {
-        "best": "citi-pm",
+        "best": "hsbc-red",
         "net": {
-          "hsbc-red": 4,
+          "hsbc-red": 40,
           "citi-pm": 12.5
         },
         "warning": {
-          "hsbc-red": "ended on 2026-12-31"
+          "hsbc-red": "assumed to continue in 2027"
+        }
+      }
+    },
+    {
+      "id": "red-8pct-2027",
+      "why": "Red's 8% shops also carry on in 2027: 8% x 1,000 = 80",
+      "purchase": {
+        "date": "2027-12-31",
+        "amount": 1000,
+        "region": "hk",
+        "category": "dining",
+        "merchant": "Sushiro"
+      },
+      "expect": {
+        "best": "hsbc-red",
+        "net": {
+          "hsbc-red": 80
+        },
+        "warning": {
+          "hsbc-red": "assumed to continue in 2027"
+        }
+      }
+    },
+    {
+      "id": "red-online-cap-new-month",
+      "why": "The HK$10,000 online cap used up in December starts again on 1 January",
+      "history": [
+        {
+          "date": "2026-12-20",
+          "card": "hsbc-red",
+          "amount": 10000,
+          "channel": "online"
+        }
+      ],
+      "purchase": {
+        "date": "2027-01-01",
+        "amount": 1000,
+        "channel": "online"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 40
+        }
+      }
+    },
+    {
+      "id": "red-online-ends-2027",
+      "why": "The assumption stops after 2027: base 0.4% = 4",
+      "purchase": {
+        "date": "2028-01-05",
+        "amount": 1000,
+        "channel": "online"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 4
+        },
+        "warning": {
+          "hsbc-red": "ended on 2027-12-31"
         }
       }
     },
