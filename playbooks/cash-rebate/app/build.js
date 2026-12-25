@@ -37,7 +37,8 @@ function make({ dir, edition, src, title }) {
   let html = edition === "friends" ? forFriends(page) : page;
   const head = [
     '<link rel="manifest" href="manifest.webmanifest">',
-    '<meta name="theme-color" content="#0f5c4c">',
+    '<meta name="theme-color" content="#eaf4e2" media="(prefers-color-scheme: light)">',
+    '<meta name="theme-color" content="#12241b" media="(prefers-color-scheme: dark)">',
     '<meta name="apple-mobile-web-app-capable" content="yes">',
     '<meta name="mobile-web-app-capable" content="yes">',
     '<meta name="apple-mobile-web-app-title" content="' + title + '">',
