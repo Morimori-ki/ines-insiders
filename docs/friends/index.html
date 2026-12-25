@@ -553,6 +553,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 .panel button{border:0;background:none;border-radius:6px}.fold{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:0;font-weight:500}.panel .fold:hover{background:none}
 .fold>span:first-of-type{flex:1}.fold .num{font-weight:700}.fold::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 5px 2px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}.fold[aria-expanded=true]::after{transform:rotate(-135deg);margin-bottom:-5px}
 .panel .fold.top:hover{background:var(--card)}.fold.top::after{transform:rotate(-135deg);margin-bottom:-5px}.fold.top[aria-expanded=true]::after{transform:rotate(45deg);margin-bottom:5px}.fold.top{min-height:60px;font-weight:700}.fold.top .num{font-size:18px;font-weight:800}
+.exfoot h3{font-size:16px;font-weight:700;margin:20px 0 4px}.paidby{list-style:none;margin:0 0 12px;padding:0}.paidby li{display:flex;gap:12px;align-items:center;min-height:44px;padding-right:28px;border-top:1px solid var(--line)}.paidby li>span:first-child{flex:1}.paidby .num{font-weight:700}
 .cat{border-top:1px solid var(--line)}.cat .fold{min-height:54px}.cat .fold[aria-expanded=true]{font-weight:700}.cat svg{flex:none;width:32px;height:32px}
 .log{list-style:none;margin:0 -8px 12px;padding:4px 12px;background:light-dark(#eef6e8,#23392d);border-radius:14px}.log li+li{border-top:1px solid var(--line)}
 .panel .log .ent{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:6px 0;text-align:left;font-size:16px;line-height:1.35}.panel .log .ent:hover{background:none;text-decoration:underline}.ent>span:first-child{flex:1;overflow-wrap:anywhere}.ent .small{display:block;font-weight:500}
@@ -2492,7 +2493,7 @@ function renderExpenses() {
     const sum = (key) => { const o = {}; for (const t of spend) { const k = key(t); o[k] = (o[k] || 0) + (t.amount || 0); } return Object.entries(o).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]); };
     const byPay = sum((t) => t.card ? cardName(t.card) : EXPAY[t.payment] || "Cash");
     html += exWheel(sum((t) => exCatOf(t.category)), total, spend) + '<div class="exfoot">' +
-      (byPay.length ? '<p class="small mute">Paid with ' + byPay.map(([k, v]) => esc(k) + " " + money(v)).join(", ") + ".</p>" : "") +
+      (byPay.length ? '<h3>Paid with</h3><ul class="paidby">' + byPay.map(([k, v]) => "<li><span>" + esc(k) + '</span><span class="num">' + "HK$" + Math.round(v).toLocaleString("en-HK") + "</span></li>").join("") + "</ul>" : "") +
       (tops.length ? '<p class="small mute">Not counted: ' + tops.length + " Octopus / e-wallet top-up" + (tops.length === 1 ? "" : "s") + " by card (" + money(tops.reduce((s, t) => s + (t.amount || 0), 0)) + "). The spending from them is logged on its own.</p>" : "") +
       '<div><button type="button" class="link" data-mo="-1">‹ ' + esc(name(-1)) + "</button>" + (exMonth < now ? '<button type="button" class="link" data-mo="1">' + esc(name(1)) + " ›</button>" : "") + "</div></div>";
   }
