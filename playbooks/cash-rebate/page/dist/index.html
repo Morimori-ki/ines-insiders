@@ -485,6 +485,11 @@ html details.more>summary,.offer details summary,details.od summary{color:var(--
 .scene.home svg{height:385px}.scene.card,.scene.strip,.scene.card svg,.scene.strip svg{height:240px}
 /* a new plant grows once; with reduced motion it is simply there */
 .grow{animation:grow .55s ease-out both}@keyframes grow{from{transform:scale(0)}65%{transform:scale(1.1)}85%{transform:scale(.98)}to{transform:scale(1)}}
+/* The bird flies once: to the card you should use, or home when a purchase is saved. --fx, --fy: where it starts from. With reduced motion it is simply there. */
+.fly{animation:fly .9s ease-in-out both}.fly.gone{opacity:0;animation-name:flyin}.in{animation:inn .9s linear both}
+@keyframes fly{from{transform:translate(var(--fx),var(--fy))}55%{transform:translate(calc(var(--fx)*.4),calc(var(--fy)*.4 - 34px)) rotate(-7deg)}to{transform:none}}
+@keyframes flyin{from{transform:translate(var(--fx),var(--fy));opacity:1}55%{transform:translate(calc(var(--fx)*.4),calc(var(--fy)*.4 - 34px)) rotate(-7deg)}97%{transform:scale(.8);opacity:1}to{transform:scale(.8);opacity:0}}
+@keyframes inn{0%,95%{opacity:0}to{opacity:1}}
 .scene svg{position:absolute;left:50%;bottom:0;width:390px;height:214px;margin-left:-195px;overflow:visible}
 .pine{--k:#2f7a55}.blossom{--k:#dd6e7f}.ic{fill:none;stroke:#173a2c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic circle,.ic rect{stroke:none}
 .scene.home::after{background:var(--hillE)}.scene::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:20000px;background:var(--ground)}
@@ -1547,6 +1552,13 @@ const at = (x, y, s, g, r) => '<g transform="translate(' + x + "," + y + ")" + (
 // Places in planting order: [kind, x, foot y, height, mirrored], for a screen 390 wide with 385 between the first and last foot.
 const PLANTS = [["small", 118, 452, 70], ["small", 268, 446, 64, 1], ["small", 40, 464, 74], ["small", 340, 468, 76, 1], ["small", 196, 474, 72], ["small", 78, 500, 80, 1], ["small", 300, 506, 82], ["small", 156, 512, 84, 1], ["pine", 40, 376, 98], ["pine", 268, 372, 104, 1], ["pine", 340, 378, 96], ["pine", 196, 382, 108, 1], ["pine", 79, 398, 126], ["pine", 232, 400, 120, 1], ["pine", 304, 404, 132], ["pine", 157, 402, 124], ["flowers", 30, 744, 54], ["flowers", 228, 740, 50, 1], ["flowers", 128, 754, 56], ["flowers", 362, 746, 54, 1], ["flowers", 76, 756, 50, 1], ["flowers", 272, 755, 55], ["flowers", 180, 748, 52, 1], ["flowers", 318, 757, 50], ["blossom", 132, 586, 100], ["blossom", 46, 594, 108, 1], ["blossom", 224, 592, 106], ["blossom", 318, 584, 102, 1], ["blossom", 84, 674, 118, 1], ["blossom", 250, 678, 112], ["blossom", 168, 690, 126]];
 let exReady = false; // true once the saved log has loaded, so opening the app never looks like planting
+// The bird (Agnes, 25 Dec 2026): it waits outside its birdhouse, flies to the card to use when you compare, and goes home once
+// a purchase is logged. It stays home for the day and is outside again tomorrow. A new plant waits for it to land: one thing moves at a time.
+const FLY = 900, bird = { at: "", from: "", since: 0 };
+function birdTo(spot) {
+  if (exReady && spot !== bird.at) { bird.from = bird.at; bird.at = spot; bird.since = bird.from && spot !== "out" ? Date.now() : 0; if (spot === "home" && bird.since && bird.since - grown.at < GROW) grown.at = bird.since + FLY; }
+  return Date.now() - bird.since < FLY ? '" style="animation-delay:' + (bird.since - Date.now()) + "ms;" : "";
+}
 const GROW = 600, grown = { month: "", n: 0, from: 0, at: 0 };
 function garden() {
   const now = today(), month = now.slice(0, 7), [y, m] = month.split("-").map(Number), days = new Set();
@@ -1556,10 +1568,12 @@ function garden() {
   return { n, logged: days.has(now), month: new Date(y, m - 1, 1).toLocaleDateString("en-GB", { month: "long" }) };
 }
 let holes = 0;
-function birdhouse(inside) {
+function birdhouse(inside, fly, empty) {
   const id = "hole" + ++holes;
   return '<ellipse cy="1" rx="22" ry="5" fill="var(--shade)"/><rect x="-5" y="-62" width="10" height="63" rx="2" fill="#7c5238"/><path d="M-33 -56V-106L0 -134L33 -106V-56Q33 -52 29 -52H-29Q-33 -52 -33 -56Z" fill="#f2c777"/><path d="M-43 -101L0 -138L43 -101" fill="none" stroke="#a8643a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cy="-90" r="18.5" fill="#5a3a28"/>' +
-    (inside ? '<clipPath id="' + id + '"><circle cy="-90" r="18.5"/></clipPath><g clip-path="url(#' + id + ')">' + at(6.5, -88, .92, BIRD) + "</g>" : "") + '<rect x="-12" y="-67" width="24" height="5" rx="2.5" fill="#a8643a"/>';
+    (inside ? '<clipPath id="' + id + '"><circle cy="-90" r="18.5"/></clipPath><g' + (fly ? ' class="in' + fly + '"' : "") + '><g clip-path="url(#' + id + ')">' + at(6.5, -88, .92, BIRD) + "</g></g>" : "") + '<rect x="-12" y="-67" width="24" height="5" rx="2.5" fill="#a8643a"/>' +
+    // from the card it arrives from above; otherwise it hops up from where it stood
+    (fly ? at(6.5, -88, .92, '<g class="fly gone' + fly + (bird.from === "card" ? "--fx:-170px;--fy:-150px" : "--fx:-92px;--fy:66px") + '">' + BIRD + "</g>") : "") + (inside || empty || !exReady ? "" : at(-78, -27, .92, BIRD));
 }
 // Hills repeat every 390 units, so they run off both sides of any screen.
 const hills = (y, a, fill, dx) => { let d = "M" + (-3900 + dx) + " 1100V" + y; for (let i = -10; i < 11; i++) d += "q97 " + -a + " 195 0t195 0"; return '<path d="' + d + 'V1100Z" fill="var(' + fill + ')"/>'; };
@@ -1572,18 +1586,19 @@ function sceneSvg(front) {
   // On a shorter screen the rows stand closer and the plants are a little smaller; on a wider one they spread out.
   const span = home ? Math.round(Math.min(385, Math.max(150, 385 - (844 - $("#tall").offsetHeight) * .82))) : 385, Y = (y) => 372 + (y - 372) * span / 385;
   const f = Math.min(2.4, Math.max(.82, innerWidth / 390)), X = (x) => 195 + (x - 195) * f, q = Math.min(1, Math.max(.6, span / 385 * .55 + .45)) * Math.min(1, f + .08);
+  const spot = G.logged ? "home" : "out", go = front === "card" ? birdTo("card") : home && mode !== "compare" ? birdTo(spot) : "";
   const age = Date.now() - grown.at, all = PLANTS.slice(0, G.n).map(([kind, x, y, h, flip], i) => [y, plant(kind, X(x), Y(y), h * q, flip, i >= grown.from && age < GROW ? ' grow" style="animation-delay:' + -age + 'ms"' : "")]);
   if (exReady && !G.logged && G.n < 31) { const [, x, y] = PLANTS[G.n]; all.push([y, at(X(x), Y(y), q, SPROUT)]); }
-  if (home) all.push([722, at(X(326), Y(722), .8 * q, birdhouse(true))]);
+  if (home) all.push([722, at(X(326), Y(722), .8 * q, birdhouse(G.logged, go))]);
   const seen = low ? all.filter((t) => t[0] <= 410) : all; // only the back row fits behind the card
   const cloud = '<path d="M-36 14a13 13 0 0 1 2-26 20 20 0 0 1 36-6 15 15 0 0 1 24 9 12 12 0 0 1 8 23Z" fill="var(--cloud)"/>';
   // The open month shows the newest kind of tree: the tall row once there is one, the small trees before that.
   const top = front === "open" || front === "up" ? (G.n > 8 ? 270 : front === "up" ? 412 : 392) : low ? 266 : 372 + span + 7 - 385;
   const hill = [[336, 24, "--hillA", 0], [372, 14, "--hillB", 150], [424, 10, "--hillC", 60], [low ? 462 : 548, low ? 6 : 12, "--ground", 190]].concat(low ? [] : [[716, 8, "--hillE", 90]]);
-  return '<div class="scene ' + (front || "home") + '"' + (front === "card" ? ' aria-hidden="true"' : ' role="img" aria-label="Your ' + G.month + " garden: " + G.n + (G.n === 1 ? " plant" : " plants") + ", today " + (G.logged ? "logged" : "not logged yet") + '"') + '><svg aria-hidden="true" viewBox="0 ' + top + " 390 " + (low ? 240 : 385) + '">' +
+  return '<div class="scene ' + (front || "home") + '"' + (front === "card" ? ' aria-hidden="true"' : ' role="img" aria-label="Your ' + G.month + " garden: " + G.n + (G.n === 1 ? " plant" : " plants") + ", today " + (G.logged ? "logged, the bird is home" : "not logged yet, the bird is waiting outside") + '"') + '><svg aria-hidden="true" viewBox="0 ' + top + " 390 " + (low ? 240 : 385) + '">' +
     (home && span === 385 ? at(70, 222, .65, cloud) + at(X(322), 208, .48, cloud) : "") + hill.map(([y, a, c, d]) => hills(home ? Y(y) : y, a, c, d)).join("") +
     '<g class="trees">' + seen.sort((a, b) => a[0] - b[0]).map((t) => t[1]).join("") + "</g>" +
-    (front === "strip" ? at(326, 498, .9, birdhouse(true)) : front === "card" ? at(70, 498, 1, birdhouse(false)) + '<ellipse cx="232" cy="488" rx="66" ry="8" fill="var(--shade)"/>' + at(232, 450, 1, '<rect x="-52" y="-33" width="104" height="66" rx="9" fill="#f0a03c"/><path d="M-52 10H52V24A9 9 0 0 1 43 33H-43A9 9 0 0 1 -52 24Z" fill="#d58220"/><rect x="-41" y="-19" width="19" height="15" rx="3.5" fill="#ffd98a"/><path d="M28 -19q5 6 0 13M34 -22q8 9 0 19" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>', 4) + at(234, 388, 1, BIRD) : "") + "</svg></div>";
+    (front === "strip" ? at(326, 498, .9, birdhouse(G.logged)) : front === "card" ? at(70, 498, 1, birdhouse(false, "", true)) + '<ellipse cx="232" cy="488" rx="66" ry="8" fill="var(--shade)"/>' + at(232, 450, 1, '<rect x="-52" y="-33" width="104" height="66" rx="9" fill="#f0a03c"/><path d="M-52 10H52V24A9 9 0 0 1 43 33H-43A9 9 0 0 1 -52 24Z" fill="#d58220"/><rect x="-41" y="-19" width="19" height="15" rx="3.5" fill="#ffd98a"/><path d="M28 -19q5 6 0 13M34 -22q8 9 0 19" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>', 4) + at(234, 388, 1, go ? '<g class="fly' + go + (G.logged ? "--fx:-164px;--fy:20px" : "--fx:-112px;--fy:82px") + '">' + BIRD + "</g>" : BIRD) : "") + "</svg></div>";
 }
 
 $("#walletScene").innerHTML = sceneSvg("wallet");

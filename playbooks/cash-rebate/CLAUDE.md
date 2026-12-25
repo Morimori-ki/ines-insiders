@@ -75,7 +75,7 @@ Two tabs. **Pay** has one input: no payment in the text compares cards; a card, 
 The look is the forest (Agnes, 25 Dec 2026): one theme block marked `FOREST` in the page, scenery drawn by `sceneSvg()`. The scenery is a garden that counts days, not money:
 - One plant for each day logged this month, in the fixed order of `PLANTS`: 8 small trees, 8 big trees, 8 flowers, 7 cherry blossoms. A missed day leaves no hole. A shorter month starts with its missing days planted.
 - A sprout marks the next place. Today's first expense grows the plant there; nothing else moves, and later expenses that day add none. Removing a day's only expense removes the last plant.
-- The bird stays in its birdhouse, except on the recommended card. No plant count on screen; the screen-reader label says it.
+- The bird waits outside its birdhouse until the first purchase of the day is logged. It flies to the card to use when comparing, and flies home once a purchase is logged, for the rest of the day. A new plant grows only after it lands: one thing moves at a time. No plant count on screen; the screen-reader label says it.
 - Categories use the plain icons in `CATICON`.
 
 ## Changing code
