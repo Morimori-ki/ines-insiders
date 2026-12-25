@@ -10,7 +10,7 @@
  *   node playbooks/cash-rebate/src/cli.js parse    "PayMe 增值 $2000"
  *
  * state.json = { "profile": <me/profile doc>, "tx": [<me/profile/tx docs>] } read from the Cash Rebate page's database.
- * Without --state, the sample wallet (all four cards, no history) is used.
+ * Without --state, the sample wallet (rules.json defaultWallet, no history) is used.
  */
 const fs = require("fs");
 const path = require("path");
@@ -27,7 +27,7 @@ const positional = args.slice(1).filter((a, i, all) => !a.startsWith("--") && !(
 const date = opt("date") || new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // Hong Kong date
 const state = opt("state") ? JSON.parse(fs.readFileSync(path.resolve(opt("state")), "utf8")) : {};
 const profile = state.profile || {};
-const wallet = profile.wallet || rules.cards.map((c) => c.id);
+const wallet = profile.wallet || rules.defaultWallet;
 const tx = state.tx || [];
 const s0 = profile.settings || {};
 const close = s0.citiStatementDate !== undefined ? s0.citiStatementDate : (s0.statementDay || {})["citi-pm"] > 1 ? s0.statementDay["citi-pm"] - 1 : 0;

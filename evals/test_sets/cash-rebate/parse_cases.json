@@ -277,6 +277,20 @@
         "date": "2026-12-05",
         "amount": 450
       }
+    },
+    {
+      "text": "taxi 45",
+      "expect": {
+        "amount": 45,
+        "category": "travel"
+      }
+    },
+    {
+      "text": "salaries tax 20000",
+      "expect": {
+        "amount": 20000,
+        "category": "tax"
+      }
     }
   ]
 }
