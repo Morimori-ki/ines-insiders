@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25g",
+  "version": "2026-12-25h",
   "verifiedOn": "2026-12-25",
   "market": "HK",
   "notes": [
@@ -56,6 +56,12 @@
       "cash": 0,
       "miles": 1,
       "note": "Standard Chartered Cathay Mastercard earns Asia Miles directly, no conversion fee."
+    },
+    "SCC": {
+      "name": "Standard Chartered CashBack",
+      "cash": 1,
+      "miles": 0,
+      "note": "Not paid out by itself: redeem it in 360° Rewards in steps of HK$50. Can't be turned into miles."
     }
   },
   "cards": [
@@ -3823,15 +3829,104 @@
         "Standard Chartered Cathay Mastercard",
         "Standard Chartered Cathay",
         "Standard Chartered Asia Miles",
-        "Standard Chartered",
         "SC Cathay",
         "SCB Cathay",
         "Cathay Mastercard",
         "Cathay card",
         "Asia Miles card",
-        "SCB",
-        "渣打國泰",
-        "渣打"
+        "渣打國泰"
+      ]
+    },
+    {
+      "id": "sc-simply",
+      "name": "Standard Chartered Simply Cash",
+      "issuer": "Standard Chartered",
+      "network": "Visa",
+      "unit": "SCC",
+      "fxFee": 0.0195,
+      "hkdOverseasFee": 0.01,
+      "earn": [
+        {
+          "id": "ss-base",
+          "kind": "base",
+          "label": "HKD spending 1.5%, no cap",
+          "rate": 0.015,
+          "when": {},
+          "sources": [
+            "https://www.sc.com/hk/credit-cards/simplycash/",
+            "https://www.mrmiles.hk/scb-simply-cash-back/",
+            "https://flyformiles.hk/7975"
+          ]
+        },
+        {
+          "id": "ss-fx",
+          "kind": "base",
+          "label": "Foreign currency 2%, no cap",
+          "rate": 0.02,
+          "when": {
+            "currency": [
+              "fx"
+            ]
+          },
+          "sources": [
+            "https://www.sc.com/hk/credit-cards/simplycash/",
+            "https://www.mrmiles.hk/scb-simply-cash-back/",
+            "https://flyformiles.hk/7975"
+          ]
+        }
+      ],
+      "exclude": [
+        {
+          "category": [
+            "tax",
+            "insurance"
+          ],
+          "rate": 0,
+          "label": "Tax, government fees and insurance earn nothing"
+        },
+        {
+          "category": [
+            "bills"
+          ],
+          "rate": 0,
+          "label": "Bills treated as earning nothing (bills paid through the bank are excluded; a bill the company charges to the card directly may earn 1.5%)"
+        },
+        {
+          "payment": [
+            "billpay"
+          ],
+          "rate": 0,
+          "label": "Bill payments through the bank earn nothing"
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 0,
+          "label": "Octopus auto top-up earns nothing since 28 June 2026"
+        },
+        {
+          "payment": [
+            "ewallet_topup"
+          ],
+          "rate": 0,
+          "label": "E-wallet top-ups and transfers earn nothing"
+        }
+      ],
+      "feeNote": "1.95% foreign currency (Mr Miles, HongKongCard, MoneySmart). Paying in HKD abroad earns 1.5% (MilesMap); the 1% fee on it is assumed from other Hong Kong banks.",
+      "aliases": [
+        "Standard Chartered Simply Cash Visa Card",
+        "Standard Chartered Simply Cash card",
+        "Standard Chartered Simply Cash Visa",
+        "Standard Chartered Simply Cash",
+        "SCB Simply Cash",
+        "SC Simply Cash",
+        "Simply Cash Visa",
+        "Simply Cash card",
+        "Simply Cash",
+        "SimplyCash",
+        "渣打Simply Cash",
+        "渣打 Simply Cash"
       ]
     }
   ],
