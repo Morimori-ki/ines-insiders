@@ -5,12 +5,14 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
 ## Her cards and data
 
 - **Cards:** HSBC Red (Mastercard) · HSBC Visa Signature (RYC 5X on 賞世界) · Citi PremierMiles (Mastercard) · Hang Seng CUHK card (Visa, confirmed by Ines on 9 Dec 2026).
+- **Other cards the app knows** (for friends, or if she gets one): HSBC Premier, DBS Eminent Signature and Platinum, DBS Black World, Citi Rewards, Standard Chartered Cathay. They are not in her wallet. A missing wallet falls back to `defaultWallet` in `rules.json`, never to every card.
+- **Friends' app:** `docs/friends/`, its own Supabase project and invite codes. See `app/friends/README.md`. Never open friends' data unless Agnes asks, and never mix it with hers.
 - **Two front ends, same screens:** the Claude page (below) and the installable app (`app/`, synced through Ines' own Supabase project, see `app/README.md`). Chat can't read the app's Supabase data yet; if she uses the app, ask her for a backup export (Wallet → Export backup).
 - **Her data** in the Claude page lives in the page's database. The slug is `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`; read and write it with the artifact database tools.
-  - `me/profile`: `wallet`, `settings` (`mileValue`, `citiStatementDate`, `dccMarkup`, `networkSpread`) and `registrations` ({offer id: "YYYY-MM-DD"}).
-  - `me/profile/tx/<id>`: one purchase, `{date, card, amount (HKD), currency: hkd|fx|dcc, fxCurrency, fxAmount, region: hk|overseas, channel: instore|online, category, merchant, payment: card|ewallet|ewallet_topup|octopus|billpay, source}`.
+  - `me/profile`: `wallet`, `settings` (`mileValue`, `citiStatementDate`, `dccMarkup`, `networkSpread`, `choices.ryc`: `world` or `dining`), `registrations` ({offer id: "YYYY-MM-DD"}) and `customOffers` (offers she added herself: tracked, never counted in the ranking).
+  - `me/profile/tx/<id>`: one purchase, `{date, card, amount (HKD), currency: hkd|fx|dcc, fxCurrency, fxAmount, region: hk|overseas, channel: instore|online, category, merchant, payment: card|ewallet|ewallet_topup|octopus|billpay, mobile: true for Apple/Google/Samsung Pay, source}`. No `card` = paid another way (`cash`, `octopus_spend`, `ewallet`, `uk_chase`).
   - `me/profile/recon/<id>`: statement checks (predicted vs credited).
-  - `config/rules`, `config/promos`, `config/flags`, `config/fxrates`: the shared rule data. The page uses whichever is newer, this repo's copy or the database's.
+  - `config/rules`, `config/promos`, `config/fxrates`: the shared rule data. (`config/flags` is no longer shown: open source questions live in the [Card source tracker](https://claude.ai/artifact/386vggq6Lwz9XUT1jVefU7).) The page uses whichever is newer, this repo's copy or the database's.
 - **Mile value:** HK$0.10 unless `settings.mileValue` says otherwise.
 
 ## Jobs
@@ -18,7 +20,7 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
 ### "Which card for …?"
 1. Read `me/profile` and `me/profile/tx` and save them as `{ "profile": …, "tx": [...] }` in a scratch `state.json`.
 2. Run `node playbooks/cash-rebate/src/cli.js recommend "<her words>" --state state.json`. You can also pass JSON for the purchase.
-3. Answer with the winner and its net HK$ after fees. Then check `targets` in the output: for any registered spend target the winner doesn't count toward, say which card does and what it costs today (e.g. "Visa Signature earns most, but only your CUHK card counts toward Hang Seng's HK$6,000 this month (HK$1,200 so far), HK$9.80 less now"). Each target also has `gain`: what this purchase itself adds from that offer if it counts (`rate`: the extra % on matching spend, e.g. Winter Delight 3% on dining/overseas; `complete`: it reaches the target; `share`: its share of a fixed reward, paid only if the target is reached; `progress`: counts but adds nothing itself). Say it as an option: "Pay with X and it counts: +$24 RC more once you reach HK$15,000, about HK$36.80 instead of HK$12.80." Give the runner-up only if it's close (within HK$5 or 10%). Add any warning, any offer she could register for first, and the DCC tip when abroad ("pay in local currency").
+3. Answer with the winner: net HK$ after fees first, then the same reward in miles (or "can't be turned into miles" for +FUN Dollars). Then check `targets` in the output: for any registered spend target the winner doesn't count toward, say which card does and what it costs today (e.g. "Visa Signature earns most, but only your CUHK card counts toward Hang Seng's HK$6,000 this month (HK$1,200 so far), HK$9.80 less now"). Each target also has `gain`: what this purchase itself adds from that offer if it counts (`rate`: the extra % on matching spend, e.g. Winter Delight 3% on dining/overseas; `complete`: it reaches the target; `share`: its share of a fixed reward, paid only if the target is reached; `progress`: counts but adds nothing itself). Say it as an option: "Pay with X and it counts: +$24 RC more once you reach HK$15,000, about HK$36.80 instead of HK$12.80." Give the runner-up only if it's close (within HK$5 or 10%). Add any warning, any offer she could register for first, and the DCC tip when abroad ("pay in local currency").
 4. Ask before logging it unless she said to log it.
 
 ### "Log this" / "I paid …"
@@ -62,20 +64,26 @@ Check the bank's own offer page first, then Mr Miles and Siu C flymiles, then a 
 - Update `data/promos.json` (seasonal offers: `promos`; single shop: `merchantOffers`) or `data/rules.json`, with `sources` and a `flags` entry `{who, text}` for anything unconfirmed.
 - Then follow "Changing code" below.
 
+## The page
+
+Two tabs. **Spending** has one input: no payment in the text compares cards; a card, cash, Octopus or wallet in the text logs it. **Wallet** runs cards, offers, caps, statement import, with Settings and backup behind a link.
+
 ## Changing code
 
-**Heads-up (18 Dec 2026):** `page/dist/index.html` is the live page, and it is ahead of `page/template.html` (Expenses tab, rename to Ines finance, white restyle; see `page/LIVE-CHANGES.md`). Don't rebuild and republish the page from the template until those changes are in it: change the live page with `edit_version` and copy it back to `page/dist/index.html`. Rules and offers still reach the page through its `config/*` database docs.
+`page/dist/index.html` is the page itself: edit it there. Never run `page/build.js` or rebuild from `page/template.html`; both are out of date (see `page/LIVE-CHANGES.md`).
 
 ```
+node playbooks/cash-rebate/page/embed.js      # copies data/ and src/ into the page; run after changing either
 node evals/checks/cash_rebate.js              # must stay all-pass; add a hand-worked case for every rule change
 node evals/independent/run_blind.js           # independent blind set (disagreements are explained in evals/independent/RESPONSE.md)
-node playbooks/cash-rebate/app/build.js       # → page/dist/index.html (Claude page) and docs/cash-rebate/ (app)
+node playbooks/cash-rebate/app/build.js       # builds docs/cash-rebate/ (Ines) and docs/friends/
 ```
-Then republish `page/dist/index.html` to the slug above (the app updates through GitHub Pages), and commit and push to the branch `agent/01-card-rebate` (PR #2).
+
+A new card also needs a line in the page's `UNITS` table if its reward is a new currency. Then update the Claude page at the slug above from `page/dist/index.html`, and open a pull request to `main`. Merging updates both apps through GitHub Pages.
 
 ## Scheduled work
 
-"Card rebate refresh" (Mon and Thu 09:17 HK) re-checks sources, cross-checks Mr Miles and Siu C flymiles, investigates statement mismatches, updates the `config/*` docs, opens a PR and reminds Ines about registrations and targets. It never changes her registrations or purchases.
+"Card rebate refresh" (Mon and Thu 8:00 HK) re-checks sources for every card in `rules.json`, cross-checks Mr Miles and Siu C flymiles, investigates statement mismatches, updates the `config/*` docs and the Card source tracker, opens a PR and reminds Ines about registrations and targets. It never changes her registrations or purchases.
 
 ## Guardrails
 

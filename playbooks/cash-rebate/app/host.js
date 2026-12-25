@@ -3,16 +3,22 @@
  * web app and as an app installed on the phone.
  *
  * Storage:
- *   - Synced: Ines' own Supabase project (config.js). Email + password sign-in. Every row is locked to her
- *     user by Row Level Security (supabase/schema.sql), so without her session nothing can be read.
- *   - On this device only: if config.js is empty, or she taps "Use on this device only".
+ *   - Synced: a Supabase project (config.js). Email + password sign-in. Every row is locked to its owner by
+ *     Row Level Security (supabase/), so without that person's session nothing can be read.
+ *   - On this device only: if config.js is empty, or the user taps "Use on this device only".
+ * Two editions (config.js): Ines' own app, and "friends", which has its own Supabase project, needs an
+ * invite code to join, and always syncs.
  * Either way a copy is kept on the device, so the app opens and logs purchases offline; changes made
  * offline are sent when the connection is back.
  */
 (function () {
   const CFG = window.CR_CONFIG || {};
   const APP = "cash-rebate";
-  const K_CACHE = "cr-cache-v1", K_OUT = "cr-outbox-v1", K_MODE = "cr-mode-v1";
+  const FRIENDS = CFG.edition === "friends";
+  const NAME = document.title;
+  // Both editions are served from one address, so each keeps its own keys on the device.
+  const pre = FRIENDS ? "crf-" : "cr-";
+  const K_CACHE = pre + "cache-v1", K_OUT = pre + "outbox-v1", K_MODE = pre + "mode-v1", K_USER = pre + "user", K_KEEP = pre + "before-sign-in", K_CATS = pre + "merchant-cats";
   const ls = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} },
@@ -42,7 +48,10 @@
   const notifyAll = () => { docL.forEach((set, p) => set.forEach((cb) => cb(snapDoc(p)))); colL.forEach((set, p) => set.forEach((cb) => cb(snapCol(p)))); };
   const persist = () => { ls.set(K_CACHE, cache); ls.set(K_OUT, outbox); status(); };
 
-  async function flush() {
+  // One flush at a time: two at once would each take the first change off the queue and lose one.
+  let flushing = null;
+  function flush() { return flushing || (flushing = flushAll().finally(() => { flushing = null; })); }
+  async function flushAll() {
     if (mode !== "cloud" || !user || !navigator.onLine) return;
     while (outbox.length) {
       const op = outbox[0];
@@ -50,24 +59,33 @@
         ? sb.from("ines_docs").upsert({ user_id: user.id, app: APP, path: op.path, data: op.data }, { onConflict: "user_id,app,path" })
         : sb.from("ines_docs").delete().eq("app", APP).eq("path", op.path);
       const { error } = await q;
-      if (error) { status("Not synced yet: " + error.message); return; }
+      if (error && error.code === "23514") { warn("One change was too big to save and was left out."); outbox.shift(); persist(); continue; } // it would block everything after it
+      if (error) { warn("Not synced yet. Your changes are safe on this device and will be sent again."); status(); return; }
       outbox.shift(); persist();
     }
+    warn("");
   }
+  // The page shows save problems in one place, on every screen
+  let warned = "";
+  function warn(t) { const b = document.getElementById("saveBanner"); if (b && (t || b.textContent === warned)) { b.textContent = t; b.hidden = !t; } warned = t; }
   async function pull() {
     if (mode !== "cloud" || !user || !navigator.onLine) return;
-    const rows = [];
+    const at = user.id, rows = [];
     for (let from = 0; ; from += 1000) {
       const { data, error } = await sb.from("ines_docs").select("path,data").eq("app", APP).range(from, from + 999);
       if (error) { status("Couldn't load from the cloud: " + error.message); return; }
       rows.push(...data); if (data.length < 1000) break;
     }
+    if (!user || user.id !== at) return; // signed out meanwhile
     const next = {};
     for (const r of rows) next[r.path] = r.data;
     for (const op of outbox) { if (op.op === "set") next[op.path] = op.data; else delete next[op.path]; } // keep unsent local changes
     const changed = JSON.stringify(next) !== JSON.stringify(cache);
     cache = next; persist();
-    if (changed) notifyAll();
+    // Logged on this device before signing in: add what the account doesn't have yet. What it has wins.
+    const keep = ls.get(K_KEEP);
+    if (keep) { for (const p of Object.keys(keep)) if (cache[p] === undefined) { cache[p] = keep[p]; outbox.push({ op: "set", path: p, data: keep[p] }); } ls.del(K_KEEP); persist(); flush(); }
+    if (changed || keep) notifyAll();
   }
   let pullTimer = null;
   const pullSoon = () => { clearTimeout(pullTimer); pullTimer = setTimeout(() => flush().then(pull), 400); };
@@ -94,68 +112,120 @@
     const el = document.getElementById("saveState");
     const pending = outbox.length ? " · " + outbox.length + " change" + (outbox.length > 1 ? "s" : "") + " waiting to sync" : "";
     window.CR_SAVED_TEXT = mode === "cloud" ? "Synced to your account" + (navigator.onLine ? "" : " (offline now)") + "." + pending : "Saved on this device only.";
-    if (msg && el) el.textContent = msg;
+    if (el) el.textContent = msg || el.textContent.replace(/(Synced to your account|Saved on this device only).*$/, () => window.CR_SAVED_TEXT);
     renderAccount();
   }
   function renderAccount() {
     const el = document.getElementById("account"); if (!el) return;
-    if (mode === "cloud") el.innerHTML = '<p>Signed in as <strong>' + esc(user.email) + "</strong>. Your data syncs between your phone and computer." + (outbox.length ? ' <span class="mute">' + outbox.length + " change(s) waiting to sync.</span>" : "") + '</p><button type="button" id="crSignOut">Sign out</button>';
-    else el.innerHTML = '<p>Saved on this device only.</p>' + (hasCloud ? '<button type="button" id="crSignIn">Sign in to sync</button>' : '<p class="small mute">Sync isn\'t set up yet (no Supabase project in config.js).</p>');
-    const so = document.getElementById("crSignOut"); if (so) so.onclick = async () => { await sb.auth.signOut(); ls.del(K_MODE); ls.del(K_CACHE); ls.del(K_OUT); location.reload(); };
-    const si = document.getElementById("crSignIn"); if (si) si.onclick = () => { ls.del(K_MODE); location.reload(); };
+    if (el.querySelector("#crPwForm:not([hidden])")) return; // typing a new password: leave it alone
+    if (mode === "cloud") el.innerHTML = "<p>Signed in as <strong>" + esc(user.email) + "</strong>. Your data syncs between your phone and computer." + (outbox.length ? ' <span class="mute">' + outbox.length + (outbox.length > 1 ? " changes" : " change") + " waiting to sync.</span>" : "") + '</p><p class="crAct"><button type="button" id="crSignOut">Sign out</button><button type="button" id="crPwBtn" class="link">Change password</button>' + (FRIENDS ? '<button type="button" id="crDelete" class="link">Delete account</button>' : "") + '</p><form id="crPwForm" hidden><label for="crPw2">New password (8 characters or more)</label><input id="crPw2" type="password" autocomplete="new-password" minlength="8" required><button type="submit" class="primary">Save password</button></form><p class="small mute" id="crAccMsg"></p>' +
+      (FRIENDS ? '<p class="small mute">Other people using this app can’t see your data. Ines runs its database and could open it there.</p>' : "");
+    else el.innerHTML = "<p>Saved on this device only.</p>" + (hasCloud ? '<button type="button" id="crSignIn">Sign in to sync</button>' : '<p class="small mute">Sync isn’t set up yet.</p>');
+    const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
+    const say = (t) => { const m = document.getElementById("crAccMsg"); if (m) m.textContent = t; };
+    on("crSignOut", async () => {
+      await flush();
+      if (outbox.length && !confirm(outbox.length + " change(s) haven’t synced yet. Signing out now deletes them. Sign out anyway?")) return;
+      await sb.auth.signOut({ scope: "local" }); wipe(); location.reload();
+    });
+    on("crSignIn", () => { ls.del(K_MODE); location.reload(); });
+    on("crPwBtn", () => { const f = document.getElementById("crPwForm"); f.hidden = !f.hidden; if (!f.hidden) document.getElementById("crPw2").focus(); });
+    const pf = document.getElementById("crPwForm");
+    if (pf) pf.onsubmit = async (e) => {
+      e.preventDefault();
+      const { error } = await sb.auth.updateUser({ password: document.getElementById("crPw2").value });
+      if (!error) { pf.hidden = true; pf.reset(); }
+      say(error ? "Couldn’t change it: " + error.message : "Password changed.");
+    };
+    on("crDelete", async () => {
+      if (!confirm("Delete your account and everything saved in it? This can’t be undone. Export a backup first if you want to keep your data.")) return;
+      const { error } = await sb.rpc("delete_my_account");
+      if (error) return say("Couldn’t delete it: " + error.message);
+      await sb.auth.signOut({ scope: "local" }).catch(() => {}); wipe(); location.reload();
+    });
   }
-  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  function wipe() { cache = {}; outbox = []; user = null; for (const k of [K_CACHE, K_OUT, K_MODE, K_USER, K_KEEP, K_CATS]) ls.del(k); }
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
   async function startCloud(u) {
+    if (mode === "cloud") return;
     mode = "cloud"; user = u; ls.set(K_MODE, "cloud");
-    if (ls.get("cr-user") !== u.id) { cache = {}; outbox = []; ls.set("cr-user", u.id); } // another account's copy is never shown
+    const last = ls.get(K_USER);
+    if (last !== u.id) { // another account's copy is never shown; what was logged before any sign-in is kept and added
+      if (!last && Object.keys(cache).length) ls.set(K_KEEP, cache); else ls.del(K_KEEP);
+      cache = {}; outbox = []; ls.set(K_USER, u.id); persist();
+    }
     hideGate(); resolveDb(db); status();
     await flush(); await pull();
     sb.channel("ines_docs").on("postgres_changes", { event: "*", schema: "public", table: "ines_docs" }, pullSoon).subscribe();
     addEventListener("online", pullSoon);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) pullSoon(); });
   }
-  function startLocal() { mode = "local"; ls.set(K_MODE, "local"); hideGate(); resolveDb(db); status(); }
+  function startLocal(chosen) { mode = "local"; if (chosen) ls.set(K_MODE, "local"); hideGate(); resolveDb(db); status(); }
 
   function showGate(msg) {
     let g = document.getElementById("crGate");
     if (!g) {
       g = document.createElement("div"); g.id = "crGate";
-      g.innerHTML = '<form id="crForm" autocomplete="on"><div class="crLogo">' + (document.querySelector(".bar svg") ? document.querySelector(".bar svg").outerHTML : "") + '<strong>Cash rebate</strong></div>' +
-        '<p class="mute">Sign in to sync your cards and purchases between your phone and computer.</p>' +
+      g.innerHTML = '<form id="crForm" autocomplete="on"><div class="crLogo">' + (document.querySelector(".bar svg") ? document.querySelector(".bar svg").outerHTML : "") + '<strong>' + esc(NAME) + "</strong></div>" +
+        '<p class="mute" id="crLead"></p>' +
         '<label for="crEmail">Email</label><input id="crEmail" type="email" autocomplete="username" required>' +
         '<label for="crPw">Password</label><input id="crPw" type="password" autocomplete="current-password" minlength="8" required>' +
-        '<button class="primary" type="submit">Sign in</button><button type="button" id="crNew">Create account</button>' +
-        '<p id="crMsg" class="small"></p><button type="button" id="crLocal" class="link">Use on this device only</button></form>';
+        (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>' : "") +
+        '<button class="primary" type="submit" id="crGo"></button><p id="crMsg" class="small" role="status"></p><button type="button" id="crSwap" class="link"></button>' +
+        (FRIENDS ? '<p class="small mute">Forgot your password? Ask Ines to reset it.</p>' : '<button type="button" id="crLocal" class="link">Use on this device only</button>') + "</form>";
       document.body.appendChild(g);
+      let joining = false;
+      const code = (location.hash.match(/invite=([\w-]+)/) || [])[1] || "";
+      const set = (j) => {
+        joining = j;
+        g.querySelector("#crLead").textContent = j ? (FRIENDS ? "Create your account with the invite code Ines sent you." : "Create your account to sync your cards and purchases.") : "Sign in to see your cards and purchases on any device.";
+        g.querySelector("#crGo").textContent = j ? "Create account" : "Sign in";
+        g.querySelector("#crSwap").textContent = j ? "I already have an account" : "Create an account";
+        g.querySelector("#crPw").autocomplete = j ? "new-password" : "current-password";
+        if (FRIENDS) { g.querySelector("#crInv").hidden = !j; g.querySelector("#crCode").required = j; }
+        msgSet("");
+      };
+      g.querySelector("#crSwap").addEventListener("click", () => set(!joining));
       g.querySelector("#crForm").addEventListener("submit", async (e) => {
-        e.preventDefault(); msgSet("Signing in…");
-        const { data, error } = await sb.auth.signInWithPassword({ email: val("crEmail"), password: val("crPw") });
-        if (error) return msgSet(error.message === "Invalid login credentials" ? "Email or password is wrong." : error.message);
-        startCloud(data.user);
+        e.preventDefault();
+        const btn = g.querySelector("#crGo"), email = val("crEmail"), password = document.getElementById("crPw").value;
+        btn.disabled = true; msgSet(joining ? "Creating your account…" : "Signing in…");
+        try {
+          if (!joining) {
+            const { data, error } = await sb.auth.signInWithPassword({ email, password });
+            if (error) return msgSet(error.message === "Invalid login credentials" ? "Email or password is wrong." : error.message);
+            return startCloud(data.user);
+          }
+          const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname, data: FRIENDS ? { invite: val("crCode") } : {} } });
+          if (error) return msgSet(/database error/i.test(error.message) && FRIENDS ? "That invite code isn’t valid, or it has been used. Check it with Ines." : /already registered/i.test(error.message) ? "This email already has an account. Sign in instead." : error.message);
+          if (data.session) { if (FRIENDS) location.hash = "wallet"; return startCloud(data.user); }
+          msgSet("Check your email and tap the confirmation link, then come back and sign in.");
+        } catch (err) { msgSet("Couldn’t connect. Check your internet and try again."); }
+        finally { btn.disabled = false; }
       });
-      g.querySelector("#crNew").addEventListener("click", async () => {
-        if (!g.querySelector("#crForm").reportValidity()) return;
-        msgSet("Creating your account…");
-        const { data, error } = await sb.auth.signUp({ email: val("crEmail"), password: val("crPw"), options: { emailRedirectTo: location.origin + location.pathname } });
-        if (error) return msgSet(error.message);
-        if (data.session) return startCloud(data.user);
-        msgSet("Check your email and tap the confirmation link, then come back and sign in.");
-      });
-      g.querySelector("#crLocal").addEventListener("click", startLocal);
+      if (FRIENDS) g.querySelector("#crCode").value = code;
+      set(!!code);
+      if (!FRIENDS) g.querySelector("#crLocal").addEventListener("click", () => startLocal(true));
     }
     g.hidden = false; if (msg) msgSet(msg);
   }
+  // Friends' edition never falls back to device-only: it says why it can't open instead
+  function closed(text) { const g = document.createElement("div"); g.id = "crGate"; g.innerHTML = "<form><div class=\"crLogo\"><strong>" + esc(NAME) + "</strong></div><p>" + esc(text) + "</p></form>"; document.body.appendChild(g); }
   const val = (id) => document.getElementById(id).value.trim();
   const msgSet = (t) => { const m = document.getElementById("crMsg"); if (m) m.textContent = t; };
   const hideGate = () => { const g = document.getElementById("crGate"); if (g) g.hidden = true; };
 
   async function boot() {
+    if (FRIENDS && (!CFG.supabaseUrl || !window.supabase)) return closed(CFG.supabaseUrl ? "The app couldn’t load fully. Check your internet and open it again." : "Not open yet. Ines will send you an invite when it is.");
     if (CFG.supabaseUrl && !window.supabase && ls.get(K_MODE) !== "local") { startLocal(); return status("Sync couldn't start (the sync library didn't load). Purchases are saved on this device for now; reopen the app to try again."); }
     if (!hasCloud || ls.get(K_MODE) === "local") return startLocal();
     const { data } = await sb.auth.getSession();
     if (data.session) return startCloud(data.session.user);
-    if (!navigator.onLine && ls.get(K_MODE) === "cloud" && ls.get("cr-user")) { mode = "cloud"; user = { id: ls.get("cr-user"), email: "your account" }; hideGate(); resolveDb(db); return status(); }
+    if (!navigator.onLine && ls.get(K_MODE) === "cloud" && ls.get(K_USER)) { mode = "cloud"; user = { id: ls.get(K_USER), email: "your account" }; hideGate(); resolveDb(db);
+      addEventListener("online", async () => { const { data: d } = await sb.auth.getSession(); mode = null; if (d.session) startCloud(d.session.user); else showGate("Please sign in again to sync."); }, { once: true });
+      return status();
+    }
     showGate();
     sb.auth.onAuthStateChange((ev, session) => { if (session && mode !== "cloud") startCloud(session.user); });
   }

@@ -210,11 +210,11 @@ h2.sp{margin-top:48px}
   <div id="addCard" class="addcard">
     <button type="button" id="addCardBtn">+ Add a card</button>
     <form id="addCardForm" hidden autocomplete="off">
-      <label for="addCardName">Card name</label>
-      <div class="say"><input id="addCardName" list="cardCatalog" placeholder="DBS Black World Mastercard"><button type="submit" class="primary">Add</button></div>
-      <datalist id="cardCatalog"></datalist>
-      <p class="small mute" id="addCardMsg">A card that isn’t in the list yet is set up from the bank’s terms first, then switches on here by itself.</p>
-      <button type="button" id="addCardCancel" class="link">Cancel</button>
+      <div class="chips" id="cardPick" role="group" aria-label="Cards ready to add"></div>
+      <label for="addCardName">Another card</label>
+      <div class="say"><input id="addCardName" placeholder="Bank and card name"><button type="submit" class="primary">Add</button></div>
+      <p class="small mute" id="addCardMsg">It’s set up from the bank’s terms first, then switches on here by itself.</p>
+      <button type="button" id="addCardCancel" class="link">Done</button>
     </form>
   </div>
 
@@ -1185,6 +1185,7 @@ button.primary,.say button,.logrow button,.logrow select,.ans button,.ans select
 
   // A date in the text: "12/8" (month first, as Ines writes it: 8 Dec; "25/12" is read day first), "12/8/2026", "12 Dec", "Dec 12", "12月12日".
   // Without a year, a date later than today is last year's. Returns { date: "YYYY-MM-DD", rest: text without it } or null.
+  // Whole month names only: "bus 12 octopus" is not 12 Oct, "market 30" is not 30 Mar.
   const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
   const pad2 = (n) => String(n).padStart(2, "0");
   function localToday() { const x = new Date(); return x.getFullYear() + "-" + pad2(x.getMonth() + 1) + "-" + pad2(x.getDate()); }
@@ -1193,8 +1194,8 @@ button.primary,.say button,.logrow button,.logrow select,.ans button,.ans select
     let m, d, mo, y;
     if ((m = t.match(/(?<![\d\/.$])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d\/])/))) { const a = +m[1], b = +m[2]; if (a > 12) { d = a; mo = b; } else { mo = a; d = b; } y = m[3]; }
     else if ((m = t.match(/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})[日號号]?/))) { y = m[1]; mo = +m[2]; d = +m[3]; }
-    else if ((m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s+(\d{4}))?(?![a-z])/i))) { d = +m[1]; mo = MON[m[2].toLowerCase()]; y = m[3]; }
-    else if ((m = t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4}))?/i))) { mo = MON[m[1].toLowerCase()]; d = +m[2]; y = m[3]; }
+    else if ((m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?![a-z])\.?(?:\s+(\d{4}))?(?![a-z])/i))) { d = +m[1]; mo = MON[m[2].slice(0, 3).toLowerCase()]; y = m[3]; }
+    else if ((m = t.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?![a-z])\.?\s*(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4}))?/i))) { mo = MON[m[1].slice(0, 3).toLowerCase()]; d = +m[2]; y = m[3]; }
     if (!m || !(mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return null;
     const yr = y ? (+y < 100 ? 2000 + +y : +y) : +base.slice(0, 4);
     let iso = yr + "-" + pad2(mo) + "-" + pad2(d);
@@ -1755,7 +1756,7 @@ function renderWallet() {
   // A category the cardholder picks at the bank, asked only of the cards it applies to
   const ch = Object.entries(RULES.choices || {}).filter(([k]) => mine.some((c) => c.earn.some((e) => e.choice && e.choice.key === k)));
   $("#walletList").innerHTML += ch.map(([k, c]) => { const v = (profile.settings.choices || {})[k] ?? c.default; return '<div class="choice"><label for="ch-' + esc(k) + '">' + esc(c.label) + '</label><select id="ch-' + esc(k) + '" data-choice="' + esc(k) + '">' + Object.entries(c.options).map(([o, t]) => '<option value="' + esc(o) + '"' + (o === v ? " selected" : "") + ">" + esc(t) + "</option>").join("") + "</select></div>"; }).join("");
-  $("#cardCatalog").innerHTML = RULES.cards.filter((c) => !profile.wallet.includes(c.id)).map((c) => '<option value="' + esc(c.name) + '">').join("");
+  $("#cardPick").innerHTML = RULES.cards.filter((c) => !profile.wallet.includes(c.id)).map((c) => '<button type="button" data-addcard="' + esc(c.id) + '">' + esc(c.name) + "</button>").join("");
   $("#sMile").value = profile.settings.mileValue ?? 0.1;
   $("#sStmt").value = citiClose() || "";
   $("#sDcc").value = ((profile.settings.dccMarkup ?? (RULES.fees || {}).dccMarkup ?? 0.03) * 100).toFixed(1);
@@ -1771,7 +1772,8 @@ $("#walletList").addEventListener("click", (e) => {
   saveProfile(); renderWallet(); render();
 });
 $("#walletList").addEventListener("change", (e) => { const k = e.target.dataset.choice; if (!k) return; profile.settings = Object.assign({}, profile.settings, { choices: Object.assign({}, profile.settings.choices, { [k]: e.target.value }) }); saveProfile(); render(); });
-$("#addCardBtn").addEventListener("click", () => { $("#addCardBtn").hidden = true; $("#addCardForm").hidden = false; $("#addCardName").focus(); });
+$("#cardPick").addEventListener("click", (e) => { const b = e.target.closest("[data-addcard]"); if (!b) return; profile.wallet = [...new Set([...profile.wallet, b.dataset.addcard])]; saveProfile(); renderWallet(); render(); }); // stays open: most people add several
+$("#addCardBtn").addEventListener("click", () => { $("#addCardBtn").hidden = true; $("#addCardForm").hidden = false; const f = $("#cardPick button") || $("#addCardName"); f.focus(); });
 $("#addCardCancel").addEventListener("click", () => { $("#addCardForm").hidden = true; $("#addCardBtn").hidden = false; $("#addCardName").value = ""; });
 $("#addCardForm").addEventListener("submit", (e) => {
   e.preventDefault();
