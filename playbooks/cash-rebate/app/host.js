@@ -233,7 +233,18 @@
   addEventListener("offline", () => status());
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 
-  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(() => {});
+  // Coming back to the app looks for a new version. It loads by itself only on an idle Pay screen, never over something being typed.
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    let fresh = false, touched = 0;
+    const had = !!navigator.serviceWorker.controller;
+    const idle = () => { const t = document.getElementById("fText"), v = document.getElementById("v-pay"), g = document.getElementById("crGate"); return t && !t.value.trim() && v && !v.hidden && !(g && !g.hidden) && Date.now() - touched > 60000; };
+    const swap = () => { if (fresh && idle()) { fresh = false; location.reload(); } };
+    for (const ev of ["input", "change", "submit"]) addEventListener(ev, () => { touched = Date.now(); }, true);
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) { fresh = true; swap(); } });
+    navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+      document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { swap(); reg.update().catch(() => {}); } });
+    }).catch(() => {});
+  }
 
   // Android / Chrome: offer a one-tap "Install app" button when the browser allows it.
   let installEvt = null;

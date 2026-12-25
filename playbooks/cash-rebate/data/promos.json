@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25",
+  "version": "2026-12-25b",
   "verifiedOn": "2026-12-25",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -1062,6 +1062,35 @@
         "https://www.spendwisehk.com/articles/dbs-visa-tax-payment-promotion/"
       ],
       "flags": []
+    },
+    {
+      "id": "sc-cathay-cx-2026",
+      "bank": "Standard Chartered",
+      "title": "Standard Chartered Cathay × Cathay and HK Express: 2,667 extra miles",
+      "cards": [
+        "sc-cathay"
+      ],
+      "period": {
+        "from": "2026-10-01",
+        "to": "2026-12-31"
+      },
+      "register": {
+        "required": false,
+        "note": "Cathay's page doesn't mention registration."
+      },
+      "requirements": [],
+      "credit": "Spend HK$8,000 with Cathay and HK Express by 31 Dec 2026: 4,000 miles in all, so HK$2 = 1 mile. Once in the period.",
+      "sources": [
+        "https://www.cathaypacific.com/content/cx/en_HK/offers/current/CX_UO.html",
+        "https://www.sc.com/hk/credit-cards/asiamiles/",
+        "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
+      ],
+      "flags": [
+        {
+          "who": "claude",
+          "text": "Mr Miles says HK$3 = 1 mile; the bank and Cathay say up to HK$2. The bank's full terms couldn't be opened, and no 2027 period was found on 25 Dec 2026."
+        }
+      ]
     },
     {
       "id": "sc-hotels-2027",

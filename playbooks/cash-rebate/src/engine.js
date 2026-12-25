@@ -134,10 +134,13 @@
       units = p.amount * r;
       lines.push({ label: ex.label, rate: r, spend: p.amount, units });
     } else {
+      // Rates kept past the bank's published end date (valid.published) are assumed: say so.
+      const assumed = (r) => { if (r.valid && r.valid.published && date > r.valid.published) warnings.push(r.label + ": assumed to continue in " + date.slice(0, 4) + " (the bank has not published new terms)."); };
       // Base: the best matching active base rule.
       const bases = card.earn.filter((r) => r.kind === "base" && isActive(r, date) && matches(r.when, p, ctx));
       const base = bases.sort((a, b) => b.rate - a.rate)[0];
       if (base) {
+        assumed(base);
         const u = p.amount * base.rate;
         units += u;
         lines.push({ id: base.id, label: base.label, rate: base.rate, spend: p.amount, units: u });
@@ -171,8 +174,7 @@
         // Some banks credit bonuses per transaction in whole units, dropping the fraction.
         const u = r.roundDown ? Math.floor(eligible * r.rate) : eligible * r.rate;
         const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolKey, capLeft, cap: r.cap };
-        // Rates kept past the bank's published end date (valid.published) are assumed: say so.
-        if (r.valid && r.valid.published && date > r.valid.published) warnings.push(r.label + ": assumed to continue in " + date.slice(0, 4) + " (the bank has not published new terms).");
+        assumed(r);
         if (r.capUnknown) warnings.push(r.label + ": HSBC does not publish a cap. Check your statement.");
         if (r.needsRegistration) notes.push(r.label + " needs registration.");
         const g = r.group || r.id;

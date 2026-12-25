@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25c",
+  "version": "2026-12-25e",
   "verifiedOn": "2026-12-25",
   "market": "HK",
   "notes": [
@@ -1768,7 +1768,9 @@
           "rate": 0.004,
           "when": {},
           "sources": [
-            "https://www.hsbc.com.hk/credit-cards/products/premier-mastercard/"
+            "https://www.hsbc.com.hk/credit-cards/products/premier-mastercard/",
+            "https://www.mrmiles.hk/hsbc-premier/",
+            "https://flyformiles.hk/20467/hsbc-premier-credit-card-%E5%8C%AF%E8%B1%90%E5%8D%93%E8%B6%8A%E7%90%86%E8%B2%A1%E4%BF%A1%E7%94%A8%E5%8D%A1"
           ]
         },
         {
@@ -1801,7 +1803,9 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.mrmiles.hk/hsbc-choice/",
+            "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
         },
@@ -1835,7 +1839,9 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.mrmiles.hk/hsbc-choice/",
+            "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining.",
           "registration": "hsbc-ryc-2027",
@@ -1871,7 +1877,9 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.mrmiles.hk/hsbc-choice/",
+            "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
         },
@@ -1905,7 +1913,9 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.mrmiles.hk/hsbc-choice/",
+            "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining.",
           "registration": "hsbc-ryc-2027",
@@ -2027,7 +2037,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.mrmiles.hk/hsbc-choice/",
+            "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
         },
@@ -2163,7 +2175,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.mrmiles.hk/hsbc-choice/",
+            "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
@@ -2299,7 +2313,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.mrmiles.hk/hsbc-choice/",
+            "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
         },
@@ -2438,7 +2454,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.mrmiles.hk/hsbc-choice/",
+            "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
@@ -2548,7 +2566,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.mrmiles.hk/hsbc-choice/",
+            "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026."
         },
@@ -2671,7 +2691,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.mrmiles.hk/hsbc-choice/",
+            "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
@@ -2750,7 +2772,9 @@
           "rate": 0.004,
           "when": {},
           "sources": [
-            "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html"
+            "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html",
+            "https://www.mrmiles.hk/dbs-eminent-card/",
+            "https://flyformiles.hk/3837/dbs-eminent-card"
           ]
         },
         {
@@ -2764,7 +2788,9 @@
           "registration": "dbs-eminent-2026",
           "registerWhere": "DBS Card+ app",
           "sources": [
-            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf",
+            "https://www.mrmiles.hk/dbs-eminent-card/",
+            "https://flyformiles.hk/3837/dbs-eminent-card"
           ],
           "id": "dbs-eminent-vs-5",
           "label": "Dining, medical, sportswear and gyms 5% (HK$300+ each; first HK$8,000 a month)",
@@ -2833,7 +2859,9 @@
           "registration": "dbs-eminent-2026",
           "registerWhere": "DBS Card+ app",
           "sources": [
-            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf",
+            "https://www.mrmiles.hk/dbs-eminent-card/",
+            "https://flyformiles.hk/3837/dbs-eminent-card"
           ],
           "id": "dbs-eminent-vs-1",
           "label": "Other shopping 1% (first HK$20,000 a month)",
@@ -2903,7 +2931,9 @@
           "rate": 0.004,
           "when": {},
           "sources": [
-            "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html"
+            "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html",
+            "https://www.mrmiles.hk/dbs-eminent-card/",
+            "https://flyformiles.hk/3837/dbs-eminent-card"
           ]
         },
         {
@@ -2917,7 +2947,9 @@
           "registration": "dbs-eminent-2026",
           "registerWhere": "DBS Card+ app",
           "sources": [
-            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf",
+            "https://www.mrmiles.hk/dbs-eminent-card/",
+            "https://flyformiles.hk/3837/dbs-eminent-card"
           ],
           "id": "dbs-eminent-pt-5",
           "label": "Dining, medical, sportswear and gyms 5% (HK$300+ each; first HK$4,000 a month)",
@@ -2986,7 +3018,9 @@
           "registration": "dbs-eminent-2026",
           "registerWhere": "DBS Card+ app",
           "sources": [
-            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf",
+            "https://www.mrmiles.hk/dbs-eminent-card/",
+            "https://flyformiles.hk/3837/dbs-eminent-card"
           ],
           "id": "dbs-eminent-pt-1",
           "label": "Other shopping 1% (first HK$15,000 a month)",
@@ -3056,7 +3090,9 @@
           "rate": 0.008,
           "when": {},
           "sources": [
-            "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html"
+            "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html",
+            "https://www.mrmiles.hk/dbs-black-card-world-master/",
+            "https://flyformiles.hk/3009/dbs-black-world-mastercard"
           ]
         },
         {
@@ -3071,7 +3107,9 @@
           },
           "sources": [
             "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html",
-            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf"
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf",
+            "https://www.mrmiles.hk/dbs-black-card-world-master/",
+            "https://flyformiles.hk/3009/dbs-black-world-mastercard"
           ]
         },
         {
@@ -3102,7 +3140,9 @@
           "registration": "dbs-black-2026",
           "registerWhere": "DBS Card+ app",
           "sources": [
-            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf"
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf",
+            "https://www.mrmiles.hk/dbs-black-card-world-master/",
+            "https://flyformiles.hk/3009/dbs-black-world-mastercard"
           ],
           "note": "Extra capped at DBS$240 a month and DBS$2,880 for 2026."
         }
@@ -3165,7 +3205,8 @@
           "rate": 1,
           "when": {},
           "sources": [
-            "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf"
+            "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
+            "https://www.mrmiles.hk/citi-rewards/"
           ]
         },
         {
@@ -3239,7 +3280,8 @@
           },
           "sources": [
             "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
-            "https://www.citibank.com.hk/chinese/credit-cards/pdf/rewards-card/faq.pdf"
+            "https://www.citibank.com.hk/chinese/credit-cards/pdf/rewards-card/faq.pdf",
+            "https://www.mrmiles.hk/citi-rewards/"
           ],
           "note": "Department stores, clothes, shoes, cosmetics, jewellery, cinemas, tickets and streaming, by merchant code. Electronics shops aren't on Citi's list. Extra points stop at 113,400 a statement, shared with the mobile-payment bonus."
         },
@@ -3265,7 +3307,8 @@
             "label": "Mobile payment 2.7X"
           },
           "sources": [
-            "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf"
+            "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
+            "https://www.mrmiles.hk/citi-rewards/"
           ]
         }
       ],
@@ -3323,7 +3366,9 @@
           "when": {},
           "sources": [
             "https://www.sc.com/hk/credit-cards/asiamiles/",
-            "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms"
+            "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms",
+            "https://www.mrmiles.hk/scb/",
+            "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
           ]
         },
         {
@@ -3341,8 +3386,7 @@
             "any": [
               {
                 "category": [
-                  "dining",
-                  "hoteldining"
+                  "dining"
                 ]
               },
               {
@@ -3352,14 +3396,32 @@
                 "merchant": [
                   "hotel",
                   "酒店"
+                ],
+                "notMerchant": [
+                  "hotels.com",
+                  "booking.com",
+                  "agoda",
+                  "expedia",
+                  "trip.com",
+                  "klook",
+                  "kkday"
                 ]
               }
             ]
           },
           "sources": [
+            "https://av.sc.com/hk/content/docs/hk-cc-cx-card-selected-category-tnc.pdf",
             "https://www.sc.com/hk/credit-cards/asiamiles/",
-            "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms"
-          ]
+            "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms",
+            "https://www.mrmiles.hk/scb/",
+            "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
+          ],
+          "note": "Bank terms (01/2026): restaurants inside hotels, food courts, supermarkets and department stores, and banquets, don't count as dining. Hotels count only when paid at the hotel or on its own website, not through a booking site or travel agent. Charged in HKD.",
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2027-12-31",
+            "published": "2026-12-31"
+          }
         },
         {
           "id": "sc-fx",
@@ -3372,10 +3434,18 @@
             ]
           },
           "sources": [
+            "https://av.sc.com/hk/content/docs/hk-cc-cx-card-selected-category-tnc.pdf",
             "https://www.sc.com/hk/credit-cards/asiamiles/",
-            "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms"
+            "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms",
+            "https://www.mrmiles.hk/scb/",
+            "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
           ],
-          "note": "Standard card. Priority Banking earns HK$3 = 1 mile overseas and Priority Private HK$2 = 1 mile."
+          "note": "Anything charged in a foreign currency. Standard card. Priority Banking earns HK$3 = 1 mile overseas and Priority Private HK$2 = 1 mile.",
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2027-12-31",
+            "published": "2026-12-31"
+          }
         }
       ],
       "exclude": [
@@ -3400,7 +3470,7 @@
             "ewallet_topup"
           ],
           "rate": 0,
-          "label": "E-wallet top-ups treated as no miles (sources disagree)"
+          "label": "E-wallet top-ups (Alipay, Octopus Wallet, FPS) earn no miles"
         }
       ],
       "feeNote": "1.95% foreign currency (MoneySmart). The 1% on HKD transactions abroad is assumed from other Hong Kong banks.",

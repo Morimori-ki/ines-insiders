@@ -1351,6 +1351,115 @@
       }
     },
     {
+      "id": "sc-hotel-restaurant",
+      "why": "Bank terms 6(a): restaurants in hotels aren't Dining, so HK$6 = 1 mile: 200 miles",
+      "wallet": [
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1200,
+        "category": "hoteldining"
+      },
+      "expect": {
+        "net": {
+          "sc-cathay": 20
+        }
+      }
+    },
+    {
+      "id": "sc-hotel-direct",
+      "why": "Hotel paid direct in HKD: HK$4 = 1 mile, 300 miles",
+      "wallet": [
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1200,
+        "category": "travel",
+        "merchant": "Regent Hotel"
+      },
+      "expect": {
+        "net": {
+          "sc-cathay": 30
+        }
+      }
+    },
+    {
+      "id": "sc-hotel-booking-site",
+      "why": "Bank terms 6(b): booking sites aren't Hotels, so HK$6 = 1 mile",
+      "wallet": [
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1200,
+        "category": "travel",
+        "merchant": "Hotels.com"
+      },
+      "expect": {
+        "net": {
+          "sc-cathay": 20
+        }
+      }
+    },
+    {
+      "id": "sc-octopus",
+      "why": "Bank terms 5: Octopus auto top-up earns, HK$6 = 1 mile",
+      "wallet": [
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1200,
+        "category": "other",
+        "payment": "octopus"
+      },
+      "expect": {
+        "net": {
+          "sc-cathay": 20
+        }
+      }
+    },
+    {
+      "id": "sc-wallet-topup",
+      "why": "Bank terms 5(a): wallet top-ups earn nothing",
+      "wallet": [
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1200,
+        "category": "other",
+        "payment": "ewallet_topup"
+      },
+      "expect": {
+        "net": {
+          "sc-cathay": 0
+        }
+      }
+    },
+    {
+      "id": "sc-dining-2027",
+      "why": "The published terms end 31 Dec 2026; HK$4 is kept and marked as assumed",
+      "wallet": [
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 1200,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "sc-cathay": 30
+        },
+        "warning": {
+          "sc-cathay": "assumed to continue in 2027"
+        }
+      }
+    },
+    {
       "id": "sc-tax",
       "why": "Tax earns nothing",
       "wallet": [
