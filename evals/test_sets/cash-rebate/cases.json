@@ -1666,6 +1666,266 @@
           "hsbc-ryc-2027": "2026-12-01"
         }
       }
+    },
+    {
+      "id": "tg-premier-guru",
+      "why": "HSBC's own total: 0.4 + 2 + 6 = 8.4% = 84, minus the 1.95% fee",
+      "wallet": [
+        "hsbc-premier"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-premier": 64.5
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "world",
+          "tg": "guru"
+        }
+      }
+    },
+    {
+      "id": "tg-vs-guru",
+      "why": "Mr Miles' total for Visa Signature: 3.6 + 6 = 9.6% = 96, minus 19.50",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 76.5
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "world",
+          "tg": "guru"
+        }
+      }
+    },
+    {
+      "id": "tg-red-go",
+      "why": "Red: 0.4 + 3 = 3.4% = 34, minus 19.50",
+      "wallet": [
+        "hsbc-red"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 14.5
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "world",
+          "tg": "go"
+        }
+      }
+    },
+    {
+      "id": "tg-none",
+      "why": "Not a member: Red earns 0.4%",
+      "wallet": [
+        "hsbc-red"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": -15.5
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "world",
+          "tg": "none"
+        }
+      }
+    },
+    {
+      "id": "tg-online",
+      "why": "Online doesn't count for Travel Guru: 3.6% = 36, minus 19.50",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas",
+        "channel": "online",
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 16.5
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "world",
+          "tg": "guru"
+        }
+      }
+    },
+    {
+      "id": "tg-cap-shared",
+      "why": "GO cap $500 = HK$16,666.67, used up on Red; Visa Signature gets no more: 36 - 19.50",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 16.5
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "world",
+          "tg": "go"
+        }
+      },
+      "history": [
+        {
+          "date": "2026-11-02",
+          "card": "hsbc-red",
+          "amount": 17000,
+          "currency": "fx",
+          "region": "overseas",
+          "channel": "instore"
+        }
+      ]
+    },
+    {
+      "id": "tg-2027-march",
+      "why": "GURU until 31 Mar 2027, assumed past HSBC's 31 Dec 2026 terms: 0.4 + 6 = 64, minus 19.50",
+      "wallet": [
+        "hsbc-red"
+      ],
+      "purchase": {
+        "date": "2027-03-31",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 44.5
+        },
+        "warning": {
+          "hsbc-red": "assumed to continue in 2027"
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "world",
+          "tg": "guru"
+        }
+      }
+    },
+    {
+      "id": "tg-cap-over-new-year",
+      "why": "The cap runs April to March: $2,200 used in December leaves nothing in January",
+      "wallet": [
+        "hsbc-red"
+      ],
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": -15.5
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "world",
+          "tg": "guru"
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-10",
+          "card": "hsbc-red",
+          "amount": 37000,
+          "currency": "fx",
+          "region": "overseas",
+          "channel": "instore"
+        }
+      ]
+    },
+    {
+      "id": "tg-ended",
+      "why": "The assumption ends 31 Mar 2027: Red earns 0.4% on 1 April",
+      "wallet": [
+        "hsbc-red"
+      ],
+      "purchase": {
+        "date": "2027-04-01",
+        "amount": 1000,
+        "currency": "fx",
+        "region": "overseas",
+        "channel": "instore",
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": -15.5
+        },
+        "warning": {
+          "hsbc-red": "ended on 2027-03-31"
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "world",
+          "tg": "guru"
+        }
+      }
     }
   ],
   "promoCases": [

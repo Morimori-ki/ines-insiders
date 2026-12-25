@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25e",
+  "version": "2026-12-25g",
   "verifiedOn": "2026-12-25",
   "market": "HK",
   "notes": [
@@ -179,6 +179,121 @@
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
           ],
           "note": "Overseas list from 15 Jul 2026: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. Only Japan/Korea outlets count. The app assumes this carries on through 2027; HSBC has not published 2027 terms."
+        },
+        {
+          "id": "red-tg-go",
+          "kind": "bonus",
+          "label": "Travel Guru GO +3% (overseas shops, in person; up to $500 RewardCash)",
+          "rate": 0.03,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ],
+            "channel": [
+              "instore"
+            ]
+          },
+          "cap": {
+            "spend": 16666.67,
+            "per": "april",
+            "pool": "hsbc-tg",
+            "label": "Travel Guru +3%"
+          },
+          "valid": {
+            "from": "2025-04-01",
+            "to": "2027-03-31",
+            "published": "2026-12-31"
+          },
+          "choice": {
+            "key": "tg",
+            "value": "go"
+          },
+          "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
+            "https://www.mrmiles.hk/hsbc-travel-guru/"
+          ],
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too"
+        },
+        {
+          "id": "red-tg-ging",
+          "kind": "bonus",
+          "label": "Travel Guru GING +4% (overseas shops, in person; up to $1,200 RewardCash)",
+          "rate": 0.04,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ],
+            "channel": [
+              "instore"
+            ]
+          },
+          "cap": {
+            "spend": 30000.0,
+            "per": "april",
+            "pool": "hsbc-tg",
+            "label": "Travel Guru +4%"
+          },
+          "valid": {
+            "from": "2025-04-01",
+            "to": "2027-03-31",
+            "published": "2026-12-31"
+          },
+          "choice": {
+            "key": "tg",
+            "value": "ging"
+          },
+          "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
+            "https://www.mrmiles.hk/hsbc-travel-guru/"
+          ],
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
+        },
+        {
+          "id": "red-tg-guru",
+          "kind": "bonus",
+          "label": "Travel Guru GURU +6% (overseas shops, in person; up to $2,200 RewardCash)",
+          "rate": 0.06,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ],
+            "channel": [
+              "instore"
+            ]
+          },
+          "cap": {
+            "spend": 36666.67,
+            "per": "april",
+            "pool": "hsbc-tg",
+            "label": "Travel Guru +6%"
+          },
+          "valid": {
+            "from": "2025-04-01",
+            "to": "2027-03-31",
+            "published": "2026-12-31"
+          },
+          "choice": {
+            "key": "tg",
+            "value": "guru"
+          },
+          "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
+            "https://www.mrmiles.hk/hsbc-travel-guru/"
+          ],
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
         }
       ],
       "exclude": [
@@ -1464,6 +1579,121 @@
           "valid": {
             "to": "2026-12-31"
           }
+        },
+        {
+          "id": "vs-tg-go",
+          "kind": "bonus",
+          "label": "Travel Guru GO +3% (overseas shops, in person; up to $500 RewardCash)",
+          "rate": 0.03,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ],
+            "channel": [
+              "instore"
+            ]
+          },
+          "cap": {
+            "spend": 16666.67,
+            "per": "april",
+            "pool": "hsbc-tg",
+            "label": "Travel Guru +3%"
+          },
+          "valid": {
+            "from": "2025-04-01",
+            "to": "2027-03-31",
+            "published": "2026-12-31"
+          },
+          "choice": {
+            "key": "tg",
+            "value": "go"
+          },
+          "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
+            "https://www.mrmiles.hk/hsbc-travel-guru/"
+          ],
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too"
+        },
+        {
+          "id": "vs-tg-ging",
+          "kind": "bonus",
+          "label": "Travel Guru GING +4% (overseas shops, in person; up to $1,200 RewardCash)",
+          "rate": 0.04,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ],
+            "channel": [
+              "instore"
+            ]
+          },
+          "cap": {
+            "spend": 30000.0,
+            "per": "april",
+            "pool": "hsbc-tg",
+            "label": "Travel Guru +4%"
+          },
+          "valid": {
+            "from": "2025-04-01",
+            "to": "2027-03-31",
+            "published": "2026-12-31"
+          },
+          "choice": {
+            "key": "tg",
+            "value": "ging"
+          },
+          "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
+            "https://www.mrmiles.hk/hsbc-travel-guru/"
+          ],
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
+        },
+        {
+          "id": "vs-tg-guru",
+          "kind": "bonus",
+          "label": "Travel Guru GURU +6% (overseas shops, in person; up to $2,200 RewardCash)",
+          "rate": 0.06,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ],
+            "channel": [
+              "instore"
+            ]
+          },
+          "cap": {
+            "spend": 36666.67,
+            "per": "april",
+            "pool": "hsbc-tg",
+            "label": "Travel Guru +6%"
+          },
+          "valid": {
+            "from": "2025-04-01",
+            "to": "2027-03-31",
+            "published": "2026-12-31"
+          },
+          "choice": {
+            "key": "tg",
+            "value": "guru"
+          },
+          "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
+            "https://www.mrmiles.hk/hsbc-travel-guru/"
+          ],
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
         }
       ],
       "exclude": [
@@ -2698,6 +2928,121 @@
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
           "registerWhere": "HSBC Reward+ app"
+        },
+        {
+          "id": "premier-tg-go",
+          "kind": "bonus",
+          "label": "Travel Guru GO +3% (overseas shops, in person; up to $500 RewardCash)",
+          "rate": 0.03,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ],
+            "channel": [
+              "instore"
+            ]
+          },
+          "cap": {
+            "spend": 16666.67,
+            "per": "april",
+            "pool": "hsbc-tg",
+            "label": "Travel Guru +3%"
+          },
+          "valid": {
+            "from": "2025-04-01",
+            "to": "2027-03-31",
+            "published": "2026-12-31"
+          },
+          "choice": {
+            "key": "tg",
+            "value": "go"
+          },
+          "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
+            "https://www.mrmiles.hk/hsbc-travel-guru/"
+          ],
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too"
+        },
+        {
+          "id": "premier-tg-ging",
+          "kind": "bonus",
+          "label": "Travel Guru GING +4% (overseas shops, in person; up to $1,200 RewardCash)",
+          "rate": 0.04,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ],
+            "channel": [
+              "instore"
+            ]
+          },
+          "cap": {
+            "spend": 30000.0,
+            "per": "april",
+            "pool": "hsbc-tg",
+            "label": "Travel Guru +4%"
+          },
+          "valid": {
+            "from": "2025-04-01",
+            "to": "2027-03-31",
+            "published": "2026-12-31"
+          },
+          "choice": {
+            "key": "tg",
+            "value": "ging"
+          },
+          "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
+            "https://www.mrmiles.hk/hsbc-travel-guru/"
+          ],
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
+        },
+        {
+          "id": "premier-tg-guru",
+          "kind": "bonus",
+          "label": "Travel Guru GURU +6% (overseas shops, in person; up to $2,200 RewardCash)",
+          "rate": 0.06,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ],
+            "channel": [
+              "instore"
+            ]
+          },
+          "cap": {
+            "spend": 36666.67,
+            "per": "april",
+            "pool": "hsbc-tg",
+            "label": "Travel Guru +6%"
+          },
+          "valid": {
+            "from": "2025-04-01",
+            "to": "2027-03-31",
+            "published": "2026-12-31"
+          },
+          "choice": {
+            "key": "tg",
+            "value": "guru"
+          },
+          "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
+            "https://www.mrmiles.hk/hsbc-travel-guru/"
+          ],
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
         }
       ],
       "exclude": [
@@ -3521,6 +3866,16 @@
         "shopping": "Shopping (賞購物)",
         "lifestyle": "Lifestyle: transport, travel (賞享受)",
         "world": "Overseas and mainland China (賞世界)"
+      }
+    },
+    "tg": {
+      "label": "Your HSBC Travel Guru level",
+      "default": "none",
+      "options": {
+        "none": "Not a member",
+        "go": "GO: 3% extra overseas",
+        "ging": "GING: 4% extra overseas",
+        "guru": "GURU: 6% extra overseas"
       }
     }
   }
