@@ -1327,6 +1327,177 @@
         },
         "best": "sc-cathay"
       }
+    },
+    {
+      "id": "ryc-home",
+      "why": "5X on Home at PARKnSHOP: 0.4% + 2.0% + 1.2% = 36",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "region": "hk",
+        "category": "supermarket",
+        "merchant": "PARKnSHOP"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 36
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "home"
+        }
+      }
+    },
+    {
+      "id": "ryc-shopping",
+      "why": "5X on Shopping at SOGO: 0.4% + 2.0% + 1.2% = 36",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "region": "hk",
+        "category": "shopping",
+        "merchant": "SOGO"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 36
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "shopping"
+        }
+      }
+    },
+    {
+      "id": "ryc-lifestyle",
+      "why": "5X on Lifestyle at MTR: 0.4% + 2.0% + 1.2% = 36",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "region": "hk",
+        "category": "transport",
+        "merchant": "MTR"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 36
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "lifestyle"
+        }
+      }
+    },
+    {
+      "id": "ryc-other-category",
+      "why": "5X on Home doesn't pay at SOGO, a Shopping merchant: 0.4% + 1.2% = 16",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "region": "hk",
+        "category": "shopping",
+        "merchant": "SOGO"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 16
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "home"
+        }
+      }
+    },
+    {
+      "id": "ryc-unlisted-shop",
+      "why": "Shopping covers listed shops only, not any shop: 0.4% = 4",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "region": "hk",
+        "category": "shopping",
+        "merchant": "Corner shop"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 4
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "shopping"
+        }
+      }
+    },
+    {
+      "id": "ryc-new-2027-before",
+      "why": "Toys R Us joins Shopping on 1 Jan 2027, so in 2026 it earns 0.4% = 4",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "region": "hk",
+        "category": "shopping",
+        "merchant": "Toys R Us"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 4
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "shopping"
+        }
+      }
+    },
+    {
+      "id": "ryc-new-2027-after",
+      "why": "Registered for 2027, Toys R Us counts from 1 Jan: 0.4% + 2.0% = 24",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 1000,
+        "region": "hk",
+        "category": "shopping",
+        "merchant": "Toys R Us"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 24
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "shopping"
+        },
+        "registrations": {
+          "hsbc-ryc-2027": "2026-12-01"
+        }
+      }
     }
   ],
   "promoCases": [
