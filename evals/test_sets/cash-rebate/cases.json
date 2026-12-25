@@ -861,6 +861,643 @@
           "hsbc-vs": 16
         }
       }
+    },
+    {
+      "id": "premier-base",
+      "why": "Basic 0.4%; default 5X choice is overseas, so Hong Kong dining gets no extra",
+      "wallet": [
+        "hsbc-premier"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "hsbc-premier": 4
+        }
+      }
+    },
+    {
+      "id": "premier-dining-choice",
+      "why": "5X put on dining: 0.4% + 2.0% = 24",
+      "wallet": [
+        "hsbc-premier"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "hsbc-premier": 24
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "dining"
+        }
+      }
+    },
+    {
+      "id": "premier-overseas",
+      "why": "24 minus the 1.95% fee 19.50",
+      "wallet": [
+        "hsbc-premier"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other",
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "hsbc-premier": 4.5
+        }
+      }
+    },
+    {
+      "id": "premier-ryc-cap-shared",
+      "why": "Visa Signature used HK$99,500 of the shared HK$100,000: 500 x 2% + 4 - 19.50",
+      "wallet": [
+        "hsbc-premier"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other",
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "hsbc-premier": -5.5
+        }
+      },
+      "history": [
+        {
+          "date": "2026-11-02",
+          "card": "hsbc-vs",
+          "amount": 99500,
+          "currency": "fx",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "eminent-registered",
+      "why": "5% on dining of HK$300+, both versions",
+      "wallet": [
+        "dbs-eminent-vs",
+        "dbs-eminent-pt"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 50,
+          "dbs-eminent-pt": 50
+        }
+      },
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      }
+    },
+    {
+      "id": "eminent-not-registered",
+      "why": "Without registration only 0.4%",
+      "wallet": [
+        "dbs-eminent-vs",
+        "dbs-eminent-pt"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 4,
+          "dbs-eminent-pt": 4
+        }
+      }
+    },
+    {
+      "id": "eminent-under-300",
+      "why": "Under HK$300 the 5% does not apply: 1% of 200",
+      "wallet": [
+        "dbs-eminent-vs",
+        "dbs-eminent-pt"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 200,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 2,
+          "dbs-eminent-pt": 2
+        }
+      },
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      }
+    },
+    {
+      "id": "eminent-cap",
+      "why": "Signature 7,500 of 8,000 used: 500 x 4.6% + 4 = 27",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 27
+        }
+      },
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "card": "dbs-eminent-vs",
+          "amount": 7500,
+          "category": "dining"
+        }
+      ]
+    },
+    {
+      "id": "eminent-gym",
+      "why": "A gym counts as 5%, by name",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other",
+        "merchant": "Anytime Fitness"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 50
+        }
+      },
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      }
+    },
+    {
+      "id": "eminent-tax",
+      "why": "Tax earns nothing",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 10000,
+        "category": "tax"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 0
+        }
+      },
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      }
+    },
+    {
+      "id": "black-local",
+      "why": "DBS$2 per HK$250: 9.6 DBS$ = 200 miles = HK$20",
+      "wallet": [
+        "dbs-black"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1200,
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 20
+        }
+      }
+    },
+    {
+      "id": "black-fx",
+      "why": "DBS$3 per HK$250: 12 DBS$ = 250 miles = 25, minus 19.50",
+      "wallet": [
+        "dbs-black"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other",
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 5.5
+        }
+      }
+    },
+    {
+      "id": "black-fx-20k",
+      "why": "Registered and HK$20,000 spent this month: HK$2 = 1 mile, 500 miles = 50, minus 19.50",
+      "wallet": [
+        "dbs-black"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other",
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 30.5
+        }
+      },
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-12-01"
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-03",
+          "card": "dbs-black",
+          "amount": 20000
+        }
+      ]
+    },
+    {
+      "id": "citi-rewards-shopping",
+      "why": "8.1 points per HK$1: 8,100 / 15 = 540 miles",
+      "wallet": [
+        "citi-rewards"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "shopping",
+        "merchant": "SOGO"
+      },
+      "expect": {
+        "net": {
+          "citi-rewards": 54
+        }
+      }
+    },
+    {
+      "id": "citi-rewards-electronics",
+      "why": "Electronics shops are not on the list: 1,000 points = 66.67 miles",
+      "wallet": [
+        "citi-rewards"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "shopping",
+        "merchant": "Fortress"
+      },
+      "expect": {
+        "net": {
+          "citi-rewards": 6.67
+        }
+      }
+    },
+    {
+      "id": "citi-rewards-mobile",
+      "why": "Apple Pay in Hong Kong 2.7X: 2,700 / 15 = 180 miles",
+      "wallet": [
+        "citi-rewards"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining",
+        "mobile": true
+      },
+      "expect": {
+        "net": {
+          "citi-rewards": 18
+        }
+      }
+    },
+    {
+      "id": "citi-rewards-capped",
+      "why": "HK$15,972 of shopping already this statement: basic only",
+      "wallet": [
+        "citi-rewards"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "shopping",
+        "merchant": "SOGO"
+      },
+      "expect": {
+        "net": {
+          "citi-rewards": 6.67
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "card": "citi-rewards",
+          "amount": 15972,
+          "category": "shopping",
+          "merchant": "SOGO"
+        }
+      ]
+    },
+    {
+      "id": "sc-dining",
+      "why": "HK$4 = 1 mile: 250 miles",
+      "wallet": [
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "sc-cathay": 25
+        }
+      }
+    },
+    {
+      "id": "sc-local",
+      "why": "HK$6 = 1 mile: 200 miles",
+      "wallet": [
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1200,
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "sc-cathay": 20
+        }
+      }
+    },
+    {
+      "id": "sc-overseas",
+      "why": "250 miles = 25, minus 19.50",
+      "wallet": [
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "other",
+        "currency": "fx",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "sc-cathay": 5.5
+        }
+      }
+    },
+    {
+      "id": "sc-tax",
+      "why": "Tax earns nothing",
+      "wallet": [
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000,
+        "category": "tax"
+      },
+      "expect": {
+        "net": {
+          "sc-cathay": 0
+        }
+      }
+    },
+    {
+      "id": "sc-beats-black-dining",
+      "why": "Same purchase, both miles cards: 25 beats 16.67",
+      "wallet": [
+        "sc-cathay",
+        "dbs-black"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "sc-cathay": 25,
+          "dbs-black": 16.67
+        },
+        "best": "sc-cathay"
+      }
+    },
+    {
+      "id": "ryc-home",
+      "why": "5X on Home at PARKnSHOP: 0.4% + 2.0% + 1.2% = 36",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "region": "hk",
+        "category": "supermarket",
+        "merchant": "PARKnSHOP"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 36
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "home"
+        }
+      }
+    },
+    {
+      "id": "ryc-shopping",
+      "why": "5X on Shopping at SOGO: 0.4% + 2.0% + 1.2% = 36",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "region": "hk",
+        "category": "shopping",
+        "merchant": "SOGO"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 36
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "shopping"
+        }
+      }
+    },
+    {
+      "id": "ryc-lifestyle",
+      "why": "5X on Lifestyle at MTR: 0.4% + 2.0% + 1.2% = 36",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "region": "hk",
+        "category": "transport",
+        "merchant": "MTR"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 36
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "lifestyle"
+        }
+      }
+    },
+    {
+      "id": "ryc-other-category",
+      "why": "5X on Home doesn't pay at SOGO, a Shopping merchant: 0.4% + 1.2% = 16",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "region": "hk",
+        "category": "shopping",
+        "merchant": "SOGO"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 16
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "home"
+        }
+      }
+    },
+    {
+      "id": "ryc-unlisted-shop",
+      "why": "Shopping covers listed shops only, not any shop: 0.4% = 4",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "region": "hk",
+        "category": "shopping",
+        "merchant": "Corner shop"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 4
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "shopping"
+        }
+      }
+    },
+    {
+      "id": "ryc-new-2027-before",
+      "why": "Toys R Us joins Shopping on 1 Jan 2027, so in 2026 it earns 0.4% = 4",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "region": "hk",
+        "category": "shopping",
+        "merchant": "Toys R Us"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 4
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "shopping"
+        }
+      }
+    },
+    {
+      "id": "ryc-new-2027-after",
+      "why": "Registered for 2027, Toys R Us counts from 1 Jan: 0.4% + 2.0% = 24",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 1000,
+        "region": "hk",
+        "category": "shopping",
+        "merchant": "Toys R Us"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 24
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "shopping"
+        },
+        "registrations": {
+          "hsbc-ryc-2027": "2026-12-01"
+        }
+      }
     }
   ],
   "promoCases": [

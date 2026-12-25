@@ -277,6 +277,46 @@
         "date": "2026-12-05",
         "amount": 450
       }
+    },
+    {
+      "text": "taxi 45",
+      "expect": {
+        "amount": 45,
+        "category": "travel"
+      }
+    },
+    {
+      "text": "salaries tax 20000",
+      "expect": {
+        "amount": 20000,
+        "category": "tax"
+      }
+    },
+    {
+      "text": "bus 12 octopus",
+      "expect": {
+        "amount": 12
+      }
+    },
+    {
+      "text": "market 30",
+      "expect": {
+        "amount": 30
+      }
+    },
+    {
+      "text": "decathlon 250",
+      "expect": {
+        "amount": 250,
+        "merchant": "Decathlon"
+      }
+    },
+    {
+      "text": "12 December dinner 300",
+      "expect": {
+        "amount": 300,
+        "category": "dining"
+      }
     }
   ]
 }

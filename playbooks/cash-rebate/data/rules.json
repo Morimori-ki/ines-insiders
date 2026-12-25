@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-14",
-  "verifiedOn": "2026-12-14",
+  "version": "2026-12-25b",
+  "verifiedOn": "2026-12-25",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
@@ -18,7 +18,7 @@
       "name": "Hang Seng +FUN Dollars",
       "cash": 1,
       "miles": 0,
-      "note": "1 +FUN Dollar = HK$1 at +FUN merchants"
+      "note": "1 +FUN Dollar = HK$1 at +FUN merchants. Can't be converted to miles (Mr Miles, Miss Card, read 25 Dec 2026)."
     },
     "MILE": {
       "name": "Citi points as Asia Miles",
@@ -31,6 +31,31 @@
       "cash": 0,
       "miles": 0,
       "note": "K11's KLUB 11 K Dollars, collected at the mall's service desk and spent at K11 shops. Shown but not counted in card rankings (worth to you not confirmed)."
+    },
+    "CPT": {
+      "name": "Citi points",
+      "cash": 0.003703703703703704,
+      "miles": 0.06666666666666667,
+      "note": "Citi Rewards card: 15 points = 1 Asia Mile (Cathay's Citibank page); 270 points = HK$1 cash (worked out from Citi's own FAQ: 81,000 points = HK$300). Citi can change the cash rate. HK$200 per points transfer."
+    },
+    "DBSB": {
+      "name": "DBS$",
+      "cash": 1,
+      "miles": 20.833333333333332,
+      "note": "Black World Mastercard: DBS$48 = 1,000 Asia Miles, no conversion fee (DBS); DBS$1 = HK$1."
+    },
+    "DBSE": {
+      "name": "DBS$",
+      "cash": 1,
+      "miles": 0,
+      "milesShown": 13.88888888888889,
+      "note": "DBS$1 = HK$1. Miles shown at DBS$72 = 1,000 (Debitbaba only; DBS's own table leaves other cards blank), HK$100 per 5,000 miles. Ranked on cash until confirmed."
+    },
+    "CXM": {
+      "name": "Asia Miles",
+      "cash": 0,
+      "miles": 1,
+      "note": "Standard Chartered Cathay Mastercard earns Asia Miles directly, no conversion fee."
     }
   },
   "cards": [
@@ -214,11 +239,6 @@
       "unit": "RC",
       "fxFee": 0.0195,
       "hkdOverseasFee": 0.01,
-      "settings": {
-        "rycAllocation": {
-          "world": 5
-        }
-      },
       "earn": [
         {
           "id": "vs-base",
@@ -258,7 +278,11 @@
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
             "https://www.redhotoffers.hsbc.com.hk/media/100629193/TC_TC_2025_2026_RYC.pdf"
           ],
-          "note": "Ines registered 5X on 賞世界 for 2026. Cap: first HK$100,000 a calendar year across eligible HSBC cards (Red not eligible)."
+          "note": "Counts when 賞世界 is the chosen category. Cap: first HK$100,000 a calendar year across eligible HSBC cards (Red not eligible).",
+          "choice": {
+            "key": "ryc",
+            "value": "world"
+          }
         },
         {
           "id": "vs-ryc-world-2027",
@@ -289,6 +313,846 @@
             "https://www.flyasia.co/2026/hsbc-%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E/"
           ],
           "note": "2027 needs a new registration: 2026 registrants had to re-register 23 Nov–6 Dec 2026 in Reward+; otherwise register from 1 Jan 2027 (by 31 Oct 2027), effective within 3 working days. Earns nothing extra until registered.",
+          "registration": "hsbc-ryc-2027",
+          "registerWhere": "HSBC Reward+ app",
+          "choice": {
+            "key": "ryc",
+            "value": "world"
+          }
+        },
+        {
+          "id": "vs-ryc-dining",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2026: Hong Kong dining +5X (+2.0%)",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "dining"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "category": [
+              "dining"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": false,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
+        },
+        {
+          "id": "vs-ryc-dining-2027",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2027: Hong Kong dining +5X (+2.0%), if registered",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "dining"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "category": [
+              "dining"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining.",
+          "registration": "hsbc-ryc-2027",
+          "registerWhere": "HSBC Reward+ app"
+        },
+        {
+          "id": "vs-ryc-home",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2026: 賞家居 designated merchants +5X (+2.0%)",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "home"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "759",
+              "阿信屋",
+              "big c",
+              "day day store",
+              "日記士多",
+              "don don donki",
+              "donki",
+              "驚安",
+              "ds groceries",
+              "大生",
+              "新鮮生活",
+              "greenprice",
+              "hong kong flavour",
+              "本灣水產",
+              "parknshop",
+              "百佳",
+              "fusion",
+              "taste",
+              "food le parc",
+              "gourmet",
+              "great food hall",
+              "多來買",
+              "at.home",
+              "city life",
+              "生活提案",
+              "home+ by ella",
+              "生活工房",
+              "japan home",
+              "jhc",
+              "真好城",
+              "keychain",
+              "life kan",
+              "生活館",
+              "life@home",
+              "生活廊",
+              "simmons",
+              "蓆夢思",
+              "ulfenbo",
+              "ulferts",
+              "歐化",
+              "av life",
+              "生活影音",
+              "broadway",
+              "百老滙",
+              "百老匯",
+              "bruno",
+              "chung yuen",
+              "中原電器",
+              "fortress",
+              "豐澤",
+              "j select",
+              "ninki denki",
+              "人気",
+              "panasonic showroom",
+              "price.com",
+              "suning",
+              "蘇寧",
+              "wai ming",
+              "偉明",
+              "whirlpool",
+              "惠而浦",
+              "wilson communications",
+              "衛訊",
+              "yoho",
+              "友和",
+              "1o1o",
+              "1010",
+              "3hk",
+              "3香港",
+              "3supreme",
+              "csl",
+              "club sim",
+              "hkt",
+              "mo+",
+              "netvigator",
+              "網上行",
+              "now tv",
+              "smartone",
+              "pet line",
+              "寵寵線",
+              "petmium",
+              "q-pets",
+              "red carrot",
+              "紅蘿蔔",
+              "dog's garden",
+              "three little meow"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": false,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+        },
+        {
+          "id": "vs-ryc-home-2027",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2027: 賞家居 designated merchants +5X (+2.0%), if registered",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "home"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "759",
+              "阿信屋",
+              "big c",
+              "day day store",
+              "日記士多",
+              "don don donki",
+              "donki",
+              "驚安",
+              "ds groceries",
+              "大生",
+              "新鮮生活",
+              "greenprice",
+              "hong kong flavour",
+              "本灣水產",
+              "parknshop",
+              "百佳",
+              "fusion",
+              "taste",
+              "food le parc",
+              "gourmet",
+              "great food hall",
+              "多來買",
+              "at.home",
+              "city life",
+              "生活提案",
+              "home+ by ella",
+              "生活工房",
+              "japan home",
+              "jhc",
+              "真好城",
+              "keychain",
+              "life kan",
+              "生活館",
+              "life@home",
+              "生活廊",
+              "simmons",
+              "蓆夢思",
+              "ulfenbo",
+              "ulferts",
+              "歐化",
+              "av life",
+              "生活影音",
+              "broadway",
+              "百老滙",
+              "百老匯",
+              "bruno",
+              "chung yuen",
+              "中原電器",
+              "fortress",
+              "豐澤",
+              "j select",
+              "ninki denki",
+              "人気",
+              "panasonic showroom",
+              "price.com",
+              "suning",
+              "蘇寧",
+              "wai ming",
+              "偉明",
+              "whirlpool",
+              "惠而浦",
+              "wilson communications",
+              "衛訊",
+              "yoho",
+              "友和",
+              "1o1o",
+              "1010",
+              "3hk",
+              "3香港",
+              "3supreme",
+              "csl",
+              "club sim",
+              "hkt",
+              "mo+",
+              "netvigator",
+              "網上行",
+              "now tv",
+              "smartone",
+              "pet line",
+              "寵寵線",
+              "petmium",
+              "q-pets",
+              "red carrot",
+              "紅蘿蔔",
+              "dog's garden",
+              "three little meow",
+              "jakewell",
+              "samsung",
+              "三星",
+              "doggyhouse",
+              "犬家莊",
+              "fovever pets",
+              "forever pets",
+              "寵物健康工房",
+              "logo pet",
+              "樂高寵物",
+              "petamo",
+              "petsco",
+              "petsorder",
+              "寵物網",
+              "pettington",
+              "柏靈頓"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
+          "registration": "hsbc-ryc-2027",
+          "registerWhere": "HSBC Reward+ app"
+        },
+        {
+          "id": "vs-ryc-shopping",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2026: 賞購物 designated merchants +5X (+2.0%)",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "shopping"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "aeon",
+              "apita",
+              "chinese arts & crafts",
+              "中藝",
+              "citilife",
+              "c生活",
+              "citistore",
+              "千色",
+              "city'super",
+              "citysuper",
+              "harvey nichols",
+              "hktvmall",
+              "living plaza",
+              "log-on",
+              "marks & spencer",
+              "m&s",
+              "mono mono",
+              "sincere",
+              "先施",
+              "sogo",
+              "崇光",
+              "uny",
+              "wing on department",
+              "wing on plus",
+              "永安百貨",
+              "yata",
+              "一田",
+              "chung hwa book",
+              "中華書局",
+              "eslite",
+              "誠品",
+              "joint publishing",
+              "三聯",
+              "commercial press",
+              "商務印書館",
+              "7 for all mankind",
+              "agnes b",
+              "agnès b",
+              "birkenstock",
+              "brooks brothers",
+              "club monaco",
+              "columbia",
+              "crocs",
+              "decathlon",
+              "ecco",
+              "egg optical",
+              "go wild",
+              "gu",
+              "misch masch",
+              "nical",
+              "optical 88",
+              "眼鏡88",
+              "oriental traffic",
+              "rockport",
+              "skechers",
+              "sport b",
+              "teva",
+              "theory",
+              "twist",
+              "ugg",
+              "zalora",
+              "zoff",
+              "@cosme store",
+              "beauty avenue",
+              "guerlain",
+              "法國嬌蘭",
+              "ipsa",
+              "joyce beauty",
+              "mtm labo",
+              "nars",
+              "sa sa",
+              "sasa",
+              "莎莎",
+              "serge lutens",
+              "shiseido",
+              "sulwhasoo",
+              "雪花秀",
+              "nam pei hong",
+              "南北行",
+              "osim",
+              "oto",
+              "slowood",
+              "vita green",
+              "維特健靈",
+              "wai yuen tong",
+              "位元堂",
+              "watsons",
+              "watson's",
+              "屈臣氏",
+              "cantevole",
+              "casetify",
+              "la boheme",
+              "la bohéme",
+              "royce",
+              "wing on",
+              "永安"
+            ],
+            "notMerchant": [
+              "wing on travel",
+              "永安旅遊"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": false,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+        },
+        {
+          "id": "vs-ryc-shopping-2027",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2027: 賞購物 designated merchants +5X (+2.0%), if registered",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "shopping"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "aeon",
+              "apita",
+              "chinese arts & crafts",
+              "中藝",
+              "citilife",
+              "c生活",
+              "citistore",
+              "千色",
+              "city'super",
+              "citysuper",
+              "harvey nichols",
+              "hktvmall",
+              "living plaza",
+              "log-on",
+              "marks & spencer",
+              "m&s",
+              "mono mono",
+              "sincere",
+              "先施",
+              "sogo",
+              "崇光",
+              "uny",
+              "wing on department",
+              "wing on plus",
+              "永安百貨",
+              "yata",
+              "一田",
+              "chung hwa book",
+              "中華書局",
+              "eslite",
+              "誠品",
+              "joint publishing",
+              "三聯",
+              "commercial press",
+              "商務印書館",
+              "7 for all mankind",
+              "agnes b",
+              "agnès b",
+              "birkenstock",
+              "brooks brothers",
+              "club monaco",
+              "columbia",
+              "crocs",
+              "decathlon",
+              "ecco",
+              "egg optical",
+              "go wild",
+              "gu",
+              "misch masch",
+              "nical",
+              "optical 88",
+              "眼鏡88",
+              "oriental traffic",
+              "rockport",
+              "skechers",
+              "sport b",
+              "teva",
+              "theory",
+              "twist",
+              "ugg",
+              "zalora",
+              "zoff",
+              "@cosme store",
+              "beauty avenue",
+              "guerlain",
+              "法國嬌蘭",
+              "ipsa",
+              "joyce beauty",
+              "mtm labo",
+              "nars",
+              "sa sa",
+              "sasa",
+              "莎莎",
+              "serge lutens",
+              "shiseido",
+              "sulwhasoo",
+              "雪花秀",
+              "nam pei hong",
+              "南北行",
+              "osim",
+              "oto",
+              "slowood",
+              "vita green",
+              "維特健靈",
+              "wai yuen tong",
+              "位元堂",
+              "watsons",
+              "watson's",
+              "屈臣氏",
+              "cantevole",
+              "casetify",
+              "la boheme",
+              "la bohéme",
+              "royce",
+              "afterschool",
+              "toys r us",
+              "toysrus",
+              "toys\"r\"us",
+              "反斗城",
+              "wing on",
+              "永安"
+            ],
+            "notMerchant": [
+              "wing on travel",
+              "永安旅遊"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
+          "registration": "hsbc-ryc-2027",
+          "registerWhere": "HSBC Reward+ app"
+        },
+        {
+          "id": "vs-ryc-lifestyle",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2026: 賞享受 designated merchants +5X (+2.0%)",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "lifestyle"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "be earth",
+              "pure",
+              "snap fitness",
+              "square fitness",
+              "cgv",
+              "emperor cinemas",
+              "英皇戲院",
+              "festival grand",
+              "grand kornhill",
+              "康怡戲院",
+              "grand windsor",
+              "皇室戲院",
+              "k11 art house",
+              "mcl",
+              "movie town",
+              "star cinema",
+              "bakebe",
+              "焙著你",
+              "cityline",
+              "購票通",
+              "ice palace",
+              "冰上皇宮",
+              "ef english",
+              "greenery music",
+              "青苗琴行",
+              "hkticketing",
+              "hk ticketing",
+              "快達票",
+              "kkbox",
+              "kktix",
+              "moov",
+              "neway",
+              "smartplay",
+              "康體通",
+              "tom lee",
+              "通利",
+              "hutchgo",
+              "kkday",
+              "klook",
+              "miramar travel",
+              "美麗華旅遊",
+              "sunflower travel",
+              "新華旅遊",
+              "trip.com",
+              "wing on travel",
+              "永安旅遊",
+              "ymt travel",
+              "油麻地旅遊",
+              "moood massage",
+              "沐館",
+              "shh massage",
+              "sun and moon massage",
+              "日月按摩",
+              "toni&guy",
+              "zi massage",
+              "梔",
+              "caltex",
+              "加德士",
+              "citybus",
+              "城巴",
+              "esso",
+              "hketoll",
+              "autotoll",
+              "易通行",
+              "hk tramways",
+              "tram",
+              "電車",
+              "kmb",
+              "九巴",
+              "mtr",
+              "港鐵",
+              "shell",
+              "sinopec",
+              "tesla"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": false,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026."
+        },
+        {
+          "id": "vs-ryc-lifestyle-2027",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2027: 賞享受 designated merchants +5X (+2.0%), if registered",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "lifestyle"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "be earth",
+              "pure",
+              "snap fitness",
+              "square fitness",
+              "cgv",
+              "emperor cinemas",
+              "英皇戲院",
+              "festival grand",
+              "grand kornhill",
+              "康怡戲院",
+              "grand windsor",
+              "皇室戲院",
+              "k11 art house",
+              "mcl",
+              "movie town",
+              "star cinema",
+              "bakebe",
+              "焙著你",
+              "cityline",
+              "購票通",
+              "ice palace",
+              "冰上皇宮",
+              "ef english",
+              "greenery music",
+              "青苗琴行",
+              "hkticketing",
+              "hk ticketing",
+              "快達票",
+              "kkbox",
+              "kktix",
+              "moov",
+              "neway",
+              "smartplay",
+              "康體通",
+              "tom lee",
+              "通利",
+              "hutchgo",
+              "kkday",
+              "klook",
+              "miramar travel",
+              "美麗華旅遊",
+              "sunflower travel",
+              "新華旅遊",
+              "trip.com",
+              "wing on travel",
+              "永安旅遊",
+              "ymt travel",
+              "油麻地旅遊",
+              "moood massage",
+              "沐館",
+              "shh massage",
+              "sun and moon massage",
+              "日月按摩",
+              "toni&guy",
+              "zi massage",
+              "梔",
+              "caltex",
+              "加德士",
+              "citybus",
+              "城巴",
+              "esso",
+              "hketoll",
+              "autotoll",
+              "易通行",
+              "hk tramways",
+              "tram",
+              "電車",
+              "kmb",
+              "九巴",
+              "mtr",
+              "港鐵",
+              "shell",
+              "sinopec",
+              "tesla",
+              "24/7 fitness",
+              "gym town",
+              "pick pop",
+              "匹旦",
+              "stackd",
+              "acme wellness",
+              "anhao",
+              "alternate sauna",
+              "cryo hong kong",
+              "float co",
+              "revive spa",
+              "sense of touch",
+              "senses studio",
+              "ceremony wellness",
+              "ice bath club"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
           "registerWhere": "HSBC Reward+ app"
         },
@@ -323,59 +1187,102 @@
                   "759",
                   "阿信屋",
                   "big c",
+                  "day day store",
+                  "日記士多",
                   "don don donki",
                   "donki",
                   "驚安",
+                  "ds groceries",
                   "大生",
                   "新鮮生活",
                   "greenprice",
+                  "hong kong flavour",
+                  "本灣水產",
                   "parknshop",
                   "百佳",
                   "fusion",
                   "taste",
-                  "great food hall",
-                  "gourmet",
                   "food le parc",
+                  "gourmet",
+                  "great food hall",
                   "多來買",
                   "at.home",
+                  "city life",
                   "生活提案",
+                  "home+ by ella",
                   "生活工房",
+                  "japan home",
                   "jhc",
                   "真好城",
                   "keychain",
+                  "life kan",
+                  "生活館",
+                  "life@home",
+                  "生活廊",
+                  "simmons",
                   "蓆夢思",
+                  "ulfenbo",
+                  "ulferts",
                   "歐化",
+                  "av life",
+                  "生活影音",
                   "broadway",
                   "百老滙",
+                  "百老匯",
                   "bruno",
+                  "chung yuen",
                   "中原電器",
                   "fortress",
                   "豐澤",
                   "j select",
+                  "ninki denki",
+                  "人気",
+                  "panasonic showroom",
                   "price.com",
-                  "蘇寧",
                   "suning",
+                  "蘇寧",
+                  "wai ming",
                   "偉明",
+                  "whirlpool",
+                  "惠而浦",
+                  "wilson communications",
+                  "衛訊",
                   "yoho",
                   "友和",
-                  "csl",
+                  "1o1o",
+                  "1010",
                   "3hk",
                   "3香港",
-                  "smartone",
-                  "hkt",
-                  "now tv",
+                  "3supreme",
+                  "csl",
                   "club sim",
-                  "網上行",
+                  "hkt",
+                  "mo+",
                   "netvigator",
+                  "網上行",
+                  "now tv",
+                  "smartone",
+                  "pet line",
+                  "寵寵線",
+                  "petmium",
+                  "q-pets",
+                  "red carrot",
+                  "紅蘿蔔",
+                  "dog's garden",
+                  "three little meow",
                   "aeon",
                   "apita",
+                  "chinese arts & crafts",
                   "中藝",
+                  "citilife",
+                  "c生活",
                   "citistore",
                   "千色",
                   "city'super",
                   "citysuper",
-                  "hktvmall",
                   "harvey nichols",
+                  "hktvmall",
+                  "living plaza",
                   "log-on",
                   "marks & spencer",
                   "m&s",
@@ -385,18 +1292,22 @@
                   "sogo",
                   "崇光",
                   "uny",
-                  "wing on",
-                  "永安",
+                  "wing on department",
+                  "wing on plus",
+                  "永安百貨",
                   "yata",
                   "一田",
+                  "chung hwa book",
                   "中華書局",
                   "eslite",
                   "誠品",
-                  "三聯",
                   "joint publishing",
-                  "商務印書館",
+                  "三聯",
                   "commercial press",
+                  "商務印書館",
+                  "7 for all mankind",
                   "agnes b",
+                  "agnès b",
                   "birkenstock",
                   "brooks brothers",
                   "club monaco",
@@ -404,69 +1315,120 @@
                   "crocs",
                   "decathlon",
                   "ecco",
+                  "egg optical",
                   "go wild",
                   "gu",
+                  "misch masch",
+                  "nical",
+                  "optical 88",
                   "眼鏡88",
+                  "oriental traffic",
                   "rockport",
                   "skechers",
+                  "sport b",
                   "teva",
                   "theory",
+                  "twist",
                   "ugg",
                   "zalora",
                   "zoff",
                   "@cosme store",
                   "beauty avenue",
                   "guerlain",
+                  "法國嬌蘭",
                   "ipsa",
                   "joyce beauty",
+                  "mtm labo",
                   "nars",
+                  "sa sa",
                   "sasa",
                   "莎莎",
                   "serge lutens",
                   "shiseido",
                   "sulwhasoo",
                   "雪花秀",
+                  "nam pei hong",
                   "南北行",
                   "osim",
                   "oto",
+                  "slowood",
+                  "vita green",
                   "維特健靈",
+                  "wai yuen tong",
                   "位元堂",
                   "watsons",
+                  "watson's",
                   "屈臣氏",
+                  "cantevole",
                   "casetify",
+                  "la boheme",
+                  "la bohéme",
                   "royce",
+                  "be earth",
                   "pure",
                   "snap fitness",
                   "square fitness",
                   "cgv",
                   "emperor cinemas",
                   "英皇戲院",
+                  "festival grand",
+                  "grand kornhill",
+                  "康怡戲院",
+                  "grand windsor",
+                  "皇室戲院",
+                  "k11 art house",
                   "mcl",
                   "movie town",
                   "star cinema",
-                  "k11 art house",
+                  "bakebe",
+                  "焙著你",
                   "cityline",
                   "購票通",
+                  "ice palace",
+                  "冰上皇宮",
+                  "ef english",
+                  "greenery music",
+                  "青苗琴行",
+                  "hkticketing",
                   "hk ticketing",
                   "快達票",
                   "kkbox",
                   "kktix",
                   "moov",
                   "neway",
-                  "通利",
+                  "smartplay",
+                  "康體通",
                   "tom lee",
+                  "通利",
                   "hutchgo",
                   "kkday",
                   "klook",
-                  "trip.com",
+                  "miramar travel",
+                  "美麗華旅遊",
+                  "sunflower travel",
                   "新華旅遊",
+                  "trip.com",
+                  "wing on travel",
                   "永安旅遊",
+                  "ymt travel",
                   "油麻地旅遊",
+                  "moood massage",
+                  "沐館",
+                  "shh massage",
+                  "sun and moon massage",
+                  "日月按摩",
+                  "toni&guy",
+                  "zi massage",
+                  "梔",
+                  "caltex",
+                  "加德士",
                   "citybus",
                   "城巴",
                   "esso",
-                  "caltex",
-                  "加德士",
+                  "hketoll",
+                  "autotoll",
+                  "易通行",
+                  "hk tramways",
                   "tram",
                   "電車",
                   "kmb",
@@ -476,8 +1438,8 @@
                   "shell",
                   "sinopec",
                   "tesla",
-                  "autotoll",
-                  "易通行"
+                  "wing on",
+                  "永安"
                 ]
               }
             ]
@@ -769,7 +1731,7 @@
         }
       ],
       "feeNote": "Hang Seng fee schedule via MoneyHero: 1.95% foreign currency for ordinary cards; 1% levy on HKD transactions with overseas / non-HK-registered merchants.",
-      "networkNote": "Visa, confirmed by you on 9 Dec 2026 (your card shows a Visa logo). Hang Seng's site says university cards move to World Mastercard from 2 Nov 2026; if you get a replacement Mastercard, tell me.",
+      "networkNote": "Visa. Hang Seng's site says university cards move to World Mastercard from 2 Nov 2026; a replacement card may be a Mastercard.",
       "crediting": {
         "basis": "floor",
         "note": "Hang Seng credits whole +FUN Dollars and drops fractions under $1. Whether leftover basic spending carries over is not confirmed; assumed it does not.",
@@ -785,6 +1747,1673 @@
         "CUHK card",
         "中大信用卡",
         "中大卡"
+      ]
+    },
+    {
+      "id": "hsbc-premier",
+      "name": "HSBC Premier Mastercard",
+      "issuer": "HSBC",
+      "network": "Mastercard",
+      "unit": "RC",
+      "fxFee": 0.0195,
+      "hkdOverseasFee": 0.01,
+      "earn": [
+        {
+          "id": "pr-base",
+          "kind": "base",
+          "label": "Basic 0.4%",
+          "rate": 0.004,
+          "when": {},
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/products/premier-mastercard/"
+          ]
+        },
+        {
+          "id": "pr-ryc-world",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2026: Overseas and mainland China +5X (+2.0%)",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "world"
+          },
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": false,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
+        },
+        {
+          "id": "pr-ryc-world-2027",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2027: Overseas and mainland China +5X (+2.0%), if registered",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "world"
+          },
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining.",
+          "registration": "hsbc-ryc-2027",
+          "registerWhere": "HSBC Reward+ app"
+        },
+        {
+          "id": "pr-ryc-dining",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2026: Hong Kong dining +5X (+2.0%)",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "dining"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "category": [
+              "dining"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": false,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
+        },
+        {
+          "id": "pr-ryc-dining-2027",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2027: Hong Kong dining +5X (+2.0%), if registered",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "dining"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "category": [
+              "dining"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining.",
+          "registration": "hsbc-ryc-2027",
+          "registerWhere": "HSBC Reward+ app"
+        },
+        {
+          "id": "pr-ryc-home",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2026: 賞家居 designated merchants +5X (+2.0%)",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "home"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "759",
+              "阿信屋",
+              "big c",
+              "day day store",
+              "日記士多",
+              "don don donki",
+              "donki",
+              "驚安",
+              "ds groceries",
+              "大生",
+              "新鮮生活",
+              "greenprice",
+              "hong kong flavour",
+              "本灣水產",
+              "parknshop",
+              "百佳",
+              "fusion",
+              "taste",
+              "food le parc",
+              "gourmet",
+              "great food hall",
+              "多來買",
+              "at.home",
+              "city life",
+              "生活提案",
+              "home+ by ella",
+              "生活工房",
+              "japan home",
+              "jhc",
+              "真好城",
+              "keychain",
+              "life kan",
+              "生活館",
+              "life@home",
+              "生活廊",
+              "simmons",
+              "蓆夢思",
+              "ulfenbo",
+              "ulferts",
+              "歐化",
+              "av life",
+              "生活影音",
+              "broadway",
+              "百老滙",
+              "百老匯",
+              "bruno",
+              "chung yuen",
+              "中原電器",
+              "fortress",
+              "豐澤",
+              "j select",
+              "ninki denki",
+              "人気",
+              "panasonic showroom",
+              "price.com",
+              "suning",
+              "蘇寧",
+              "wai ming",
+              "偉明",
+              "whirlpool",
+              "惠而浦",
+              "wilson communications",
+              "衛訊",
+              "yoho",
+              "友和",
+              "1o1o",
+              "1010",
+              "3hk",
+              "3香港",
+              "3supreme",
+              "csl",
+              "club sim",
+              "hkt",
+              "mo+",
+              "netvigator",
+              "網上行",
+              "now tv",
+              "smartone",
+              "pet line",
+              "寵寵線",
+              "petmium",
+              "q-pets",
+              "red carrot",
+              "紅蘿蔔",
+              "dog's garden",
+              "three little meow"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": false,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+        },
+        {
+          "id": "pr-ryc-home-2027",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2027: 賞家居 designated merchants +5X (+2.0%), if registered",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "home"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "759",
+              "阿信屋",
+              "big c",
+              "day day store",
+              "日記士多",
+              "don don donki",
+              "donki",
+              "驚安",
+              "ds groceries",
+              "大生",
+              "新鮮生活",
+              "greenprice",
+              "hong kong flavour",
+              "本灣水產",
+              "parknshop",
+              "百佳",
+              "fusion",
+              "taste",
+              "food le parc",
+              "gourmet",
+              "great food hall",
+              "多來買",
+              "at.home",
+              "city life",
+              "生活提案",
+              "home+ by ella",
+              "生活工房",
+              "japan home",
+              "jhc",
+              "真好城",
+              "keychain",
+              "life kan",
+              "生活館",
+              "life@home",
+              "生活廊",
+              "simmons",
+              "蓆夢思",
+              "ulfenbo",
+              "ulferts",
+              "歐化",
+              "av life",
+              "生活影音",
+              "broadway",
+              "百老滙",
+              "百老匯",
+              "bruno",
+              "chung yuen",
+              "中原電器",
+              "fortress",
+              "豐澤",
+              "j select",
+              "ninki denki",
+              "人気",
+              "panasonic showroom",
+              "price.com",
+              "suning",
+              "蘇寧",
+              "wai ming",
+              "偉明",
+              "whirlpool",
+              "惠而浦",
+              "wilson communications",
+              "衛訊",
+              "yoho",
+              "友和",
+              "1o1o",
+              "1010",
+              "3hk",
+              "3香港",
+              "3supreme",
+              "csl",
+              "club sim",
+              "hkt",
+              "mo+",
+              "netvigator",
+              "網上行",
+              "now tv",
+              "smartone",
+              "pet line",
+              "寵寵線",
+              "petmium",
+              "q-pets",
+              "red carrot",
+              "紅蘿蔔",
+              "dog's garden",
+              "three little meow",
+              "jakewell",
+              "samsung",
+              "三星",
+              "doggyhouse",
+              "犬家莊",
+              "fovever pets",
+              "forever pets",
+              "寵物健康工房",
+              "logo pet",
+              "樂高寵物",
+              "petamo",
+              "petsco",
+              "petsorder",
+              "寵物網",
+              "pettington",
+              "柏靈頓"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
+          "registration": "hsbc-ryc-2027",
+          "registerWhere": "HSBC Reward+ app"
+        },
+        {
+          "id": "pr-ryc-shopping",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2026: 賞購物 designated merchants +5X (+2.0%)",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "shopping"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "aeon",
+              "apita",
+              "chinese arts & crafts",
+              "中藝",
+              "citilife",
+              "c生活",
+              "citistore",
+              "千色",
+              "city'super",
+              "citysuper",
+              "harvey nichols",
+              "hktvmall",
+              "living plaza",
+              "log-on",
+              "marks & spencer",
+              "m&s",
+              "mono mono",
+              "sincere",
+              "先施",
+              "sogo",
+              "崇光",
+              "uny",
+              "wing on department",
+              "wing on plus",
+              "永安百貨",
+              "yata",
+              "一田",
+              "chung hwa book",
+              "中華書局",
+              "eslite",
+              "誠品",
+              "joint publishing",
+              "三聯",
+              "commercial press",
+              "商務印書館",
+              "7 for all mankind",
+              "agnes b",
+              "agnès b",
+              "birkenstock",
+              "brooks brothers",
+              "club monaco",
+              "columbia",
+              "crocs",
+              "decathlon",
+              "ecco",
+              "egg optical",
+              "go wild",
+              "gu",
+              "misch masch",
+              "nical",
+              "optical 88",
+              "眼鏡88",
+              "oriental traffic",
+              "rockport",
+              "skechers",
+              "sport b",
+              "teva",
+              "theory",
+              "twist",
+              "ugg",
+              "zalora",
+              "zoff",
+              "@cosme store",
+              "beauty avenue",
+              "guerlain",
+              "法國嬌蘭",
+              "ipsa",
+              "joyce beauty",
+              "mtm labo",
+              "nars",
+              "sa sa",
+              "sasa",
+              "莎莎",
+              "serge lutens",
+              "shiseido",
+              "sulwhasoo",
+              "雪花秀",
+              "nam pei hong",
+              "南北行",
+              "osim",
+              "oto",
+              "slowood",
+              "vita green",
+              "維特健靈",
+              "wai yuen tong",
+              "位元堂",
+              "watsons",
+              "watson's",
+              "屈臣氏",
+              "cantevole",
+              "casetify",
+              "la boheme",
+              "la bohéme",
+              "royce",
+              "wing on",
+              "永安"
+            ],
+            "notMerchant": [
+              "wing on travel",
+              "永安旅遊"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": false,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+        },
+        {
+          "id": "pr-ryc-shopping-2027",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2027: 賞購物 designated merchants +5X (+2.0%), if registered",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "shopping"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "aeon",
+              "apita",
+              "chinese arts & crafts",
+              "中藝",
+              "citilife",
+              "c生活",
+              "citistore",
+              "千色",
+              "city'super",
+              "citysuper",
+              "harvey nichols",
+              "hktvmall",
+              "living plaza",
+              "log-on",
+              "marks & spencer",
+              "m&s",
+              "mono mono",
+              "sincere",
+              "先施",
+              "sogo",
+              "崇光",
+              "uny",
+              "wing on department",
+              "wing on plus",
+              "永安百貨",
+              "yata",
+              "一田",
+              "chung hwa book",
+              "中華書局",
+              "eslite",
+              "誠品",
+              "joint publishing",
+              "三聯",
+              "commercial press",
+              "商務印書館",
+              "7 for all mankind",
+              "agnes b",
+              "agnès b",
+              "birkenstock",
+              "brooks brothers",
+              "club monaco",
+              "columbia",
+              "crocs",
+              "decathlon",
+              "ecco",
+              "egg optical",
+              "go wild",
+              "gu",
+              "misch masch",
+              "nical",
+              "optical 88",
+              "眼鏡88",
+              "oriental traffic",
+              "rockport",
+              "skechers",
+              "sport b",
+              "teva",
+              "theory",
+              "twist",
+              "ugg",
+              "zalora",
+              "zoff",
+              "@cosme store",
+              "beauty avenue",
+              "guerlain",
+              "法國嬌蘭",
+              "ipsa",
+              "joyce beauty",
+              "mtm labo",
+              "nars",
+              "sa sa",
+              "sasa",
+              "莎莎",
+              "serge lutens",
+              "shiseido",
+              "sulwhasoo",
+              "雪花秀",
+              "nam pei hong",
+              "南北行",
+              "osim",
+              "oto",
+              "slowood",
+              "vita green",
+              "維特健靈",
+              "wai yuen tong",
+              "位元堂",
+              "watsons",
+              "watson's",
+              "屈臣氏",
+              "cantevole",
+              "casetify",
+              "la boheme",
+              "la bohéme",
+              "royce",
+              "afterschool",
+              "toys r us",
+              "toysrus",
+              "toys\"r\"us",
+              "反斗城",
+              "wing on",
+              "永安"
+            ],
+            "notMerchant": [
+              "wing on travel",
+              "永安旅遊"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
+          "registration": "hsbc-ryc-2027",
+          "registerWhere": "HSBC Reward+ app"
+        },
+        {
+          "id": "pr-ryc-lifestyle",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2026: 賞享受 designated merchants +5X (+2.0%)",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "lifestyle"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "be earth",
+              "pure",
+              "snap fitness",
+              "square fitness",
+              "cgv",
+              "emperor cinemas",
+              "英皇戲院",
+              "festival grand",
+              "grand kornhill",
+              "康怡戲院",
+              "grand windsor",
+              "皇室戲院",
+              "k11 art house",
+              "mcl",
+              "movie town",
+              "star cinema",
+              "bakebe",
+              "焙著你",
+              "cityline",
+              "購票通",
+              "ice palace",
+              "冰上皇宮",
+              "ef english",
+              "greenery music",
+              "青苗琴行",
+              "hkticketing",
+              "hk ticketing",
+              "快達票",
+              "kkbox",
+              "kktix",
+              "moov",
+              "neway",
+              "smartplay",
+              "康體通",
+              "tom lee",
+              "通利",
+              "hutchgo",
+              "kkday",
+              "klook",
+              "miramar travel",
+              "美麗華旅遊",
+              "sunflower travel",
+              "新華旅遊",
+              "trip.com",
+              "wing on travel",
+              "永安旅遊",
+              "ymt travel",
+              "油麻地旅遊",
+              "moood massage",
+              "沐館",
+              "shh massage",
+              "sun and moon massage",
+              "日月按摩",
+              "toni&guy",
+              "zi massage",
+              "梔",
+              "caltex",
+              "加德士",
+              "citybus",
+              "城巴",
+              "esso",
+              "hketoll",
+              "autotoll",
+              "易通行",
+              "hk tramways",
+              "tram",
+              "電車",
+              "kmb",
+              "九巴",
+              "mtr",
+              "港鐵",
+              "shell",
+              "sinopec",
+              "tesla"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": false,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026."
+        },
+        {
+          "id": "pr-ryc-lifestyle-2027",
+          "kind": "bonus",
+          "label": "Rewards of Your Choice 2027: 賞享受 designated merchants +5X (+2.0%), if registered",
+          "rate": 0.02,
+          "choice": {
+            "key": "ryc",
+            "value": "lifestyle"
+          },
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "be earth",
+              "pure",
+              "snap fitness",
+              "square fitness",
+              "cgv",
+              "emperor cinemas",
+              "英皇戲院",
+              "festival grand",
+              "grand kornhill",
+              "康怡戲院",
+              "grand windsor",
+              "皇室戲院",
+              "k11 art house",
+              "mcl",
+              "movie town",
+              "star cinema",
+              "bakebe",
+              "焙著你",
+              "cityline",
+              "購票通",
+              "ice palace",
+              "冰上皇宮",
+              "ef english",
+              "greenery music",
+              "青苗琴行",
+              "hkticketing",
+              "hk ticketing",
+              "快達票",
+              "kkbox",
+              "kktix",
+              "moov",
+              "neway",
+              "smartplay",
+              "康體通",
+              "tom lee",
+              "通利",
+              "hutchgo",
+              "kkday",
+              "klook",
+              "miramar travel",
+              "美麗華旅遊",
+              "sunflower travel",
+              "新華旅遊",
+              "trip.com",
+              "wing on travel",
+              "永安旅遊",
+              "ymt travel",
+              "油麻地旅遊",
+              "moood massage",
+              "沐館",
+              "shh massage",
+              "sun and moon massage",
+              "日月按摩",
+              "toni&guy",
+              "zi massage",
+              "梔",
+              "caltex",
+              "加德士",
+              "citybus",
+              "城巴",
+              "esso",
+              "hketoll",
+              "autotoll",
+              "易通行",
+              "hk tramways",
+              "tram",
+              "電車",
+              "kmb",
+              "九巴",
+              "mtr",
+              "港鐵",
+              "shell",
+              "sinopec",
+              "tesla",
+              "24/7 fitness",
+              "gym town",
+              "pick pop",
+              "匹旦",
+              "stackd",
+              "acme wellness",
+              "anhao",
+              "alternate sauna",
+              "cryo hong kong",
+              "float co",
+              "revive spa",
+              "sense of touch",
+              "senses studio",
+              "ceremony wellness",
+              "ice bath club"
+            ]
+          },
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "hsbc-ryc",
+            "label": "Rewards of Your Choice +2%"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+          ],
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
+          "registration": "hsbc-ryc-2027",
+          "registerWhere": "HSBC Reward+ app"
+        }
+      ],
+      "exclude": [
+        {
+          "category": [
+            "tax"
+          ],
+          "rate": 0,
+          "label": "Tax payments earn nothing (HSBC terms 7(d)(i))"
+        },
+        {
+          "category": [
+            "bills",
+            "insurance"
+          ],
+          "rate": 0.004,
+          "label": "Bills, utilities and insurance earn basic 0.4% only"
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "label": "E-wallet payments and top-ups (PayMe, Alipay, WeChat Pay) earn nothing"
+        },
+        {
+          "payment": [
+            "billpay"
+          ],
+          "rate": 0.004,
+          "label": "Bill payment through HSBC banking earns basic 0.4% only"
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 0.004,
+          "label": "Octopus auto top-up earns basic 0.4% only"
+        }
+      ],
+      "feeNote": "HSBC fee schedule via MoneyHero/MoneySmart: 1.95% foreign currency (includes the network fee); 1% on HKD transactions outside HK or with non-HK merchants.",
+      "crediting": {
+        "basis": "block-carry",
+        "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
+        "sources": [
+          "https://www.hsbc.com.hk/zh-hk/help/faq/credit-cards/rewards/"
+        ]
+      },
+      "aliases": [
+        "HSBC Premier",
+        "HSBC Premier card",
+        "Premier Mastercard",
+        "Premier card",
+        "HSBC Premier Account",
+        "滙豐卓越理財信用卡",
+        "匯豐卓越理財信用卡"
+      ]
+    },
+    {
+      "id": "dbs-eminent-vs",
+      "name": "DBS Eminent Visa Signature",
+      "issuer": "DBS",
+      "network": "Visa",
+      "unit": "DBSE",
+      "fxFee": 0.0195,
+      "hkdOverseasFee": 0.01,
+      "earn": [
+        {
+          "id": "dbs-eminent-vs-base",
+          "kind": "base",
+          "label": "Basic 0.4%",
+          "rate": 0.004,
+          "when": {},
+          "sources": [
+            "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html"
+          ]
+        },
+        {
+          "kind": "bonus",
+          "group": "dbs-eminent-vs",
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-eminent-2026",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+          ],
+          "id": "dbs-eminent-vs-5",
+          "label": "Dining, medical, sportswear and gyms 5% (HK$300+ each; first HK$8,000 a month)",
+          "rate": 0.046,
+          "when": {
+            "minAmount": 300,
+            "any": [
+              {
+                "category": [
+                  "dining"
+                ]
+              },
+              {
+                "merchant": [
+                  "decathlon",
+                  "nike",
+                  "adidas",
+                  "lululemon",
+                  "under armour",
+                  "new balance",
+                  "asics",
+                  "puma",
+                  "skechers",
+                  "columbia",
+                  "marathon sports",
+                  "gigasports",
+                  "royal sporting house",
+                  "pure",
+                  "snap fitness",
+                  "square fitness",
+                  "anytime fitness",
+                  "24/7 fitness",
+                  "fitness",
+                  "gym",
+                  "clinic",
+                  "doctor",
+                  "dentist",
+                  "dental",
+                  "hospital",
+                  "medical",
+                  "診所",
+                  "醫生",
+                  "牙醫",
+                  "醫院",
+                  "健身"
+                ]
+              }
+            ]
+          },
+          "cap": {
+            "spend": 8000,
+            "per": "month",
+            "pool": "dbs-eminent-vs-5",
+            "label": "Dining, medical, sport 5%"
+          },
+          "note": "One purchase must be HK$300 or more. Food counters in hotels, banquets, department stores, clubs and vets don't count. DBS decides by merchant code."
+        },
+        {
+          "kind": "bonus",
+          "group": "dbs-eminent-vs",
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-eminent-2026",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+          ],
+          "id": "dbs-eminent-vs-1",
+          "label": "Other shopping 1% (first HK$20,000 a month)",
+          "rate": 0.006,
+          "when": {},
+          "cap": {
+            "spend": 20000,
+            "per": "month",
+            "pool": "dbs-eminent-vs-1",
+            "label": "Other shopping 1%"
+          }
+        }
+      ],
+      "exclude": [
+        {
+          "category": [
+            "tax",
+            "bills",
+            "insurance"
+          ],
+          "rate": 0,
+          "label": "Bill payments earn nothing; tax and insurance treated the same (not confirmed in the terms)"
+        },
+        {
+          "payment": [
+            "billpay",
+            "octopus"
+          ],
+          "rate": 0,
+          "label": "Bill payments and Octopus auto top-up earn nothing in this programme"
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "rate": 0.004,
+          "label": "E-wallets: counted at the basic 0.4% (DBS only counts the first HK$5,000 a month)"
+        },
+        {
+          "regionCurrency": "overseas-hkd",
+          "rate": 0,
+          "label": "HKD charged by a merchant outside Hong Kong earns nothing"
+        }
+      ],
+      "feeNote": "DBS key facts statement: 1.95% foreign currency; the 1% card-network charge on HKD transactions outside Hong Kong is passed on.",
+      "aliases": [
+        "Eminent Visa Signature",
+        "DBS Eminent Visa Signature",
+        "DBS Eminent Signature",
+        "Eminent Signature"
+      ]
+    },
+    {
+      "id": "dbs-eminent-pt",
+      "name": "DBS Eminent Visa Platinum",
+      "issuer": "DBS",
+      "network": "Visa",
+      "unit": "DBSE",
+      "fxFee": 0.0195,
+      "hkdOverseasFee": 0.01,
+      "earn": [
+        {
+          "id": "dbs-eminent-pt-base",
+          "kind": "base",
+          "label": "Basic 0.4%",
+          "rate": 0.004,
+          "when": {},
+          "sources": [
+            "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html"
+          ]
+        },
+        {
+          "kind": "bonus",
+          "group": "dbs-eminent-pt",
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-eminent-2026",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+          ],
+          "id": "dbs-eminent-pt-5",
+          "label": "Dining, medical, sportswear and gyms 5% (HK$300+ each; first HK$4,000 a month)",
+          "rate": 0.046,
+          "when": {
+            "minAmount": 300,
+            "any": [
+              {
+                "category": [
+                  "dining"
+                ]
+              },
+              {
+                "merchant": [
+                  "decathlon",
+                  "nike",
+                  "adidas",
+                  "lululemon",
+                  "under armour",
+                  "new balance",
+                  "asics",
+                  "puma",
+                  "skechers",
+                  "columbia",
+                  "marathon sports",
+                  "gigasports",
+                  "royal sporting house",
+                  "pure",
+                  "snap fitness",
+                  "square fitness",
+                  "anytime fitness",
+                  "24/7 fitness",
+                  "fitness",
+                  "gym",
+                  "clinic",
+                  "doctor",
+                  "dentist",
+                  "dental",
+                  "hospital",
+                  "medical",
+                  "診所",
+                  "醫生",
+                  "牙醫",
+                  "醫院",
+                  "健身"
+                ]
+              }
+            ]
+          },
+          "cap": {
+            "spend": 4000,
+            "per": "month",
+            "pool": "dbs-eminent-pt-5",
+            "label": "Dining, medical, sport 5%"
+          },
+          "note": "One purchase must be HK$300 or more. Food counters in hotels, banquets, department stores, clubs and vets don't count. DBS decides by merchant code."
+        },
+        {
+          "kind": "bonus",
+          "group": "dbs-eminent-pt",
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-eminent-2026",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+          ],
+          "id": "dbs-eminent-pt-1",
+          "label": "Other shopping 1% (first HK$15,000 a month)",
+          "rate": 0.006,
+          "when": {},
+          "cap": {
+            "spend": 15000,
+            "per": "month",
+            "pool": "dbs-eminent-pt-1",
+            "label": "Other shopping 1%"
+          }
+        }
+      ],
+      "exclude": [
+        {
+          "category": [
+            "tax",
+            "bills",
+            "insurance"
+          ],
+          "rate": 0,
+          "label": "Bill payments earn nothing; tax and insurance treated the same (not confirmed in the terms)"
+        },
+        {
+          "payment": [
+            "billpay",
+            "octopus"
+          ],
+          "rate": 0,
+          "label": "Bill payments and Octopus auto top-up earn nothing in this programme"
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "rate": 0.004,
+          "label": "E-wallets: counted at the basic 0.4% (DBS only counts the first HK$5,000 a month)"
+        },
+        {
+          "regionCurrency": "overseas-hkd",
+          "rate": 0,
+          "label": "HKD charged by a merchant outside Hong Kong earns nothing"
+        }
+      ],
+      "feeNote": "DBS key facts statement: 1.95% foreign currency; the 1% card-network charge on HKD transactions outside Hong Kong is passed on.",
+      "aliases": [
+        "Eminent Visa Platinum",
+        "DBS Eminent Visa Platinum",
+        "DBS Eminent Platinum",
+        "Eminent Platinum"
+      ]
+    },
+    {
+      "id": "dbs-black",
+      "name": "DBS Black World Mastercard",
+      "issuer": "DBS",
+      "network": "Mastercard",
+      "unit": "DBSB",
+      "fxFee": 0.0195,
+      "hkdOverseasFee": 0.01,
+      "earn": [
+        {
+          "id": "db-local",
+          "kind": "base",
+          "label": "Local 0.8% (HK$6 = 1 mile)",
+          "rate": 0.008,
+          "when": {},
+          "sources": [
+            "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html"
+          ]
+        },
+        {
+          "id": "db-fx",
+          "kind": "base",
+          "label": "Foreign currency 1.2% (HK$4 = 1 mile)",
+          "rate": 0.012,
+          "when": {
+            "currency": [
+              "fx"
+            ]
+          },
+          "sources": [
+            "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html",
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf"
+          ]
+        },
+        {
+          "id": "db-fx-extra",
+          "kind": "bonus",
+          "label": "Foreign currency extra 1.2% (HK$2 = 1 mile) once you spend HK$20,000 in the month",
+          "rate": 0.012,
+          "when": {
+            "currency": [
+              "fx"
+            ],
+            "notFxCurrency": [
+              "MOP"
+            ],
+            "minStatementSpend": 20000
+          },
+          "cap": {
+            "spend": 20000,
+            "per": "month",
+            "pool": "db-fx-extra",
+            "label": "Foreign currency extra"
+          },
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-black-2026",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf"
+          ],
+          "note": "Extra capped at DBS$240 a month and DBS$2,880 for 2026."
+        }
+      ],
+      "exclude": [
+        {
+          "category": [
+            "tax",
+            "bills",
+            "insurance"
+          ],
+          "rate": 0,
+          "label": "Tax, bills and insurance treated as earning nothing (excluded from the extra reward; basic not confirmed)"
+        },
+        {
+          "payment": [
+            "billpay"
+          ],
+          "rate": 0,
+          "label": "Bill payments earn nothing"
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 0.004,
+          "label": "Octopus auto top-up earns DBS$1 per HK$250"
+        },
+        {
+          "regionCurrency": "overseas-hkd",
+          "rate": 0,
+          "label": "HKD charged by a merchant outside Hong Kong: treated as earning nothing (not confirmed)"
+        }
+      ],
+      "feeNote": "DBS key facts statement: 1.95% foreign currency; the 1% card-network charge on HKD transactions outside Hong Kong is passed on.",
+      "aliases": [
+        "DBS Black World Mastercard",
+        "DBS Black World",
+        "DBS World Mastercard",
+        "DBS World Master",
+        "DBS World",
+        "DBS Black card",
+        "DBS Black",
+        "Black World"
+      ]
+    },
+    {
+      "id": "citi-rewards",
+      "name": "Citi Rewards",
+      "issuer": "Citi",
+      "network": "Mastercard",
+      "unit": "CPT",
+      "fxFee": 0.0195,
+      "hkdOverseasFee": 0.01,
+      "earn": [
+        {
+          "id": "cr-base",
+          "kind": "base",
+          "label": "Basic 1 point per HK$1",
+          "rate": 1,
+          "when": {},
+          "sources": [
+            "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf"
+          ]
+        },
+        {
+          "id": "cr-shop",
+          "kind": "bonus",
+          "group": "cr",
+          "label": "Shopping and entertainment 8.1X (about HK$15,970 a statement)",
+          "rate": 7.1,
+          "when": {
+            "any": [
+              {
+                "category": [
+                  "shopping"
+                ],
+                "notMerchant": [
+                  "fortress",
+                  "豐澤",
+                  "broadway",
+                  "百老滙",
+                  "apple store",
+                  "xiaomi",
+                  "小米",
+                  "ikea",
+                  "mannings",
+                  "萬寧",
+                  "watsons",
+                  "屈臣氏",
+                  "suning",
+                  "蘇寧",
+                  "hktvmall",
+                  "taobao",
+                  "amazon",
+                  "netflix",
+                  "spotify",
+                  "klook"
+                ]
+              },
+              {
+                "merchant": [
+                  "netflix",
+                  "spotify",
+                  "disney",
+                  "kkbox",
+                  "moov",
+                  "mcl",
+                  "emperor cinemas",
+                  "英皇戲院",
+                  "cgv",
+                  "cinema",
+                  "cinemas",
+                  "戲院",
+                  "cityline",
+                  "購票通",
+                  "hk ticketing",
+                  "快達票",
+                  "kktix",
+                  "ocean park",
+                  "海洋公園",
+                  "steam",
+                  "playstation",
+                  "nintendo"
+                ]
+              }
+            ]
+          },
+          "cap": {
+            "spend": 15972,
+            "per": "statement",
+            "pool": "citi-rw",
+            "label": "Shopping and entertainment 8.1X"
+          },
+          "sources": [
+            "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
+            "https://www.citibank.com.hk/chinese/credit-cards/pdf/rewards-card/faq.pdf"
+          ],
+          "note": "Department stores, clothes, shoes, cosmetics, jewellery, cinemas, tickets and streaming, by merchant code. Electronics shops aren't on Citi's list. Extra points stop at 113,400 a statement, shared with the mobile-payment bonus."
+        },
+        {
+          "id": "cr-mobile",
+          "kind": "bonus",
+          "group": "cr",
+          "label": "Apple Pay, Google Pay or Samsung Pay in Hong Kong 2.7X",
+          "rate": 1.7,
+          "when": {
+            "mobile": true,
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "cap": {
+            "spend": 66705,
+            "per": "statement",
+            "pool": "citi-rw-mobile",
+            "label": "Mobile payment 2.7X"
+          },
+          "sources": [
+            "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf"
+          ]
+        }
+      ],
+      "exclude": [
+        {
+          "category": [
+            "tax",
+            "bills",
+            "insurance"
+          ],
+          "rate": 0,
+          "label": "Tax, online bill payments and insurance earn no points"
+        },
+        {
+          "payment": [
+            "billpay",
+            "octopus",
+            "ewallet_topup"
+          ],
+          "rate": 0,
+          "label": "Bill payments and top-ups earn no points"
+        }
+      ],
+      "feeNote": "Citi: 1.95% foreign currency and 1% on HKD transactions abroad (MoneySmart fee table for Citi cards).",
+      "crediting": {
+        "basis": "round-points",
+        "pointsPerUnit": 1,
+        "note": "Citi rounds each purchase to the nearest whole point; extra points come about 3 months later.",
+        "sources": [
+          "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf"
+        ]
+      },
+      "aliases": [
+        "Citi Rewards Card",
+        "Citi Rewards",
+        "Citi Reward",
+        "Citibank Rewards",
+        "花旗 Rewards"
+      ]
+    },
+    {
+      "id": "sc-cathay",
+      "name": "Standard Chartered Cathay",
+      "issuer": "Standard Chartered",
+      "network": "Mastercard",
+      "unit": "CXM",
+      "fxFee": 0.0195,
+      "hkdOverseasFee": 0.01,
+      "earn": [
+        {
+          "id": "sc-base",
+          "kind": "base",
+          "label": "HK$6 = 1 mile",
+          "rate": 0.16666666666666666,
+          "when": {},
+          "sources": [
+            "https://www.sc.com/hk/credit-cards/asiamiles/",
+            "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms"
+          ]
+        },
+        {
+          "id": "sc-dining",
+          "kind": "base",
+          "label": "Dining and hotels HK$4 = 1 mile",
+          "rate": 0.25,
+          "when": {
+            "currency": [
+              "hkd"
+            ],
+            "region": [
+              "hk"
+            ],
+            "any": [
+              {
+                "category": [
+                  "dining",
+                  "hoteldining"
+                ]
+              },
+              {
+                "category": [
+                  "travel"
+                ],
+                "merchant": [
+                  "hotel",
+                  "酒店"
+                ]
+              }
+            ]
+          },
+          "sources": [
+            "https://www.sc.com/hk/credit-cards/asiamiles/",
+            "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms"
+          ]
+        },
+        {
+          "id": "sc-fx",
+          "kind": "base",
+          "label": "Overseas HK$4 = 1 mile",
+          "rate": 0.25,
+          "when": {
+            "currency": [
+              "fx"
+            ]
+          },
+          "sources": [
+            "https://www.sc.com/hk/credit-cards/asiamiles/",
+            "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms"
+          ],
+          "note": "Standard card. Priority Banking earns HK$3 = 1 mile overseas and Priority Private HK$2 = 1 mile."
+        }
+      ],
+      "exclude": [
+        {
+          "category": [
+            "tax",
+            "bills",
+            "insurance"
+          ],
+          "rate": 0,
+          "label": "Tax, bill payments and insurance earn no miles"
+        },
+        {
+          "payment": [
+            "billpay"
+          ],
+          "rate": 0,
+          "label": "Bill payments earn no miles"
+        },
+        {
+          "payment": [
+            "ewallet_topup"
+          ],
+          "rate": 0,
+          "label": "E-wallet top-ups treated as no miles (sources disagree)"
+        }
+      ],
+      "feeNote": "1.95% foreign currency (MoneySmart). The 1% on HKD transactions abroad is assumed from other Hong Kong banks.",
+      "aliases": [
+        "Standard Chartered Cathay Mastercard",
+        "Standard Chartered Cathay",
+        "Standard Chartered Asia Miles",
+        "Standard Chartered",
+        "SC Cathay",
+        "SCB Cathay",
+        "Cathay Mastercard",
+        "Cathay card",
+        "Asia Miles card",
+        "SCB",
+        "渣打國泰",
+        "渣打"
       ]
     }
   ],
@@ -802,5 +3431,24 @@
       "https://www.moneysmart.hk/zh-hk/credit-cards/dcc-cbf-ms",
       "https://www.nerdwallet.com/article/credit-cards/currency-conversion-rates-study"
     ]
+  },
+  "defaultWallet": [
+    "hsbc-red",
+    "hsbc-vs",
+    "citi-pm",
+    "hs-cuhk"
+  ],
+  "choices": {
+    "ryc": {
+      "label": "Your HSBC extra 5X (最紅自主獎賞) is on",
+      "default": "world",
+      "options": {
+        "dining": "Dining in Hong Kong (賞滋味)",
+        "home": "Home: groceries, electronics (賞家居)",
+        "shopping": "Shopping (賞購物)",
+        "lifestyle": "Lifestyle: transport, travel (賞享受)",
+        "world": "Overseas and mainland China (賞世界)"
+      }
+    }
   }
 }

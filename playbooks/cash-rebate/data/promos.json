@@ -1,8 +1,8 @@
 {
-  "version": "2026-12-19d",
-  "verifiedOn": "2026-12-19",
+  "version": "2026-12-25",
+  "verifiedOn": "2026-12-25",
   "notes": [
-    "Seasonal offers for the banks behind the cards in the wallet: HSBC, Citi, Hang Seng.",
+    "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
     "Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.",
     "flags lists anything sources disagree on or that could not be confirmed."
   ],
@@ -10,9 +10,10 @@
     {
       "id": "hsbc-ryc-2027",
       "bank": "HSBC",
-      "title": "HSBC Red Hot Rewards of Your Choice 2027 (最紅自主獎賞): keep 5X on 賞世界",
+      "title": "HSBC Red Hot Rewards of Your Choice 2027 (最紅自主獎賞): extra 5X",
       "cards": [
-        "hsbc-vs"
+        "hsbc-vs",
+        "hsbc-premier"
       ],
       "period": {
         "from": "2027-01-01",
@@ -49,7 +50,8 @@
       "title": "HSBC Red Hot Winter Delight (最紅冬日賞): local and overseas",
       "cards": [
         "hsbc-red",
-        "hsbc-vs"
+        "hsbc-vs",
+        "hsbc-premier"
       ],
       "period": {
         "from": "2026-11-20",
@@ -70,7 +72,8 @@
           "per": "period",
           "cards": [
             "hsbc-red",
-            "hsbc-vs"
+            "hsbc-vs",
+            "hsbc-premier"
           ],
           "excludePayment": [
             "ewallet",
@@ -158,7 +161,8 @@
           "per": "period",
           "cards": [
             "hsbc-red",
-            "hsbc-vs"
+            "hsbc-vs",
+            "hsbc-premier"
           ],
           "excludePayment": [
             "ewallet",
@@ -241,7 +245,7 @@
         },
         {
           "id": "visa58k",
-          "label": "HK$58,000 on an HSBC Visa card (your Visa Signature) → extra $500 RC",
+          "label": "HK$58,000 on HSBC Visa cards → extra $500 RC",
           "target": 58000,
           "per": "period",
           "cards": [
@@ -296,7 +300,7 @@
       "draw": "One lucky-draw entry for each eligible spend of HK$250 or more.",
       "credit": "Extra RC credited by 31 May 2027.",
       "sources": [
-        "HSBC terms Y26-U8-CAMH0106 (PDF from Ines, read 19 Dec 2026)",
+        "HSBC terms Y26-U8-CAMH0106 (PDF read 19 Dec 2026)",
         "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/winter-delight/local-and-overseas/",
         "https://www.mrmiles.hk/red-hot-winter/",
         "https://www.spendwisehk.com/articles/hsbc-winter-promotion/"
@@ -304,7 +308,7 @@
       "flags": [
         {
           "who": "tip",
-          "text": "From HSBC's terms (read 19 Dec 2026): the extra % is worked out after 28 Feb on all your HK restaurant and overseas in-person spend in the period, once Red and Visa Signature together reach HK$15,000 (or HK$30,000). Spend before you reach the target counts too."
+          "text": "From HSBC's terms (read 19 Dec 2026): the extra % is worked out after 28 Feb on all your HK restaurant and overseas in-person spend in the period, once your HSBC cards together reach HK$15,000 (or HK$30,000). Spend before you reach the target counts too."
         },
         {
           "who": "tip",
@@ -569,7 +573,7 @@
       ],
       "credit": "Spend must post by 15 Mar 2027; +FUN Dollars credited by end of May 2027.",
       "sources": [
-        "Hang Seng terms 'Winter Spending Rewards' T&C_EN (11/2026) (PDF from Ines, read 19 Dec 2026)",
+        "Hang Seng terms 'Winter Spending Rewards' T&C_EN (11/2026) (PDF read 19 Dec 2026)",
         "https://www.hangseng.com/cms/emkt/pmo/grp05/p52/chi/pdf/Winter%20Spending%20Rewards%20TnC%201126.pdf",
         "https://www.mrmiles.hk/hangseng-winter/"
       ],
@@ -580,7 +584,7 @@
         },
         {
           "who": "tip",
-          "text": "From Hang Seng's terms (read 19 Dec 2026): only purchases of HK$500 or more count, from your registration date (9 Dec). Insurance, tax, Alipay/WeChat Pay, e-wallets, Octopus, e-Banking bill payments, autopay, instalments and Jockey Club spending don't count, and with your CUHK card neither do tuition, exam fees or bookstores."
+          "text": "From Hang Seng's terms (read 19 Dec 2026): only purchases of HK$500 or more count, from your registration date. Insurance, tax, Alipay/WeChat Pay, e-wallets, Octopus, e-Banking bill payments, autopay, instalments and Jockey Club spending don't count, and with your CUHK card neither do tuition, exam fees or bookstores."
         },
         {
           "who": "tip",
@@ -902,6 +906,214 @@
           "text": "Runs 15 Jul 2026–31 Jan 2027; only the current window is tracked here."
         }
       ]
+    },
+    {
+      "id": "dbs-eminent-2026",
+      "bank": "DBS",
+      "title": "DBS Eminent 5% / 1% programme 2026",
+      "cards": [
+        "dbs-eminent-vs",
+        "dbs-eminent-pt"
+      ],
+      "period": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "register": {
+        "required": true,
+        "where": "DBS Card+ app (once per card)",
+        "by": "2026-12-30",
+        "beforeSpend": true,
+        "url": "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate"
+      },
+      "requirements": [],
+      "credit": "Extra DBS$ posts after the purchase posts.",
+      "sources": [
+        "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+      ],
+      "flags": [
+        {
+          "who": "claude",
+          "text": "2027 terms weren't published on 25 Dec 2026. From 1 Jan the card is ranked at the basic 0.4% until they are."
+        }
+      ]
+    },
+    {
+      "id": "dbs-black-2026",
+      "bank": "DBS",
+      "title": "DBS Black World Mastercard 2026: HK$2 = 1 mile overseas",
+      "cards": [
+        "dbs-black"
+      ],
+      "period": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "register": {
+        "required": true,
+        "where": "DBS Card+ app",
+        "by": "2026-12-31",
+        "beforeSpend": true,
+        "url": "https://www.dbs.com.hk/personal/promotion/black-mc-cvp"
+      },
+      "requirements": [],
+      "credit": "Needs HK$20,000 of spending in the calendar month. Extra capped at DBS$240 a month.",
+      "sources": [
+        "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf"
+      ],
+      "flags": [
+        {
+          "who": "claude",
+          "text": "2027 terms weren't published on 25 Dec 2026. The registration closing date isn't clear in the terms."
+        }
+      ]
+    },
+    {
+      "id": "dbs-winter-2026",
+      "bank": "DBS",
+      "title": "DBS winter draw (賞悅冬日)",
+      "cards": [
+        "dbs-eminent-vs",
+        "dbs-eminent-pt",
+        "dbs-black"
+      ],
+      "period": {
+        "from": "2026-11-04",
+        "to": "2027-02-28"
+      },
+      "register": {
+        "required": true,
+        "where": "DBS Card+ app → Rewards → Promotions (one card each)",
+        "by": "2027-02-28",
+        "beforeSpend": true,
+        "url": "https://www.dbs.com.hk/personal-zh/promotion/winter_reward"
+      },
+      "requirements": [
+        {
+          "id": "one300",
+          "label": "One purchase of HK$300 or more → a random HK$8, HK$28 or HK$88, once",
+          "target": 300,
+          "per": "period",
+          "cards": [
+            "dbs-eminent-vs",
+            "dbs-eminent-pt",
+            "dbs-black"
+          ],
+          "minTxn": 300,
+          "excludePayment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus",
+            "billpay"
+          ],
+          "short": "HK$300 → HK$8 to HK$88",
+          "spend": "HK$300 in one purchase",
+          "rebate": "HK$8, HK$28 or HK$88, by luck, once"
+        }
+      ],
+      "draw": "Each HK$300+ purchase also enters draws for HK$1,500 and HK$28,888.",
+      "sources": [
+        "https://www.dbs.com.hk/personal-zh/promotion/winter_reward"
+      ],
+      "flags": [
+        {
+          "who": "claude",
+          "text": "The page doesn't say whether purchases before registration count."
+        }
+      ]
+    },
+    {
+      "id": "dbs-tax-2026",
+      "bank": "DBS",
+      "title": "DBS Visa tax payment offer 2026/27",
+      "cards": [
+        "dbs-eminent-vs",
+        "dbs-eminent-pt"
+      ],
+      "period": {
+        "from": "2026-11-16",
+        "to": "2027-01-31"
+      },
+      "register": {
+        "required": false,
+        "note": "No registration. Turn on 一扣即享 notifications in DBS Card+ before paying, then tap the button to claim by 15 Feb 2027. First come, first served."
+      },
+      "requirements": [
+        {
+          "id": "tax10k",
+          "label": "First tax payment of HK$10,000 or more → HK$50 (HK$50,000 $150, HK$75,000 $200, HK$100,000 $250, HK$200,000 $400)",
+          "target": 10000,
+          "per": "period",
+          "cards": [
+            "dbs-eminent-vs",
+            "dbs-eminent-pt"
+          ],
+          "onlyCategory": [
+            "tax"
+          ],
+          "minTxn": 10000,
+          "short": "HK$10,000 tax → HK$50 or more",
+          "spend": "HK$10,000+ tax in one payment",
+          "rebate": "HK$50 (HK$150 at 50k · HK$200 at 75k · HK$250 at 100k · HK$400 at 200k). Claim it in DBS Card+"
+        }
+      ],
+      "sources": [
+        "https://www.mrmiles.hk/dbs-tax/",
+        "https://www.spendwisehk.com/articles/dbs-visa-tax-payment-promotion/"
+      ],
+      "flags": []
+    },
+    {
+      "id": "sc-hotels-2027",
+      "bank": "Standard Chartered",
+      "title": "Standard Chartered Cathay × Hotels.com: up to HK$1 = 1 mile",
+      "cards": [
+        "sc-cathay"
+      ],
+      "period": {
+        "from": "2026-12-25",
+        "to": "2027-03-31"
+      },
+      "register": {
+        "required": false,
+        "note": "Prepay through the bank's own Hotels.com link."
+      },
+      "requirements": [],
+      "sources": [
+        "https://www.sc.com/hk/credit-cards/cathay/social-coupon/"
+      ],
+      "flags": [
+        {
+          "who": "claude",
+          "text": "Full terms not read; the start date isn't shown on the page."
+        }
+      ]
+    },
+    {
+      "id": "sc-expedia-2027",
+      "bank": "Standard Chartered",
+      "title": "Standard Chartered Cathay × Expedia: up to HK$1 = 1 mile",
+      "cards": [
+        "sc-cathay"
+      ],
+      "period": {
+        "from": "2026-12-25",
+        "to": "2027-06-30"
+      },
+      "register": {
+        "required": false,
+        "note": "Prepay hotels through the bank's own Expedia link."
+      },
+      "requirements": [],
+      "sources": [
+        "https://www.sc.com/hk/credit-cards/cathay/social-coupon/"
+      ],
+      "flags": [
+        {
+          "who": "claude",
+          "text": "Full terms not read; the start date isn't shown on the page."
+        }
+      ]
     }
   ],
   "watch": [
@@ -911,14 +1123,6 @@
       "label": "HSBC Red 4% online / 8% merchant terms end 31 Dec 2026. Check the 2027 terms.",
       "cards": [
         "hsbc-red"
-      ]
-    },
-    {
-      "id": "ryc-2027-open",
-      "date": "2027-01-01",
-      "label": "Register Red Hot Rewards of Your Choice 2027 in Reward+ today (5X on 賞世界) if you did not re-register by 6 Dec.",
-      "cards": [
-        "hsbc-vs"
       ]
     },
     {
@@ -936,6 +1140,16 @@
       "label": "HSBC Visa Signature extra 3X (1.2%) terms end 31 Dec 2026. Check whether HSBC has published 2027 terms.",
       "cards": [
         "hsbc-vs"
+      ]
+    },
+    {
+      "id": "dbs-2027",
+      "date": "2027-01-01",
+      "label": "DBS Eminent 5% and Black World HK$2 a mile terms end 31 Dec 2026. Check the 2027 terms and register again.",
+      "cards": [
+        "dbs-eminent-vs",
+        "dbs-eminent-pt",
+        "dbs-black"
       ]
     }
   ],
@@ -1087,7 +1301,7 @@
       },
       "credit": "Credited by 31 May 2027 to your HSBC card with the most eligible Mannings spend.",
       "sources": [
-        "HSBC terms Y26-U8-CAMH0521 (PDF from Ines, read 19 Dec 2026)",
+        "HSBC terms Y26-U8-CAMH0521 (PDF read 19 Dec 2026)",
         "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/mannings/",
         "https://www.mrmiles.hk/hsbc-mannings/"
       ],
@@ -1256,7 +1470,7 @@
       "flags": [
         {
           "who": "tip",
-          "text": "HSBC Visa cards only, so your Visa Signature counts and Red doesn't. Paid with K Dollars or K11 vouchers doesn't count. Not combinable with other mall promotions unless stated."
+          "text": "HSBC Visa cards only, so Visa Signature counts and Red doesn't. Paid with K Dollars or K11 vouchers doesn't count. Not combinable with other mall promotions unless stated."
         }
       ]
     },
@@ -1307,7 +1521,7 @@
       "flags": [
         {
           "who": "tip",
-          "text": "HSBC Visa cards only, so your Visa Signature counts and Red doesn't. Paid with K Dollars or K11 vouchers doesn't count."
+          "text": "HSBC Visa cards only, so Visa Signature counts and Red doesn't. Paid with K Dollars or K11 vouchers doesn't count."
         }
       ]
     }

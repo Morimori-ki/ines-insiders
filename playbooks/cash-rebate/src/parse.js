@@ -62,7 +62,7 @@
   // What's left of the text once amounts, currencies, payment and time words are taken out: the name she typed
   const NOISE = /hk\$|nt\$|us\$|s\$|a\$|hkd|rmb|cny|jpy|usd|eur|gbp|[¥￥$€£₩฿]|\d[\d,.]*\s*(?:萬|k\b)?|\b(?:online|in ?store|apple ?pay|google ?pay|samsung ?pay|card|credit card|octopus|alipay|wechat ?pay|wechat|payme|today|yesterday|paid|for|at|on|in|with|the|hk|hong kong)\b|琴日|昨日|今日|碌卡|信用卡|八達通|支付寶|微信|網購|網上|門市|[,.;:!?()\[\]\/+\-–—_·、，。；：！？「」]/gi;
   const CATS = [
-    [/tax|交稅|稅單|稅款/i, "tax"], [/tuition|學費|exam fee|考試費|course fee|cuhk fee/i, "tuition"],
+    [/\btax(es)?\b|交稅|稅單|稅款/i, "tax"], [/tuition|學費|exam fee|考試費|course fee|cuhk fee/i, "tuition"],
     [/dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|bar\b|食飯|晚飯|午餐|早餐|餐廳|茶餐廳|ramen|sushi|izakaya|居酒屋|拉麵|壽司|燒肉|火鍋|dim sum|飲茶|meal|dining/i, "dining"],
     [/supermarket|grocer|超市|買餸/i, "supermarket"],
     [/hotel|flight|air ?ticket|airline|機票|酒店|train|jr pass|taxi|的士|transport|交通/i, "travel"],
@@ -85,6 +85,7 @@
 
   // A date in the text: "12/8" (month first, as Ines writes it: 8 Dec; "25/12" is read day first), "12/8/2026", "12 Dec", "Dec 12", "12月12日".
   // Without a year, a date later than today is last year's. Returns { date: "YYYY-MM-DD", rest: text without it } or null.
+  // Whole month names only: "bus 12 octopus" is not 12 Oct, "market 30" is not 30 Mar.
   const MON = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
   const pad2 = (n) => String(n).padStart(2, "0");
   function localToday() { const x = new Date(); return x.getFullYear() + "-" + pad2(x.getMonth() + 1) + "-" + pad2(x.getDate()); }
@@ -93,8 +94,8 @@
     let m, d, mo, y;
     if ((m = t.match(/(?<![\d\/.$])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d\/])/))) { const a = +m[1], b = +m[2]; if (a > 12) { d = a; mo = b; } else { mo = a; d = b; } y = m[3]; }
     else if ((m = t.match(/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})[日號号]?/))) { y = m[1]; mo = +m[2]; d = +m[3]; }
-    else if ((m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?(?:\s+(\d{4}))?(?![a-z])/i))) { d = +m[1]; mo = MON[m[2].toLowerCase()]; y = m[3]; }
-    else if ((m = t.match(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4}))?/i))) { mo = MON[m[1].toLowerCase()]; d = +m[2]; y = m[3]; }
+    else if ((m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?![a-z])\.?(?:\s+(\d{4}))?(?![a-z])/i))) { d = +m[1]; mo = MON[m[2].slice(0, 3).toLowerCase()]; y = m[3]; }
+    else if ((m = t.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?![a-z])\.?\s*(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4}))?/i))) { mo = MON[m[1].slice(0, 3).toLowerCase()]; d = +m[2]; y = m[3]; }
     if (!m || !(mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return null;
     const yr = y ? (+y < 100 ? 2000 + +y : +y) : +base.slice(0, 4);
     let iso = yr + "-" + pad2(mo) + "-" + pad2(d);
@@ -131,7 +132,8 @@
     else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
     else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
     else if (/(online|e-?)banking|網上理財|bill ?pay|繳費靈|ppS\b/i.test(t)) out.payment = "billpay";
-    else if (/apple ?pay|google ?pay|samsung ?pay|card|碌卡|信用卡/i.test(t)) out.payment = "card";
+    if (/apple ?pay|google ?pay|samsung ?pay/i.test(t)) out.mobile = true;
+    if (!out.payment && /apple ?pay|google ?pay|samsung ?pay|card|碌卡|信用卡/i.test(t)) out.payment = "card";
 
     // category (merchant wins unless a stronger word appears)
     if (HOTEL.test(t) && !STAY.test(t) && !overseas && !/flight|機票/i.test(t)) { out.category = "hoteldining"; out.found.push("category"); }

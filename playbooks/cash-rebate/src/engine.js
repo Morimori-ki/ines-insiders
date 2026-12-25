@@ -38,12 +38,15 @@
 
   function matches(when, p, ctx) {
     if (!when) return true;
-    if (when.any) return when.any.some((w) => matches(w, p, ctx));
+    if (when.any && !when.any.some((w) => matches(w, p, ctx))) return false;
     if (!inList(when.region, p.region)) return false;
     if (!inList(when.currency, p.currency)) return false;
     if (!inList(when.channel, p.channel)) return false;
     if (!inList(when.category, p.category)) return false;
     if (when.merchant && !merchantHit(p.merchant, when.merchant)) return false;
+    if (when.notMerchant && merchantHit(p.merchant, when.notMerchant)) return false;
+    if (when.minAmount && p.amount < when.minAmount) return false;
+    if (when.mobile && !p.mobile) return false; // paid with Apple Pay, Google Pay or Samsung Pay
     if (when.fxCurrency && !(p.currency === "fx" && when.fxCurrency.includes(p.fxCurrency))) return false;
     if (when.notFxCurrency && p.fxCurrency && when.notFxCurrency.includes(p.fxCurrency)) return false;
     if (when.payment && !when.payment.includes(p.payment)) return false;
@@ -69,6 +72,13 @@
   function unitValue(rules, unit, mileValue) {
     const u = rules.units[unit] || { cash: 1, miles: 0 };
     return Math.max(u.cash || 0, (u.miles || 0) * mileValue);
+  }
+
+  // Some bonuses depend on a category the cardholder picked at the bank (rules.choices), e.g. HSBC's extra 5X.
+  function chosen(rules, rule, settings) {
+    if (!rule.choice) return true;
+    const def = (rules.choices || {})[rule.choice.key];
+    return (((settings || {}).choices || {})[rule.choice.key] ?? (def && def.default)) === rule.choice.value;
   }
 
   function findExclusion(card, p) {
@@ -136,7 +146,7 @@
       // Bonuses, with caps and non-stacking groups.
       const groups = {};
       for (const r of card.earn) {
-        if (r.kind !== "bonus") continue;
+        if (r.kind !== "bonus" || !chosen(rules, r, settings)) continue;
         if (!matches(r.when, p, ctx)) continue;
         if (!isActive(r, date)) {
           if (r.valid && r.valid.to && date > r.valid.to && !card.earn.some((o) => o !== r && o.kind === "bonus" && isActive(o, date) && o.cap && r.cap && o.cap.pool === r.cap.pool))
@@ -434,7 +444,8 @@
     for (const c of rules.cards) {
       if (wallet && !wallet.includes(c.id)) continue;
       for (const r of c.earn) {
-        if (!r.cap || !isActive(r, date)) continue;
+        if (!r.cap || !isActive(r, date) || !chosen(rules, r, settings)) continue;
+        if (r.registration && !((settings.registrations || {})[r.registration] <= date)) continue; // not registered: nothing to use up yet
         const key = r.cap.pool + ":" + periodKey(date, r.cap.per, (settings.statementDay || {})[c.id]);
         if (seen.has(c.id + "|" + key)) continue; // rules sharing one cap (e.g. Red 8% HK + Japan/Korea) show once
         seen.add(c.id + "|" + key);

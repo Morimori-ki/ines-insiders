@@ -1,6 +1,6 @@
 # Live page changes not yet in template.html
 
-`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685859-06c2` on 19 Dec 2026, and to `1797742008-d71c` on 20 Dec 2026 for the cha chaan teng restyle and its UX review fixes), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
+`page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685859-06c2` on 19 Dec 2026, and to `1797742008-d71c` on 20 Dec 2026 for the cha chaan teng restyle and its UX review fixes; `1798032541-19b0` on 23 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
 ## 12 Dec 2026
 
@@ -76,3 +76,19 @@
 - UX review fixes (review in project files `ux-design/reviews/cash-rebate-2026-12-20/`): handwriting fonts fall back to Figtree/system sans, never a serif; tabs, labels and inputs moved from Inter to Figtree (two families); tablecloth edge uses dark wood squares in dark mode.
 - On the board, the spend-target reminder and the "In the bank app this should show" note now sit below the buttons, and the Appendix below them (Ines; UX review CORE-03, CR-B22). `render` builds `remind` separately from the `eq` table.
 - Buttons and the "Use another card" menu use the handwriting font, to match the board and titles (Ines).
+
+## 23 Dec 2026
+
+- Expenses: new payment "UK Chase" (Ines) in Paid with, per item and in Edit. Stored as `payment: "uk_chase"` with no card, so it counts in spending totals but not in card rebates. Typing "chase" or "uk chase" after an item picks it. Amounts are still logged in HK$. Version 1798032541-19b0.
+
+## 25 Dec 2026
+
+- **One input** (Agnes): Cash rebate and Expenses are one tab, Spending. No payment in the text compares cards; a card, cash, Octopus or wallet logs it. Several purchases on one line each get their best card.
+- **HK$ first, then miles** on every card, from one `UNITS` table and `units` in `rules.json`.
+- **Five new cards**, with `choice` (HSBC's extra 5X), `minAmount`, `notMerchant` and `mobile` conditions in the engine.
+- **One Wallet tab**: cards, offers (with "Add your own offer"), caps, statement import. Settings and backup moved behind a link. The source check moved to the Card source tracker doc.
+- **Category wheel** replaces the category list. Tap a slice to filter the month.
+- Statements can be read without Claude (CSV and simple PDFs) in the phone apps.
+- Fixed: "taxi" read as tax; "bus 12 octopus" read as 12 October and "market 30" as 30 March; a failed save was only shown in Wallet.
+- UX review: project files `ux-design/reviews/cash-rebate-2026-12-25/`. Version 1798191157-44a9.
+- From now on `page/embed.js` copies `data/` and `src/` into the page.
