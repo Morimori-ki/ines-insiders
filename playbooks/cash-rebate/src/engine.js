@@ -176,6 +176,7 @@
         const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolKey, capLeft, cap: r.cap };
         assumed(r);
         if (r.capUnknown) warnings.push(r.label + ": HSBC does not publish a cap. Check your statement.");
+        if (r.condition) notes.push(r.label + ": " + r.condition + ".");
         if (r.needsRegistration) notes.push(r.label + " needs registration.");
         const g = r.group || r.id;
         if (!groups[g] || cand.units > groups[g].units) groups[g] = cand;
