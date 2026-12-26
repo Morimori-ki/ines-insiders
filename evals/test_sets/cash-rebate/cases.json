@@ -237,7 +237,7 @@
     },
     {
       "id": "tuition-2026",
-      "why": "Hang Seng affinity card 2.4% on tuition",
+      "why": "CUHK's continuing studies school is on Hang Seng's by-card list (clause 6(i)(b)): 2.4%",
       "purchase": {
         "date": "2026-12-09",
         "amount": 8000,
@@ -258,7 +258,8 @@
       "purchase": {
         "date": "2027-01-10",
         "amount": 8000,
-        "category": "tuition"
+        "category": "tuition",
+        "merchant": "CUHK School of Continuing Studies"
       },
       "expect": {
         "best": "citi-pm",
@@ -267,7 +268,7 @@
           "citi-pm": 100
         },
         "warning": {
-          "hs-cuhk": "ended on 2026-12-31"
+          "hs-cuhk": "ended on 31 Dec 2026"
         }
       }
     },
@@ -345,7 +346,7 @@
           "hsbc-red": 4
         },
         "warning": {
-          "hsbc-red": "ended on 2027-12-31"
+          "hsbc-red": "ended on 31 Dec 2027"
         }
       }
     },
@@ -496,7 +497,7 @@
     },
     {
       "id": "octopus",
-      "why": "Octopus auto top-up: HSBC basic 0.4% only",
+      "why": "Octopus auto top-up: HSBC basic 0.4%; Hang Seng's terms (3v) let it earn the basic 0.4%",
       "purchase": {
         "date": "2026-12-09",
         "amount": 500,
@@ -508,7 +509,7 @@
           "hsbc-red": 2,
           "hsbc-vs": 2,
           "citi-pm": 0,
-          "hs-cuhk": 0
+          "hs-cuhk": 2
         }
       }
     },
@@ -639,7 +640,8 @@
       "purchase": {
         "date": "2026-12-09",
         "amount": 1230,
-        "category": "tuition"
+        "category": "tuition",
+        "merchant": "CUHK School of Continuing Studies"
       },
       "expect": {
         "net": {
@@ -731,7 +733,7 @@
     },
     {
       "id": "insurance-online",
-      "why": "Insurance premiums: HSBC basic 0.4% only, Citi and Hang Seng nothing",
+      "why": "Insurance on the card: HSBC basic 0.4% only, Citi nothing; Hang Seng's terms (3) exclude only bills paid through e-Banking, so basic 0.4%",
       "purchase": {
         "date": "2026-12-09",
         "amount": 5000,
@@ -743,47 +745,50 @@
           "hsbc-red": 20,
           "hsbc-vs": 20,
           "citi-pm": 0,
-          "hs-cuhk": 0
+          "hs-cuhk": 20
         }
       }
     },
     {
       "id": "hs-tuition-billpay",
-      "why": "Tuition through Hang Seng e-Banking qualifies: base 0.4% + extra 2% capped at $200 per half-year",
+      "why": "Tuition through Hang Seng e-Banking: 2.4% with no basic on top, capped at $200 a phase (tuition clause 4 and 7, +FUN clause 3iv)",
       "purchase": {
         "date": "2026-12-09",
         "amount": 30000,
         "payment": "billpay",
-        "category": "tuition"
+        "category": "tuition",
+        "merchant": "CUHK"
       },
       "expect": {
         "best": "hs-cuhk",
         "net": {
-          "hs-cuhk": 320
+          "hs-cuhk": 200
         }
       }
     },
     {
       "id": "hs-tuition-new-phase",
-      "why": "The $200 cap resets each half-year: March spend doesn't use up the Jul–Dec cap",
+      "why": "The $200 cap resets each half-year: March spend doesn't use up the Jul–Dec cap; by e-Banking the 2.4% stops at $200 in all",
       "history": [
         {
           "date": "2026-03-01",
           "card": "hs-cuhk",
           "amount": 20000,
           "category": "tuition",
-          "payment": "billpay"
+          "payment": "billpay",
+          "merchant": "CUHK"
         }
       ],
       "purchase": {
         "date": "2026-12-09",
         "amount": 10000,
         "payment": "billpay",
-        "category": "tuition"
+        "category": "tuition",
+        "merchant": "CUHK"
       },
       "expect": {
         "net": {
-          "hs-cuhk": 240
+          "hs-cuhk": 200
         }
       }
     },
@@ -1009,7 +1014,7 @@
     },
     {
       "id": "eminent-registered",
-      "why": "5% on dining of HK$300+, both versions",
+      "why": "DBS$50 = 694 miles x HK$0.08 (HK$0.10 less DBS's HK$0.02 a mile fee) = 55.56",
       "wallet": [
         "dbs-eminent-vs",
         "dbs-eminent-pt"
@@ -1021,8 +1026,8 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 50,
-          "dbs-eminent-pt": 50
+          "dbs-eminent-vs": 55.56,
+          "dbs-eminent-pt": 55.56
         }
       },
       "settings": {
@@ -1033,7 +1038,7 @@
     },
     {
       "id": "eminent-not-registered",
-      "why": "Without registration only 0.4%",
+      "why": "Without registration only 0.4%: DBS$4 = 55.6 miles x 0.08 = 4.44",
       "wallet": [
         "dbs-eminent-vs",
         "dbs-eminent-pt"
@@ -1045,14 +1050,14 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 4,
-          "dbs-eminent-pt": 4
+          "dbs-eminent-vs": 4.44,
+          "dbs-eminent-pt": 4.44
         }
       }
     },
     {
       "id": "eminent-under-300",
-      "why": "Under HK$300 the 5% does not apply: 1% of 200",
+      "why": "Under HK$300 the 5% does not apply: 1% of 200 = DBS$2 = 27.8 miles x 0.08 = 2.22",
       "wallet": [
         "dbs-eminent-vs",
         "dbs-eminent-pt"
@@ -1064,8 +1069,8 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 2,
-          "dbs-eminent-pt": 2
+          "dbs-eminent-vs": 2.22,
+          "dbs-eminent-pt": 2.22
         }
       },
       "settings": {
@@ -1076,7 +1081,7 @@
     },
     {
       "id": "eminent-cap",
-      "why": "Signature 7,500 of 8,000 used: 500 x 4.6% + 4 = 27",
+      "why": "Signature 7,500 of 8,000 used: 500 x 4.6% + 4 = DBS$27 = 375 miles x 0.08 = 30",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -1087,7 +1092,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 27
+          "dbs-eminent-vs": 30
         }
       },
       "settings": {
@@ -1106,7 +1111,7 @@
     },
     {
       "id": "eminent-gym",
-      "why": "A gym counts as 5%, by name",
+      "why": "A gym counts as 5%, by name: DBS$50 = 694 miles x 0.08",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -1118,7 +1123,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 50
+          "dbs-eminent-vs": 55.56
         }
       },
       "settings": {
@@ -1146,6 +1151,180 @@
       "settings": {
         "registrations": {
           "dbs-eminent-2026": "2026-12-01"
+        }
+      }
+    },
+    {
+      "id": "miles-eminent-low-value",
+      "why": "At HK$0.05 a mile the miles are worth 694 x 0.03 = 20.83, so the DBS$50 counts as cash",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 50
+        }
+      },
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        },
+        "mileValue": 0.05
+      }
+    },
+    {
+      "id": "miles-eminent-15c",
+      "why": "At HK$0.15 a mile: 694.4 miles x 0.13 = 90.28",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 90.28
+        }
+      },
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        },
+        "mileValue": 0.15
+      }
+    },
+    {
+      "id": "miles-pm-low-value",
+      "why": "At HK$0.05 a mile, PremierMiles points are worth more as cash: 1,000 / 8 = 125 miles = 1,500 points / 205 = 7.32",
+      "wallet": [
+        "citi-pm"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "settings": {
+        "mileValue": 0.05
+      },
+      "expect": {
+        "net": {
+          "citi-pm": 7.32
+        }
+      }
+    },
+    {
+      "id": "miles-all-cards-6000",
+      "why": "HK$6,000 in a local shop, HK$0.10 a mile. Red 24 RC = 240 miles = 24. Eminent unregistered DBS$24 = 333 miles x 0.08 = 26.67. Black DBS$48 = 1,000 miles = 100. PremierMiles 6000/8 = 750 miles = 75. SC Cathay 6000/6 = 1,000 miles = 100. Citi Rewards 6,000 points / 15 = 400 miles = 40. CUHK 24 +FUN = 24. Simply Cash 1.5% = 90",
+      "wallet": [
+        "hsbc-red",
+        "dbs-eminent-vs",
+        "dbs-black",
+        "citi-pm",
+        "sc-cathay",
+        "citi-rewards",
+        "hs-cuhk",
+        "sc-simply"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 6000,
+        "category": "other"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 24,
+          "dbs-eminent-vs": 26.67,
+          "dbs-black": 100,
+          "citi-pm": 75,
+          "sc-cathay": 100,
+          "citi-rewards": 40,
+          "hs-cuhk": 24,
+          "sc-simply": 90
+        }
+      }
+    },
+    {
+      "id": "red-ewallet-payment",
+      "why": "HSBC Red terms, note to clause 4: a card used inside an e-wallet earns the basic reward only, even online: 1,000 x 0.4% = 4",
+      "wallet": [
+        "hsbc-red"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "channel": "online",
+        "category": "shopping",
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 4
+        }
+      }
+    },
+    {
+      "id": "hsbc-ewallet-basic",
+      "why": "RewardCash clause 7(e)(v) excludes only buying or reloading e-wallets; the extras exclude paying with one. 1,000 dining x 0.4% = 4 on both",
+      "wallet": [
+        "hsbc-vs",
+        "hsbc-premier"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining",
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 4,
+          "hsbc-premier": 4
+        }
+      }
+    },
+    {
+      "id": "hsbc-ewallet-topup",
+      "why": "E-wallet reloads earn nothing (clause 7(e)(v))",
+      "wallet": [
+        "hsbc-red",
+        "hsbc-vs",
+        "hsbc-premier"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "payment": "ewallet_topup"
+      },
+      "expect": {
+        "net": {
+          "hsbc-red": 0,
+          "hsbc-vs": 0,
+          "hsbc-premier": 0
+        }
+      }
+    },
+    {
+      "id": "eminent-octopus",
+      "why": "DBS terms 3.4 count Octopus top-ups with e-wallets: DBS$2 on HK$500 = 27.8 miles x 0.08 = 2.22",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 500,
+        "payment": "octopus"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 2.22
         }
       }
     },
@@ -1917,7 +2096,7 @@
           "hsbc-red": -15.5
         },
         "warning": {
-          "hsbc-red": "ended on 2027-03-31"
+          "hsbc-red": "ended on 31 Mar 2027"
         }
       },
       "settings": {
@@ -2128,9 +2307,804 @@
           "citi-pm": 12.5
         }
       }
+    },
+    {
+      "id": "eminent-ewallet-registered",
+      "why": "2026 terms 5-6: e-wallet reloads earn the 1%: DBS$10 = 138.9 miles x 0.08 = 11.11",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "payment": "ewallet_topup"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 11.11
+        }
+      }
+    },
+    {
+      "id": "eminent-ewallet-unregistered",
+      "why": "Not registered: basic DBS$4 = 55.6 miles x 0.08 = 4.44",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "payment": "ewallet_topup"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 4.44
+        }
+      }
+    },
+    {
+      "id": "eminent-ewallet-over-5000",
+      "why": "HK$4,500 of e-wallet already this month: only HK$500 of HK$1,000 earns, DBS$5 = 5.56",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "payment": "ewallet_topup"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 5.56
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "card": "dbs-eminent-vs",
+          "amount": 4500,
+          "payment": "ewallet"
+        }
+      ]
+    },
+    {
+      "id": "eminent-ewallet-dining",
+      "why": "A restaurant paid by AlipayHK still earns 5%: DBS$50 = 694.4 miles x 0.08 = 55.56",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining",
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 55.56
+        }
+      }
+    },
+    {
+      "id": "eminent-octopus-registered",
+      "why": "2026 terms 7: Octopus auto top-up gets no 5% or 1%, basic DBS$2 only = 2.22",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 500,
+        "payment": "octopus"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 2.22
+        }
+      }
+    },
+    {
+      "id": "dbs-ewallet-new-month",
+      "why": "The HK$5,000 starts again each calendar month: full DBS$8 on Black = 166.7 miles = 16.67",
+      "wallet": [
+        "dbs-black"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 16.67
+        }
+      },
+      "history": [
+        {
+          "date": "2026-11-28",
+          "card": "dbs-black",
+          "amount": 5000,
+          "payment": "ewallet"
+        }
+      ]
+    },
+    {
+      "id": "dbs-ewallet-shared",
+      "why": "DBS terms 3.4 count per cardholder: HK$5,000 used on Eminent leaves nothing on Black",
+      "wallet": [
+        "dbs-black"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 0
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "card": "dbs-eminent-vs",
+          "amount": 5000,
+          "payment": "ewallet_topup"
+        }
+      ]
+    },
+    {
+      "id": "citi-rewards-octopus",
+      "why": "Octopus is left out of extra points only: 500 basic points / 15 = 33.3 miles = 3.33",
+      "wallet": [
+        "citi-rewards"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 500,
+        "payment": "octopus"
+      },
+      "expect": {
+        "net": {
+          "citi-rewards": 3.33
+        }
+      }
+    },
+    {
+      "id": "citi-rewards-shared-cap",
+      "why": "113,400 extra points are shared: HK$15,000 of shopping used 106,500, so HK$5,000 by Apple Pay gets 5,000 basic + 6,901 extra = 793.4 miles = 79.34",
+      "wallet": [
+        "citi-rewards"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000,
+        "category": "other",
+        "mobile": true
+      },
+      "expect": {
+        "net": {
+          "citi-rewards": 79.34
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "card": "citi-rewards",
+          "amount": 15000,
+          "category": "shopping",
+          "merchant": "SOGO"
+        }
+      ]
+    },
+    {
+      "id": "cuhk-ewallet-topup",
+      "why": "Hang Seng terms 3(v): buying or reloading e-wallets earns nothing",
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "payment": "ewallet_topup"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 0
+        }
+      }
+    },
+    {
+      "id": "cuhk-tax",
+      "why": "Tax through Hang Seng e-Banking earns nothing",
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 20000,
+        "category": "tax",
+        "payment": "billpay"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 0
+        }
+      }
+    },
+    {
+      "id": "cuhk-insurance-ebanking",
+      "why": "An insurance bill through Hang Seng e-Banking earns nothing (3iv)",
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000,
+        "category": "insurance",
+        "payment": "billpay"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 0
+        }
+      }
+    },
+    {
+      "id": "jan-2027-assumed-and-ended",
+      "why": "2 Jan 2027 dining: Standard Chartered Cathay kept at HK$4 = 1 mile (250 miles = 25) and marked as assumed; Visa Signature's extra 3X is not counted (basic 0.4% = 4) and says when it ended",
+      "wallet": [
+        "sc-cathay",
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2027-01-02",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "best": "sc-cathay",
+        "net": {
+          "sc-cathay": 25,
+          "hsbc-vs": 4
+        },
+        "warning": {
+          "sc-cathay": "assumed to continue in 2027",
+          "hsbc-vs": "ended on 31 Dec 2026"
+        }
+      }
+    },
+    {
+      "id": "eminent-dining-over-cap",
+      "why": "Clause 5: dining above the HK$8,000 cap earns the basic rate, not the 1%: DBS$4 = 4.44",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 4.44
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-eminent-vs",
+          "date": "2026-12-05",
+          "amount": 8000,
+          "category": "dining"
+        }
+      ]
+    },
+    {
+      "id": "eminent-small-dining",
+      "why": "Dining under HK$300 earns the 1%: DBS$2 on HK$200 = 2.22",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 200,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 2.22
+        }
+      }
+    },
+    {
+      "id": "eminent-registered-today",
+      "why": "Rewards start the day after registering: basic only",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 4.44
+        }
+      }
+    },
+    {
+      "id": "eminent-tax-by-ewallet",
+      "why": "Tax earns nothing, so it doesn't use up the HK$5,000: DBS$4 = 4.44",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 4.44
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-eminent-vs",
+          "date": "2026-12-05",
+          "amount": 5000,
+          "category": "tax",
+          "payment": "ewallet"
+        }
+      ]
+    },
+    {
+      "id": "pm-local-crosses-goal",
+      "why": "Local spend counts to HK$20,000: 1,250 miles + 833 lifted on HK$10,000 of yen = 208.33",
+      "wallet": [
+        "citi-pm"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 10000
+      },
+      "expect": {
+        "net": {
+          "citi-pm": 208.33
+        }
+      },
+      "history": [
+        {
+          "card": "citi-pm",
+          "date": "2026-12-05",
+          "amount": 10000,
+          "currency": "fx",
+          "fxCurrency": "JPY",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "pm-cny-not-lifted",
+      "why": "Renminbi isn't in the foreign rate, so nothing is lifted: 1,250 miles",
+      "wallet": [
+        "citi-pm"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 10000
+      },
+      "expect": {
+        "net": {
+          "citi-pm": 125
+        }
+      },
+      "history": [
+        {
+          "card": "citi-pm",
+          "date": "2026-12-05",
+          "amount": 10000,
+          "currency": "fx",
+          "fxCurrency": "CNY",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "black-local-crosses-goal",
+      "why": "DBS$80 basic + DBS$120 extra on HK$10,000 of yen = 416.67",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-11-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 10000
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 416.67
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-12-05",
+          "amount": 10000,
+          "currency": "fx",
+          "fxCurrency": "JPY",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "black-goal-calendar-month",
+      "why": "The goal runs by calendar month, not statement: November's yen isn't lifted, DBS$80 = 166.67",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-11-01"
+        },
+        "statementDay": {
+          "dbs-black": 25
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 10000
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 166.67
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-11-28",
+          "amount": 10000,
+          "currency": "fx",
+          "fxCurrency": "JPY",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "black-ewallet-goal",
+      "why": "Only HK$5,000 of e-wallet counts, so the month stops at HK$19,000: DBS$60 = 125, less 126.75 fee",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-11-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 6500,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas",
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": -1.75
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-12-05",
+          "amount": 14000
+        }
+      ]
+    },
+    {
+      "id": "cuhk-university-card",
+      "why": "CUHK itself earns 2.4% only through e-Banking (clause 4(i)(a)): by card, basic HK$20",
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000,
+        "category": "tuition",
+        "merchant": "CUHK"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 20
+        }
+      }
+    },
+    {
+      "id": "cuhk-university-ebanking",
+      "why": "HK$5,000 of CUHK tuition through e-Banking: 2.4% = HK$120",
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000,
+        "category": "tuition",
+        "merchant": "CUHK",
+        "payment": "billpay"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 120
+        }
+      }
+    },
+    {
+      "id": "cuhk-bookstore",
+      "why": "Listed bookstore, by card in the shop: 2 basic + 10 extra on HK$500",
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 500,
+        "category": "shopping",
+        "merchant": "Eslite"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 12
+        }
+      }
+    },
+    {
+      "id": "cuhk-cap-rounded",
+      "why": "HK$1,040 credited $20 of the $200, so HK$9,500 gets 38 + 180",
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 9500,
+        "category": "tuition",
+        "merchant": "HKCC"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 218
+        }
+      },
+      "history": [
+        {
+          "card": "hs-cuhk",
+          "date": "2026-12-05",
+          "amount": 1040,
+          "category": "tuition",
+          "merchant": "HKCC"
+        }
+      ]
+    },
+    {
+      "id": "black-dcc-not-in-goal",
+      "why": "HKD charged abroad doesn't count to HK$20,000 (clause 5(i)): DBS$40 = 83.33",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-11-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 83.33
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-12-05",
+          "amount": 10000,
+          "currency": "fx",
+          "fxCurrency": "JPY",
+          "region": "overseas"
+        },
+        {
+          "card": "dbs-black",
+          "date": "2026-12-06",
+          "amount": 5000,
+          "currency": "dcc",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "pm-dcc-not-in-goal",
+      "why": "HKD charged abroad earns nothing and isn't counted: 625 miles",
+      "wallet": [
+        "citi-pm"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000
+      },
+      "expect": {
+        "net": {
+          "citi-pm": 62.5
+        }
+      },
+      "history": [
+        {
+          "card": "citi-pm",
+          "date": "2026-12-05",
+          "amount": 10000,
+          "currency": "fx",
+          "fxCurrency": "JPY",
+          "region": "overseas"
+        },
+        {
+          "card": "citi-pm",
+          "date": "2026-12-06",
+          "amount": 5000,
+          "currency": "dcc",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "black-mop-not-in-goal",
+      "why": "Patacas don't count to HK$20,000 (clause 5(i)): DBS$60 on yen = 125, less 97.50 fee",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-11-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "currency": "fx",
+        "region": "overseas",
+        "amount": 5000,
+        "fxCurrency": "JPY"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 27.5
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-12-05",
+          "amount": 20000,
+          "currency": "fx",
+          "fxCurrency": "MOP",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "black-mop-crossing",
+      "why": "A pataca purchase can't reach the goal, so nothing is lifted: DBS$60 = 125, less 97.50",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-11-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "currency": "fx",
+        "region": "overseas",
+        "amount": 5000,
+        "fxCurrency": "MOP"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 27.5
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-12-05",
+          "amount": 16000,
+          "currency": "fx",
+          "fxCurrency": "JPY",
+          "region": "overseas"
+        }
+      ]
     }
   ],
   "promoCases": [
+    {
+      "id": "hs-tuition-by-card-not-counted",
+      "why": "University tuition moves the Hang Seng tuition target only through e-Banking (clause 4(i)(a)); a listed college also counts by card",
+      "date": "2026-12-20",
+      "registrations": {
+        "hs-tuition-2026": "2026-09-01"
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "card": "hs-cuhk",
+          "amount": 5000,
+          "category": "tuition",
+          "merchant": "CUHK"
+        },
+        {
+          "date": "2026-12-06",
+          "card": "hs-cuhk",
+          "amount": 2000,
+          "category": "tuition",
+          "merchant": "CUHK",
+          "payment": "billpay"
+        },
+        {
+          "date": "2026-12-07",
+          "card": "hs-cuhk",
+          "amount": 1000,
+          "category": "tuition",
+          "merchant": "HKCC"
+        }
+      ],
+      "expect": {
+        "hs-tuition-2026": {
+          "tuition": {
+            "spent": 3000,
+            "left": 7000
+          }
+        }
+      }
+    },
     {
       "id": "hs-winter-progress",
       "why": "Counts registered spend of HK$500+ per transaction in the phase",
@@ -2280,6 +3254,54 @@
       "expect": {
         "alert": {
           "hsbc-ryc-2027": "Register"
+        }
+      }
+    },
+    {
+      "id": "hsbc-tax-retail-hk-only",
+      "why": "HSBC tax offer terms s.26: HKD at an overseas merchant (Agoda in HKD) doesn't count toward HK$15,000; HK HKD and overseas foreign currency do (Ines' app showed the lower figure, 26 Dec 2026)",
+      "date": "2026-12-20",
+      "registrations": {
+        "hsbc-tax-2026": "2026-11-27"
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "card": "hsbc-red",
+          "amount": 2000,
+          "merchant": "HKTVmall",
+          "channel": "online"
+        },
+        {
+          "date": "2026-12-04",
+          "card": "hsbc-vs",
+          "amount": 1129.1,
+          "region": "overseas",
+          "currency": "hkd",
+          "category": "travel",
+          "merchant": "Agoda"
+        },
+        {
+          "date": "2026-12-06",
+          "card": "hsbc-vs",
+          "amount": 1000,
+          "region": "overseas",
+          "currency": "fx",
+          "merchant": "Tokyo shop"
+        },
+        {
+          "date": "2026-12-07",
+          "card": "hsbc-red",
+          "amount": 500,
+          "category": "tax"
+        }
+      ],
+      "expect": {
+        "hsbc-tax-2026": {
+          "retail15k": {
+            "spent": 3000,
+            "left": 12000
+          }
         }
       }
     }
@@ -3474,6 +4496,22 @@
             "units": 10
           }
         }
+      }
+    },
+    {
+      "id": "targets-tuition-not-doubled",
+      "why": "Hang Seng's extra 2% on tuition is already in the card's rate, so it must not be added again as a target",
+      "wallet": [
+        "hs-cuhk",
+        "hsbc-red"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000,
+        "category": "tuition"
+      },
+      "expect": {
+        "hs-tuition-2026": null
       }
     }
   ]

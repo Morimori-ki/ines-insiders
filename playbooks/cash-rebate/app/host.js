@@ -170,10 +170,10 @@
       g.innerHTML = '<form id="crForm" autocomplete="on"><div class="crLogo">' + (document.querySelector(".bar svg") ? document.querySelector(".bar svg").outerHTML : "") + '<strong>' + esc(NAME) + "</strong></div>" +
         '<p class="mute" id="crLead"></p>' +
         '<label for="crEmail">Email</label><input id="crEmail" type="email" autocomplete="username" required>' +
-        '<label for="crPw">Password</label><input id="crPw" type="password" autocomplete="current-password" minlength="8" required>' +
-        (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>' : "") +
+        '<label for="crPw" id="crPwL">Password</label><input id="crPw" type="password" autocomplete="current-password" minlength="8" required>' +
+        (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><p class="small mute" id="crNote"></p>' : "") +
         '<button class="primary" type="submit" id="crGo"></button><p id="crMsg" class="small" role="status"></p><button type="button" id="crSwap" class="link"></button>' +
-        (FRIENDS ? '<p class="small mute">Forgot your password? Ask Ines to reset it.</p>' : '<button type="button" id="crLocal" class="link">Use on this device only</button>') + "</form>";
+        (FRIENDS ? "" : '<button type="button" id="crLocal" class="link">Use on this device only</button>') + "</form>";
       document.body.appendChild(g);
       let joining = false;
       const code = (location.hash.match(/invite=([\w-]+)/) || [])[1] || "";
@@ -183,7 +183,9 @@
         g.querySelector("#crGo").textContent = j ? "Create account" : "Sign in";
         g.querySelector("#crSwap").textContent = j ? "I already have an account" : "Create an account";
         g.querySelector("#crPw").autocomplete = j ? "new-password" : "current-password";
-        if (FRIENDS) { g.querySelector("#crInv").hidden = !j; g.querySelector("#crCode").required = j; }
+        g.querySelector("#crPwL").textContent = j ? "Password (8 characters or more)" : "Password";
+        if (FRIENDS) { g.querySelector("#crNote").textContent = j ? "Other friends can’t see your data. Ines runs the database and could open it there." : "Forgot your password? Ask Ines to reset it.";
+          g.querySelector("#crInv").hidden = !j; g.querySelector("#crCode").required = j; }
         msgSet("");
       };
       g.querySelector("#crSwap").addEventListener("click", () => set(!joining));

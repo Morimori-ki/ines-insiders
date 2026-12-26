@@ -1,67 +1,149 @@
 {
-  "version": "2026-12-25h",
-  "verifiedOn": "2026-12-25",
+  "version": "2026-12-26o",
+  "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
     "Caps are on spend (HK$), counted per pool and period. Pools can be shared across cards.",
-    "Rules in the same group do not stack: only the most valuable one applies to a purchase."
+    "Rules in the same group do not stack: only the most valuable one applies to a purchase.",
+    "spendLimits: a card earns on only the first HK$ of some payment types per period (DBS e-wallets). cap.weight: how much of a shared cap HK$1 uses, when bonuses with different rates share one cap."
   ],
   "units": {
     "RC": {
       "name": "HSBC RewardCash",
       "cash": 1,
       "miles": 10,
-      "note": "1 RC = HK$1 off a bill, or 10 Asia Miles (no conversion fee)"
+      "milesBasis": "bank",
+      "cashBasis": "bank",
+      "note": "$1 RewardCash = 10 Asia Miles, or HK$1 off your bill.",
+      "limits": "Miles need at least $40 at a time.",
+      "sources": [
+        "https://www.hsbc.com.hk/credit-cards/rewards/mileage-programme/",
+        "https://www.hsbc.com.hk/credit-cards/rewards/terms/",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/hsbc.html"
+      ],
+      "checked": "2026-12-25"
     },
     "FUN": {
       "name": "Hang Seng +FUN Dollars",
       "cash": 1,
       "miles": 0,
-      "note": "1 +FUN Dollar = HK$1 at +FUN merchants. Can't be converted to miles (Mr Miles, Miss Card, read 25 Dec 2026)."
+      "milesBasis": "absent",
+      "cashBasis": "bank",
+      "note": "$1 +FUN Dollar = HK$1 off your card bill (from $10) or at Hang Seng's partner shops.",
+      "limits": "No way to turn +FUN Dollars into miles was found, in Hang Seng's pages or on card sites.",
+      "sources": [
+        "https://www.hangseng.com/zh-hk/personal/cards/plus-fun-centre/",
+        "https://www.hangseng.com/content/dam/hase/config/personal/cards/pdfs/en_HK/agreement_generic_eng.pdf",
+        "https://www.mrmiles.hk/fun-dollar/",
+        "https://miss-card.com/hangseng-travelplus-fun-dollars/"
+      ],
+      "checked": "2026-12-25"
     },
     "MILE": {
       "name": "Citi points as Asia Miles",
-      "cash": 0,
+      "cash": 0.05853658536585366,
       "miles": 1,
-      "note": "12 Citi points = 1 mile; Citi charges HK$200 per points transfer (not counted per purchase)"
+      "transferFee": 200,
+      "milesBasis": "bank",
+      "cashBasis": "app",
+      "note": "12 Citi points = 1 Asia Mile. 205 points = HK$1 as cash, read in the Citi app on 26 Dec 2026 (FlyAsia gave the same rate in Dec 2025). Citi's terms print no cash rate, and Citi can change it.",
+      "limits": "Citi moves points in blocks of 18,000 (1,500 miles). Citigold and Prestige customers don't pay the HK$200 transfer fee. Points used on flights and hotels go further: 165 = HK$1.",
+      "sources": [
+        "https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/",
+        "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
+        "https://www.citibank.com.hk/english/credit-cards/thankyou-rewards/",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/citibank.html",
+        "https://www.flyasia.co/2026/citi-thankyou-points/"
+      ],
+      "checked": "2026-12-26"
     },
     "KD": {
       "name": "K Dollars",
       "cash": 0,
       "miles": 0,
-      "note": "K11's KLUB 11 K Dollars, collected at the mall's service desk and spent at K11 shops. Shown but not counted in card rankings (worth to you not confirmed)."
+      "note": "K11's KLUB 11 K Dollars, collected at the mall's service desk and spent at K11 shops. Shown but not counted in card rankings (worth to you not confirmed).",
+      "milesBasis": "absent",
+      "cashBasis": "absent",
+      "sources": [],
+      "checked": "2026-12-25"
     },
     "CPT": {
       "name": "Citi points",
       "cash": 0.003703703703703704,
       "miles": 0.06666666666666667,
-      "note": "Citi Rewards card: 15 points = 1 Asia Mile (Cathay's Citibank page); 270 points = HK$1 cash (worked out from Citi's own FAQ: 81,000 points = HK$300). Citi can change the cash rate. HK$200 per points transfer."
+      "transferFee": 200,
+      "milesBasis": "bank",
+      "cashBasis": "example",
+      "note": "15 Citi points = 1 Asia Mile. 270 points = HK$1: Citi's FAQ gives 81,000 points = HK$300, and its card page calls 8.1 points per HK$1 a 3% rebate. Citi can change it.",
+      "limits": "Citi moves points in blocks of 18,000 (1,200 miles). Citigold and Prestige customers don't pay the HK$200 transfer fee.",
+      "sources": [
+        "https://www.citibank.com.hk/english/credit-cards/thankyou-rewards/",
+        "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/citibank.html",
+        "https://www.citibank.com.hk/chinese/credit-cards/pdf/rewards-card/faq.pdf",
+        "https://citibank.com.hk/english/credit-cards/rewards-card",
+        "https://debitbaba.com/citi-rewards/"
+      ],
+      "checked": "2026-12-25"
     },
     "DBSB": {
       "name": "DBS$",
       "cash": 1,
       "miles": 20.833333333333332,
-      "note": "Black World Mastercard: DBS$48 = 1,000 Asia Miles, no conversion fee (DBS); DBS$1 = HK$1."
+      "milesBasis": "bank",
+      "cashBasis": "bank",
+      "note": "DBS$48 = 1,000 Asia Miles, or DBS$1 = HK$1.",
+      "limits": "For miles, choose DBS's Redemption Scheme. It converts in steps of 1,000 miles, with no fee on this card.",
+      "sources": [
+        "https://www.dbs.com.hk/personal/support/card-redeem-asia-miles-with-new-dbs-dollar-conversion-rate.html",
+        "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/dbs.html"
+      ],
+      "checked": "2026-12-25"
     },
     "DBSE": {
       "name": "DBS$",
       "cash": 1,
-      "miles": 0,
-      "milesShown": 13.88888888888889,
-      "note": "DBS$1 = HK$1. Miles shown at DBS$72 = 1,000 (Debitbaba only; DBS's own table leaves other cards blank), HK$100 per 5,000 miles. Ranked on cash until confirmed."
+      "miles": 13.88888888888889,
+      "mileFee": 0.02,
+      "milesBasis": "bank",
+      "cashBasis": "bank",
+      "note": "DBS$72 = 1,000 Asia Miles, or DBS$1 = HK$1.",
+      "limits": "For miles, choose DBS's Redemption Scheme. It charges HK$100 for every 5,000 miles or part of it, so small transfers cost more a mile.",
+      "sources": [
+        "https://www.dbs.com.hk/personal/support/card-redeem-asia-miles-with-new-dbs-dollar-conversion-rate.html",
+        "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/dbs.html"
+      ],
+      "checked": "2026-12-25"
     },
     "CXM": {
       "name": "Asia Miles",
       "cash": 0,
       "miles": 1,
-      "note": "Standard Chartered Cathay Mastercard earns Asia Miles directly, no conversion fee."
+      "milesBasis": "bank",
+      "cashBasis": "absent",
+      "note": "The card earns Asia Miles directly, with no fee.",
+      "limits": "Miles go straight to your Cathay account and can't be turned into cash.",
+      "sources": [
+        "https://av.sc.com/hk/content/docs/hk-cx-t0-tnc.pdf"
+      ],
+      "checked": "2026-12-25"
     },
     "SCC": {
       "name": "Standard Chartered CashBack",
       "cash": 1,
       "miles": 0,
-      "note": "Not paid out by itself: redeem it in 360° Rewards in steps of HK$50. Can't be turned into miles."
+      "milesBasis": "absent",
+      "cashBasis": "bank",
+      "note": "$1 CashBack = HK$1.",
+      "limits": "Redeem CashBack yourself, from HK$50. The bank's terms offer no way to turn it into miles.",
+      "sources": [
+        "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf",
+        "https://www.sc.com/hk/credit-cards/360rewards/"
+      ],
+      "checked": "2026-12-25"
     }
   },
   "cards": [
@@ -81,6 +163,7 @@
           "rate": 0.004,
           "when": {},
           "sources": [
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/reward-scheme-terms-and-conditions.pdf",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
           ]
         },
@@ -242,7 +325,7 @@
             ]
           },
           "cap": {
-            "spend": 30000.0,
+            "spend": 30000,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -320,10 +403,16 @@
         },
         {
           "payment": [
-            "ewallet",
+            "ewallet"
+          ],
+          "rate": 0.004,
+          "label": "Paying through an e-wallet (PayMe, AlipayHK, WeChat Pay) earns basic 0.4% only"
+        },
+        {
+          "payment": [
             "ewallet_topup"
           ],
-          "label": "E-wallet payments and top-ups (PayMe, Alipay, WeChat Pay) earn nothing"
+          "label": "E-wallet top-ups earn nothing"
         },
         {
           "payment": [
@@ -340,7 +429,10 @@
           "label": "Octopus auto top-up earns basic 0.4% only"
         }
       ],
-      "feeNote": "HSBC fee schedule via MoneyHero/MoneySmart: 1.95% foreign currency (includes the network fee); 1% on HKD transactions outside HK or with non-HK merchants.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
+      "feeSources": [
+        "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/key-fact-statement.pdf"
+      ],
       "crediting": {
         "basis": "block-carry",
         "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
@@ -400,9 +492,9 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629193/TC_TC_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "Counts when 賞世界 is the chosen category. Cap: first HK$100,000 a calendar year across eligible HSBC cards (Red not eligible).",
+          "note": "Counts when 賞世界 is the chosen category. Cap: first HK$100,000 a calendar year across eligible HSBC cards (Red not eligible). HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered.",
           "choice": {
             "key": "ryc",
             "value": "world"
@@ -434,6 +526,7 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.flyasia.co/2026/hsbc-%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E/"
           ],
           "note": "2027 needs a new registration: 2026 registrants had to re-register 23 Nov–6 Dec 2026 in Reward+; otherwise register from 1 Jan 2027 (by 31 Oct 2027), effective within 3 working days. Earns nothing extra until registered.",
@@ -474,9 +567,9 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "vs-ryc-dining-2027",
@@ -508,7 +601,7 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining.",
           "registration": "hsbc-ryc-2027",
@@ -630,9 +723,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "vs-ryc-home-2027",
@@ -766,7 +859,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
@@ -902,9 +995,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "vs-ryc-shopping-2027",
@@ -1041,7 +1134,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
@@ -1151,9 +1244,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "vs-ryc-lifestyle-2027",
@@ -1274,7 +1367,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
@@ -1569,13 +1662,14 @@
             ]
           },
           "sources": [
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/visa-signature/special-reward-tnc.pdf",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/visa-signature/",
             "https://www.mrmiles.hk/hsbc-visa-signature/",
             "https://www.thepointsgeek.com/blog/hsbc-visa-signature",
             "https://www.5news.com.hk/hsbc-2027-red-hot-rewards-of-your-choice-terms-guide/",
             "https://www.hongkongcard.com/cards/content/hsbc-red-hot-rewards-of-your-choice"
           ],
-          "note": "Current terms run 1 Jan–31 Dec 2026 (The Points Geek, 5News quoting HSBC); 2027 terms not published as of 14 Dec 2026, so from 1 Jan 2027 Visa Signature is ranked without the extra 3X until they appear. Cap HK$100,000 a year; HongKongCard says it is shared with the 5X cap, MoneyHero and The Points Geek don't say. Hong Kong branches only; department-store counters and banquets don't count, and restaurants inside hotels (category hoteldining) don't count as RYC dining.",
+          "note": "HSBC's terms (read 25 Dec 2026): 1 Jan to 31 Dec 2026, first HK$100,000 of eligible spending, Visa Signature only. No 2027 terms found, so from 1 Jan 2027 the card is ranked without the extra 3X until they appear. The terms don't mention sharing the cap with the 5X, so it is counted separately. Hong Kong branches only; hotel restaurants, banquets and department-store counters don't count.",
           "cap": {
             "spend": 100000,
             "per": "year",
@@ -1642,7 +1736,7 @@
             ]
           },
           "cap": {
-            "spend": 30000.0,
+            "spend": 30000,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -1720,10 +1814,16 @@
         },
         {
           "payment": [
-            "ewallet",
+            "ewallet"
+          ],
+          "rate": 0.004,
+          "label": "Paying through an e-wallet (PayMe, AlipayHK, WeChat Pay) earns basic 0.4% only"
+        },
+        {
+          "payment": [
             "ewallet_topup"
           ],
-          "label": "E-wallet payments and top-ups earn nothing"
+          "label": "E-wallet top-ups earn nothing"
         },
         {
           "payment": [
@@ -1740,7 +1840,10 @@
           "label": "Octopus auto top-up earns basic 0.4% only"
         }
       ],
-      "feeNote": "HSBC fee schedule via MoneyHero: 1.95% foreign currency; 1% on HKD transactions outside HK or with non-HK merchants.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
+      "feeSources": [
+        "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/key-fact-statement.pdf"
+      ],
       "crediting": {
         "basis": "block-carry",
         "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
@@ -1785,7 +1888,7 @@
         {
           "id": "pm-cny-mop",
           "kind": "base",
-          "label": "RMB / MOP spend HK$8 = 1 mile (not counted as foreign currency)",
+          "label": "RMB / MOP spend HK$8 = 1 mile (Citi leaves both out of the foreign rate)",
           "rate": 0.125,
           "when": {
             "currency": [
@@ -1855,7 +1958,7 @@
             "ewallet_topup"
           ],
           "rate": 0,
-          "label": "E-wallet top-ups: not confirmed in Citi's terms, treated as no miles"
+          "label": "E-wallet top-ups: treated as no miles, because Citi's terms don't say"
         },
         {
           "payment": [
@@ -1869,15 +1972,18 @@
             "octopus"
           ],
           "rate": 0,
-          "label": "Octopus top-up: treated as no points (not confirmed in Citi's terms)"
+          "label": "Octopus auto top-up: treated as no miles (Citi's terms mention it only indirectly)"
         },
         {
           "regionCurrency": "overseas-hkd",
           "rate": 0,
-          "label": "Paying in HKD at an overseas merchant earns no points (and a 1% fee)"
+          "label": "Paying in HKD at an overseas merchant: treated as no points, because Citi's terms don't say (and a 1% fee)"
         }
       ],
-      "feeNote": "Citi: 1.95% foreign currency and 1% cross-border HKD fee (MoneySmart fee table for Citi cards); PremierMiles assumed the same.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Citi fee schedule, 1 Dec 2025).",
+      "feeSources": [
+        "https://www.citibank.com.hk/english/credit-cards/pdf/fee-schedule.pdf"
+      ],
       "crediting": {
         "basis": "round-points",
         "pointsPerUnit": 12,
@@ -1907,19 +2013,190 @@
           "kind": "base",
           "label": "Basic 0.4% +FUN Dollars",
           "rate": 0.004,
-          "when": {},
+          "when": {
+            "notPayment": [
+              "billpay"
+            ]
+          },
           "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf",
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
+          ]
+        },
+        {
+          "id": "cuhk-ebanking-none",
+          "kind": "base",
+          "label": "Paid through e-Banking: no basic +FUN Dollars",
+          "rate": 0,
+          "when": {
+            "payment": [
+              "billpay"
+            ]
+          },
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
           ]
         },
         {
           "id": "cuhk-tuition",
           "kind": "bonus",
-          "label": "Tuition / exam fees / bookstores 2.4% (extra capped at $200 per half-year)",
+          "label": "Listed colleges, exam bodies and bookstores 2.4% (extra capped at $200 per half-year)",
           "rate": 0.02,
           "when": {
-            "category": [
-              "tuition"
+            "any": [
+              {
+                "category": [
+                  "tuition"
+                ],
+                "merchant": [
+                  "cuscs",
+                  "cuhk scs",
+                  "school of continuing and professional studies",
+                  "school of continuing & professional studies",
+                  "school of continuing studies",
+                  "中大專業進修",
+                  "中大進修",
+                  "中文大學進修",
+                  "中文大學專業進修",
+                  "hkbu cie",
+                  "college of international education",
+                  "浸大國際學院",
+                  "浸會大學國際學院",
+                  "hkbu sce",
+                  "school of continuing education",
+                  "浸大持續教育",
+                  "浸會大學持續教育",
+                  "lingnan institute of further education",
+                  "嶺大持續進修",
+                  "嶺南大學持續進修",
+                  "hkcc",
+                  "hong kong community college",
+                  "hk community college",
+                  "香港專上學院",
+                  "cfa exam",
+                  "cfa institute exam",
+                  "hkicpa exam",
+                  "hkma exam",
+                  "香港會計師公會考試",
+                  "香港管理專業協會考試",
+                  "hong kong institute of certified public accountants exam",
+                  "management association exam",
+                  "cie",
+                  "cfa level 1 exam",
+                  "cfa level 2 exam",
+                  "cfa level 3 exam",
+                  "cfa level i exam",
+                  "cfa level ii exam",
+                  "cfa level iii exam",
+                  "hkicpa qp exam"
+                ],
+                "notMerchant": [
+                  "space",
+                  "hkuspace",
+                  "scope",
+                  "speed",
+                  "acca",
+                  "cpa australia",
+                  "shenzhen",
+                  "macau",
+                  "affiliated",
+                  "kindergarten",
+                  "primary school",
+                  "secondary school",
+                  "特許公認",
+                  "澳洲",
+                  "深圳",
+                  "澳門",
+                  "附屬",
+                  "同學會",
+                  "校友會",
+                  "中學",
+                  "小學",
+                  "幼稚園",
+                  "香港大學專業進修",
+                  "港大專業進修",
+                  "港大進修",
+                  "城大專業進修",
+                  "城市大學專業進修",
+                  "理大專業",
+                  "理工大學專業",
+                  "lipace",
+                  "李嘉誠專業",
+                  "guangzhou",
+                  "beijing",
+                  "shanghai",
+                  "manchester",
+                  "london",
+                  "北京",
+                  "上海",
+                  "廣州",
+                  "武漢",
+                  "南京",
+                  "西安",
+                  "大連",
+                  "天津",
+                  "華中",
+                  "華南",
+                  "華東",
+                  "台中",
+                  "台北",
+                  "中國科",
+                  "首都大",
+                  "京都大",
+                  "成都大",
+                  "lingnan college",
+                  "lingnan school",
+                  "secondary",
+                  "clinic",
+                  "hospital",
+                  "診所",
+                  "醫院",
+                  "浙江",
+                  "合肥",
+                  "湖南",
+                  "school of professional",
+                  "school of continuing and professional education",
+                  "school of continuing & professional education",
+                  "紐約",
+                  "倫敦",
+                  "曼徹斯特",
+                  "東莞",
+                  "dongguan",
+                  "附中",
+                  "保良局",
+                  "社區書院",
+                  "社區學院",
+                  "po leung kuk",
+                  "professional and continuing",
+                  "都大專業",
+                  "都會大學專業"
+                ]
+              },
+              {
+                "region": [
+                  "hk"
+                ],
+                "channel": [
+                  "instore"
+                ],
+                "notPayment": [
+                  "billpay"
+                ],
+                "merchant": [
+                  "commercial press",
+                  "商務印書館",
+                  "joint publishing",
+                  "三聯書店",
+                  "chung hwa book",
+                  "中華書局",
+                  "eslite",
+                  "誠品",
+                  "academic & professional book",
+                  "academic and professional book",
+                  "學術專業圖書"
+                ]
+              }
             ]
           },
           "cap": {
@@ -1936,28 +2213,225 @@
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
           ],
-          "note": "2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per card account (whether per phase is not clear). One-time registration at hangseng.com/aupromo. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
+          "note": "The 2.4% pays only at the places in clause 6 of the terms, by card: CUHK's School of Continuing and Professional Studies, HKBU's CIE and SCE, Lingnan's LIFE, HKCC, CFA Institute, HKICPA, HKMA exam fees (not their courses), and five bookstores' Hong Kong shops. University tuition, CUHK's included, needs Hang Seng e-Banking (clause 4(i)(a)). Paid by e-Banking, these places earn only the extra 2%, because e-Banking bills earn no basic +FUN Dollars. 2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
+          "roundDown": true
+        },
+        {
+          "id": "cuhk-tuition-ebanking",
+          "kind": "bonus",
+          "label": "University tuition through Hang Seng e-Banking 2.4% (capped at $200 per half-year)",
+          "rate": 0.024,
+          "when": {
+            "category": [
+              "tuition"
+            ],
+            "payment": [
+              "billpay"
+            ],
+            "merchant": [
+              "cityu",
+              "city university of hong kong",
+              "city university of hk",
+              "香港城市大學",
+              "城大",
+              "cuhk",
+              "chinese university",
+              "chinese u",
+              "中文大學",
+              "中大",
+              "hkbu",
+              "hong kong baptist",
+              "浸會大學",
+              "浸大",
+              "hsuhk",
+              "hang seng university",
+              "恒生大學",
+              "恒大",
+              "hku",
+              "university of hong kong",
+              "university of hk",
+              "香港大學",
+              "港大",
+              "hkust",
+              "hong kong university of science",
+              "香港科技大學",
+              "科大",
+              "polyu",
+              "hong kong polytechnic",
+              "hk polytechnic",
+              "香港理工大學",
+              "理大",
+              "hkmu",
+              "hong kong metropolitan",
+              "香港都會大學",
+              "都大",
+              "eduhk",
+              "education university of hong kong",
+              "香港教育大學",
+              "教大",
+              "lingnan",
+              "嶺南大學",
+              "嶺大",
+              "vtc",
+              "vocational training council",
+              "職業訓練局",
+              "chu hai",
+              "珠海學院",
+              "poly u",
+              "恆生大學",
+              "恆大",
+              "hk baptist",
+              "hk university of science",
+              "hk metropolitan",
+              "hong kong university",
+              "hk university",
+              "=city university",
+              "=city u",
+              "=baptist university",
+              "=baptist u",
+              "=metropolitan university",
+              "=education university",
+              "=polytechnic university",
+              "=university of science and technology",
+              "=university of science & technology",
+              "=hong kong u",
+              "=ust",
+              "=hsu",
+              "=城市大學",
+              "=科技大學",
+              "=理工大學",
+              "=都會大學",
+              "=教育大學"
+            ],
+            "notMerchant": [
+              "space",
+              "hkuspace",
+              "scope",
+              "speed",
+              "acca",
+              "cpa australia",
+              "shenzhen",
+              "macau",
+              "affiliated",
+              "kindergarten",
+              "primary school",
+              "secondary school",
+              "特許公認",
+              "澳洲",
+              "深圳",
+              "澳門",
+              "附屬",
+              "同學會",
+              "校友會",
+              "中學",
+              "小學",
+              "幼稚園",
+              "香港大學專業進修",
+              "港大專業進修",
+              "港大進修",
+              "城大專業進修",
+              "城市大學專業進修",
+              "理大專業",
+              "理工大學專業",
+              "lipace",
+              "李嘉誠專業",
+              "guangzhou",
+              "beijing",
+              "shanghai",
+              "manchester",
+              "london",
+              "北京",
+              "上海",
+              "廣州",
+              "武漢",
+              "南京",
+              "西安",
+              "大連",
+              "天津",
+              "華中",
+              "華南",
+              "華東",
+              "台中",
+              "台北",
+              "中國科",
+              "首都大",
+              "京都大",
+              "成都大",
+              "lingnan college",
+              "lingnan school",
+              "secondary",
+              "clinic",
+              "hospital",
+              "診所",
+              "醫院",
+              "浙江",
+              "合肥",
+              "湖南",
+              "cuscs",
+              "cuhk scs",
+              "school of continuing and professional studies",
+              "school of continuing & professional studies",
+              "school of continuing studies",
+              "中大專業進修",
+              "中大進修",
+              "中文大學進修",
+              "中文大學專業進修",
+              "hkbu cie",
+              "college of international education",
+              "浸大國際學院",
+              "浸會大學國際學院",
+              "hkbu sce",
+              "school of continuing education",
+              "浸大持續教育",
+              "浸會大學持續教育",
+              "lingnan institute of further education",
+              "嶺大持續進修",
+              "嶺南大學持續進修",
+              "hkcc",
+              "hong kong community college",
+              "hk community college",
+              "香港專上學院",
+              "cie",
+              "school of professional",
+              "school of continuing and professional education",
+              "school of continuing & professional education",
+              "紐約",
+              "倫敦",
+              "曼徹斯特",
+              "東莞",
+              "dongguan",
+              "附中",
+              "保良局",
+              "社區書院",
+              "社區學院",
+              "po leung kuk",
+              "professional and continuing",
+              "continuing education",
+              "都大專業",
+              "都會大學專業"
+            ]
+          },
+          "cap": {
+            "spend": 10000,
+            "per": "half",
+            "pool": "cuhk-tuition",
+            "label": "Tuition extra 2%",
+            "weight": 1.2
+          },
+          "valid": {
+            "to": "2026-12-31"
+          },
+          "needsRegistration": false,
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf",
+            "https://www.mrmiles.hk/hang-seng-student/"
+          ],
+          "note": "For the 12 institutions in clause 6(i)(a), CUHK among them. Through e-Banking the 2.4% doesn't include the basic 0.4% (tuition offer, clause 4), and bills paid through e-Banking earn no basic +FUN Dollars (+FUN terms, clause 3). So it stops at $200 a phase. 2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
           "roundDown": true
         }
       ],
       "exclude": [
-        {
-          "category": [
-            "tax",
-            "bills",
-            "insurance"
-          ],
-          "rate": 0,
-          "label": "Tax, bills and insurance earn no +FUN Dollars"
-        },
-        {
-          "payment": [
-            "ewallet_topup",
-            "octopus"
-          ],
-          "rate": 0,
-          "label": "E-wallet and Octopus top-ups earn no +FUN Dollars"
-        },
         {
           "payment": [
             "billpay"
@@ -1966,10 +2440,58 @@
           "label": "Bills paid through Hang Seng e-Banking earn nothing",
           "exceptCategory": [
             "tuition"
+          ],
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
+          ]
+        },
+        {
+          "category": [
+            "tax"
+          ],
+          "rate": 0,
+          "label": "Tax paid through Hang Seng e-Banking earns nothing",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf",
+            "https://flyformiles.hk/89360/%E6%81%92%E7%94%9F%E4%BF%A1%E7%94%A8%E5%8D%A1%E4%BA%A4%E7%A8%85%E5%84%AA%E6%83%A02025-2026"
+          ]
+        },
+        {
+          "payment": [
+            "ewallet_topup"
+          ],
+          "rate": 0,
+          "label": "E-wallet and stored-value top-ups earn nothing",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
+          ]
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 0.004,
+          "label": "Octopus auto top-up earns basic 0.4%",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
+          ]
+        },
+        {
+          "category": [
+            "bills",
+            "insurance"
+          ],
+          "rate": 0.004,
+          "label": "Bills and insurance charged straight to the card: counted at basic 0.4%, because Hang Seng's terms don't name them",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
           ]
         }
       ],
-      "feeNote": "Hang Seng fee schedule via MoneyHero: 1.95% foreign currency for ordinary cards; 1% levy on HKD transactions with overseas / non-HK-registered merchants.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Hang Seng CUHK key facts statement).",
+      "feeSources": [
+        "https://www.hangseng.com/content/dam/wpb/hase/config/personal/cards/pdfs/en_HK/cuhk_eng.pdf"
+      ],
       "networkNote": "Visa. Hang Seng's site says university cards move to World Mastercard from 2 Nov 2026; a replacement card may be a Mastercard.",
       "crediting": {
         "basis": "floor",
@@ -1986,6 +2508,756 @@
         "CUHK card",
         "中大信用卡",
         "中大卡"
+      ],
+      "tips": [
+        {
+          "when": {
+            "category": [
+              "tuition"
+            ],
+            "notPayment": [
+              "billpay"
+            ],
+            "merchant": [
+              "cityu",
+              "city university of hong kong",
+              "city university of hk",
+              "香港城市大學",
+              "城大",
+              "cuhk",
+              "chinese university",
+              "chinese u",
+              "中文大學",
+              "中大",
+              "hkbu",
+              "hong kong baptist",
+              "浸會大學",
+              "浸大",
+              "hsuhk",
+              "hang seng university",
+              "恒生大學",
+              "恒大",
+              "hku",
+              "university of hong kong",
+              "university of hk",
+              "香港大學",
+              "港大",
+              "hkust",
+              "hong kong university of science",
+              "香港科技大學",
+              "科大",
+              "polyu",
+              "hong kong polytechnic",
+              "hk polytechnic",
+              "香港理工大學",
+              "理大",
+              "hkmu",
+              "hong kong metropolitan",
+              "香港都會大學",
+              "都大",
+              "eduhk",
+              "education university of hong kong",
+              "香港教育大學",
+              "教大",
+              "lingnan",
+              "嶺南大學",
+              "嶺大",
+              "vtc",
+              "vocational training council",
+              "職業訓練局",
+              "chu hai",
+              "珠海學院",
+              "poly u",
+              "恆生大學",
+              "恆大",
+              "hk baptist",
+              "hk university of science",
+              "hk metropolitan",
+              "hong kong university",
+              "hk university",
+              "=city university",
+              "=city u",
+              "=baptist university",
+              "=baptist u",
+              "=metropolitan university",
+              "=education university",
+              "=polytechnic university",
+              "=university of science and technology",
+              "=university of science & technology",
+              "=hong kong u",
+              "=ust",
+              "=hsu",
+              "=城市大學",
+              "=科技大學",
+              "=理工大學",
+              "=都會大學",
+              "=教育大學"
+            ],
+            "notMerchant": [
+              "space",
+              "hkuspace",
+              "scope",
+              "speed",
+              "acca",
+              "cpa australia",
+              "shenzhen",
+              "macau",
+              "affiliated",
+              "kindergarten",
+              "primary school",
+              "secondary school",
+              "特許公認",
+              "澳洲",
+              "深圳",
+              "澳門",
+              "附屬",
+              "同學會",
+              "校友會",
+              "中學",
+              "小學",
+              "幼稚園",
+              "香港大學專業進修",
+              "港大專業進修",
+              "港大進修",
+              "城大專業進修",
+              "城市大學專業進修",
+              "理大專業",
+              "理工大學專業",
+              "lipace",
+              "李嘉誠專業",
+              "guangzhou",
+              "beijing",
+              "shanghai",
+              "manchester",
+              "london",
+              "北京",
+              "上海",
+              "廣州",
+              "武漢",
+              "南京",
+              "西安",
+              "大連",
+              "天津",
+              "華中",
+              "華南",
+              "華東",
+              "台中",
+              "台北",
+              "中國科",
+              "首都大",
+              "京都大",
+              "成都大",
+              "lingnan college",
+              "lingnan school",
+              "secondary",
+              "clinic",
+              "hospital",
+              "診所",
+              "醫院",
+              "浙江",
+              "合肥",
+              "湖南",
+              "cuscs",
+              "cuhk scs",
+              "school of continuing and professional studies",
+              "school of continuing & professional studies",
+              "school of continuing studies",
+              "中大專業進修",
+              "中大進修",
+              "中文大學進修",
+              "中文大學專業進修",
+              "hkbu cie",
+              "college of international education",
+              "浸大國際學院",
+              "浸會大學國際學院",
+              "hkbu sce",
+              "school of continuing education",
+              "浸大持續教育",
+              "浸會大學持續教育",
+              "lingnan institute of further education",
+              "嶺大持續進修",
+              "嶺南大學持續進修",
+              "hkcc",
+              "hong kong community college",
+              "hk community college",
+              "香港專上學院",
+              "cie",
+              "school of professional",
+              "school of continuing and professional education",
+              "school of continuing & professional education",
+              "紐約",
+              "倫敦",
+              "曼徹斯特",
+              "東莞",
+              "dongguan",
+              "附中",
+              "保良局",
+              "社區書院",
+              "社區學院",
+              "po leung kuk",
+              "professional and continuing",
+              "continuing education",
+              "都大專業",
+              "都會大學專業"
+            ]
+          },
+          "text": "The Hang Seng CUHK card pays 2.4% on university tuition only through its e-Banking. To compare, tap Edit details, then Paid by: Bank bill payment.",
+          "to": "2026-12-31"
+        },
+        {
+          "when": {
+            "category": [
+              "tuition"
+            ],
+            "noMerchant": true
+          },
+          "text": "Add the school’s name, for example “CUHK tuition 5000”. Hang Seng’s 2.4% depends on it.",
+          "to": "2026-12-31"
+        },
+        {
+          "when": {
+            "category": [
+              "tuition"
+            ],
+            "merchant": [
+              "cfa",
+              "hkicpa",
+              "hkma",
+              "institute of certified public accountants",
+              "management association",
+              "香港會計師公會",
+              "管理專業協會"
+            ],
+            "notMerchant": [
+              "space",
+              "hkuspace",
+              "scope",
+              "speed",
+              "acca",
+              "cpa australia",
+              "shenzhen",
+              "macau",
+              "affiliated",
+              "kindergarten",
+              "primary school",
+              "secondary school",
+              "特許公認",
+              "澳洲",
+              "深圳",
+              "澳門",
+              "附屬",
+              "同學會",
+              "校友會",
+              "中學",
+              "小學",
+              "幼稚園",
+              "香港大學專業進修",
+              "港大專業進修",
+              "港大進修",
+              "城大專業進修",
+              "城市大學專業進修",
+              "理大專業",
+              "理工大學專業",
+              "lipace",
+              "李嘉誠專業",
+              "guangzhou",
+              "beijing",
+              "shanghai",
+              "manchester",
+              "london",
+              "北京",
+              "上海",
+              "廣州",
+              "武漢",
+              "南京",
+              "西安",
+              "大連",
+              "天津",
+              "華中",
+              "華南",
+              "華東",
+              "台中",
+              "台北",
+              "中國科",
+              "首都大",
+              "京都大",
+              "成都大",
+              "lingnan college",
+              "lingnan school",
+              "secondary",
+              "clinic",
+              "hospital",
+              "診所",
+              "醫院",
+              "浙江",
+              "合肥",
+              "湖南",
+              "cuscs",
+              "cuhk scs",
+              "school of continuing and professional studies",
+              "school of continuing & professional studies",
+              "school of continuing studies",
+              "中大專業進修",
+              "中大進修",
+              "中文大學進修",
+              "中文大學專業進修",
+              "hkbu cie",
+              "college of international education",
+              "浸大國際學院",
+              "浸會大學國際學院",
+              "hkbu sce",
+              "school of continuing education",
+              "浸大持續教育",
+              "浸會大學持續教育",
+              "lingnan institute of further education",
+              "嶺大持續進修",
+              "嶺南大學持續進修",
+              "hkcc",
+              "hong kong community college",
+              "hk community college",
+              "香港專上學院",
+              "cfa exam",
+              "cfa institute exam",
+              "hkicpa exam",
+              "hkma exam",
+              "香港會計師公會考試",
+              "香港管理專業協會考試",
+              "hong kong institute of certified public accountants exam",
+              "management association exam",
+              "cie",
+              "cfa level 1 exam",
+              "cfa level 2 exam",
+              "cfa level 3 exam",
+              "cfa level i exam",
+              "cfa level ii exam",
+              "cfa level iii exam",
+              "hkicpa qp exam",
+              "school of professional",
+              "school of continuing and professional education",
+              "school of continuing & professional education",
+              "紐約",
+              "倫敦",
+              "曼徹斯特",
+              "東莞",
+              "dongguan",
+              "附中",
+              "保良局",
+              "社區書院",
+              "社區學院",
+              "po leung kuk",
+              "professional and continuing",
+              "都大專業",
+              "都會大學專業"
+            ]
+          },
+          "text": "Hang Seng’s 2.4% covers CFA, HKICPA and HKMA exam fees, not courses. For an exam fee, type “exam”, as in “CFA exam 8000”.",
+          "to": "2026-12-31"
+        },
+        {
+          "when": {
+            "category": [
+              "tuition"
+            ],
+            "not": {
+              "noMerchant": true
+            },
+            "notMerchant": [
+              "cityu",
+              "city university of hong kong",
+              "city university of hk",
+              "香港城市大學",
+              "城大",
+              "cuhk",
+              "chinese university",
+              "chinese u",
+              "中文大學",
+              "中大",
+              "hkbu",
+              "hong kong baptist",
+              "浸會大學",
+              "浸大",
+              "hsuhk",
+              "hang seng university",
+              "恒生大學",
+              "恒大",
+              "hku",
+              "university of hong kong",
+              "university of hk",
+              "香港大學",
+              "港大",
+              "hkust",
+              "hong kong university of science",
+              "香港科技大學",
+              "科大",
+              "polyu",
+              "hong kong polytechnic",
+              "hk polytechnic",
+              "香港理工大學",
+              "理大",
+              "hkmu",
+              "hong kong metropolitan",
+              "香港都會大學",
+              "都大",
+              "eduhk",
+              "education university of hong kong",
+              "香港教育大學",
+              "教大",
+              "lingnan",
+              "嶺南大學",
+              "嶺大",
+              "vtc",
+              "vocational training council",
+              "職業訓練局",
+              "chu hai",
+              "珠海學院",
+              "poly u",
+              "恆生大學",
+              "恆大",
+              "hk baptist",
+              "hk university of science",
+              "hk metropolitan",
+              "hong kong university",
+              "hk university",
+              "=city university",
+              "=city u",
+              "=baptist university",
+              "=baptist u",
+              "=metropolitan university",
+              "=education university",
+              "=polytechnic university",
+              "=university of science and technology",
+              "=university of science & technology",
+              "=hong kong u",
+              "=ust",
+              "=hsu",
+              "=城市大學",
+              "=科技大學",
+              "=理工大學",
+              "=都會大學",
+              "=教育大學",
+              "cfa",
+              "hkicpa",
+              "hkma",
+              "institute of certified public accountants",
+              "management association",
+              "香港會計師公會",
+              "管理專業協會",
+              "space",
+              "hkuspace",
+              "scope",
+              "speed",
+              "acca",
+              "cpa australia",
+              "shenzhen",
+              "macau",
+              "affiliated",
+              "kindergarten",
+              "primary school",
+              "secondary school",
+              "特許公認",
+              "澳洲",
+              "深圳",
+              "澳門",
+              "附屬",
+              "同學會",
+              "校友會",
+              "中學",
+              "小學",
+              "幼稚園",
+              "香港大學專業進修",
+              "港大專業進修",
+              "港大進修",
+              "城大專業進修",
+              "城市大學專業進修",
+              "理大專業",
+              "理工大學專業",
+              "lipace",
+              "李嘉誠專業",
+              "guangzhou",
+              "beijing",
+              "shanghai",
+              "manchester",
+              "london",
+              "北京",
+              "上海",
+              "廣州",
+              "武漢",
+              "南京",
+              "西安",
+              "大連",
+              "天津",
+              "華中",
+              "華南",
+              "華東",
+              "台中",
+              "台北",
+              "中國科",
+              "首都大",
+              "京都大",
+              "成都大",
+              "lingnan college",
+              "lingnan school",
+              "secondary",
+              "clinic",
+              "hospital",
+              "診所",
+              "醫院",
+              "浙江",
+              "合肥",
+              "湖南",
+              "cuscs",
+              "cuhk scs",
+              "school of continuing and professional studies",
+              "school of continuing & professional studies",
+              "school of continuing studies",
+              "中大專業進修",
+              "中大進修",
+              "中文大學進修",
+              "中文大學專業進修",
+              "hkbu cie",
+              "college of international education",
+              "浸大國際學院",
+              "浸會大學國際學院",
+              "hkbu sce",
+              "school of continuing education",
+              "浸大持續教育",
+              "浸會大學持續教育",
+              "lingnan institute of further education",
+              "嶺大持續進修",
+              "嶺南大學持續進修",
+              "hkcc",
+              "hong kong community college",
+              "hk community college",
+              "香港專上學院",
+              "cfa exam",
+              "cfa institute exam",
+              "hkicpa exam",
+              "hkma exam",
+              "香港會計師公會考試",
+              "香港管理專業協會考試",
+              "hong kong institute of certified public accountants exam",
+              "management association exam",
+              "cie",
+              "cfa level 1 exam",
+              "cfa level 2 exam",
+              "cfa level 3 exam",
+              "cfa level i exam",
+              "cfa level ii exam",
+              "cfa level iii exam",
+              "hkicpa qp exam",
+              "school of professional",
+              "school of continuing and professional education",
+              "school of continuing & professional education",
+              "紐約",
+              "倫敦",
+              "曼徹斯特",
+              "東莞",
+              "dongguan",
+              "附中",
+              "保良局",
+              "社區書院",
+              "社區學院",
+              "po leung kuk",
+              "professional and continuing",
+              "都大專業",
+              "都會大學專業"
+            ]
+          },
+          "text": "Hang Seng’s 2.4% isn’t counted, because the app doesn’t find this school on the bank’s list. Try its full name, for example “Lingnan University”.",
+          "to": "2026-12-31"
+        },
+        {
+          "when": {
+            "payment": [
+              "billpay"
+            ],
+            "not": {
+              "category": [
+                "tuition"
+              ]
+            },
+            "merchant": [
+              "cityu",
+              "city university of hong kong",
+              "city university of hk",
+              "香港城市大學",
+              "城大",
+              "cuhk",
+              "chinese university",
+              "chinese u",
+              "中文大學",
+              "中大",
+              "hkbu",
+              "hong kong baptist",
+              "浸會大學",
+              "浸大",
+              "hsuhk",
+              "hang seng university",
+              "恒生大學",
+              "恒大",
+              "hku",
+              "university of hong kong",
+              "university of hk",
+              "香港大學",
+              "港大",
+              "hkust",
+              "hong kong university of science",
+              "香港科技大學",
+              "科大",
+              "polyu",
+              "hong kong polytechnic",
+              "hk polytechnic",
+              "香港理工大學",
+              "理大",
+              "hkmu",
+              "hong kong metropolitan",
+              "香港都會大學",
+              "都大",
+              "eduhk",
+              "education university of hong kong",
+              "香港教育大學",
+              "教大",
+              "lingnan",
+              "嶺南大學",
+              "嶺大",
+              "vtc",
+              "vocational training council",
+              "職業訓練局",
+              "chu hai",
+              "珠海學院",
+              "poly u",
+              "恆生大學",
+              "恆大",
+              "hk baptist",
+              "hk university of science",
+              "hk metropolitan",
+              "hong kong university",
+              "hk university",
+              "=city university",
+              "=city u",
+              "=baptist university",
+              "=baptist u",
+              "=metropolitan university",
+              "=education university",
+              "=polytechnic university",
+              "=university of science and technology",
+              "=university of science & technology",
+              "=hong kong u",
+              "=ust",
+              "=hsu",
+              "=城市大學",
+              "=科技大學",
+              "=理工大學",
+              "=都會大學",
+              "=教育大學",
+              "cuscs",
+              "cuhk scs",
+              "school of continuing and professional studies",
+              "school of continuing & professional studies",
+              "school of continuing studies",
+              "中大專業進修",
+              "中大進修",
+              "中文大學進修",
+              "中文大學專業進修",
+              "hkbu cie",
+              "college of international education",
+              "浸大國際學院",
+              "浸會大學國際學院",
+              "hkbu sce",
+              "school of continuing education",
+              "浸大持續教育",
+              "浸會大學持續教育",
+              "lingnan institute of further education",
+              "嶺大持續進修",
+              "嶺南大學持續進修",
+              "hkcc",
+              "hong kong community college",
+              "hk community college",
+              "香港專上學院",
+              "cie"
+            ],
+            "notMerchant": [
+              "space",
+              "hkuspace",
+              "scope",
+              "speed",
+              "acca",
+              "cpa australia",
+              "shenzhen",
+              "macau",
+              "affiliated",
+              "kindergarten",
+              "primary school",
+              "secondary school",
+              "特許公認",
+              "澳洲",
+              "深圳",
+              "澳門",
+              "附屬",
+              "同學會",
+              "校友會",
+              "中學",
+              "小學",
+              "幼稚園",
+              "香港大學專業進修",
+              "港大專業進修",
+              "港大進修",
+              "城大專業進修",
+              "城市大學專業進修",
+              "理大專業",
+              "理工大學專業",
+              "lipace",
+              "李嘉誠專業",
+              "guangzhou",
+              "beijing",
+              "shanghai",
+              "manchester",
+              "london",
+              "北京",
+              "上海",
+              "廣州",
+              "武漢",
+              "南京",
+              "西安",
+              "大連",
+              "天津",
+              "華中",
+              "華南",
+              "華東",
+              "台中",
+              "台北",
+              "中國科",
+              "首都大",
+              "京都大",
+              "成都大",
+              "lingnan college",
+              "lingnan school",
+              "診所",
+              "醫院",
+              "浙江",
+              "合肥",
+              "湖南",
+              "school of professional",
+              "school of continuing and professional education",
+              "school of continuing & professional education",
+              "紐約",
+              "倫敦",
+              "曼徹斯特",
+              "東莞",
+              "dongguan",
+              "附中",
+              "保良局",
+              "社區書院",
+              "社區學院",
+              "po leung kuk",
+              "professional and continuing",
+              "都大專業",
+              "都會大學專業"
+            ]
+          },
+          "text": "Is this tuition? Hang Seng pays more on it. Tap Edit details, then Category: Tuition.",
+          "to": "2026-12-31"
+        }
       ]
     },
     {
@@ -2039,11 +3311,11 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-world-2027",
@@ -2075,7 +3347,7 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2113,11 +3385,11 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-dining-2027",
@@ -2149,7 +3421,7 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2273,11 +3545,11 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-home-2027",
@@ -2411,7 +3683,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2549,11 +3821,11 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-shopping-2027",
@@ -2690,7 +3962,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2802,11 +4074,11 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-lifestyle-2027",
@@ -2927,7 +4199,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2991,7 +4263,7 @@
             ]
           },
           "cap": {
-            "spend": 30000.0,
+            "spend": 30000,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -3069,10 +4341,16 @@
         },
         {
           "payment": [
-            "ewallet",
+            "ewallet"
+          ],
+          "rate": 0.004,
+          "label": "Paying through an e-wallet (PayMe, AlipayHK, WeChat Pay) earns basic 0.4% only"
+        },
+        {
+          "payment": [
             "ewallet_topup"
           ],
-          "label": "E-wallet payments and top-ups (PayMe, Alipay, WeChat Pay) earn nothing"
+          "label": "E-wallet top-ups earn nothing"
         },
         {
           "payment": [
@@ -3089,7 +4367,10 @@
           "label": "Octopus auto top-up earns basic 0.4% only"
         }
       ],
-      "feeNote": "HSBC fee schedule via MoneyHero/MoneySmart: 1.95% foreign currency (includes the network fee); 1% on HKD transactions outside HK or with non-HK merchants.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
+      "feeSources": [
+        "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/key-fact-statement.pdf"
+      ],
       "crediting": {
         "basis": "block-carry",
         "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
@@ -3197,7 +4478,8 @@
             "pool": "dbs-eminent-vs-5",
             "label": "Dining, medical, sport 5%"
           },
-          "note": "One purchase must be HK$300 or more. Food counters in hotels, banquets, department stores, clubs and vets don't count. DBS decides by merchant code."
+          "note": "One purchase must be HK$300 or more. Food counters in hotels, banquets, department stores, clubs and vets don't count. DBS decides by merchant code.",
+          "registrationNextDay": true
         },
         {
           "kind": "bonus",
@@ -3217,13 +4499,61 @@
           "id": "dbs-eminent-vs-1",
           "label": "Other shopping 1% (first HK$20,000 a month)",
           "rate": 0.006,
-          "when": {},
+          "when": {
+            "not": {
+              "minAmount": 300,
+              "any": [
+                {
+                  "category": [
+                    "dining"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "decathlon",
+                    "nike",
+                    "adidas",
+                    "lululemon",
+                    "under armour",
+                    "new balance",
+                    "asics",
+                    "puma",
+                    "skechers",
+                    "columbia",
+                    "marathon sports",
+                    "gigasports",
+                    "royal sporting house",
+                    "pure",
+                    "snap fitness",
+                    "square fitness",
+                    "anytime fitness",
+                    "24/7 fitness",
+                    "fitness",
+                    "gym",
+                    "clinic",
+                    "doctor",
+                    "dentist",
+                    "dental",
+                    "hospital",
+                    "medical",
+                    "診所",
+                    "醫生",
+                    "牙醫",
+                    "醫院",
+                    "健身"
+                  ]
+                }
+              ]
+            }
+          },
           "cap": {
             "spend": 20000,
             "per": "month",
             "pool": "dbs-eminent-vs-1",
             "label": "Other shopping 1%"
-          }
+          },
+          "note": "Dining, medical, sportswear and gym spending of HK$300 or more never earns this 1%: above the 5% cap it drops to the basic 0.4% (2026 terms, clause 5).",
+          "registrationNextDay": true
         }
       ],
       "exclude": [
@@ -3234,23 +4564,25 @@
             "insurance"
           ],
           "rate": 0,
-          "label": "Bill payments earn nothing; tax and insurance treated the same (not confirmed in the terms)"
+          "label": "Tax, bill payments and insurance earn nothing (DBS terms 3.3)"
         },
         {
           "payment": [
-            "billpay",
-            "octopus"
+            "billpay"
           ],
           "rate": 0,
-          "label": "Bill payments and Octopus auto top-up earn nothing in this programme"
+          "label": "Bill payments earn nothing"
         },
         {
           "payment": [
-            "ewallet",
-            "ewallet_topup"
+            "octopus"
           ],
           "rate": 0.004,
-          "label": "E-wallets: counted at the basic 0.4% (DBS only counts the first HK$5,000 a month)"
+          "label": "Octopus auto top-up earns basic 0.4% only",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+          ]
         },
         {
           "regionCurrency": "overseas-hkd",
@@ -3258,12 +4590,32 @@
           "label": "HKD charged by a merchant outside Hong Kong earns nothing"
         }
       ],
-      "feeNote": "DBS key facts statement: 1.95% foreign currency; the 1% card-network charge on HKD transactions outside Hong Kong is passed on.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
+      "feeSources": [
+        "https://dbs.com.hk/personal/credit-cards/key-statement-tnc.htm"
+      ],
       "aliases": [
         "Eminent Visa Signature",
         "DBS Eminent Visa Signature",
         "DBS Eminent Signature",
         "Eminent Signature"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet",
+          "label": "DBS e-wallet and Octopus limit",
+          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Paying a shop by Apple Pay, Google Pay or Samsung Pay isn't e-wallet spending, but topping up Octopus through them is. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder. Eminent's 5% and 1% pay on e-wallets within that HK$5,000, but not on Octopus auto top-up (2026 terms, clauses 5 to 7).",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
+          ]
+        }
       ]
     },
     {
@@ -3356,7 +4708,8 @@
             "pool": "dbs-eminent-pt-5",
             "label": "Dining, medical, sport 5%"
           },
-          "note": "One purchase must be HK$300 or more. Food counters in hotels, banquets, department stores, clubs and vets don't count. DBS decides by merchant code."
+          "note": "One purchase must be HK$300 or more. Food counters in hotels, banquets, department stores, clubs and vets don't count. DBS decides by merchant code.",
+          "registrationNextDay": true
         },
         {
           "kind": "bonus",
@@ -3376,13 +4729,61 @@
           "id": "dbs-eminent-pt-1",
           "label": "Other shopping 1% (first HK$15,000 a month)",
           "rate": 0.006,
-          "when": {},
+          "when": {
+            "not": {
+              "minAmount": 300,
+              "any": [
+                {
+                  "category": [
+                    "dining"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "decathlon",
+                    "nike",
+                    "adidas",
+                    "lululemon",
+                    "under armour",
+                    "new balance",
+                    "asics",
+                    "puma",
+                    "skechers",
+                    "columbia",
+                    "marathon sports",
+                    "gigasports",
+                    "royal sporting house",
+                    "pure",
+                    "snap fitness",
+                    "square fitness",
+                    "anytime fitness",
+                    "24/7 fitness",
+                    "fitness",
+                    "gym",
+                    "clinic",
+                    "doctor",
+                    "dentist",
+                    "dental",
+                    "hospital",
+                    "medical",
+                    "診所",
+                    "醫生",
+                    "牙醫",
+                    "醫院",
+                    "健身"
+                  ]
+                }
+              ]
+            }
+          },
           "cap": {
             "spend": 15000,
             "per": "month",
             "pool": "dbs-eminent-pt-1",
             "label": "Other shopping 1%"
-          }
+          },
+          "note": "Dining, medical, sportswear and gym spending of HK$300 or more never earns this 1%: above the 5% cap it drops to the basic 0.4% (2026 terms, clause 5).",
+          "registrationNextDay": true
         }
       ],
       "exclude": [
@@ -3393,23 +4794,25 @@
             "insurance"
           ],
           "rate": 0,
-          "label": "Bill payments earn nothing; tax and insurance treated the same (not confirmed in the terms)"
+          "label": "Tax, bill payments and insurance earn nothing (DBS terms 3.3)"
         },
         {
           "payment": [
-            "billpay",
-            "octopus"
+            "billpay"
           ],
           "rate": 0,
-          "label": "Bill payments and Octopus auto top-up earn nothing in this programme"
+          "label": "Bill payments earn nothing"
         },
         {
           "payment": [
-            "ewallet",
-            "ewallet_topup"
+            "octopus"
           ],
           "rate": 0.004,
-          "label": "E-wallets: counted at the basic 0.4% (DBS only counts the first HK$5,000 a month)"
+          "label": "Octopus auto top-up earns basic 0.4% only",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+          ]
         },
         {
           "regionCurrency": "overseas-hkd",
@@ -3417,12 +4820,32 @@
           "label": "HKD charged by a merchant outside Hong Kong earns nothing"
         }
       ],
-      "feeNote": "DBS key facts statement: 1.95% foreign currency; the 1% card-network charge on HKD transactions outside Hong Kong is passed on.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
+      "feeSources": [
+        "https://dbs.com.hk/personal/credit-cards/key-statement-tnc.htm"
+      ],
       "aliases": [
         "Eminent Visa Platinum",
         "DBS Eminent Visa Platinum",
         "DBS Eminent Platinum",
         "Eminent Platinum"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet",
+          "label": "DBS e-wallet and Octopus limit",
+          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Paying a shop by Apple Pay, Google Pay or Samsung Pay isn't e-wallet spending, but topping up Octopus through them is. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder. Eminent's 5% and 1% pay on e-wallets within that HK$5,000, but not on Octopus auto top-up (2026 terms, clauses 5 to 7).",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
+          ]
+        }
       ]
     },
     {
@@ -3495,7 +4918,16 @@
             "https://www.mrmiles.hk/dbs-black-card-world-master/",
             "https://flyformiles.hk/3009/dbs-black-world-mastercard"
           ],
-          "note": "Extra capped at DBS$240 a month and DBS$2,880 for 2026."
+          "note": "Extra capped at DBS$240 a month and DBS$2,880 for 2026.",
+          "goalPer": "month",
+          "registrationNextDay": true,
+          "goalWhen": {
+            "not": {
+              "fxCurrency": [
+                "MOP"
+              ]
+            }
+          }
         }
       ],
       "exclude": [
@@ -3506,7 +4938,7 @@
             "insurance"
           ],
           "rate": 0,
-          "label": "Tax, bills and insurance treated as earning nothing (excluded from the extra reward; basic not confirmed)"
+          "label": "Tax, bill payments and insurance earn nothing (DBS terms 3.3)"
         },
         {
           "payment": [
@@ -3525,10 +4957,13 @@
         {
           "regionCurrency": "overseas-hkd",
           "rate": 0,
-          "label": "HKD charged by a merchant outside Hong Kong: treated as earning nothing (not confirmed)"
+          "label": "HKD charged by a merchant outside Hong Kong earns nothing (DBS terms 3.3)"
         }
       ],
-      "feeNote": "DBS key facts statement: 1.95% foreign currency; the 1% card-network charge on HKD transactions outside Hong Kong is passed on.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
+      "feeSources": [
+        "https://dbs.com.hk/personal/credit-cards/key-statement-tnc.htm"
+      ],
       "aliases": [
         "DBS Black World Mastercard",
         "DBS Black World",
@@ -3538,6 +4973,23 @@
         "DBS Black card",
         "DBS Black",
         "Black World"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet",
+          "label": "DBS e-wallet and Octopus limit",
+          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Paying a shop by Apple Pay, Google Pay or Samsung Pay isn't e-wallet spending, but topping up Octopus through them is. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
+          ]
+        }
       ]
     },
     {
@@ -3624,10 +5076,10 @@
             ]
           },
           "cap": {
-            "spend": 15972,
+            "spend": 15971.83,
             "per": "statement",
             "pool": "citi-rw",
-            "label": "Shopping and entertainment 8.1X"
+            "label": "Extra points, counted as 8.1X shopping"
           },
           "sources": [
             "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
@@ -3652,15 +5104,17 @@
             ]
           },
           "cap": {
-            "spend": 66705,
+            "spend": 15971.83,
             "per": "statement",
-            "pool": "citi-rw-mobile",
-            "label": "Mobile payment 2.7X"
+            "pool": "citi-rw",
+            "weight": 0.23943661971830987,
+            "label": "Extra points, counted as 8.1X shopping"
           },
           "sources": [
             "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
             "https://www.mrmiles.hk/citi-rewards/"
-          ]
+          ],
+          "note": "Extra points stop at 113,400 a statement, shared with the shopping and entertainment bonus. On mobile payments alone that is about HK$66,700."
         }
       ],
       "exclude": [
@@ -3675,15 +5129,30 @@
         },
         {
           "payment": [
-            "billpay",
-            "octopus",
+            "billpay"
+          ],
+          "rate": 0,
+          "label": "Online bill payments earn no points"
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 1,
+          "label": "Octopus auto top-up: counted at the basic point only (Citi's terms exclude it from extra points)"
+        },
+        {
+          "payment": [
             "ewallet_topup"
           ],
           "rate": 0,
-          "label": "Bill payments and top-ups earn no points"
+          "label": "E-wallet top-ups: treated as no points, because Citi's terms don't say"
         }
       ],
-      "feeNote": "Citi: 1.95% foreign currency and 1% on HKD transactions abroad (MoneySmart fee table for Citi cards).",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Citi fee schedule, 1 Dec 2025).",
+      "feeSources": [
+        "https://www.citibank.com.hk/english/credit-cards/pdf/fee-schedule.pdf"
+      ],
       "crediting": {
         "basis": "round-points",
         "pointsPerUnit": 1,
@@ -3716,11 +5185,13 @@
           "rate": 0.16666666666666666,
           "when": {},
           "sources": [
+            "https://av.sc.com/hk/content/docs/hk-cx-t0-tnc.pdf",
             "https://www.sc.com/hk/credit-cards/asiamiles/",
             "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms",
             "https://www.mrmiles.hk/scb/",
             "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
-          ]
+          ],
+          "note": "Octopus auto top-up earns this rate too: the bank's terms count it as eligible spending."
         },
         {
           "id": "sc-dining",
@@ -3803,11 +5274,17 @@
         {
           "category": [
             "tax",
-            "bills",
             "insurance"
           ],
           "rate": 0,
-          "label": "Tax, bill payments and insurance earn no miles"
+          "label": "Tax and insurance earn no miles"
+        },
+        {
+          "category": [
+            "bills"
+          ],
+          "rate": 0,
+          "label": "Bills treated as earning no miles (bills paid through the bank are excluded; one the company charges to the card directly may earn HK$6 a mile)"
         },
         {
           "payment": [
@@ -3824,7 +5301,10 @@
           "label": "E-wallet top-ups (Alipay, Octopus Wallet, FPS) earn no miles"
         }
       ],
-      "feeNote": "1.95% foreign currency (MoneySmart). The 1% on HKD transactions abroad is assumed from other Hong Kong banks.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Standard Chartered key facts statement, 27 Apr 2025).",
+      "feeSources": [
+        "https://av.sc.com/hk/content/docs/hk-cc-cathaycard-kfs.pdf"
+      ],
       "aliases": [
         "Standard Chartered Cathay Mastercard",
         "Standard Chartered Cathay",
@@ -3835,6 +5315,14 @@
         "Cathay card",
         "Asia Miles card",
         "渣打國泰"
+      ],
+      "unsure": [
+        {
+          "payment": [
+            "ewallet"
+          ],
+          "text": "Not confirmed: with AlipayHK, WeChat Pay or PayMe you may earn less than this, or nothing."
+        }
       ]
     },
     {
@@ -3853,6 +5341,7 @@
           "rate": 0.015,
           "when": {},
           "sources": [
+            "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf",
             "https://www.sc.com/hk/credit-cards/simplycash/",
             "https://www.mrmiles.hk/scb-simply-cash-back/",
             "https://flyformiles.hk/7975"
@@ -3869,6 +5358,7 @@
             ]
           },
           "sources": [
+            "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf",
             "https://www.sc.com/hk/credit-cards/simplycash/",
             "https://www.mrmiles.hk/scb-simply-cash-back/",
             "https://flyformiles.hk/7975"
@@ -3903,7 +5393,7 @@
             "octopus"
           ],
           "rate": 0,
-          "label": "Octopus auto top-up earns nothing since 28 June 2026"
+          "label": "Octopus auto top-up earns nothing"
         },
         {
           "payment": [
@@ -3913,7 +5403,10 @@
           "label": "E-wallet top-ups and transfers earn nothing"
         }
       ],
-      "feeNote": "1.95% foreign currency (Mr Miles, HongKongCard, MoneySmart). Paying in HKD abroad earns 1.5% (MilesMap); the 1% fee on it is assumed from other Hong Kong banks.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Standard Chartered key facts statement, 27 Apr 2025).",
+      "feeSources": [
+        "https://av.sc.com/hk/content/docs/hk-cc-simplycashcard-kfs.pdf"
+      ],
       "aliases": [
         "Standard Chartered Simply Cash Visa Card",
         "Standard Chartered Simply Cash card",
@@ -3927,6 +5420,14 @@
         "SimplyCash",
         "渣打Simply Cash",
         "渣打 Simply Cash"
+      ],
+      "unsure": [
+        {
+          "payment": [
+            "ewallet"
+          ],
+          "text": "Not confirmed: with AlipayHK, WeChat Pay or PayMe you may earn less than this, or nothing."
+        }
       ]
     }
   ],
@@ -3953,7 +5454,7 @@
   ],
   "choices": {
     "ryc": {
-      "label": "Your HSBC extra 5X (最紅自主獎賞) is on",
+      "label": "Extra 5X on (最紅自主獎賞)",
       "default": "world",
       "options": {
         "dining": "Dining in Hong Kong (賞滋味)",
@@ -3964,7 +5465,7 @@
       }
     },
     "tg": {
-      "label": "Your HSBC Travel Guru level",
+      "label": "Travel Guru level",
       "default": "none",
       "options": {
         "none": "Not a member",
@@ -3973,5 +5474,14 @@
         "guru": "GURU: 6% extra overseas"
       }
     }
+  },
+  "mileValue": {
+    "default": 0.1,
+    "basis": "assumption",
+    "note": "We found no bank that says what a mile is worth when you spend it. HK$0.10 is this app's estimate, and it equals HSBC's own choice of HK$1 or 10 miles. Change it to what your flights are worth.",
+    "sources": [
+      "https://av.sc.com/hk/content/docs/hk-amtd-tnc.pdf"
+    ],
+    "sourceNote": "Standard Chartered charges HK$0.1 for each mile taken back on its Asia Miles time deposit (clause 5, from 1 Dec 2026). A penalty, not a value when spent."
   }
 }

@@ -102,6 +102,24 @@ for (const c of set.targetCases || []) {
   }
 }
 
+// The Hang Seng tuition target counts exactly what the card's own tuition rates pay on.
+{
+  const earn = rules.cards.find((c) => c.id === "hs-cuhk").earn, when = (id) => earn.find((e) => e.id === id).when;
+  const got = promos.promos.find((p) => p.id === "hs-tuition-2026").requirements[0].onlyWhen;
+  check("hs-tuition-2026", "target matches the rates", JSON.stringify(got) === JSON.stringify({ any: [when("cuhk-tuition-ebanking"), when("cuhk-tuition")] }), "onlyWhen differs from rules.json");
+}
+
+// Every spend target must say where spend counts (onlyWhen, or anyRegion: true once the terms are read)
+// and leave out tax, unless it is marked "unchecked" with what isn't confirmed. Added 26 Dec 2026 after the
+// HSBC tax target counted HKD charged by overseas merchants (Agoda) that its terms leave out.
+for (const p of promos.promos) for (const r of p.requirements || []) {
+  if (r.onlyCategory) continue;
+  const where = !!r.onlyWhen || r.anyRegion === true;
+  const tax = (r.excludeCategory || []).includes("tax");
+  check("lint: " + p.id + "." + r.id, "where spend counts and tax excluded, or marked unchecked", (where && tax) || typeof r.unchecked === "string",
+    "onlyWhen/anyRegion " + where + ", tax excluded " + tax);
+}
+
 let fieldsOk = 0, fieldsTotal = 0;
 for (const c of parseSet.cases) {
   const r = P.quickParse(c.text);
@@ -109,6 +127,56 @@ for (const c of parseSet.cases) {
     fieldsTotal++;
     if (check("parse: " + c.text, k, r[k] === v, "want " + v + " got " + r[k])) fieldsOk++;
   }
+}
+
+// Miles and cash rates: the amounts the banks publish, typed out by hand (read 25 Dec 2026), and a source for every rate.
+const PUBLISHED = { RC: [10, 1], MILE: [1500, 1500], CPT: [1200, 18000], DBSB: [1000, 48], DBSE: [1000, 72], CXM: [1, 1], FUN: [0, 1], SCC: [0, 1], KD: [0, 1] }; // [miles, units]
+for (const [id, u] of Object.entries(rules.units)) {
+  const [miles, units] = PUBLISHED[id] || [];
+  check("unit " + id, "miles rate", units > 0 && Math.abs(u.miles * units - miles) < 0.001, "got " + u.miles);
+  check("unit " + id, "says where each rate comes from", ["bank", "absent"].includes(u.milesBasis) && ["bank", "app", "example", "blog", "absent"].includes(u.cashBasis) && !!u.checked && (id === "KD" || (u.sources || []).length > 0));
+}
+
+// Standard Chartered's terms are unclear on paying by AlipayHK or WeChat Pay: the answer must say so, and only then.
+for (const id of ["sc-cathay", "sc-simply"]) for (const payment of ["ewallet", "card", "ewallet_topup"]) {
+  const r = E.recommend(rules, { date: "2026-12-26", amount: 500, payment }, [id], [], {})[0];
+  check(id + " " + payment, "unclear-terms warning", (r.unsure.length > 0) === (payment === "ewallet"));
+}
+
+// CUHK tuition by card: point to e-Banking, whichever card wins; no tip once it is paid that way, at a listed college, or after the offer ends.
+for (const [label, p, want] of [["by card", { merchant: "CUHK" }, 1], ["no school named", {}, 1], ["by e-Banking", { merchant: "CUHK", payment: "billpay" }, 0], ["listed college", { merchant: "HKCC" }, 0], ["exam body without the word exam", { merchant: "HKICPA" }, 1], ["exam fee", { merchant: "HKICPA exam" }, 0], ["a school's bill that may be tuition", { merchant: "HKU library fee", payment: "billpay", category: undefined }, 1], ["school not recognised", { merchant: "LU" }, 1], ["bare Hong Kong name", { merchant: "City University", payment: "billpay" }, 0], ["2027", { date: "2027-01-05" }, 0]]) {
+  const r = E.recommend(rules, Object.assign({ date: "2026-12-26", amount: 5000, category: "tuition" }, p), ["hs-cuhk", "citi-pm"], [], {});
+  check("tuition tip " + label, "tips", r.flatMap((x) => x.tips).length === want);
+}
+
+// From typed words to HK$ on the Hang Seng CUHK card: only the places in clause 6 of the tuition offer earn 2.4%, paid the right way.
+for (const [text, want] of [
+  ["CUHK tuition 5000 e-banking", 120], ["The University of Hong Kong tuition 5000 online banking", 120], ["Hong Kong Baptist University tuition 5000 e-banking", 120], ["嶺南大學學費 5000 網上理財", 120], ["香港珠海學院學費 5000 網上理財", 120], ["VTC tuition 5000 e-banking", 120],
+  ["HKUST tuition 5000", 20], ["CUHK tuition 5000", 20], ["VTC tuition 5000 PPS", 20],
+  ["HKU SPACE course fee 5000 e-banking", 0], ["香港大學專業進修學院學費 5000 網上理財", 0], ["Harrow tuition 5000 e-banking", 0], ["ACCA exam fee 3000 e-banking", 0], ["CUHK Shenzhen tuition 5000 hkd online banking", -50], ["tuition 5000 e-banking", 0],
+  ["Hong Kong Community College tuition 5000", 120], ["School of Continuing and Professional Studies CUHK tuition 5000", 120], ["中大專業進修學院學費 5000", 120], ["HKBU College of International Education tuition 5000", 120], ["Lingnan Institute of Further Education tuition 5000", 120],
+  ["HKCC tuition 5000 e-banking", 100],
+  ["CFA exam 8000", 192], ["HKICPA QP exam 3000", 72], ["Hong Kong Institute of Certified Public Accountants exam fee 3000", 72], ["香港會計師公會考試費 3000", 72], ["Hong Kong Management Association exam fee 1000", 24],
+  ["特許公認會計師公會考試費 3000", 12], ["澳洲會計師公會考試費 3000", 12], ["CPA Australia exam fee 3000", 12], ["HKMA diploma course fee 5000", 20], ["Kaplan CFA course fee 8000", 32],
+  ["Eslite 500", 12], ["Academic and Professional Book Centre 500", 12], ["HKCC canteen 100", 0], ["3 course dinner near HKU 500", 2], ["5000 Education University tuition e-banking", 120], ["tuition fee Baptist University 5000 e-banking", 120], ["HK$5000 Metropolitan University tuition e-banking", 120],
+  ["交理工大學學費 5000 網上理財", 120], ["繳交科技大學學費 5000 網上理財", 120], ["港大李嘉誠醫學院學費 5000 網上理財", 120], ["Hong Kong University tuition 5000 e-banking", 120], ["City University tuition 5000 e-banking", 120],
+  ["Poly U tuition 5000 e-banking", 120], ["恆生大學學費 5000 網上理財", 120], ["HKU semester fee 5000 e-banking", 120], ["CFA考試教材 1000", 4], ["CUHK fees 5000 e-banking", 120], ["幫囡囡交香港大學學費 5000元 網上理財", 120], ["City University school fee 5000 e-banking", 120], ["paid City University fee 5000 e-banking today", 120], ["Baptist University composition fee 5000 bank bill payment", 120], ["HKCC semester fee 5000", 120], ["香港專上學院學期費 5000", 120], ["HKU library fee 5000", 20], ["HKCC semester fee 5000 e-banking", 100], ["HKU fee 5000 bank bill payment", 120], ["paid HKU fee 5000 e-banking today", 120], ["HKU composition fee 5000 e-banking", 120], ["港大學期費 5000 網上理財", 120], ["The Chinese University of Hong Kong fee 5000 e-banking", 120], ["HKUST accommodation fee 8000 e-banking", 0], ["PolyU student halls fee 8000 e-banking", 0], ["CUHK medical centre fee 3000 e-banking", 0], ["Lingnan Garden management fee 2500 e-banking", 0],
+  ["HKU School of Professional and Continuing Education tuition 5000 e-banking", 0], ["Hong Kong University School of Professional and Continuing Education tuition 5000 e-banking", 0], ["CityU School of Continuing and Professional Education tuition 5000 e-banking", 0], ["PolyU School of Professional Education and Executive Development tuition 5000 e-banking", 0], ["HKMU Li Ka Shing School of Professional and Continuing Education tuition 5000 e-banking", 0], ["CUHK School of Continuing and Professional Studies tuition 5000", 120], ["golf course green fee CUHK 1000", 4], ["中大醫院 身體檢查課程 1000", 4], ["台灣會計師公會考試費 3000 hkd", -105.38], ["Lingnan Hang Yee Memorial Secondary tuition 5000 e-banking", 0], ["CityU residence semester rent 7000", 28],
+  ["CFA考試班 8000", 32], ["CFA exam books 800", 3], ["CFA exam tutorial 3000", 12], ["Lingnan tuition 5000 e-banking", 120], ["Chu Hai tuition 5000 e-banking", 120], ["Lingnan University tuition 5000 e-banking", 120],
+  ["理工大學學費 5000 網上理財", 120], ["北京理工大學學費 5000 hkd 網上理財", -50], ["Manchester Metropolitan University tuition 5000 e-banking", 0], ["HKMU LiPACE tuition 5000 e-banking", 0], ["piano tuition 3000", 12],
+]) {
+  const q = P.quickParse(text), r = E.recommend(rules, Object.assign({ date: "2026-12-26" }, q), ["hs-cuhk"], [], {})[0];
+  check("typed: " + text, "HK$", Math.abs(r.net - want) < 0.01, "want " + want + " got " + r.net + " (" + [q.merchant, q.category, q.payment, q.currency].join(", ") + ")");
+}
+// 元 is Hong Kong dollars here, and the local money in a named place
+for (const [text, cur] of [["晚飯 500元", undefined], ["惠康 200元", undefined], ["元朗 晚飯 300元", undefined], ["深圳 晚飯 300元", "CNY"], ["淘寶 200元", "CNY"], ["台北 晚飯 800元", "TWD"], ["東京拉麵 1000元", "JPY"], ["晚飯 1000日元", "JPY"], ["晚飯 100美元", "USD"],
+  ["日幣3000元 晚飯", "JPY"], ["Korean bbq 30000won", "KRW"], ["台灣餐廳 800 NTD", "TWD"], ["CA$100 dinner", "CAD"], ["澳洲牛扒 AU$50", "AUD"], ["新加坡餐廳 SG$80", "SGD"], ["澳門餐廳 500", "MOP"], ["日本超市 3000", "JPY"], ["參加元朗 晚飯 300", undefined], ["wonton 60", undefined], ["won ton 60", undefined], ["Korean bbq 30k won", "KRW"], ["3萬won 燒肉", "KRW"], ["新元朗中心 晚飯 300", undefined], ["生日蛋糕 2鎊 380", undefined], ["晚飯 80新元", "SGD"], ["晚飯 30英鎊", "GBP"], ["酒店 1000加元", "CAD"], ["日本料理 500元", undefined], ["日本菜 500", undefined], ["Japanese restaurant 500", undefined], ["Korean bbq 300", undefined], ["台灣牛肉麵 90", undefined], ["Tokyo flight 3000", undefined], ["Tokyo dinner 3000", "JPY"], ["日本 晚飯 3000", "JPY"], ["首爾 晚飯 30000", "KRW"]]) {
+  const q = P.quickParse(text);
+  check("元: " + text, "currency", q.fxCurrency === cur && (cur || q.region === "hk"), "got " + q.fxCurrency + " " + q.region);
+}
+{
+  const r = E.recommend(rules, { date: "2026-12-26", amount: 5000, currency: "fx", fxCurrency: "TWD", region: "overseas", merchant: "Eslite" }, ["hs-cuhk"], [], {})[0];
+  check("Eslite in Taipei", "basic rate only", r.units === 20, "got " + r.units);
 }
 
 const summary = {

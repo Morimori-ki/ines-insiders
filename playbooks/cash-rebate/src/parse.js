@@ -5,13 +5,13 @@
  * Foreign amounts are converted with APPROX rates (HKD per unit) — rough, labelled as such.
  */
 (function (root) {
-  const APPROX = { date: "2026-12", JPY: 0.052, CNY: 1.08, KRW: 0.0056, TWD: 0.24, THB: 0.22, MOP: 0.97, SGD: 5.8, USD: 7.78, EUR: 8.4, GBP: 9.9, AUD: 5.1 };
+  const APPROX = { date: "2026-12", JPY: 0.052, CNY: 1.08, KRW: 0.0056, TWD: 0.24, THB: 0.22, MOP: 0.97, SGD: 5.8, USD: 7.78, EUR: 8.4, GBP: 9.9, AUD: 5.1, CAD: 5.5, NZD: 4.4 };
 
   // currency tokens, checked in order (longer/more specific first)
   const CUR = [
-    [/hk\$|hkd|港幣|港元/i, "HKD"], [/nt\$|twd|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/s\$|sgd|新加坡元|新幣/i, "SGD"],
-    [/a\$|aud|澳元|澳幣/i, "AUD"], [/rmb|cny|人民幣|￥(?=\s*\d)|元(?!朗)/i, "CNY"], [/jpy|yen|円|日圓|日元/i, "JPY"], [/¥/, "JPY?"],
-    [/₩|krw|\bwon\b|韓圜|韓元/i, "KRW"], [/฿|thb|baht|泰銖/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|英鎊/i, "GBP"],
+    [/hk\$|hkd|港幣|港元/i, "HKD"], [/(?<![a-z])nt\$|twd|(?<![a-z])ntd(?![a-z])|\d\s*(?:k|萬)?\s*台元(?!朗)|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/(?<![a-z])sg?\$|sgd|\d\s*(?:k|萬)?\s*新元(?!朗)|新加坡元|新幣|坡元|坡幣|坡紙/i, "SGD"],
+    [/(?<![a-z])au?\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/(?<![a-z])ca?\$|(?<![a-z])cad(?![a-z])|加元(?![旦朗宵])|加幣/i, "CAD"], [/nz\$|nzd|紐元|紐幣/i, "NZD"], [/rmb|cny|人民幣|￥(?=\s*\d)/i, "CNY"], [/jpy|yen|円|日圓|日元|日幣/i, "JPY"], [/¥/, "JPY?"],
+    [/₩|krw|(?:\d\s*(?:k|萬)?|korean)\s*won(?![a-z]|[ -]?ton)|韓圜|韓元|韓幣/i, "KRW"], [/฿|thb|baht|泰銖|泰幣/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|英鎊/i, "GBP"],
   ];
   const PLACES = [
     [/japan|tokyo|osaka|kyoto|fukuoka|sapporo|okinawa|日本|東京|大阪|京都|福岡|北海道|沖繩/i, "JPY"],
@@ -21,6 +21,9 @@
     [/\busa?\b|america|new york|los angeles|san francisco|美國|紐約/i, "USD"], [/\buk\b|london|britain|英國|倫敦/i, "GBP"],
     [/paris|france|italy|rome|germany|spain|europe|法國|巴黎|意大利|德國|西班牙|歐洲/i, "EUR"], [/australia|sydney|melbourne|澳洲|悉尼/i, "AUD"],
   ];
+  // Food, goods and flights named after a place but bought in Hong Kong: "日本料理", "Korean bbq", "Tokyo flight".
+  // A trip names the place on its own ("日本 晚飯", "Tokyo dinner"), or a currency is written.
+  const FROM_THERE = /japanese|korean|taiwanese|日本城|京都念慈|(日本|韓國|台灣|泰國|上海|北京|新加坡|法國|意大利|德國|西班牙|美國|英國|澳洲)(料理|菜|餐|燒肉|烤肉|炸雞|火鍋|放題|拉麵|壽司|刺身|牛|豬|雞|羊|海鮮|生蠔|水果|士多啤梨|米|麵|包|飲品|奶茶|咖啡|甜品|零食|小食|食品|酒莊|紅酒|白酒|清酒|護膚|化妝|家品|用品|貨|填鴨|小籠包)|(shanghai|singapore|taiwan|japan|korea|thailand|beijing) (restaurant|noodles?|cuisine|food|bbq|beef|snacks?|skincare|cosmetics)|[^\s\d]*\s*(機票|航班)\s*[^\s\d]*|([a-z]+ )?(flights?|air ?tickets?)( to)?( [a-z]+)?/gi;
   // Merchants: [pattern, canonical name, category, channel?, overseas-registered (charges HKD from abroad)?]
   const MERCHANTS = [
     [/sushiro|壽司郎/i, "Sushiro", "dining"], [/tam ?jai|譚仔/i, "TamJai", "dining"], [/mcdonald|麥當勞/i, "McDonald's", "dining"], [/starbucks|星巴克/i, "Starbucks", "dining"],
@@ -60,7 +63,7 @@
   // Words that say a name is a place to eat ("中華小館", "XX Kitchen"), used only when nothing else set a category
   const EATERY = /小館|小馆|菜館|菜馆|酒家|酒樓|酒楼|茶樓|茶楼|茶居|茶室|飯店|饭店|食堂|冰室|冰廳|冰厅|燒臘|烧腊|燒味|烧味|麵家|麵館|面馆|面家|粉麵|粉面|粥|點心|点心|甜品|糖水|餐室|餐廳|餐厅|小廚|小厨|私房菜|火鍋|火锅|打邊爐|鍋物|串燒|串烧|燒鳥|烧鸟|烤肉|燒肉|烧肉|野菜|拉麵|拉面|丼|定食|壽司|寿司|鮨|和食|洋食|居酒屋|料理|食府|美食|咖啡|酒吧|bistro|grill|trattoria|osteria|pizzeria|pizza|steak|bbq|barbecue|noodle|dumpling|burger|bakery|patisserie|tea ?house|eatery|diner|canteen|brasserie|tavern|\bpub\b|omakase|yakiniku|yakitori|shabu|hot ?pot|\bthai\b|vietnam|\bpho\b|curry|tapas|taqueria/i;
   // What's left of the text once amounts, currencies, payment and time words are taken out: the name she typed
-  const NOISE = /hk\$|nt\$|us\$|s\$|a\$|hkd|rmb|cny|jpy|usd|eur|gbp|[¥￥$€£₩฿]|\d[\d,.]*\s*(?:萬|k\b)?|\b(?:online|in ?store|apple ?pay|google ?pay|samsung ?pay|card|credit card|octopus|alipay|wechat ?pay|wechat|payme|today|yesterday|paid|for|at|on|in|with|the|hk|hong kong)\b|琴日|昨日|今日|碌卡|信用卡|八達通|支付寶|微信|網購|網上|門市|[,.;:!?()\[\]\/+\-–—_·、，。；：！？「」]/gi;
+  const NOISE = /hk\$|nt\$|us\$|s\$|a\$|hkd|rmb|cny|jpy|usd|eur|gbp|[¥￥$€£₩฿]|\d[\d,.]*\s*(?:萬|k\b)?\s*(?:元|円|蚊)?|\b(?:online|in ?store|apple ?pay|google ?pay|samsung ?pay|card|credit card|octopus|alipay|wechat ?pay|wechat|payme|today|yesterday|paid|for|at|on|in|with|the|hk|hong kong)\b|琴日|昨日|今日|碌卡|信用卡|八達通|支付寶|微信|網購|網上|門市|[,.;:!?()\[\]\/+\-–—_·、，。；：！？「」]/gi;
   const CATS = [
     [/\btax(es)?\b|交稅|稅單|稅款/i, "tax"], [/tuition|學費|exam fee|考試費|course fee|cuhk fee/i, "tuition"],
     [/dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|bar\b|食飯|晚飯|午餐|早餐|餐廳|茶餐廳|ramen|sushi|izakaya|居酒屋|拉麵|壽司|燒肉|火鍋|dim sum|飲茶|meal|dining/i, "dining"],
@@ -70,6 +73,37 @@
     [/bill|electricity|water|gas bill|broadband|phone bill|電費|水費|差餉|管理費|rent|租/i, "bills"],
     [/shop|shopping|clothes|shoes|bag|cosmetic|skincare|phone|laptop|iphone|ipad|camera|electronics|買衫|購物|電器/i, "shopping"],
   ];
+
+  // Schools and exam bodies in Hang Seng's tuition offer (clause 6). The name decides the rate, so it is read from the whole text.
+  // First match wins: places the offer leaves out, then its colleges, its exam bodies (exam fees only), then its universities.
+  const NOT_LISTED = /hku ?space|\bspace\b|\bscope\b|\bspeed\b|\bacca\b|cpa australia|shenzhen|macau|macao|affiliated|kindergarten|primary school|secondary|clinic|hospital|診所|醫院|特許公認|澳洲|深圳|澳門|附屬|同學會|校友會|中學|小學|幼稚園|(香港大學|港大|城大|城市大學)(專業)?進修|(理大|理工大學)專業|lipace|李嘉誠專業|浙江|合肥|湖南|guangzhou|beijing|shanghai|manchester|london|北京|上海|廣州|武漢|南京|西安|大連|天津|華中|華南|華東|台中|台北|中國科|首都大|京都大|成都大|保良局|社區書院|社區學院|po leung kuk|紐約|倫敦|曼徹斯特|東莞|dongguan|附中|lingnan (college|school)|professional and continuing|(都大|都會大學)專業|school of professional|school of continuing (and|&) professional education/i;
+  const COLLEGES = [
+    [/cuscs|cuhk ?scs|school of continuing (and |& )?(professional )?studies|(中大|中文大學)(專業)?進修/i, "CUHK School of Continuing and Professional Studies"],
+    [/\bcie\b|college of international education|浸(會大學|大)國際學院/i, "HKBU CIE"], [/hkbu ?sce|school of continuing education|浸(會大學|大)持續教育/i, "HKBU SCE"],
+    [/lingnan (university )?institute of further( education)?|lingnan.*\blife\b|\blife\b.*lingnan|嶺(南大學|大)持續進修/i, "Lingnan Institute of Further Education"],
+    [/hkcc|(hong kong|hk) community college|香港專上學院/i, "HKCC"],
+  ];
+  const EXAM_BODIES = [[/\bcfa\b|特許金融分析師/i, "CFA Institute exam"], [/hkicpa|(hong kong|hk) institute of certified public accountants|(?:香港|(?<![\u4e00-\u9fff]))會計師公會/i, "HKICPA exam"], [/\bhkma\b|(hong kong|hk) management association|管理專業協會/i, "HKMA exam"]];
+  // The text with only the school's name left: no amounts, payment words or "交…學費".
+  const nameOnly = (t) => t.replace(/hk\$|hkd|\$|\d[\d,.]*\s*(?:萬|k\b|元|蚊)?|(hang seng )?\b(online|e)[- ]?banking\b|hang seng$|恒生(網上|電子)|網上理財|網上銀行|電子銀行|理財|\b(bank )?bill payment\b|\b(school fees?|tuition|fees?|pay|paid|paying|today|yesterday|(apple|google|samsung) ?pay|enrol?lment|composition|programme|program|mba|msc|bsc|ma|ba|phd|master'?s?|bachelor'?s?|degree|undergraduate|postgraduate|autumn|spring|summer|fall|with|on|in|using|card|credit card|my|son|daughter|kid|for|to|at|by|via|through|the|my|semester|sem|term|year|instal?lment|deposit|first|second|1st|2nd)\b|'s\b|第[一二三四]|今日|琴日|昨日|用|碌卡|信用卡|碩士|學士|博士|課程|學費|費用|學期|上學期|下學期|繳交|繳付|交|繳|付|俾|畀|囡囡|囡|仔仔|仔|女兒|兒子|我|嘅|費|[,.;:()\-]/gi, " ").replace(/\s+/g, " ").trim();
+  // Names shared with universities elsewhere count only in their Hong Kong form, or alone.
+  const zh = (n) => "(?:香港|(?<![\\u4e00-\\u9fff]))" + n;
+  const UNIVERSITIES = [
+    [/cityu(hk)?(?![a-z])|^city u(niversity)?$|city u(niversity)? of (hong kong|hk)|城市大學|城大/i, "CityU"], [/cuhk|chinese u(niversity)?\b(?! of (?!hong kong|hk))|中文大學|中大/i, "CUHK"], [/hkbu|^baptist u(niversity)?$|(hong kong|hk) baptist u(niversity)?\b|浸會大學|浸大/i, "HKBU"],
+    [/hsuhk|^hsu$|hang seng university|[恒恆]生大學|[恒恆]大/i, "HSUHK"], [new RegExp("hkust|^ust$|^university of science (and|&) technology$|(hong kong|hk) university of science|" + zh("科技大學") + "|科大", "i"), "HKUST"], [/poly ?u\b|^polytechnic university$|(hong kong|hk) polytechnic|理大/i, "PolyU"], [new RegExp(zh("理工大學")), "PolyU"],
+    [new RegExp("hkmu|^metropolitan university$|(hong kong|hk) metropolitan university|" + zh("都會大學") + "|都大", "i"), "HKMU"], [new RegExp("eduhk|^education university$|(hong kong|hk) education university|education university of (hong kong|hk)|" + zh("教育大學") + "|教大", "i"), "EdUHK"], [/lingnan|嶺南大學|嶺大/i, "Lingnan University"],
+    [/\bhku\b|university of (hong kong|hk)|(hong kong|hk) university\b(?! of)|^(hong kong|hk) u$|香港大學|港大/i, "HKU"], [/\bvtc\b|vocational training council|職業訓練局/i, "VTC"], [/chu hai( college)?|珠海(學|書)院/i, "Chu Hai College"],
+  ];
+  function schoolIn(t) {
+    if (NOT_LISTED.test(t)) return null;
+    const hit = (list) => { const m = list.find(([re]) => re.test(t)); return m ? m[1] : null; };
+    // alone: nothing but the name and fee words, so "CUHK fee" is tuition and "CUHK medical centre fee" is not
+    const alone = (list) => !list.reduce((x, [re]) => x.replace(new RegExp(re.source, "gi"), " "), nameOnly(t)).replace(NOISE, " ").replace(/\b(hong kong|hk|of|and|school|course|technology|higher education|university|u|bank|bill|payment)\b|學院|香港|[&\s]/gi, "");
+    const college = hit(COLLEGES); if (college) return { name: college, alone: alone([...COLLEGES, ...UNIVERSITIES]) };
+    const body = hit(EXAM_BODIES); if (body) return /exam|考試|試費/i.test(t) && !/course|class|prep|review|books?\b|notes?\b|tutor|training|bootcamp|lesson|seminar|mock|workshop|\bpack\b|material|教材|(?<!專業資格)課程|補習|溫習|班|書|筆記|講座/i.test(t) ? { name: body, exam: true } : null;
+    t = nameOnly(t);
+    const uni = hit(UNIVERSITIES); return uni ? { name: uni, alone: alone(UNIVERSITIES) } : null;
+  }
 
   function amountIn(text) {
     // 1.2萬 / 12k / 12,000.50
@@ -115,8 +149,12 @@
     let cur = null;
     for (const [re, c] of CUR) if (re.test(t)) { cur = c; break; }
     let placeCur = null;
-    for (const [re, c] of PLACES) if (re.test(t)) { placeCur = c; break; }
+    const placeText = t.replace(/cpa australia|澳洲會計師公會|(chinese|city) university of hong kong|珠海(學|書)院/gi, " ") // names, not places
+      .replace(FROM_THERE, " ");
+    for (const [re, c] of PLACES) if (re.test(placeText)) { placeCur = c; break; }
     if (cur === "JPY?") cur = placeCur === "CNY" || /taobao|淘寶|天貓|tmall|京東|jd\.com|拼多多/i.test(t) ? "CNY" : placeCur === "TWD" ? "TWD" : "JPY";
+    // Hong Kong people write 元 for dollars: it is yuan only on a mainland shopping site. In a named place it is that place's money.
+    if (!cur && !placeCur && /\d\s*元/.test(t) && /taobao|淘寶|天貓|tmall|京東|\bjd\b(?! ?sports)|jd\.com|唯品會|拼多多/i.test(t)) cur = "CNY";
     const overseas = !!placeCur;
 
     // merchant
@@ -131,17 +169,26 @@
     if (/top ?up|增值|充值/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) ? "octopus" : "ewallet_topup";
     else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
     else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
-    else if (/(online|e-?)banking|網上理財|bill ?pay|繳費靈|ppS\b/i.test(t)) out.payment = "billpay";
+    else if (/(online|e)[- ]?banking|網上理財|網上銀行|電子銀行|bill ?pay|繳費靈|ppS\b/i.test(t)) out.payment = "billpay";
     if (/apple ?pay|google ?pay|samsung ?pay/i.test(t)) out.mobile = true;
     if (!out.payment && /apple ?pay|google ?pay|samsung ?pay|card|碌卡|信用卡/i.test(t)) out.payment = "card";
 
     // category (merchant wins unless a stronger word appears)
     if (HOTEL.test(t) && !STAY.test(t) && !overseas && !/flight|機票/i.test(t)) { out.category = "hoteldining"; out.found.push("category"); }
     else for (const [re, c] of CATS) if (re.test(t)) { if (!out.category || c === "tax" || c === "tuition" || (c === "dining" && out.category !== "supermarket")) out.category = c; break; }
+    const school = schoolIn(t);
+    if (school && !merch && (out.category === "tuition" || (!out.category && school.exam) || ((!out.category || out.category === "bills") && school.alone && /semester|學期|\bfees?\b|費/i.test(t)))) { out.category = "tuition"; out.merchant = school.name; }
+    if (out.category === "tuition" && /繳費靈|\bpps\b/i.test(t)) delete out.payment; // PPS isn't Hang Seng e-Banking
     // a name nothing above knows: keep it as the merchant, and call it dining if it reads like a restaurant
     if (!out.merchant) {
       const rest = t.replace(NOISE, " ").replace(/\s+/g, " ").trim();
       if (rest.length >= 2 && !out.category) { out.merchant = rest.slice(0, 40); out.merchantGuess = true; }
+    }
+    if (!out.merchant && school && out.payment === "billpay") out.merchant = school.name; // a school's bill that may be tuition: the card's note asks
+    // the school's name decides the Hang Seng tuition rate, so keep it
+    if (!out.merchant && out.category === "tuition") {
+      const school = t.replace(NOISE, " ").replace(/tuition|學費|考試費|^\s*(交|繳)(?=\s|$)|理財|網上銀行|電子銀行|\b(e[- ]?banking|banking|bank bill payment|bill payment|exams?|courses?|fees?|at|for|to|by|via|through|hang seng)\b/gi, " ").replace(/\s+/g, " ").trim();
+      if (school.length >= 2) { out.merchant = school.slice(0, 90); out.merchantGuess = true; }
     }
     if (!out.category && EATERY.test(t)) { out.category = "dining"; out.categoryGuess = true; out.found.push("category"); }
     if (out.category === "tax" && !out.payment) out.payment = "billpay";

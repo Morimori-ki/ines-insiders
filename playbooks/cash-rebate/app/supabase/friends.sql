@@ -95,10 +95,8 @@ create or replace view private.card_requests as
   from public.ines_docs d cross join lateral jsonb_array_elements(case when jsonb_typeof(d.data -> 'cardRequests') = 'array' then d.data -> 'cardRequests' else '[]' end) r
   where d.path = 'me/profile' group by 1 order by 2 desc, 1;
 
--- The first run makes ten invites.
-do $$ begin
-  if not exists (select 1 from private.invites) then perform private.new_invite() from generate_series(1, 10); end if;
-end $$;
+-- Makes 15 invites in all. Running it again only fills up to 15.
+select count(private.new_invite()) as invites_made from generate_series(1, 15 - (select count(*)::int from private.invites));
 
 -- Check: rls_on = true and policies = 4 on every line. Send each unused link to one friend.
 select 'https://morimori-ki.github.io/ines-insiders/friends/#invite=' || i.code as invite_link, i.used_at,

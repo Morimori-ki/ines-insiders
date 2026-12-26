@@ -317,6 +317,36 @@
         "amount": 300,
         "category": "dining"
       }
+    },
+    {
+      "text": "HKCC tuition 5000",
+      "expect": {
+        "category": "tuition",
+        "merchant": "HKCC",
+        "amount": 5000
+      }
+    },
+    {
+      "text": "tuition fee 5000 at CUHK",
+      "expect": {
+        "category": "tuition",
+        "merchant": "CUHK"
+      }
+    },
+    {
+      "text": "CFA exam fee 9000",
+      "expect": {
+        "category": "tuition",
+        "merchant": "CFA Institute exam"
+      }
+    },
+    {
+      "text": "CUHK tuition 5000 online banking",
+      "expect": {
+        "category": "tuition",
+        "merchant": "CUHK",
+        "payment": "billpay"
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-25b",
-  "verifiedOn": "2026-12-25",
+  "version": "2026-12-26g",
+  "verifiedOn": "2026-12-26",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
     "Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.",
@@ -41,8 +41,16 @@
         {
           "who": "tip",
           "text": "The 2026 allocation does not carry over. Until registration takes effect, Visa Signature overseas earns 0.4% (1.6% if HSBC extends the extra 3X into 2027) instead of 2.4%–3.6%."
+        },
+        {
+          "who": "claude",
+          "text": "Checked against the bank's offer page; its full terms weren't read."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank offer page",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "hsbc-winter-2026",
@@ -67,7 +75,7 @@
       "requirements": [
         {
           "id": "t15k",
-          "label": "HK$15,000 eligible spend → extra 3% on in-store dining and overseas (max $150 RC)",
+          "label": "HK$15,000 eligible spend → extra 3% on in-store dining and overseas (max $150 RewardCash)",
           "target": 15000,
           "per": "period",
           "cards": [
@@ -95,7 +103,7 @@
           },
           "short": "HK$15,000 → +3% dining & overseas",
           "spend": "HK$15,000",
-          "rebate": "3% on HK restaurants & overseas shops, in person (max $150 RC)",
+          "rebate": "3% on HK restaurants & overseas shops, in person (max $150 RewardCash)",
           "bonus": {
             "rate": 0.03,
             "capUnits": 150,
@@ -156,7 +164,7 @@
         },
         {
           "id": "t30k",
-          "label": "HK$30,000 eligible spend → extra 5% on in-store dining and overseas (max $300 RC)",
+          "label": "HK$30,000 eligible spend → extra 5% on in-store dining and overseas (max $300 RewardCash)",
           "target": 30000,
           "per": "period",
           "cards": [
@@ -184,7 +192,7 @@
           },
           "short": "HK$30,000 → +5% dining & overseas",
           "spend": "HK$30,000",
-          "rebate": "5% on HK restaurants & overseas shops, in person (max $300 RC; replaces the 3%)",
+          "rebate": "5% on HK restaurants & overseas shops, in person (max $300 RewardCash; replaces the 3%)",
           "bonus": {
             "rate": 0.05,
             "capUnits": 300,
@@ -245,7 +253,7 @@
         },
         {
           "id": "visa58k",
-          "label": "HK$58,000 on HSBC Visa cards → extra $500 RC",
+          "label": "HK$58,000 on HSBC Visa cards → extra $500 RewardCash",
           "target": 58000,
           "per": "period",
           "cards": [
@@ -271,7 +279,7 @@
           },
           "short": "HK$58,000 on Visa → +$500",
           "spend": "HK$58,000 on Visa",
-          "rebate": "$500 RC",
+          "rebate": "$500 RewardCash",
           "onlyWhen": {
             "any": [
               {
@@ -322,7 +330,11 @@
           "who": "tip",
           "text": "SOGO is left out until 3 Jan 2027 only; Broadway, Mannings and GNC for the whole offer. The extra RewardCash is credited by 31 May 2027 to whichever card spent more."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "hsbc-tax-2026",
@@ -346,7 +358,7 @@
       "requirements": [
         {
           "id": "retail15k",
-          "label": "HK$15,000 eligible retail spend (needed as well as the tax)",
+          "label": "HK$15,000 eligible retail spend (needed as well as the tax): HKD at Hong Kong merchants, or foreign currency abroad",
           "target": 15000,
           "per": "period",
           "cards": [
@@ -362,11 +374,34 @@
           ],
           "short": "HK$15,000 retail spend",
           "spend": "HK$15,000 retail",
-          "rebate": "Needed to unlock the tax rebate"
+          "rebate": "Needed to unlock the tax rebate",
+          "onlyWhen": {
+            "any": [
+              {
+                "region": [
+                  "hk"
+                ],
+                "currency": [
+                  "hkd"
+                ]
+              },
+              {
+                "region": [
+                  "overseas"
+                ],
+                "currency": [
+                  "fx"
+                ]
+              }
+            ]
+          },
+          "excludeCategory": [
+            "tax"
+          ]
         },
         {
           "id": "tax30k",
-          "label": "HK$30,000+ tax paid by card through HSBC Online/Mobile Banking → $50 RC (HK$50k $100, HK$75k $150, HK$100k $300, HK$200k $400)",
+          "label": "HK$30,000+ tax paid by card through HSBC Online/Mobile Banking → $50 RewardCash (HK$50k $100, HK$75k $150, HK$100k $300, HK$200k $400)",
           "target": 30000,
           "per": "period",
           "cards": [
@@ -382,7 +417,7 @@
           },
           "short": "HK$30,000+ tax → from +$50",
           "spend": "HK$30,000 tax",
-          "rebate": "$50 RC ($100 at 50k · $150 at 75k · $300 at 100k · $400 at 200k)"
+          "rebate": "$50 RewardCash ($100 at 50k · $150 at 75k · $300 at 100k · $400 at 200k)"
         }
       ],
       "credit": "Extra RC credited by 31 May 2027.",
@@ -399,8 +434,16 @@
         {
           "who": "tip",
           "text": "Red is eligible. Extra $300 RC if HK$300,000+ tax is paid with an HSBC Visa card."
+        },
+        {
+          "who": "tip",
+          "text": "Counts toward the HK$15,000: HKD spend at Hong Kong merchants and foreign-currency spend abroad. Doesn't count: HKD charged by an overseas merchant (e.g. Agoda, Booking.com), e-wallets, Octopus top-ups, bill payments in the HSBC app, cash advances and the tax itself (terms section 26 as quoted by Mr Miles, checked 26 Dec 2026)."
         }
-      ]
+      ],
+      "checked": {
+        "source": "blogs only",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "hs-winter-2026",
@@ -464,7 +507,8 @@
           },
           "short": "HK$6,000 this month → +$100",
           "spend": "HK$6,000 this month",
-          "rebate": "$100 +FUN"
+          "rebate": "$100 +FUN",
+          "anyRegion": true
         },
         {
           "id": "r1-12k",
@@ -492,7 +536,8 @@
           },
           "short": "HK$12,000 this month → +$400",
           "spend": "HK$12,000 this month",
-          "rebate": "$400 +FUN"
+          "rebate": "$400 +FUN",
+          "anyRegion": true
         },
         {
           "id": "r2-visa",
@@ -568,7 +613,8 @@
           },
           "short": "HK$60,000 in total → +$800",
           "spend": "HK$60,000 in total",
-          "rebate": "$800 +FUN"
+          "rebate": "$800 +FUN",
+          "anyRegion": true
         }
       ],
       "credit": "Spend must post by 15 Mar 2027; +FUN Dollars credited by end of May 2027.",
@@ -593,13 +639,21 @@
         {
           "who": "you",
           "text": "If you also registered for Fortress Wow Reward, Fortress spending from 1 to 31 Dec 2026 doesn't count toward Winter Spending Rewards."
+        },
+        {
+          "who": "tip",
+          "text": "Any retail purchase of HK$500+ counts wherever it's made, HKD charged by an overseas merchant included: the terms (clause 5) have no location rule. Autopay and instalments don't count."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "hs-tuition-2026",
       "bank": "Hang Seng",
-      "title": "Hang Seng affinity card: 2.4% on tuition, exam fees and bookstores",
+      "title": "Hang Seng affinity card: 2.4% on university tuition by e-Banking, and at listed colleges and bookstores",
       "cards": [
         "hs-cuhk"
       ],
@@ -614,22 +668,373 @@
       "requirements": [
         {
           "id": "tuition",
-          "label": "Extra 2% on up to HK$10,000 of tuition per half-year (max $200 +FUN Dollars each, $400 a year). e-Banking bill payment counts",
+          "label": "2.4% in all, with the extra capped at $200 +FUN Dollars per half-year ($400 a year). University tuition counts only through Hang Seng e-Banking; by card, only the colleges, exam bodies and bookstores in clause 6 count",
           "target": 10000,
           "per": "phase",
           "cards": [
             "hs-cuhk"
           ],
-          "onlyCategory": [
-            "tuition"
-          ],
           "reward": {
             "units": 200,
             "unit": "FUN"
           },
-          "short": "Tuition HK$10,000 this half → +$200",
-          "spend": "HK$10,000 tuition this half-year",
-          "rebate": "2% extra (max $200 +FUN)"
+          "short": "Tuition by e-Banking, HK$10,000 this half → $200",
+          "spend": "HK$10,000 this half-year (HK$8,334 for university tuition by e-Banking)",
+          "rebate": "2.4% (extra max $200 +FUN). Pay university tuition through Hang Seng e-Banking, not by card",
+          "inRates": true,
+          "excludeCategory": [
+            "tax"
+          ],
+          "onlyWhen": {
+            "any": [
+              {
+                "category": [
+                  "tuition"
+                ],
+                "payment": [
+                  "billpay"
+                ],
+                "merchant": [
+                  "cityu",
+                  "city university of hong kong",
+                  "city university of hk",
+                  "香港城市大學",
+                  "城大",
+                  "cuhk",
+                  "chinese university",
+                  "chinese u",
+                  "中文大學",
+                  "中大",
+                  "hkbu",
+                  "hong kong baptist",
+                  "浸會大學",
+                  "浸大",
+                  "hsuhk",
+                  "hang seng university",
+                  "恒生大學",
+                  "恒大",
+                  "hku",
+                  "university of hong kong",
+                  "university of hk",
+                  "香港大學",
+                  "港大",
+                  "hkust",
+                  "hong kong university of science",
+                  "香港科技大學",
+                  "科大",
+                  "polyu",
+                  "hong kong polytechnic",
+                  "hk polytechnic",
+                  "香港理工大學",
+                  "理大",
+                  "hkmu",
+                  "hong kong metropolitan",
+                  "香港都會大學",
+                  "都大",
+                  "eduhk",
+                  "education university of hong kong",
+                  "香港教育大學",
+                  "教大",
+                  "lingnan",
+                  "嶺南大學",
+                  "嶺大",
+                  "vtc",
+                  "vocational training council",
+                  "職業訓練局",
+                  "chu hai",
+                  "珠海學院",
+                  "poly u",
+                  "恆生大學",
+                  "恆大",
+                  "hk baptist",
+                  "hk university of science",
+                  "hk metropolitan",
+                  "hong kong university",
+                  "hk university",
+                  "=city university",
+                  "=city u",
+                  "=baptist university",
+                  "=baptist u",
+                  "=metropolitan university",
+                  "=education university",
+                  "=polytechnic university",
+                  "=university of science and technology",
+                  "=university of science & technology",
+                  "=hong kong u",
+                  "=ust",
+                  "=hsu",
+                  "=城市大學",
+                  "=科技大學",
+                  "=理工大學",
+                  "=都會大學",
+                  "=教育大學"
+                ],
+                "notMerchant": [
+                  "space",
+                  "hkuspace",
+                  "scope",
+                  "speed",
+                  "acca",
+                  "cpa australia",
+                  "shenzhen",
+                  "macau",
+                  "affiliated",
+                  "kindergarten",
+                  "primary school",
+                  "secondary school",
+                  "特許公認",
+                  "澳洲",
+                  "深圳",
+                  "澳門",
+                  "附屬",
+                  "同學會",
+                  "校友會",
+                  "中學",
+                  "小學",
+                  "幼稚園",
+                  "香港大學專業進修",
+                  "港大專業進修",
+                  "港大進修",
+                  "城大專業進修",
+                  "城市大學專業進修",
+                  "理大專業",
+                  "理工大學專業",
+                  "lipace",
+                  "李嘉誠專業",
+                  "guangzhou",
+                  "beijing",
+                  "shanghai",
+                  "manchester",
+                  "london",
+                  "北京",
+                  "上海",
+                  "廣州",
+                  "武漢",
+                  "南京",
+                  "西安",
+                  "大連",
+                  "天津",
+                  "華中",
+                  "華南",
+                  "華東",
+                  "台中",
+                  "台北",
+                  "中國科",
+                  "首都大",
+                  "京都大",
+                  "成都大",
+                  "lingnan college",
+                  "lingnan school",
+                  "secondary",
+                  "clinic",
+                  "hospital",
+                  "診所",
+                  "醫院",
+                  "浙江",
+                  "合肥",
+                  "湖南",
+                  "cuscs",
+                  "cuhk scs",
+                  "school of continuing and professional studies",
+                  "school of continuing & professional studies",
+                  "school of continuing studies",
+                  "中大專業進修",
+                  "中大進修",
+                  "中文大學進修",
+                  "中文大學專業進修",
+                  "hkbu cie",
+                  "college of international education",
+                  "浸大國際學院",
+                  "浸會大學國際學院",
+                  "hkbu sce",
+                  "school of continuing education",
+                  "浸大持續教育",
+                  "浸會大學持續教育",
+                  "lingnan institute of further education",
+                  "嶺大持續進修",
+                  "嶺南大學持續進修",
+                  "hkcc",
+                  "hong kong community college",
+                  "hk community college",
+                  "香港專上學院",
+                  "cie",
+                  "school of professional",
+                  "school of continuing and professional education",
+                  "school of continuing & professional education",
+                  "紐約",
+                  "倫敦",
+                  "曼徹斯特",
+                  "東莞",
+                  "dongguan",
+                  "附中",
+                  "保良局",
+                  "社區書院",
+                  "社區學院",
+                  "po leung kuk",
+                  "professional and continuing",
+                  "continuing education",
+                  "都大專業",
+                  "都會大學專業"
+                ]
+              },
+              {
+                "any": [
+                  {
+                    "category": [
+                      "tuition"
+                    ],
+                    "merchant": [
+                      "cuscs",
+                      "cuhk scs",
+                      "school of continuing and professional studies",
+                      "school of continuing & professional studies",
+                      "school of continuing studies",
+                      "中大專業進修",
+                      "中大進修",
+                      "中文大學進修",
+                      "中文大學專業進修",
+                      "hkbu cie",
+                      "college of international education",
+                      "浸大國際學院",
+                      "浸會大學國際學院",
+                      "hkbu sce",
+                      "school of continuing education",
+                      "浸大持續教育",
+                      "浸會大學持續教育",
+                      "lingnan institute of further education",
+                      "嶺大持續進修",
+                      "嶺南大學持續進修",
+                      "hkcc",
+                      "hong kong community college",
+                      "hk community college",
+                      "香港專上學院",
+                      "cfa exam",
+                      "cfa institute exam",
+                      "hkicpa exam",
+                      "hkma exam",
+                      "香港會計師公會考試",
+                      "香港管理專業協會考試",
+                      "hong kong institute of certified public accountants exam",
+                      "management association exam",
+                      "cie",
+                      "cfa level 1 exam",
+                      "cfa level 2 exam",
+                      "cfa level 3 exam",
+                      "cfa level i exam",
+                      "cfa level ii exam",
+                      "cfa level iii exam",
+                      "hkicpa qp exam"
+                    ],
+                    "notMerchant": [
+                      "space",
+                      "hkuspace",
+                      "scope",
+                      "speed",
+                      "acca",
+                      "cpa australia",
+                      "shenzhen",
+                      "macau",
+                      "affiliated",
+                      "kindergarten",
+                      "primary school",
+                      "secondary school",
+                      "特許公認",
+                      "澳洲",
+                      "深圳",
+                      "澳門",
+                      "附屬",
+                      "同學會",
+                      "校友會",
+                      "中學",
+                      "小學",
+                      "幼稚園",
+                      "香港大學專業進修",
+                      "港大專業進修",
+                      "港大進修",
+                      "城大專業進修",
+                      "城市大學專業進修",
+                      "理大專業",
+                      "理工大學專業",
+                      "lipace",
+                      "李嘉誠專業",
+                      "guangzhou",
+                      "beijing",
+                      "shanghai",
+                      "manchester",
+                      "london",
+                      "北京",
+                      "上海",
+                      "廣州",
+                      "武漢",
+                      "南京",
+                      "西安",
+                      "大連",
+                      "天津",
+                      "華中",
+                      "華南",
+                      "華東",
+                      "台中",
+                      "台北",
+                      "中國科",
+                      "首都大",
+                      "京都大",
+                      "成都大",
+                      "lingnan college",
+                      "lingnan school",
+                      "secondary",
+                      "clinic",
+                      "hospital",
+                      "診所",
+                      "醫院",
+                      "浙江",
+                      "合肥",
+                      "湖南",
+                      "school of professional",
+                      "school of continuing and professional education",
+                      "school of continuing & professional education",
+                      "紐約",
+                      "倫敦",
+                      "曼徹斯特",
+                      "東莞",
+                      "dongguan",
+                      "附中",
+                      "保良局",
+                      "社區書院",
+                      "社區學院",
+                      "po leung kuk",
+                      "professional and continuing",
+                      "都大專業",
+                      "都會大學專業"
+                    ]
+                  },
+                  {
+                    "region": [
+                      "hk"
+                    ],
+                    "channel": [
+                      "instore"
+                    ],
+                    "notPayment": [
+                      "billpay"
+                    ],
+                    "merchant": [
+                      "commercial press",
+                      "商務印書館",
+                      "joint publishing",
+                      "三聯書店",
+                      "chung hwa book",
+                      "中華書局",
+                      "eslite",
+                      "誠品",
+                      "academic & professional book",
+                      "academic and professional book",
+                      "學術專業圖書"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
         }
       ],
       "sources": [
@@ -648,7 +1053,11 @@
           "from": "2026-07-01",
           "to": "2026-12-31"
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "citi-wow-draw",
@@ -663,23 +1072,52 @@
       },
       "register": {
         "required": true,
-        "where": "citibank.hk/megadraw",
+        "where": "citibank.hk/megadrawreg (principal card, once)",
         "by": "2027-01-31",
-        "beforeSpend": true,
-        "url": "https://www.citibank.com.hk"
+        "beforeSpend": false,
+        "url": "https://www.citibank.com.hk/chinese/credit-cards/megadraw/"
       },
-      "requirements": [],
-      "draw": "Spend a set amount on a Citi Mastercard to enter a draw (prizes near HK$1,000,000 in total). No guaranteed rebate.",
+      "requirements": [
+        {
+          "id": "wow15k",
+          "label": "HK$15,000 on Citi Mastercard cards (2 Nov 2026–31 Jan 2027) to enter: then 1 draw chance per HK$3,000, plus 1 more per HK$3,000 in foreign currency",
+          "target": 15000,
+          "per": "period",
+          "cards": [
+            "citi-pm"
+          ],
+          "anyRegion": true,
+          "excludeCategory": [
+            "tax",
+            "bills",
+            "insurance"
+          ],
+          "excludePayment": [
+            "octopus",
+            "ewallet_topup",
+            "billpay"
+          ],
+          "short": "HK$15,000 → lucky draw",
+          "spend": "HK$15,000",
+          "rebate": "Draw chances only, no guaranteed reward"
+        }
+      ],
+      "draw": "Lucky draw only (travel packages, phones, vouchers); no guaranteed rebate. Spending must post by 8 Feb 2027.",
       "sources": [
+        "https://www.citibank.com.hk/credit-cards/pdf/promotions/megadrawtnc.pdf",
         "https://www.moneyhero.com.hk/zh/credit-card/products/citi-premiermiles-card?tid=djw0wpjwzi",
         "https://www.moneysmart.hk/zh-hk/credit-cards/citibank-premiermiles-card?utm_format=text"
       ],
       "flags": [
         {
-          "who": "claude",
-          "text": "The spend needed per draw entry isn't published in the sources found; Citi's own page not read."
+          "who": "tip",
+          "text": "From Citi's terms: registering after spending is fine; all your Citi Mastercard spend in the period counts. Tax, bills, insurance, Octopus top-ups, FPS, instalments and DCC don't count; Citi PayAll does."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "citi-payall-2026",
@@ -694,16 +1132,16 @@
       },
       "register": {
         "required": true,
-        "where": "Citi Mobile App → Get More (first 20,000 registrants)",
+        "where": "Citi Mobile App → Get More (first 20,000 registrants; only if Citi sent you the offer)",
         "by": "2027-03-31",
         "beforeSpend": true,
         "quota": 20000,
-        "url": "https://www.citibank.com.hk"
+        "url": "https://www.citibank.com.hk/english/credit-cards/payall/tax-payment/tnc.pdf"
       },
       "requirements": [
         {
           "id": "payall50k",
-          "label": "HK$50,000 of Citi PayAll payments: entry level only. The full 1% (max HK$3,500) needs HK$300,000; the lower-tier rate isn't published and is probably below the PayAll fee",
+          "label": "HK$50,000 of Citi PayAll payments with the service fee → 0.4% (max HK$350); HK$130,000 → 0.8% (max HK$1,400); HK$300,000 → 1% (max HK$3,500)",
           "target": 50000,
           "per": "period",
           "cards": [
@@ -712,24 +1150,26 @@
           "onlyCategory": [
             "payall"
           ],
-          "short": "HK$50,000 PayAll (entry level)",
+          "short": "HK$50,000 PayAll → 0.4%",
           "spend": "HK$50,000 PayAll",
-          "rebate": "Under 1% (1% needs HK$300,000)"
+          "rebate": "0.4% (0.8% at 130k · 1% at 300k)"
         }
       ],
       "sources": [
+        "https://www.citibank.com.hk/english/credit-cards/payall/tax-payment/tnc.pdf",
         "https://www.moneyhero.com.hk/zh/credit-card/products/citi-premiermiles-card?tid=djw0wpjwzi"
       ],
       "flags": [
         {
-          "who": "claude",
-          "text": "Citi's tier table below HK$300,000 isn't published."
-        },
-        {
           "who": "tip",
-          "text": "You pay the PayAll service fee for payments to count, so the net gain may be negative at lower tiers."
+          "text": "From Citi's terms: only PayAll payments where you chose to pay the service fee count, so the net gain may be negative at lower tiers. Citigold clients get 0.8% / 1.0% / 1.2%."
         }
-      ]
+      ],
+      "credit": "Credited to the last card used for PayAll by 30 Jun 2027.",
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "hs-visa-tax-2026",
@@ -772,7 +1212,8 @@
             "bills"
           ],
           "spend": "HK$5,000 retail",
-          "rebate": "Needed to unlock the tax rebate"
+          "rebate": "Needed to unlock the tax rebate",
+          "unchecked": "Whether HKD charged by an overseas merchant counts isn't confirmed from Hang Seng's terms; progress counts it."
         },
         {
           "id": "tax10k",
@@ -809,8 +1250,16 @@
         {
           "who": "tip",
           "text": "The tax reward doesn't need an instalment plan; the instalment bonus is separate and instalment fees may outweigh it."
+        },
+        {
+          "who": "claude",
+          "text": "Checked against blogs only (Mr Miles and others quoting the terms); the bank's own terms couldn't be read."
         }
-      ]
+      ],
+      "checked": {
+        "source": "blogs only",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "hs-visa-bills-2026",
@@ -904,8 +1353,16 @@
         {
           "who": "tip",
           "text": "Runs 15 Jul 2026–31 Jan 2027; only the current window is tracked here."
+        },
+        {
+          "who": "claude",
+          "text": "Checked against the bank's offer page; its full terms weren't read."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank offer page",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "dbs-eminent-2026",
@@ -936,7 +1393,11 @@
           "who": "claude",
           "text": "2027 terms weren't published on 25 Dec 2026. From 1 Jan the card is ranked at the basic 0.4% until they are."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "dbs-black-2026",
@@ -966,7 +1427,11 @@
           "who": "claude",
           "text": "2027 terms weren't published on 25 Dec 2026. The registration closing date isn't clear in the terms."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "dbs-winter-2026",
@@ -1008,19 +1473,26 @@
           ],
           "short": "HK$300 → HK$8 to HK$88",
           "spend": "HK$300 in one purchase",
-          "rebate": "HK$8, HK$28 or HK$88, by luck, once"
+          "rebate": "HK$8, HK$28 or HK$88, by luck, once",
+          "anyRegion": true,
+          "unchecked": "Tax counts unless paid through DBS iBanking, Bill Express or the Card+ app's payment function (terms clause 10b); the app can't tell how it was paid."
         }
       ],
       "draw": "Each HK$300+ purchase also enters draws for HK$1,500 and HK$28,888.",
       "sources": [
+        "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS_WinterReward_2026Q4_TnC_CN.pdf",
         "https://www.dbs.com.hk/personal-zh/promotion/winter_reward"
       ],
       "flags": [
         {
-          "who": "claude",
-          "text": "The page doesn't say whether purchases before registration count."
+          "who": "tip",
+          "text": "From DBS's terms: register in DBS Card+ before spending; spend before registering doesn't count. Each entry needs a single purchase of HK$300+; HK$15,000 in a stage enters that stage's draw, HK$50,000 in total the grand draw."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "dbs-tax-2026",
@@ -1061,7 +1533,16 @@
         "https://www.mrmiles.hk/dbs-tax/",
         "https://www.spendwisehk.com/articles/dbs-visa-tax-payment-promotion/"
       ],
-      "flags": []
+      "flags": [
+        {
+          "who": "claude",
+          "text": "Checked against blogs only (Mr Miles and others quoting the terms); the bank's own terms couldn't be read."
+        }
+      ],
+      "checked": {
+        "source": "blogs only",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "sc-cathay-cx-2026",
@@ -1081,6 +1562,7 @@
       "requirements": [],
       "credit": "Spend HK$8,000 with Cathay and HK Express by 31 Dec 2026: 4,000 miles in all, so HK$2 = 1 mile. Once in the period.",
       "sources": [
+        "https://av.sc.com/hk/content/docs/hk-cxuo-bonus-miles-tnc.pdf",
         "https://www.cathaypacific.com/content/cx/en_HK/offers/current/CX_UO.html",
         "https://www.sc.com/hk/credit-cards/asiamiles/",
         "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
@@ -1088,9 +1570,13 @@
       "flags": [
         {
           "who": "claude",
-          "text": "Mr Miles says HK$3 = 1 mile; the bank and Cathay say up to HK$2. The bank's full terms couldn't be opened, and no 2027 period was found on 25 Dec 2026."
+          "text": "The bank's terms (read 25 Dec 2026) match: 2,667 extra miles once for HK$8,000 spent. Mr Miles says HK$3 = 1 mile. No 2027 period was found."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "sc-hotels-2027",
@@ -1116,7 +1602,11 @@
           "who": "claude",
           "text": "Full terms not read; the start date isn't shown on the page."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank offer page",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "sc-expedia-2027",
@@ -1142,7 +1632,11 @@
           "who": "claude",
           "text": "Full terms not read; the start date isn't shown on the page."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank offer page",
+        "on": "2026-12-26"
+      }
     }
   ],
   "watch": [
@@ -1238,8 +1732,16 @@
         {
           "who": "tip",
           "text": "If you register for this, Fortress spending 1–31 Dec 2026 doesn't count toward Hang Seng's winter rewards."
+        },
+        {
+          "who": "claude",
+          "text": "Checked against the bank's offer page; its full terms weren't read."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank offer page",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "hsbc-fortress",
@@ -1286,8 +1788,16 @@
         {
           "who": "claude",
           "text": "No live HSBC Fortress offer on 9 Dec 2026. HSBC's last one ran 1 Mar–31 May 2026 (single purchase HK$3,500–6,999 → $150 RC; HK$7,000+ → $400 RC; cap $400). Kept off until HSBC publishes a new one."
+        },
+        {
+          "who": "claude",
+          "text": "Checked against the bank's offer page; its full terms weren't read."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank offer page",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "hsbc-mannings-2026",
@@ -1348,7 +1858,11 @@
           "text": "Not counted: e-wallets, stage 1 infant milk powder and plastic bags. It can't be combined with other discounts unless stated. Mannings doesn't count toward Winter Delight. Credited by 31 May 2027."
         }
       ],
-      "perCard": true
+      "perCard": true,
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "hsbc-broadway-2026",
@@ -1404,9 +1918,13 @@
         },
         {
           "who": "claude",
-          "text": "The first tier's cap is $120 in HSBC's table but $100 in the terms text; only selected cardholders qualify."
+          "text": "Checked against Mr Miles only; HSBC's offer page and terms couldn't be read. The $120 first-tier cap is for HSBC credit cards like Red and Visa Signature; $100 is EveryMile's. Whether only selected cardholders qualify isn't confirmed."
         }
-      ]
+      ],
+      "checked": {
+        "source": "blogs only",
+        "on": "2026-12-26"
+      }
     },
     {
       "id": "hsbc-sogo-2026",
@@ -1441,16 +1959,21 @@
         "ewallet",
         "ewallet_topup"
       ],
-      "credit": "Extra 6% once your SOGO spend reaches HK$3,500 (HKD purchases of HK$500+ each; no instalments or e-wallets).",
+      "credit": "Extra 6% once your SOGO spend reaches HK$3,500 (HKD purchases of HK$500+ each; no instalments or e-wallets). Credited by 30 Apr 2027.",
       "sources": [
+        "https://www.redhotoffers.hsbc.com.hk/media/3fvdoxvj/2026-red-hot-shopping-special-sogo_tnc_en.pdf",
         "https://www.redhotoffers.hsbc.com.hk/en/latest-offers/red-hot-shopping-special/sogo/"
       ],
       "flags": [
         {
-          "who": "claude",
-          "text": "Which HSBC cards qualify isn't shown on the offer page; Red and Visa Signature assumed."
+          "who": "tip",
+          "text": "From HSBC's terms: all HKD personal HSBC credit cards qualify, Red and Visa Signature included. SOGO Causeway Bay, SOGO Kai Tak and the SOGO eStore count. Extra RewardCash credited by 30 Apr 2027."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-26"
+      }
     },
     {
       "bank": "HSBC",
@@ -1500,8 +2023,16 @@
         {
           "who": "tip",
           "text": "HSBC Visa cards only, so Visa Signature counts and Red doesn't. Paid with K Dollars or K11 vouchers doesn't count. Not combinable with other mall promotions unless stated."
+        },
+        {
+          "who": "claude",
+          "text": "Checked against the bank's offer page; its full terms weren't read."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank offer page",
+        "on": "2026-12-26"
+      }
     },
     {
       "bank": "HSBC",
@@ -1551,8 +2082,16 @@
         {
           "who": "tip",
           "text": "HSBC Visa cards only, so Visa Signature counts and Red doesn't. Paid with K Dollars or K11 vouchers doesn't count."
+        },
+        {
+          "who": "claude",
+          "text": "Checked against the bank's offer page; its full terms weren't read."
         }
-      ]
+      ],
+      "checked": {
+        "source": "bank offer page",
+        "on": "2026-12-26"
+      }
     }
   ]
 }
