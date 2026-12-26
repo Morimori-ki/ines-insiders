@@ -122,6 +122,14 @@ for (const c of parseSet.cases) {
   }
 }
 
+// Miles and cash rates: the amounts the banks publish, typed out by hand (read 25 Dec 2026), and a source for every rate.
+const PUBLISHED = { RC: [10, 1], MILE: [1500, 1500], CPT: [1200, 18000], DBSB: [1000, 48], DBSE: [1000, 72], CXM: [1, 1], FUN: [0, 1], SCC: [0, 1], KD: [0, 1] }; // [miles, units]
+for (const [id, u] of Object.entries(rules.units)) {
+  const [miles, units] = PUBLISHED[id] || [];
+  check("unit " + id, "miles rate", units > 0 && Math.abs(u.miles * units - miles) < 0.001, "got " + u.miles);
+  check("unit " + id, "says where each rate comes from", ["bank", "absent"].includes(u.milesBasis) && ["bank", "app", "example", "blog", "absent"].includes(u.cashBasis) && !!u.checked && (id === "KD" || (u.sources || []).length > 0));
+}
+
 const summary = {
   playbook: "cash-rebate",
   rulesVersion: rules.version,

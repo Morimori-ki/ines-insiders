@@ -1,67 +1,149 @@
 {
-  "version": "2026-12-25h",
-  "verifiedOn": "2026-12-25",
+  "version": "2026-12-26b",
+  "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
     "Caps are on spend (HK$), counted per pool and period. Pools can be shared across cards.",
-    "Rules in the same group do not stack: only the most valuable one applies to a purchase."
+    "Rules in the same group do not stack: only the most valuable one applies to a purchase.",
+    "spendLimits: a card earns on only the first HK$ of some payment types per period (DBS e-wallets). cap.weight: how much of a shared cap HK$1 uses, when bonuses with different rates share one cap."
   ],
   "units": {
     "RC": {
       "name": "HSBC RewardCash",
       "cash": 1,
       "miles": 10,
-      "note": "1 RC = HK$1 off a bill, or 10 Asia Miles (no conversion fee)"
+      "milesBasis": "bank",
+      "cashBasis": "bank",
+      "note": "$1 RewardCash = 10 Asia Miles, or HK$1 off your bill.",
+      "limits": "HSBC turns RewardCash into miles from $40 at a time.",
+      "sources": [
+        "https://www.hsbc.com.hk/credit-cards/rewards/mileage-programme/",
+        "https://www.hsbc.com.hk/credit-cards/rewards/terms/",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/hsbc.html"
+      ],
+      "checked": "2026-12-25"
     },
     "FUN": {
       "name": "Hang Seng +FUN Dollars",
       "cash": 1,
       "miles": 0,
-      "note": "1 +FUN Dollar = HK$1 at +FUN merchants. Can't be converted to miles (Mr Miles, Miss Card, read 25 Dec 2026)."
+      "milesBasis": "absent",
+      "cashBasis": "bank",
+      "note": "$1 +FUN Dollar = HK$1 off your card bill (from $10) or at Hang Seng's partner shops.",
+      "limits": "No way to turn +FUN Dollars into miles was found, in Hang Seng's pages or on card sites.",
+      "sources": [
+        "https://www.hangseng.com/zh-hk/personal/cards/plus-fun-centre/",
+        "https://www.hangseng.com/content/dam/hase/config/personal/cards/pdfs/en_HK/agreement_generic_eng.pdf",
+        "https://www.mrmiles.hk/fun-dollar/",
+        "https://miss-card.com/hangseng-travelplus-fun-dollars/"
+      ],
+      "checked": "2026-12-25"
     },
     "MILE": {
       "name": "Citi points as Asia Miles",
-      "cash": 0,
+      "cash": 0.05853658536585366,
       "miles": 1,
-      "note": "12 Citi points = 1 mile; Citi charges HK$200 per points transfer (not counted per purchase)"
+      "transferFee": 200,
+      "milesBasis": "bank",
+      "cashBasis": "app",
+      "note": "12 Citi points = 1 Asia Mile. 205 points = HK$1 as cash, read in the Citi app on 26 Dec 2026 (FlyAsia gave the same rate in Dec 2025). Citi's terms print no cash rate, and Citi can change it.",
+      "limits": "Citi moves points in blocks of 18,000 (1,500 miles) and charges HK$200 per transfer, waived for Citigold and Prestige customers. That fee isn't taken off here. The cash rate was read in the Citi app on 26 Dec 2026, and Citi can change it. Points used on flights and hotels go further: 165 = HK$1.",
+      "sources": [
+        "https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/",
+        "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
+        "https://www.citibank.com.hk/english/credit-cards/thankyou-rewards/",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/citibank.html",
+        "https://www.flyasia.co/2026/citi-thankyou-points/"
+      ],
+      "checked": "2026-12-26"
     },
     "KD": {
       "name": "K Dollars",
       "cash": 0,
       "miles": 0,
-      "note": "K11's KLUB 11 K Dollars, collected at the mall's service desk and spent at K11 shops. Shown but not counted in card rankings (worth to you not confirmed)."
+      "note": "K11's KLUB 11 K Dollars, collected at the mall's service desk and spent at K11 shops. Shown but not counted in card rankings (worth to you not confirmed).",
+      "milesBasis": "absent",
+      "cashBasis": "absent",
+      "sources": [],
+      "checked": "2026-12-25"
     },
     "CPT": {
       "name": "Citi points",
       "cash": 0.003703703703703704,
       "miles": 0.06666666666666667,
-      "note": "Citi Rewards card: 15 points = 1 Asia Mile (Cathay's Citibank page); 270 points = HK$1 cash (worked out from Citi's own FAQ: 81,000 points = HK$300). Citi can change the cash rate. HK$200 per points transfer."
+      "transferFee": 200,
+      "milesBasis": "bank",
+      "cashBasis": "example",
+      "note": "15 Citi points = 1 Asia Mile. 270 points = HK$1: Citi's FAQ gives 81,000 points = HK$300, and its card page calls 8.1 points per HK$1 a 3% rebate. Citi can change it.",
+      "limits": "Citi moves points in blocks of 18,000 (1,200 miles) and charges HK$200 per transfer, waived for Citigold and Prestige customers. That fee isn't taken off here. Citi's cash rate can change.",
+      "sources": [
+        "https://www.citibank.com.hk/english/credit-cards/thankyou-rewards/",
+        "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/citibank.html",
+        "https://www.citibank.com.hk/chinese/credit-cards/pdf/rewards-card/faq.pdf",
+        "https://citibank.com.hk/english/credit-cards/rewards-card",
+        "https://debitbaba.com/citi-rewards/"
+      ],
+      "checked": "2026-12-25"
     },
     "DBSB": {
       "name": "DBS$",
       "cash": 1,
       "miles": 20.833333333333332,
-      "note": "Black World Mastercard: DBS$48 = 1,000 Asia Miles, no conversion fee (DBS); DBS$1 = HK$1."
+      "milesBasis": "bank",
+      "cashBasis": "bank",
+      "note": "DBS$48 = 1,000 Asia Miles, or DBS$1 = HK$1.",
+      "limits": "DBS converts in steps of 1,000 miles, with no fee on this card. Miles need DBS's Redemption Scheme, not its Cash Rebate Scheme.",
+      "sources": [
+        "https://www.dbs.com.hk/personal/support/card-redeem-asia-miles-with-new-dbs-dollar-conversion-rate.html",
+        "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/dbs.html"
+      ],
+      "checked": "2026-12-25"
     },
     "DBSE": {
       "name": "DBS$",
       "cash": 1,
-      "miles": 0,
-      "milesShown": 13.88888888888889,
-      "note": "DBS$1 = HK$1. Miles shown at DBS$72 = 1,000 (Debitbaba only; DBS's own table leaves other cards blank), HK$100 per 5,000 miles. Ranked on cash until confirmed."
+      "miles": 13.88888888888889,
+      "mileFee": 0.02,
+      "milesBasis": "bank",
+      "cashBasis": "bank",
+      "note": "DBS$72 = 1,000 Asia Miles, or DBS$1 = HK$1.",
+      "limits": "DBS charges HK$100 for every 5,000 miles or part of it, so small transfers cost more than the HK$0.02 a mile taken off here. Miles need DBS's Redemption Scheme, not its Cash Rebate Scheme.",
+      "sources": [
+        "https://www.dbs.com.hk/personal/support/card-redeem-asia-miles-with-new-dbs-dollar-conversion-rate.html",
+        "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
+        "https://www.cathaypacific.com/cx/en_HK/our-partners/dbs.html"
+      ],
+      "checked": "2026-12-25"
     },
     "CXM": {
       "name": "Asia Miles",
       "cash": 0,
       "miles": 1,
-      "note": "Standard Chartered Cathay Mastercard earns Asia Miles directly, no conversion fee."
+      "milesBasis": "bank",
+      "cashBasis": "absent",
+      "note": "The card earns Asia Miles directly, with no fee.",
+      "limits": "Miles can't be turned into cash.",
+      "sources": [
+        "https://av.sc.com/hk/content/docs/hk-cx-t0-tnc.pdf"
+      ],
+      "checked": "2026-12-25"
     },
     "SCC": {
       "name": "Standard Chartered CashBack",
       "cash": 1,
       "miles": 0,
-      "note": "Not paid out by itself: redeem it in 360° Rewards in steps of HK$50. Can't be turned into miles."
+      "milesBasis": "absent",
+      "cashBasis": "bank",
+      "note": "$1 CashBack = HK$1.",
+      "limits": "Redeem CashBack yourself, from HK$50. The bank's terms offer no way to turn it into miles.",
+      "sources": [
+        "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf",
+        "https://www.sc.com/hk/credit-cards/360rewards/"
+      ],
+      "checked": "2026-12-25"
     }
   },
   "cards": [
@@ -81,6 +163,7 @@
           "rate": 0.004,
           "when": {},
           "sources": [
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/reward-scheme-terms-and-conditions.pdf",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
           ]
         },
@@ -242,7 +325,7 @@
             ]
           },
           "cap": {
-            "spend": 30000.0,
+            "spend": 30000,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -320,10 +403,16 @@
         },
         {
           "payment": [
-            "ewallet",
+            "ewallet"
+          ],
+          "rate": 0.004,
+          "label": "Paying through an e-wallet (PayMe, AlipayHK, WeChat Pay) earns basic 0.4% only"
+        },
+        {
+          "payment": [
             "ewallet_topup"
           ],
-          "label": "E-wallet payments and top-ups (PayMe, Alipay, WeChat Pay) earn nothing"
+          "label": "E-wallet top-ups earn nothing"
         },
         {
           "payment": [
@@ -340,7 +429,10 @@
           "label": "Octopus auto top-up earns basic 0.4% only"
         }
       ],
-      "feeNote": "HSBC fee schedule via MoneyHero/MoneySmart: 1.95% foreign currency (includes the network fee); 1% on HKD transactions outside HK or with non-HK merchants.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
+      "feeSources": [
+        "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/key-fact-statement.pdf"
+      ],
       "crediting": {
         "basis": "block-carry",
         "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
@@ -400,9 +492,9 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629193/TC_TC_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "Counts when 賞世界 is the chosen category. Cap: first HK$100,000 a calendar year across eligible HSBC cards (Red not eligible).",
+          "note": "Counts when 賞世界 is the chosen category. Cap: first HK$100,000 a calendar year across eligible HSBC cards (Red not eligible). HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered.",
           "choice": {
             "key": "ryc",
             "value": "world"
@@ -434,6 +526,7 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.flyasia.co/2026/hsbc-%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E/"
           ],
           "note": "2027 needs a new registration: 2026 registrants had to re-register 23 Nov–6 Dec 2026 in Reward+; otherwise register from 1 Jan 2027 (by 31 Oct 2027), effective within 3 working days. Earns nothing extra until registered.",
@@ -474,9 +567,9 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "vs-ryc-dining-2027",
@@ -508,7 +601,7 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining.",
           "registration": "hsbc-ryc-2027",
@@ -630,9 +723,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "vs-ryc-home-2027",
@@ -766,7 +859,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
@@ -902,9 +995,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "vs-ryc-shopping-2027",
@@ -1041,7 +1134,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
@@ -1151,9 +1244,9 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "vs-ryc-lifestyle-2027",
@@ -1274,7 +1367,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf"
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf"
           ],
           "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026; it includes the shops that join on 1 Jan 2027.",
           "registration": "hsbc-ryc-2027",
@@ -1569,13 +1662,14 @@
             ]
           },
           "sources": [
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/visa-signature/special-reward-tnc.pdf",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/visa-signature/",
             "https://www.mrmiles.hk/hsbc-visa-signature/",
             "https://www.thepointsgeek.com/blog/hsbc-visa-signature",
             "https://www.5news.com.hk/hsbc-2027-red-hot-rewards-of-your-choice-terms-guide/",
             "https://www.hongkongcard.com/cards/content/hsbc-red-hot-rewards-of-your-choice"
           ],
-          "note": "Current terms run 1 Jan–31 Dec 2026 (The Points Geek, 5News quoting HSBC); 2027 terms not published as of 14 Dec 2026, so from 1 Jan 2027 Visa Signature is ranked without the extra 3X until they appear. Cap HK$100,000 a year; HongKongCard says it is shared with the 5X cap, MoneyHero and The Points Geek don't say. Hong Kong branches only; department-store counters and banquets don't count, and restaurants inside hotels (category hoteldining) don't count as RYC dining.",
+          "note": "HSBC's terms (read 25 Dec 2026): 1 Jan to 31 Dec 2026, first HK$100,000 of eligible spending, Visa Signature only. No 2027 terms found, so from 1 Jan 2027 the card is ranked without the extra 3X until they appear. The terms don't mention sharing the cap with the 5X, so it is counted separately. Hong Kong branches only; hotel restaurants, banquets and department-store counters don't count.",
           "cap": {
             "spend": 100000,
             "per": "year",
@@ -1642,7 +1736,7 @@
             ]
           },
           "cap": {
-            "spend": 30000.0,
+            "spend": 30000,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -1720,10 +1814,16 @@
         },
         {
           "payment": [
-            "ewallet",
+            "ewallet"
+          ],
+          "rate": 0.004,
+          "label": "Paying through an e-wallet (PayMe, AlipayHK, WeChat Pay) earns basic 0.4% only"
+        },
+        {
+          "payment": [
             "ewallet_topup"
           ],
-          "label": "E-wallet payments and top-ups earn nothing"
+          "label": "E-wallet top-ups earn nothing"
         },
         {
           "payment": [
@@ -1740,7 +1840,10 @@
           "label": "Octopus auto top-up earns basic 0.4% only"
         }
       ],
-      "feeNote": "HSBC fee schedule via MoneyHero: 1.95% foreign currency; 1% on HKD transactions outside HK or with non-HK merchants.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
+      "feeSources": [
+        "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/key-fact-statement.pdf"
+      ],
       "crediting": {
         "basis": "block-carry",
         "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
@@ -1785,7 +1888,7 @@
         {
           "id": "pm-cny-mop",
           "kind": "base",
-          "label": "RMB / MOP spend HK$8 = 1 mile (not counted as foreign currency)",
+          "label": "RMB / MOP spend HK$8 = 1 mile (Citi leaves both out of the foreign rate)",
           "rate": 0.125,
           "when": {
             "currency": [
@@ -1855,7 +1958,7 @@
             "ewallet_topup"
           ],
           "rate": 0,
-          "label": "E-wallet top-ups: not confirmed in Citi's terms, treated as no miles"
+          "label": "E-wallet top-ups: treated as no miles, because Citi's terms don't say"
         },
         {
           "payment": [
@@ -1869,15 +1972,18 @@
             "octopus"
           ],
           "rate": 0,
-          "label": "Octopus top-up: treated as no points (not confirmed in Citi's terms)"
+          "label": "Octopus auto top-up: treated as no miles, because Citi's terms don't say"
         },
         {
           "regionCurrency": "overseas-hkd",
           "rate": 0,
-          "label": "Paying in HKD at an overseas merchant earns no points (and a 1% fee)"
+          "label": "Paying in HKD at an overseas merchant: treated as no points, because Citi's terms don't say (and a 1% fee)"
         }
       ],
-      "feeNote": "Citi: 1.95% foreign currency and 1% cross-border HKD fee (MoneySmart fee table for Citi cards); PremierMiles assumed the same.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Citi fee schedule, 1 Dec 2025).",
+      "feeSources": [
+        "https://www.citibank.com.hk/english/credit-cards/pdf/fee-schedule.pdf"
+      ],
       "crediting": {
         "basis": "round-points",
         "pointsPerUnit": 12,
@@ -1909,6 +2015,8 @@
           "rate": 0.004,
           "when": {},
           "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf",
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
           ]
         },
@@ -1936,28 +2044,11 @@
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
           ],
-          "note": "2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per card account (whether per phase is not clear). One-time registration at hangseng.com/aupromo. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
+          "note": "2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
           "roundDown": true
         }
       ],
       "exclude": [
-        {
-          "category": [
-            "tax",
-            "bills",
-            "insurance"
-          ],
-          "rate": 0,
-          "label": "Tax, bills and insurance earn no +FUN Dollars"
-        },
-        {
-          "payment": [
-            "ewallet_topup",
-            "octopus"
-          ],
-          "rate": 0,
-          "label": "E-wallet and Octopus top-ups earn no +FUN Dollars"
-        },
         {
           "payment": [
             "billpay"
@@ -1966,10 +2057,58 @@
           "label": "Bills paid through Hang Seng e-Banking earn nothing",
           "exceptCategory": [
             "tuition"
+          ],
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
+          ]
+        },
+        {
+          "category": [
+            "tax"
+          ],
+          "rate": 0,
+          "label": "Tax paid through Hang Seng e-Banking earns nothing",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf",
+            "https://flyformiles.hk/89360/%E6%81%92%E7%94%9F%E4%BF%A1%E7%94%A8%E5%8D%A1%E4%BA%A4%E7%A8%85%E5%84%AA%E6%83%A02025-2026"
+          ]
+        },
+        {
+          "payment": [
+            "ewallet_topup"
+          ],
+          "rate": 0,
+          "label": "E-wallet and stored-value top-ups earn nothing",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
+          ]
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 0.004,
+          "label": "Octopus auto top-up earns basic 0.4%",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
+          ]
+        },
+        {
+          "category": [
+            "bills",
+            "insurance"
+          ],
+          "rate": 0.004,
+          "label": "Bills and insurance charged straight to the card earn basic 0.4% (nothing through e-Banking)",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
           ]
         }
       ],
-      "feeNote": "Hang Seng fee schedule via MoneyHero: 1.95% foreign currency for ordinary cards; 1% levy on HKD transactions with overseas / non-HK-registered merchants.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Hang Seng CUHK key facts statement).",
+      "feeSources": [
+        "https://www.hangseng.com/content/dam/wpb/hase/config/personal/cards/pdfs/en_HK/cuhk_eng.pdf"
+      ],
       "networkNote": "Visa. Hang Seng's site says university cards move to World Mastercard from 2 Nov 2026; a replacement card may be a Mastercard.",
       "crediting": {
         "basis": "floor",
@@ -2039,11 +2178,11 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-world-2027",
@@ -2075,7 +2214,7 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2113,11 +2252,11 @@
           "needsRegistration": false,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Hotel restaurants, banquets and department stores don't count as dining. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-dining-2027",
@@ -2149,7 +2288,7 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2273,11 +2412,11 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-home-2027",
@@ -2411,7 +2550,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2549,11 +2688,11 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-shopping-2027",
@@ -2690,7 +2829,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2802,11 +2941,11 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2026-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
-          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026."
+          "note": "First HK$100,000 a calendar year across all your eligible HSBC cards. Only the shops HSBC lists, in Hong Kong; department-store counters and outlets don't count. Hotels booked online at Miramar Travel don't count. List read 25 Dec 2026. HSBC closed 2026 registration on 31 Oct 2026: this counts only if you had registered."
         },
         {
           "id": "pr-ryc-lifestyle-2027",
@@ -2927,7 +3066,7 @@
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/rewards/your-choice/",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
-            "https://www.redhotoffers.hsbc.com.hk/media/100629199/TC_EN_2025_2026_RYC.pdf",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.mrmiles.hk/hsbc-choice/",
             "https://flyformiles.hk/185/hsbc%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E"
           ],
@@ -2991,7 +3130,7 @@
             ]
           },
           "cap": {
-            "spend": 30000.0,
+            "spend": 30000,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -3069,10 +3208,16 @@
         },
         {
           "payment": [
-            "ewallet",
+            "ewallet"
+          ],
+          "rate": 0.004,
+          "label": "Paying through an e-wallet (PayMe, AlipayHK, WeChat Pay) earns basic 0.4% only"
+        },
+        {
+          "payment": [
             "ewallet_topup"
           ],
-          "label": "E-wallet payments and top-ups (PayMe, Alipay, WeChat Pay) earn nothing"
+          "label": "E-wallet top-ups earn nothing"
         },
         {
           "payment": [
@@ -3089,7 +3234,10 @@
           "label": "Octopus auto top-up earns basic 0.4% only"
         }
       ],
-      "feeNote": "HSBC fee schedule via MoneyHero/MoneySmart: 1.95% foreign currency (includes the network fee); 1% on HKD transactions outside HK or with non-HK merchants.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
+      "feeSources": [
+        "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/key-fact-statement.pdf"
+      ],
       "crediting": {
         "basis": "block-carry",
         "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
@@ -3234,23 +3382,25 @@
             "insurance"
           ],
           "rate": 0,
-          "label": "Bill payments earn nothing; tax and insurance treated the same (not confirmed in the terms)"
+          "label": "Tax, bill payments and insurance earn nothing (DBS terms 3.3)"
         },
         {
           "payment": [
-            "billpay",
-            "octopus"
+            "billpay"
           ],
           "rate": 0,
-          "label": "Bill payments and Octopus auto top-up earn nothing in this programme"
+          "label": "Bill payments earn nothing"
         },
         {
           "payment": [
-            "ewallet",
-            "ewallet_topup"
+            "octopus"
           ],
           "rate": 0.004,
-          "label": "E-wallets: counted at the basic 0.4% (DBS only counts the first HK$5,000 a month)"
+          "label": "Octopus auto top-up earns basic 0.4% only",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+          ]
         },
         {
           "regionCurrency": "overseas-hkd",
@@ -3258,12 +3408,32 @@
           "label": "HKD charged by a merchant outside Hong Kong earns nothing"
         }
       ],
-      "feeNote": "DBS key facts statement: 1.95% foreign currency; the 1% card-network charge on HKD transactions outside Hong Kong is passed on.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
+      "feeSources": [
+        "https://dbs.com.hk/personal/credit-cards/key-statement-tnc.htm"
+      ],
       "aliases": [
         "Eminent Visa Signature",
         "DBS Eminent Visa Signature",
         "DBS Eminent Signature",
         "Eminent Signature"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet",
+          "label": "DBS e-wallet and Octopus limit",
+          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Apple Pay, Google Pay and Samsung Pay don't count as e-wallets. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder. Eminent's 5% and 1% pay on e-wallets within that HK$5,000, but not on Octopus auto top-up (2026 terms, clauses 5 to 7).",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
+          ]
+        }
       ]
     },
     {
@@ -3393,23 +3563,25 @@
             "insurance"
           ],
           "rate": 0,
-          "label": "Bill payments earn nothing; tax and insurance treated the same (not confirmed in the terms)"
+          "label": "Tax, bill payments and insurance earn nothing (DBS terms 3.3)"
         },
         {
           "payment": [
-            "billpay",
-            "octopus"
+            "billpay"
           ],
           "rate": 0,
-          "label": "Bill payments and Octopus auto top-up earn nothing in this programme"
+          "label": "Bill payments earn nothing"
         },
         {
           "payment": [
-            "ewallet",
-            "ewallet_topup"
+            "octopus"
           ],
           "rate": 0.004,
-          "label": "E-wallets: counted at the basic 0.4% (DBS only counts the first HK$5,000 a month)"
+          "label": "Octopus auto top-up earns basic 0.4% only",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+          ]
         },
         {
           "regionCurrency": "overseas-hkd",
@@ -3417,12 +3589,32 @@
           "label": "HKD charged by a merchant outside Hong Kong earns nothing"
         }
       ],
-      "feeNote": "DBS key facts statement: 1.95% foreign currency; the 1% card-network charge on HKD transactions outside Hong Kong is passed on.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
+      "feeSources": [
+        "https://dbs.com.hk/personal/credit-cards/key-statement-tnc.htm"
+      ],
       "aliases": [
         "Eminent Visa Platinum",
         "DBS Eminent Visa Platinum",
         "DBS Eminent Platinum",
         "Eminent Platinum"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet",
+          "label": "DBS e-wallet and Octopus limit",
+          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Apple Pay, Google Pay and Samsung Pay don't count as e-wallets. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder. Eminent's 5% and 1% pay on e-wallets within that HK$5,000, but not on Octopus auto top-up (2026 terms, clauses 5 to 7).",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
+          ]
+        }
       ]
     },
     {
@@ -3506,7 +3698,7 @@
             "insurance"
           ],
           "rate": 0,
-          "label": "Tax, bills and insurance treated as earning nothing (excluded from the extra reward; basic not confirmed)"
+          "label": "Tax, bill payments and insurance earn nothing (DBS terms 3.3)"
         },
         {
           "payment": [
@@ -3525,10 +3717,13 @@
         {
           "regionCurrency": "overseas-hkd",
           "rate": 0,
-          "label": "HKD charged by a merchant outside Hong Kong: treated as earning nothing (not confirmed)"
+          "label": "HKD charged by a merchant outside Hong Kong earns nothing (DBS terms 3.3)"
         }
       ],
-      "feeNote": "DBS key facts statement: 1.95% foreign currency; the 1% card-network charge on HKD transactions outside Hong Kong is passed on.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
+      "feeSources": [
+        "https://dbs.com.hk/personal/credit-cards/key-statement-tnc.htm"
+      ],
       "aliases": [
         "DBS Black World Mastercard",
         "DBS Black World",
@@ -3538,6 +3733,23 @@
         "DBS Black card",
         "DBS Black",
         "Black World"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet",
+          "label": "DBS e-wallet and Octopus limit",
+          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Apple Pay, Google Pay and Samsung Pay don't count as e-wallets. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
+          ]
+        }
       ]
     },
     {
@@ -3627,7 +3839,7 @@
             "spend": 15972,
             "per": "statement",
             "pool": "citi-rw",
-            "label": "Shopping and entertainment 8.1X"
+            "label": "Extra points, counted as 8.1X shopping"
           },
           "sources": [
             "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
@@ -3652,15 +3864,17 @@
             ]
           },
           "cap": {
-            "spend": 66705,
+            "spend": 15972,
             "per": "statement",
-            "pool": "citi-rw-mobile",
-            "label": "Mobile payment 2.7X"
+            "pool": "citi-rw",
+            "weight": 0.23943661971830987,
+            "label": "Extra points, counted as 8.1X shopping"
           },
           "sources": [
             "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
             "https://www.mrmiles.hk/citi-rewards/"
-          ]
+          ],
+          "note": "Extra points stop at 113,400 a statement, shared with the shopping and entertainment bonus. On mobile payments alone that is about HK$66,700."
         }
       ],
       "exclude": [
@@ -3675,15 +3889,30 @@
         },
         {
           "payment": [
-            "billpay",
-            "octopus",
+            "billpay"
+          ],
+          "rate": 0,
+          "label": "Online bill payments earn no points"
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 1,
+          "label": "Octopus auto top-up earns the basic point only"
+        },
+        {
+          "payment": [
             "ewallet_topup"
           ],
           "rate": 0,
-          "label": "Bill payments and top-ups earn no points"
+          "label": "E-wallet top-ups: treated as no points, because Citi's terms don't say"
         }
       ],
-      "feeNote": "Citi: 1.95% foreign currency and 1% on HKD transactions abroad (MoneySmart fee table for Citi cards).",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Citi fee schedule, 1 Dec 2025).",
+      "feeSources": [
+        "https://www.citibank.com.hk/english/credit-cards/pdf/fee-schedule.pdf"
+      ],
       "crediting": {
         "basis": "round-points",
         "pointsPerUnit": 1,
@@ -3716,11 +3945,13 @@
           "rate": 0.16666666666666666,
           "when": {},
           "sources": [
+            "https://av.sc.com/hk/content/docs/hk-cx-t0-tnc.pdf",
             "https://www.sc.com/hk/credit-cards/asiamiles/",
             "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms",
             "https://www.mrmiles.hk/scb/",
             "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
-          ]
+          ],
+          "note": "Octopus auto top-up earns this rate too: the bank's terms count it as eligible spending."
         },
         {
           "id": "sc-dining",
@@ -3803,11 +4034,17 @@
         {
           "category": [
             "tax",
-            "bills",
             "insurance"
           ],
           "rate": 0,
-          "label": "Tax, bill payments and insurance earn no miles"
+          "label": "Tax and insurance earn no miles"
+        },
+        {
+          "category": [
+            "bills"
+          ],
+          "rate": 0,
+          "label": "Bills treated as earning no miles (bills paid through the bank are excluded; one the company charges to the card directly may earn HK$6 a mile)"
         },
         {
           "payment": [
@@ -3824,7 +4061,10 @@
           "label": "E-wallet top-ups (Alipay, Octopus Wallet, FPS) earn no miles"
         }
       ],
-      "feeNote": "1.95% foreign currency (MoneySmart). The 1% on HKD transactions abroad is assumed from other Hong Kong banks.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Standard Chartered key facts statement, 27 Apr 2025).",
+      "feeSources": [
+        "https://av.sc.com/hk/content/docs/hk-cc-cathaycard-kfs.pdf"
+      ],
       "aliases": [
         "Standard Chartered Cathay Mastercard",
         "Standard Chartered Cathay",
@@ -3853,6 +4093,7 @@
           "rate": 0.015,
           "when": {},
           "sources": [
+            "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf",
             "https://www.sc.com/hk/credit-cards/simplycash/",
             "https://www.mrmiles.hk/scb-simply-cash-back/",
             "https://flyformiles.hk/7975"
@@ -3869,6 +4110,7 @@
             ]
           },
           "sources": [
+            "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf",
             "https://www.sc.com/hk/credit-cards/simplycash/",
             "https://www.mrmiles.hk/scb-simply-cash-back/",
             "https://flyformiles.hk/7975"
@@ -3913,7 +4155,10 @@
           "label": "E-wallet top-ups and transfers earn nothing"
         }
       ],
-      "feeNote": "1.95% foreign currency (Mr Miles, HongKongCard, MoneySmart). Paying in HKD abroad earns 1.5% (MilesMap); the 1% fee on it is assumed from other Hong Kong banks.",
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Standard Chartered key facts statement, 27 Apr 2025).",
+      "feeSources": [
+        "https://av.sc.com/hk/content/docs/hk-cc-simplycashcard-kfs.pdf"
+      ],
       "aliases": [
         "Standard Chartered Simply Cash Visa Card",
         "Standard Chartered Simply Cash card",
@@ -3973,5 +4218,14 @@
         "guru": "GURU: 6% extra overseas"
       }
     }
+  },
+  "mileValue": {
+    "default": 0.1,
+    "basis": "assumption",
+    "note": "We found no bank that says what a mile is worth when you spend it. HK$0.10 is this app's estimate, and it equals HSBC's own choice of HK$1 or 10 miles. Change it to what your flights are worth.",
+    "sources": [
+      "https://av.sc.com/hk/content/docs/hk-amtd-tnc.pdf"
+    ],
+    "sourceNote": "Standard Chartered charges HK$0.1 for each mile taken back on its Asia Miles time deposit (clause 5, from 1 Dec 2026). A penalty, not a value when spent."
   }
 }

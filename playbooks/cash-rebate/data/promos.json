@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26c",
+  "version": "2026-12-26d",
   "verifiedOn": "2026-12-26",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -1211,6 +1211,7 @@
       "requirements": [],
       "credit": "Spend HK$8,000 with Cathay and HK Express by 31 Dec 2026: 4,000 miles in all, so HK$2 = 1 mile. Once in the period.",
       "sources": [
+        "https://av.sc.com/hk/content/docs/hk-cxuo-bonus-miles-tnc.pdf",
         "https://www.cathaypacific.com/content/cx/en_HK/offers/current/CX_UO.html",
         "https://www.sc.com/hk/credit-cards/asiamiles/",
         "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
@@ -1218,11 +1219,11 @@
       "flags": [
         {
           "who": "claude",
-          "text": "Mr Miles says HK$3 = 1 mile; the bank and Cathay say up to HK$2. The bank's full terms couldn't be opened, and no 2027 period was found on 25 Dec 2026."
+          "text": "The bank's terms (read 25 Dec 2026) match: 2,667 extra miles once for HK$8,000 spent. Mr Miles says HK$3 = 1 mile. No 2027 period was found."
         }
       ],
       "checked": {
-        "source": "bank offer page",
+        "source": "bank terms",
         "on": "2026-12-26"
       }
     },
