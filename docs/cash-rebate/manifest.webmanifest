@@ -1,6 +1,6 @@
 {
-  "name": "Cash Rebate",
-  "short_name": "Cash Rebate",
+  "name": "Moolah",
+  "short_name": "Moolah",
   "description": "Which of my cards earns the most for this purchase, after fees, caps and offers.",
   "id": "./",
   "start_url": "./#pay",

@@ -47,6 +47,6 @@ Create `playbooks/<name>/` with its `CLAUDE.md` (the jobs it handles and how to 
 
 | Playbook | What it does | Page | Status |
 |---|---|---|---|
-| `playbooks/cash-rebate` | Best card per purchase after fees, and one-line expense logging; caps; offers; registration tracking; statement checks (Hong Kong). Also a friends' edition with its own database | [Cash Rebate](https://claude.ai/artifact/BU4NBoQKwWFAknFNTW82yQ) | Live |
+| `playbooks/cash-rebate` | Best card per purchase after fees, and one-line expense logging; caps; offers; registration tracking; statement checks (Hong Kong). Also a friends' edition with its own database | [Moolah](https://claude.ai/artifact/BU4NBoQKwWFAknFNTW82yQ) | Live |
 | `playbooks/finance` | Spending and budget | — | Planned |
 | `playbooks/groceries` | Grocery deals and shopping plan | — | Planned |

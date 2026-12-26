@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ines finance</title>
-<meta name="claude:search" content="Ines finance: a personal Hong Kong money app. Type a purchase to see which card earns the most, in HK$ and miles, after foreign-currency fees; add how it was paid and it is logged as an expense. The month shows as a wheel by category. The Wallet tab holds cards, bank offers with registration and progress, spending caps and statement import.">
+<title>Moolah</title>
+<meta name="claude:search" content="Moolah: a personal Hong Kong money app. Type a purchase to see which card earns the most, in HK$ and miles, after foreign-currency fees; add how it was paid and it is logged as an expense. The month shows as a wheel by category. The Wallet tab holds cards, bank offers with registration and progress, spending caps and statement import.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <style>
 /* VOICE: quiet and exact: the answer first, everything else one tap away.
@@ -52,7 +52,7 @@ html details.other>summary>span:last-of-type{margin-left:auto}
 <meta name="theme-color" content="#12241b" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cash Rebate">
+<meta name="apple-mobile-web-app-title" content="Moolah">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-bird.png">
 <link rel="icon" href="icons/icon-192-bird.png">
@@ -87,7 +87,7 @@ html details.other>summary>span:last-of-type{margin-left:auto}
 @media(max-width:520px){.bar{flex-direction:column;align-items:flex-start;gap:10px}}
 </style>
 <header class="bar">
-  <div class="logo"><svg class="mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 9h15" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="16.5" r="5" fill="var(--blue)"/><path d="M15.6 16.4l1.4 1.4 2.6-2.8" fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Ines finance</div>
+  <div class="logo"><svg class="mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 9h15" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="16.5" r="5" fill="var(--blue)"/><path d="M15.6 16.4l1.4 1.4 2.6-2.8" fill="none" stroke="var(--bg)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Moolah</div>
   <nav class="tabs" aria-label="Sections">
     <a href="#pay" data-tab="pay">Pay</a><a href="#wallet" data-tab="wallet">Wallet</a>
   </nav>
@@ -579,7 +579,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script>/*
- * Cash Rebate app runtime. Stands in for the Claude page runtime (window.claude), so the same UI runs as a
+ * Moolah app runtime. Stands in for the Claude page runtime (window.claude), so the same UI runs as a
  * web app and as an app installed on the phone.
  *
  * Storage:
@@ -3249,7 +3249,7 @@ async function delTx(id) {
 $("#bkExport").addEventListener("click", async () => {
   const b = { app: "cash-rebate", version: 1, exported: new Date().toISOString(), profile: profileDoc(), tx: txs, recon: recons };
   const text = JSON.stringify(b, null, 1);
-  const filename = "cash-rebate-backup-" + today() + ".json";
+  const filename = "moolah-backup-" + today() + ".json";
   let dl = null; try { dl = await claude.use("downloads"); } catch (_) {}
   if (dl) { // inside Claude: the page asks the viewer to save the file
     try { await dl.save({ filename, data: text }); $("#bkState").textContent = "Backup saved: " + txs.length + " purchases."; }

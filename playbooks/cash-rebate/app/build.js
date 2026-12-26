@@ -79,6 +79,6 @@ function make({ dir, edition, src, title }) {
   console.log("Built docs/" + dir + "/ (" + html.length + " bytes, build " + build + ")");
 }
 
-make({ dir: "cash-rebate", edition: "ines", src: ".", title: "Cash Rebate" });
-make({ dir: "friends", edition: "friends", src: "friends", title: "Ines finance" });
+make({ dir: "cash-rebate", edition: "ines", src: ".", title: "Moolah" });
+make({ dir: "friends", edition: "friends", src: "friends", title: "Moolah" });
 fs.writeFileSync(path.join(root, "docs", ".nojekyll"), "");

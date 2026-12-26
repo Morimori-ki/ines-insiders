@@ -1,4 +1,4 @@
--- Cash Rebate app: storage in Ines' own Supabase project.
+-- Moolah app: storage in Ines' own Supabase project.
 -- Paste this whole file into Supabase → SQL Editor → New query → Run. Safe to run again.
 --
 -- One table holds every saved document (profile, purchases, statement checks), keyed by the signed-in

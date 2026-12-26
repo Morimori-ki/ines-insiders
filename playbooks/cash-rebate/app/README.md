@@ -1,6 +1,6 @@
-# Cash Rebate app (web + phone)
+# Moolah app (web + phone)
 
-The same Cash Rebate screens as the Claude page, as an app that runs in any browser and installs on a phone's home screen. Your data syncs between devices through your own Supabase project, and every row is locked to your login.
+The same screens as the Claude page, as an app that runs in any browser and installs on a phone's home screen. Your data syncs between devices through your own Supabase project, and every row is locked to your login.
 
 - **Address:** https://morimori-ki.github.io/ines-insiders/cash-rebate/ (GitHub Pages, from `docs/cash-rebate/`)
 - **Build:** `node playbooks/cash-rebate/app/build.js` copies the live Claude page (`page/dist/index.html`) into `docs/cash-rebate/`, and into `docs/friends/` for the [friends' app](friends/README.md).

@@ -6,7 +6,7 @@ A personal AI agent built on Claude. It handles everyday jobs (money, chores, wo
 
 | Playbook | What it does | Status |
 |---|---|---|
-| [Cash rebate](playbooks/cash-rebate/) | Picks the credit card that earns the most for a purchase in Hong Kong, after fees, caps and bank offers | Live · [open the app](https://morimori-ki.github.io/ines-insiders/cash-rebate/) |
+| [Moolah (cash rebate)](playbooks/cash-rebate/) | Picks the credit card that earns the most for a purchase in Hong Kong, after fees, caps and bank offers | Live · [open the app](https://morimori-ki.github.io/ines-insiders/cash-rebate/) |
 | Finance | Tracks where money goes, with a weekly spending summary to stay on budget | Planned |
 | Groceries | Deals and a weekly shopping plan | Planned |
 
