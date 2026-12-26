@@ -186,14 +186,17 @@ for (const [card, settings, want, renew] of [["hsbc-red", {}, "2027-01-01"], ["h
 }
 // DBS Eminent's 5% in 2027 covers pet shops, food, supplies and vets, not pet services; none of them in 2026.
 for (const [text, five] of [["pet shop 500", 1], ["pet supplies shop 500", 1], ["pet clothes 500", 1], ["cat litter 500", 1], ["veterinarian 500", 1], ["寵物超市 500", 1], ["宠物店 500", 1], ["兽医 500", 1], ["animal hospital 500", 1], ["dentist 500", 1], ["Clinic and Spa 500", 1],
-  ["pet groomer 500", 0], ["Pet shop grooming 500", 0], ["寵物店美容 500", 0], ["pet food boarding 500", 0], ["pet care spa 500", 0], ["pet cremation 500", 0], ["pet training 500", 0], ["寵物火化 500", 0], ["寵物SPA 500", 0], ["pet insurance 500", null], ["Pet Shop Boys 500", 0], ["寵物小精靈 500", 0]]) {
+  ["pet groomer 500", 0], ["Pet shop grooming 500", 0], ["寵物店美容 500", 0], ["pet food boarding 500", 0], ["pet care spa 500", 0], ["pet cremation 500", 0], ["pet training 500", 0], ["寵物火化 500", 0], ["寵物SPA 500", 0], ["pet insurance 500", null], ["Pet Shop Boys 500", 0], ["寵物小精靈 500", 0],
+  ["pet doctor 500", 1], ["pet clinic 500", 1], ["pet shop Boardwalk 500", 1], ["动物医院 500", 1], ["PET-CT scan 500", 1], ["pet spa clinic 500", 0], ["pet grooming clinic 500", 0], ["pet gym 500", 0], ["宠物寄养 500", 0], ["宠物店训练 500", 0], ["寵物店沙龍 500", 0], ["pet shop day care 500", 0], ["pet food training 500", 0], ["pet burial 500", 0]]) {
   const r = E.recommend(rules, Object.assign(P.quickParse(text), { date: "2027-01-10" }), ["dbs-eminent-vs"], [], { registrations: { "dbs-eminent-2027": "2026-12-20" } })[0];
   check("pets 2027: " + text, "5% or 1%", r.units === (five === null ? 0 : five ? 25 : 5), "got " + r.units);
 }
-for (const [text, units] of [["vet 500", 5], ["pet hospital 500", 5], ["PET scan hospital 500", 25], ["獸醫診所 500", 5], ["牙醫診所 500", 25]]) {
+for (const [text, units] of [["vet 500", 5], ["pet hospital 500", 5], ["pet dentist 500", 5], ["pet gym 500", 5], ["pet spa clinic 500", 5], ["PET scan hospital 500", 25], ["獸醫診所 500", 5], ["牙醫診所 500", 25]]) {
   const r = E.recommend(rules, Object.assign(P.quickParse(text), { date: "2026-12-20" }), ["dbs-eminent-vs"], [], { registrations: { "dbs-eminent-2026": "2026-12-01" } })[0];
   check("pets 2026: " + text, "vets stay out of the 5%", r.units === units, "got " + r.units);
 }
+check("Citi Rewards pet shop", "pet shops are not on Citi's shopping list: basic points only", E.recommend(rules, Object.assign(P.quickParse("pet shop 500"), { date: "2027-01-10" }), ["citi-rewards"], [], {})[0].units === 500);
+check("DBS terms ended", "one ended line per rate, for the latest terms", E.recommend(rules, { date: "2028-01-10", amount: 500, currency: "hkd", region: "hk", merchant: "Nike" }, ["dbs-eminent-vs"], [], {})[0].warnings.filter((x) => /5%.* ended on/.test(x)).length === 1);
 // One clear line for each e-wallet limit, and none from last year's rule.
 {
   const h = [{ card: "dbs-black", date: "2027-02-03", amount: 5000, payment: "octopus" }, { card: "dbs-black", date: "2027-02-04", amount: 20000 }];

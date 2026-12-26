@@ -41,8 +41,8 @@
     [/\buber/i, "Uber", "travel", "online", true], [/netflix/i, "Netflix", "shopping", "online", true], [/spotify/i, "Spotify", "shopping", "online", true],
     [/xiaomi|小米/i, "Xiaomi", "shopping"], [/sogo|崇光/i, "SOGO", "shopping"], [/k11/i, "K11", "shopping"],
     // not a pet service (grooming, boarding…): DBS Eminent's 5% covers shops, food, supplies and vets only
-    [/^(?!.*(groom|board|spa\b|salon|train|sitt|daycare|hotel|funeral|cremat|memorial|insur|boys|美容|水療|寄養|酒店|訓練|火化|殯|善[終後]|保險|小精靈)).*(\bpets?\b.*\b(shops?|stores?|supplies|clothes|toys)\b|[寵宠]物(店|超市|用品))/i, "Pet shop", "shopping"],
-    [/^(?!.*(groom|board|sitt|hotel|insur|美容|寄養|保險)).*(\b(pet|dog|cat) (food|treats?|litter)\b|[寵宠]物(糧|粮|食品)|[貓猫狗][糧粮砂])/i, "Pet food", "shopping"],
+    [/^(?!.*(groom|boarding|\bspas?\b|salon|training|sitt|day ?care|hotel|funeral|burial|cremat|memorial|insur|shop boys|美容|水[療疗]|寄[養养]|酒店|[訓训][練练]|日托|火化|殯|殡|[紀纪]念|善[終终後后]|沙[龍龙]|保[險险]|小精靈)).*(\bpets? ?(shop|store|suppl(y|ies)|clothes|toys?)s?\b|[寵宠]物(店|超市|用品))/i, "Pet shop", "shopping"],
+    [/^(?!.*(groom|boarding|\bspas?\b|salon|training|sitt|day ?care|hotel|funeral|burial|cremat|memorial|insur|shop boys|美容|水[療疗]|寄[養养]|酒店|[訓训][練练]|日托|火化|殯|殡|[紀纪]念|善[終终後后]|沙[龍龙]|保[險险]|小精靈)).*(\b(pet|dog|cat) ?(food|treats?|litter)\b|[寵宠]物(糧|粮|食品)|[貓猫狗][糧粮砂])/i, "Pet food", "shopping"],
     [/\bclp\b|中電/i, "CLP", "bills"], [/hk ?electric|港燈/i, "HK Electric", "bills"], [/towngas|煤氣/i, "Towngas", "bills"],
   ];
 
@@ -171,7 +171,7 @@
     // channel / payment
     if (/online|網購|網上|\bapp\b|website|\.com\b|e-?shop/i.test(t)) out.channel = "online";
     if (/in ?store|門市|實體/i.test(t)) out.channel = "instore";
-    if (/top[- ]?up|add[- ]?value|\breload|增值|充值|加錢/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) && (/auto|自動/i.test(t) || !/(apple|google|samsung) ?pay/i.test(t)) ? "octopus" : "ewallet_topup"; // topping up Octopus through Apple Pay is e-wallet spending, not auto top-up
+    if (/top[- ]?up|add[- ]?value|\breload|增值|充值|加錢/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) && (/\bauto(matic(ally)?)?\b|自動/i.test(t) || !/(apple|google|samsung) ?pay/i.test(t)) ? "octopus" : "ewallet_topup"; // topping up Octopus through Apple Pay is e-wallet spending, not auto top-up
     else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
     else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
     else if (/(online|e)[- ]?banking|網上理財|網上銀行|電子銀行|bill ?pay|繳費靈|\bpps\b/i.test(t)) out.payment = "billpay";

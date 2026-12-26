@@ -205,7 +205,7 @@
         }
         if (!hit && !lifted) continue;
         if (!isActive(r, date)) {
-          if (r.valid && r.valid.to && date > r.valid.to && !card.earn.some((o) => o !== r && o.kind === "bonus" && isActive(o, date) && o.cap && r.cap && o.cap.pool === r.cap.pool))
+          if (r.valid && r.valid.to && date > r.valid.to && !card.earn.some((o) => o.cap && r.cap && o.cap.pool === r.cap.pool && o.valid && o.valid.to > r.valid.to) && !card.earn.some((o) => o !== r && o.kind === "bonus" && isActive(o, date) && o.cap && r.cap && o.cap.pool === r.cap.pool))
             { warnings.push(r.label + " ended on " + dayText(r.valid.to) + ": the next terms are not published yet."); if (!r.registration || (settings.registrations || {})[r.registration]) ended.push({ label: r.label, on: r.valid.to }); }
           continue; // not started yet, or replaced by a newer rule: nothing to say
         }
