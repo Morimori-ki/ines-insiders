@@ -34,7 +34,7 @@
     [/city'?super/i, "city'super", "supermarket"], [/\bfusion\b|\btaste\b/i, "Fusion/Taste", "supermarket"], [/759 ?(store|阿信屋)|阿信屋|(?<![\d.,])759(?![\d.,]).*\d|\d.*\D759(?![\d.,])/i, "759 Store", "supermarket"], [/hktv ?mall/i, "HKTVmall", "shopping", "online"],
     [/uniqlo/i, "Uniqlo", "shopping"], [/\bmuji|無印/i, "MUJI", "shopping"], [/\bikea/i, "IKEA", "shopping"], [/sephora/i, "Sephora", "shopping"], [/decathlon/i, "Decathlon", "shopping"],
     [/fortress|豐澤/i, "Fortress", "shopping"], [/broadway ?cinema|百老[滙匯]電影/i, "Broadway Cinema", "entertainment"], [/broadway|百老[滙匯]/i, "Broadway", "shopping"], [/mannings|萬寧/i, "Mannings", "shopping"], [/watsons|屈臣氏/i, "Watsons", "shopping"],
-    [/3coins/i, "3COINS", "shopping"], [/log-?on/i, "Log-On", "shopping"], [/wing ?on|永安/i, "Wing On", "shopping"], [/go24 ?fitness|\bgo24\b/i, "Go24 Fitness", "shopping"],
+    [/3coins/i, "3COINS", "shopping"], [/log-?on/i, "Log-On", "shopping"], [/wing ?on travel|永安旅[遊游]/i, "Wing On Travel", "travel"], [/wing ?on|永安/i, "Wing On", "shopping"], [/go24 ?fitness|\bgo24\b/i, "Go24 Fitness", "shopping"],
     [/price\.com(?:\.hk)?/i, "Price.com", "shopping", "online"], [/japan home(?: centre| center)?|\bjhc\b|日本城/i, "Japan Home Centre", "shopping"],
     [/marathon ?sports|馬拉松|马拉松/i, "Marathon Sports", "shopping"], [/7-?eleven|\b7-?11\b|seven[- ]?eleven/i, "7-Eleven", "other"],
     [/apple store|apple\.com/i, "Apple Store", "shopping"], [/taobao|淘寶/i, "Taobao", "shopping", "online", true], [/amazon/i, "Amazon", "shopping", "online", true],
@@ -92,6 +92,12 @@
     [/\bbills?\b|electricity|\bwater (bill|fees?|charges?)|gas bill|broadband|phone bill|電費|水費|差餉|管理費|\brent\b|租/i, "bills"],
     [/(?<!barber|photo|work|pawn)shop|clothes|shoes|trainers|sneakers|\b(hand|back)?bags?\b|cosmetic|skincare|phone|laptop|iphone|ipad|camera|electronics|買衫|購物|電器/i, "shopping"],
   ];
+
+  // Brand names that are also ordinary words, people or buildings ("Claude lunch", "Manulife Place", "Bupa clinic"):
+  // the brand gives way when the text says it is a meal, a clinic or a place.
+  const SHARED_NAMES = new Set(["Claude", "Disney+", "App Store", "1O1O", "Wing On", "Marathon Sports", "AIA", "Prudential", "Manulife", "Bupa", "Bowtie", "HSBC Life", "AXA", "FWD", "Sun Life", "Chubb", "Zurich", "Blue Cross", "Cigna"]);
+  const NOT_THE_BRAND = /clinic|hospital|doctor|dentist|dental|\bstreet\b|\bplace\b|\btower\b|\bbuilding\b|\bcentre\b|carnival|診所|醫院|醫生|牙醫|街|廣場|大廈|中心|嘉年華/i;
+  const isShared = (name, t) => SHARED_NAMES.has(name) && (NOT_THE_BRAND.test(t) || EATERY.test(t) || CATS.some(([re, c]) => c === "dining" && re.test(t)));
 
   // Schools and exam bodies in Hang Seng's tuition offer (clause 6). The name decides the rate, so it is read from the whole text.
   // First match wins: places the offer leaves out, then its colleges, its exam bodies (exam fees only), then its universities.
@@ -185,7 +191,7 @@
 
     // merchant
     let merch = null;
-    for (const m of MERCHANTS) if (m[0].test(t)) { merch = m; break; }
+    for (const m of MERCHANTS) if (m[0].test(t) && !isShared(m[1], t)) { merch = m; break; }
     if (!merch) for (const [re, name] of DINING_CHAINS) if (re.test(t)) { merch = [re, name, "dining"]; break; }
     if (merch) { out.merchant = merch[1]; out.category = merch[2]; if (merch[3]) out.channel = merch[3]; out.found.push("merchant"); }
 

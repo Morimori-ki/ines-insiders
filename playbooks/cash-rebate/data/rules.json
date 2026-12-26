@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26t",
+  "version": "2026-12-26u",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -804,10 +804,14 @@
               "紅蘿蔔",
               "dog's garden",
               "three little meow",
-              "fresh",
-              "international",
+              "=fresh",
+              "taste x fresh",
+              "fresh supermarket",
+              "=international",
+              "international supermarket",
               "$mart",
-              "supreme"
+              "=supreme",
+              "supreme mobile"
             ],
             "notMerchant": [
               "broadway cinema"
@@ -947,8 +951,11 @@
               "寵物網",
               "pettington",
               "柏靈頓",
-              "fresh",
-              "international",
+              "=fresh",
+              "taste x fresh",
+              "fresh supermarket",
+              "=international",
+              "international supermarket",
               "$mart"
             ],
             "notMerchant": [
@@ -1343,7 +1350,7 @@
               "tesla",
               "go24",
               "go24 fitness",
-              "pit"
+              "=pit"
             ]
           },
           "cap": {
@@ -1467,7 +1474,7 @@
               "senses studio",
               "ceremony wellness",
               "ice bath club",
-              "pit"
+              "=pit"
             ]
           },
           "cap": {
@@ -1776,11 +1783,15 @@
                   "daiso",
                   "daiso japan",
                   "go24",
-                  "pit",
-                  "fresh",
-                  "international",
+                  "=pit",
+                  "=fresh",
+                  "taste x fresh",
+                  "fresh supermarket",
+                  "=international",
+                  "international supermarket",
                   "$mart",
-                  "supreme",
+                  "=supreme",
+                  "supreme mobile",
                   "go24 fitness"
                 ],
                 "notMerchant": [
@@ -2677,10 +2688,11 @@
       "networkNote": "Visa. Hang Seng's site says university cards move to World Mastercard from 2 Nov 2026; a replacement card may be a Mastercard.",
       "crediting": {
         "basis": "block-carry",
-        "note": "Hang Seng basic 0.4% +FUN Dollars accumulates across small purchases under HK$250 (leftover spend carries over), while the 2.4% tuition promo rounds down per transaction (Tuition T&C cl. 9).",
+        "note": "Basic 0.4%: small purchases add up to HK$250 for $1 +FUN. From Mr Miles (own test) and MoneyHero, accepted by Ines on 26 Dec 2026; Hang Seng's terms only say rewards round down to the nearest dollar, and nobody says whether a leftover survives past the statement. The 2.4% tuition offer rounds down per transaction (Tuition T&C cl. 9).",
         "sources": [
           "https://www.hangseng.com/content/dam/hase/rwd/personal/cards/pdfs/FunMerchants_TnC_EN_0419_accessible.pdf",
-          "https://www.mrmiles.hk/fun-dollar/"
+          "https://www.mrmiles.hk/fun-dollar/",
+          "https://www.moneyhero.com.hk/zh/credit-card/blog/%E6%81%92%E7%94%9F-cash-dollar%E7%94%A8%E6%B3%95-%E8%A8%88%E7%AE%97-%E7%89%B9%E7%B4%84%E5%95%86%E6%88%B6"
         ]
       },
       "aliases": [
@@ -3709,10 +3721,14 @@
               "紅蘿蔔",
               "dog's garden",
               "three little meow",
-              "fresh",
-              "international",
+              "=fresh",
+              "taste x fresh",
+              "fresh supermarket",
+              "=international",
+              "international supermarket",
               "$mart",
-              "supreme"
+              "=supreme",
+              "supreme mobile"
             ],
             "notMerchant": [
               "broadway cinema"
@@ -3854,8 +3870,11 @@
               "寵物網",
               "pettington",
               "柏靈頓",
-              "fresh",
-              "international",
+              "=fresh",
+              "taste x fresh",
+              "fresh supermarket",
+              "=international",
+              "international supermarket",
               "$mart"
             ],
             "notMerchant": [
@@ -4256,7 +4275,7 @@
               "tesla",
               "go24",
               "go24 fitness",
-              "pit"
+              "=pit"
             ]
           },
           "cap": {
@@ -4382,7 +4401,7 @@
               "senses studio",
               "ceremony wellness",
               "ice bath club",
-              "pit"
+              "=pit"
             ]
           },
           "cap": {

@@ -113,6 +113,15 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 26 Dec 2026: Claude (PR #24, now includes all of PR #26)
+
+- **Checked against the banks' own terms, all correct:** HSBC Red cl. 4(a) and 5, Broadway and Mannings cl. 6 (one HSBC card pays the extra: PR #24 had this wrong), the HK$10,000 bill payment limit, Travel Guru cl. 9(h) and 15(c), the 2026 Rewards of Your Choice list, Winter Delight cl. 35(b)(i), DBS Black MOP, Hang Seng Winter cl. 5 and 8, Fortress one reward a day, the HK$500 retail spend for Visa bills, Standard Chartered Cathay cl. 2 and Simply Cash cl. 5, Citi WOW draw and PayAll cards.
+- **Hang Seng carry-over kept (Ines, 26 Dec 2026):** the source is Mr Miles' own test and MoneyHero, not Hang Seng's terms, which only say rewards round down.
+- **Names that are also ordinary words (`isShared` in `src/parse.js`):** "Claude lunch", "bupa clinic", "Manulife Place dinner" and "1010 noodles" are no longer read as the brand. "Bupa" alone or "manulife premium" still is. 永安旅遊 is a travel agent, not the department store.
+- **HSBC's FRESH, INTERNATIONAL, SUPREME and PIT match only as the whole name** (`"=fresh"`), so "fresh fish market" gets no bonus. Don't turn them back into plain keywords.
+- **Pay:** the tip for offers with a spend target no longer carries a `*` that nothing explained; the transfer-fee `*` note shows only on the card whose miles carry the `*`.
+- **Not confirmed:** whether App Store, Hotels.com and Expedia charge Hong Kong cards from abroad (the app assumes they do and takes off the fee).
+
 ### 26 Dec 2026 — Gemini (PR #25 merged · PR #26 open, supersedes PR #24)
 
 **Context:** Ines asked Gemini to independently verify every card rule, registered offer, and calculation against **raw official bank T&C PDFs** across HSBC, Hang Seng, Citibank, DBS, and Standard Chartered, update the PWA app icon, and fix all confirmed bugs. PR #26 is based on `main` (which includes PR #25's icons) and incorporates PR #24's verified DBS 2027 & bank-term updates so everything merges cleanly without conflict. **865/865 checks pass** in `evals/checks/cash_rebate.js` (`rules.json` `2026-12-26t`, `promos.json` `2026-12-26k`).

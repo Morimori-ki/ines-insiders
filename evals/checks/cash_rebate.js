@@ -290,6 +290,14 @@ check("DBS terms ended", "one ended line per rate, for the latest terms", E.reco
   check("parse upcoming 12/29", "stays 2026-12-29 on 2026-12-26", P.dateIn("5000 yen Japan l12/29 lunch", "2026-12-26").date === "2026-12-29");
 
   // 12. Everyday HK parser blind-spot regressions
+  for (const [text, merchant, cat] of [["Claude lunch 300", undefined, "dining"], ["Claude subscription 160", "Claude", "shopping"], ["Manulife Place dinner 800", undefined, "dining"], ["manulife premium 2000", "Manulife", "insurance"], ["bupa clinic 500", "bupa clinic", undefined], ["bupa 500", "Bupa", "insurance"], ["AIA carnival 400", "AIA carnival", undefined], ["1010 noodles 80", undefined, "dining"], ["1010 bill 200", "1O1O", "bills"], ["永安旅遊 5000", "Wing On Travel", "travel"], ["Wing On 500", "Wing On", "shopping"], ["友邦 1000", "AIA", "insurance"]]) {
+    const p = P.quickParse(text);
+    check("shared names: " + text, "brand only when it is the brand", (merchant === undefined ? !["Claude", "Manulife", "1O1O"].includes(p.merchant) : p.merchant === merchant) && (cat === "bills" || p.category === cat), JSON.stringify(p));
+  }
+  const home = (text, date) => E.recommend(rules, Object.assign(P.quickParse(text), { date }), ["hsbc-vs"], [], { choices: { ryc: "home" } })[0].units;
+  for (const text of ["fresh fish market 500", "International Christian school 500", "Marriott International 500"]) check("HSBC Home: " + text, "not the FRESH or INTERNATIONAL supermarket", Math.abs(home(text, "2026-12-26") - 2) < 0.01, "got " + home(text, "2026-12-26"));
+  for (const text of ["Fresh 500", "INTERNATIONAL 500", "Taste x Fresh 500"]) check("HSBC Home: " + text, "on HSBC's supermarket list", Math.abs(home(text, "2026-12-26") - 18) < 0.01, "got " + home(text, "2026-12-26"));
+  check("bupa clinic", "medical: 5% on DBS Eminent", E.recommend(rules, Object.assign(P.quickParse("bupa clinic 500"), { date: "2026-12-26" }), ["dbs-eminent-vs"], [], { registrations: { "dbs-eminent-2026": "2026-01-01" } })[0].units === 25);
   check("parse 3COINS 500", "HSBC Red 8% = 40 RC", E.recommend(rules, Object.assign(P.quickParse("3COINS 500"), { date: "2026-12-26" }), ["hsbc-red"], [], {})[0].units === 40);
   check("parse Log-On 500", "HSBC VS RYC Shopping = 18 RC", Math.abs(E.recommend(rules, Object.assign(P.quickParse("Log-On 500"), { date: "2026-12-26" }), ["hsbc-vs"], [], { choices: { ryc: "shopping" } })[0].units - 18) < 0.01);
   check("parse Wing On 500", "HSBC VS RYC Shopping = 18 RC", Math.abs(E.recommend(rules, Object.assign(P.quickParse("Wing On 500"), { date: "2026-12-26" }), ["hsbc-vs"], [], { choices: { ryc: "shopping" } })[0].units - 18) < 0.01);
