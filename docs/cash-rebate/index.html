@@ -68,6 +68,11 @@ html details.other>summary>span:last-of-type{margin-left:auto}
 #crInstall{position:fixed;right:16px;top:calc(8px + env(safe-area-inset-top));z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:22px;padding:0 18px}
 #crGate button:disabled{opacity:.6}
 .crAct{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#crPwForm{display:grid;gap:8px;max-width:360px}#crPwForm[hidden],#crInv[hidden]{display:none}
+#crInstall.inWallet{position:static;box-shadow:none;width:100%;min-height:48px;margin-bottom:20px}
+#crFb{margin-left:auto;padding:0 4px}
+#crFbBox{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);color:var(--ink)}#crFbBox::backdrop{background:rgba(0,0,0,.45)}
+#crFbBox form{display:grid;gap:8px}#crFbBox form[hidden]{display:none}#crFbBox h2{margin:0;outline:0}#crFbBox p{margin:4px 0}
+#crFbBox textarea{width:100%;box-sizing:border-box;padding:12px;font-size:16px;line-height:1.4;border:1.5px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
 </style>
 </head>
 <body>
@@ -233,6 +238,10 @@ h2.sp{margin-top:48px}
     </form>
   </div>
 
+  <h2 class="sp">Spending caps</h2>
+  <p class="intro" id="capsNote">What’s left of each capped bonus, from the purchases you logged.</p>
+  <div id="caps"></div>
+
   <h2 class="sp" id="offersH">Offers</h2>
   <p class="intro" id="offersNote"></p>
   <div id="offers"></div>
@@ -248,10 +257,6 @@ h2.sp{margin-top:48px}
       <div class="ownbtn"><button type="submit" class="primary">Add offer</button><button type="button" id="ownCancel" class="link">Cancel</button></div>
     </form>
   </div>
-
-  <h2 class="sp">Spending caps</h2>
-  <p class="intro" id="capsNote">What’s left of each capped bonus, from the purchases you logged.</p>
-  <div id="caps"></div>
 
   <h2 class="sp">Import a statement</h2>
   <p class="intro">Adds its purchases to your log, then checks the rewards the bank gave you.</p>
@@ -554,7 +559,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 .k1{--k:light-dark(#1f8050,#35a06c)}.k2{--k:light-dark(#4f5fc8,#7486ea)}.k3{--k:light-dark(#c0600f,#e07a2a)}.k4{--k:light-dark(#0a7799,#2a9cc0)}.k5{--k:light-dark(#7a9a10,#86a823)}.k6{--k:light-dark(#8447ad,#a86fd0)}.k7{--k:light-dark(#d4596f,#e06c80)}.k8{--k:light-dark(#a88400,#b59212)}.k9{--k:light-dark(#5c6b61,#a9b8ad)}.k0{--k:light-dark(#8b9a8f,#7c8f82)}
 /* wallet */
 #v-wallet h2.sp{margin:32px calc(50% - 50vw) 0;padding:22px calc(50vw - 50%) 0;border-top:1px solid var(--line)}
-.cardrow,.meter{border-color:var(--line)}.meter:last-child{border:0}.cardrow:last-child,.cardrow.has,.cardsub:last-child{border:0}.cardrow{padding:2px 0}.cardsub{margin:0 0 0 16px;padding:0 0 14px}.cardsub+.cardrow{border-top:1px solid var(--line)}.cardsub .choice{margin:0 0 12px;padding:0}.cardsub .choice:last-child{margin:0}.cardsub label{margin:0 0 4px}.cardsub select{width:100%}#v-settings .row2{align-items:stretch}#v-settings .row2>*{min-height:52px;box-sizing:border-box}#v-settings .row2>div{display:flex;flex-direction:column;justify-content:flex-end}
+.cardrow,.meter{border-color:var(--line)}.meter:last-child{border:0}.cardrow:last-child,.cardrow.has,.cardsub:last-child{border:0}.cardrow{padding:2px 0}.cardrow>span{flex:1;min-width:0}.picked{display:block}.cardrow:has(.picked){padding:8px 0}.cardsub{margin:0 0 0 16px;padding:0 0 14px}.cardsub+.cardrow{border-top:1px solid var(--line)}.cardsub .choice{margin:0 0 12px;padding:0}.cardsub .choice:last-child{margin:0}.cardsub label{margin:0 0 4px}.cardsub select{width:100%}#v-settings .row2{align-items:stretch}#v-settings .row2>*{min-height:52px;box-sizing:border-box}#v-settings .row2>div{display:flex;flex-direction:column;justify-content:flex-end}
 .addcard>button,.file{width:100%;justify-content:center;min-height:50px;background-color:var(--card);border:1.5px solid var(--edge);border-radius:16px;font-size:16px;font-weight:700}
 .offer,.oopen{border-top:1px solid var(--line)}.intro{font-size:15px;color:var(--mute);margin-top:4px}
 .pbar{height:12px;border-radius:6px;background:var(--card);box-shadow:0 0 0 1px var(--edge);margin:8px 1px 6px!important}.pbar i{border-radius:6px;background:light-dark(#2f7a55,#5bbd86)!important}
@@ -721,11 +726,36 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
       if (!last && Object.keys(cache).length) ls.set(K_KEEP, cache); else ls.del(K_KEEP);
       cache = {}; outbox = []; ls.set(K_USER, u.id); persist();
     }
-    hideGate(); resolveDb(db); status();
+    hideGate(); resolveDb(db); status(); feedback();
     await flush(); await pull();
     sb.channel("ines_docs").on("postgres_changes", { event: "*", schema: "public", table: "ines_docs" }, pullSoon).subscribe();
     addEventListener("online", pullSoon);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) pullSoon(); });
+  }
+  // Friends' edition: a note to Ines from any screen. Saved like the friend's other data, so it also works offline;
+  // Ines reads the notes in her database (private.feedback in supabase/friends.sql).
+  function feedback() {
+    const bar = document.querySelector(".bar"); if (!FRIENDS || !bar || document.getElementById("crFb")) return;
+    const b = document.createElement("button"); b.id = "crFb"; b.type = "button"; b.className = "link"; b.textContent = "Feedback"; bar.appendChild(b);
+    const d = document.createElement("dialog"); d.id = "crFbBox"; d.setAttribute("aria-labelledby", "crFbH");
+    d.innerHTML = '<form><h2 id="crFbH">Feedback for Ines</h2><label for="crFbText">What’s wrong, or what would you like?</label><textarea id="crFbText" rows="5" maxlength="2000" required></textarea>' +
+      '<p class="small mute">Ines sees your email with it, and which screen you were on.</p><p class="crAct"><button type="submit" class="primary">Send feedback</button><button type="button" class="link" data-x>Cancel</button></p></form>' +
+      '<div hidden><h2 id="crFbDone" tabindex="-1"></h2><p id="crFbNote"></p><p class="crAct"><button type="button" data-x>Close</button></p></div>';
+    document.body.appendChild(d);
+    const [form, done] = d.children, text = d.querySelector("textarea");
+    b.onclick = () => { form.hidden = false; done.hidden = true; d.showModal(); text.focus(); };
+    d.onclick = (e) => { if (e.target.closest("[data-x]")) d.close(); }; // what was typed stays until it's sent
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const t = text.value.trim(); if (!t) return;
+      const send = form.querySelector(".primary"), path = "me/feedback/" + Date.now().toString(36); send.disabled = true;
+      await db.doc(path).set({ text: t, at: new Date().toISOString(), screen: (location.hash.slice(1) || "pay").split("=")[0] });
+      await flush(); send.disabled = false; form.reset();
+      const sent = !outbox.some((x) => x.path === path);
+      document.getElementById("crFbDone").textContent = sent ? "Sent. Thank you!" : "Saved on this device";
+      document.getElementById("crFbNote").textContent = sent ? "Ines can read it now." : "It goes to Ines when the app can connect.";
+      form.hidden = true; done.hidden = false; document.getElementById("crFbDone").focus();
+    };
   }
   function startLocal(chosen) { mode = "local"; if (chosen) ls.set(K_MODE, "local"); hideGate(); resolveDb(db); status(); }
 
@@ -790,7 +820,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     if (!hasCloud || ls.get(K_MODE) === "local") return startLocal();
     const { data } = await sb.auth.getSession();
     if (data.session) return startCloud(data.session.user);
-    if (!navigator.onLine && ls.get(K_MODE) === "cloud" && ls.get(K_USER)) { mode = "cloud"; user = { id: ls.get(K_USER), email: "your account" }; hideGate(); resolveDb(db);
+    if (!navigator.onLine && ls.get(K_MODE) === "cloud" && ls.get(K_USER)) { mode = "cloud"; user = { id: ls.get(K_USER), email: "your account" }; hideGate(); resolveDb(db); feedback();
       addEventListener("online", async () => { const { data: d } = await sb.auth.getSession(); mode = null; if (d.session) startCloud(d.session.user); else showGate("Please sign in again to sync."); }, { once: true });
       return status();
     }
@@ -821,7 +851,8 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     if (document.getElementById("crInstall")) return;
     const b = document.createElement("button"); b.id = "crInstall"; b.type = "button"; b.className = "primary"; b.textContent = "Install app";
     b.onclick = async () => { b.remove(); installEvt.prompt(); try { await installEvt.userChoice; } catch (_) {} installEvt = null; };
-    document.body.appendChild(b);
+    const w = document.getElementById("walletList"); // Feedback has the corner: Install goes at the top of Wallet, where a new friend lands
+    if (FRIENDS && w) { b.classList.add("inWallet"); w.parentNode.insertBefore(b, w.parentNode.firstChild); } else document.body.appendChild(b);
   });
   addEventListener("appinstalled", () => { const b = document.getElementById("crInstall"); if (b) b.remove(); });
 })();
@@ -1337,7 +1368,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
         if (seen.has(c.id + "|" + key)) continue; // rules sharing one cap (e.g. Red 8% HK + Japan/Korea) show once
         seen.add(c.id + "|" + key);
         const u = used[key] || 0;
-        out.push({ card: c.id, name: c.name, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).published || (r.valid || {}).to || null, assumedTo: (r.valid || {}).published ? r.valid.to : null });
+        out.push({ card: c.id, name: c.name, pool: key, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).published || (r.valid || {}).to || null, assumedTo: (r.valid || {}).published ? r.valid.to : null });
       }
     }
     return out;
@@ -1496,37 +1527,39 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   const APPROX = { date: "2026-12", JPY: 0.052, CNY: 1.08, KRW: 0.0056, TWD: 0.24, THB: 0.22, MOP: 0.97, SGD: 5.8, USD: 7.78, EUR: 8.4, GBP: 9.9, AUD: 5.1, CAD: 5.5, NZD: 4.4 };
 
   // currency tokens, checked in order (longer/more specific first)
+  // Latin codes and names count only as whole words: "toothbrush" holds "thb", "Fleur" holds "eur", "Americano" holds "america".
+  // "mop" and "CNY" are also a mop and Chinese New Year: in small letters, or for CNY always, they need the number beside them.
   const CUR = [
-    [/hk\$|hkd|港幣|港元/i, "HKD"], [/(?<![a-z])nt\$|twd|(?<![a-z])ntd(?![a-z])|\d\s*(?:k|萬)?\s*台元(?!朗)|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/(?<![a-z])sg?\$|sgd|\d\s*(?:k|萬)?\s*新元(?!朗)|新加坡元|新幣|坡元|坡幣|坡紙/i, "SGD"],
-    [/(?<![a-z])au?\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/(?<![a-z])ca?\$|(?<![a-z])cad(?![a-z])|加元(?![旦朗宵])|加幣/i, "CAD"], [/nz\$|nzd|紐元|紐幣/i, "NZD"], [/rmb|cny|人民幣|￥(?=\s*\d)/i, "CNY"], [/jpy|yen|円|日圓|日元|日幣/i, "JPY"], [/¥/, "JPY?"],
-    [/₩|krw|(?:\d\s*(?:k|萬)?|korean)\s*won(?![a-z]|[ -]?ton)|韓圜|韓元|韓幣/i, "KRW"], [/฿|thb|baht|泰銖|泰幣/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|英鎊/i, "GBP"],
+    [/hk\$|hkd|港幣|港元/i, "HKD"], [/(?<![a-z])nt\$|twd|(?<![a-z])ntd(?![a-z])|\d\s*(?:k|萬)?\s*台元(?!朗)|台幣|新台幣/i, "TWD"], [/us\$|(?<![a-z])usd(?![a-z])|美元|美金/i, "USD"], [/(?<![a-z])sg?\$|(?<![a-z])sgd(?![a-z])|\d\s*(?:k|萬)?\s*新元(?!朗)|新加坡元|新幣|坡元|坡幣|坡紙/i, "SGD"],
+    [/(?<![a-z])au?\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/(?<![a-z])ca?\$|(?<![a-z])cad(?![a-z])|加元(?![旦朗宵])|加幣/i, "CAD"], [/nz\$|(?<![a-z])nzd(?![a-z])|紐元|紐幣/i, "NZD"], [/(?<![a-z])rmb(?![a-z])|\d\s*(?:k|萬)?\s*cny(?![a-z])|(?<![a-z])cny\s*\d|人民幣|￥(?=\s*\d)/i, "CNY"], [/(?<![a-z])(?:jpy|yen)(?![a-z])|円|日圓|日元|日幣/i, "JPY"], [/¥/, "JPY?"],
+    [/₩|(?<![a-z])krw(?![a-z])|(?:\d\s*(?:k|萬)?|korean)\s*won(?![a-z]|[ -]?ton)|韓圜|韓元|韓幣/i, "KRW"], [/฿|(?<![a-z])(?:thb|baht)(?![a-z])|泰銖|泰幣/i, "THB"], [/(?<![A-Za-z])MOP(?![A-Za-z])/, "MOP"], [/\d\s*(?:k|萬)?\s*mop(?![a-z])|(?<![a-z])mop\d|澳門幣|葡幣/i, "MOP"], [/€|(?<![a-z])(?:eur|euros?)(?![a-z])|歐元/i, "EUR"], [/£|(?<![a-z])gbp(?![a-z])|英鎊/i, "GBP"],
   ];
   const PLACES = [
-    [/japan|tokyo|osaka|kyoto|fukuoka|sapporo|okinawa|日本|東京|大阪|京都|福岡|北海道|沖繩/i, "JPY"],
-    [/korea|seoul|busan|韓國|首爾|釜山/i, "KRW"], [/taiwan|taipei|台灣|台北|台中|高雄/i, "TWD"],
-    [/thailand|bangkok|phuket|chiang mai|泰國|曼谷|布吉|清邁/i, "THB"], [/macau|macao|澳門/i, "MOP"],
-    [/china|shenzhen|shanghai|beijing|guangzhou|內地|大陸|深圳|上海|北京|廣州|珠海/i, "CNY"], [/singapore|新加坡/i, "SGD"],
-    [/\busa?\b|america|new york|los angeles|san francisco|美國|紐約/i, "USD"], [/\buk\b|london|britain|英國|倫敦/i, "GBP"],
-    [/paris|france|italy|rome|germany|spain|europe|法國|巴黎|意大利|德國|西班牙|歐洲/i, "EUR"], [/australia|sydney|melbourne|澳洲|悉尼/i, "AUD"],
+    [/(?<![a-z])(?:japan|tokyo|osaka|kyoto|fukuoka|sapporo|okinawa)(?![a-z])|日本|東京|大阪|京都|福岡|北海道|沖繩/i, "JPY"],
+    [/(?<![a-z])(?:korea|seoul|busan)(?![a-z])|韓國|首爾|釜山/i, "KRW"], [/(?<![a-z])(?:taiwan|taipei)(?![a-z])|台灣|台北|台中|高雄/i, "TWD"],
+    [/(?<![a-z])(?:thailand|bangkok|phuket|chiang mai)(?![a-z])|泰國|曼谷|布吉|清邁/i, "THB"], [/(?<![a-z])(?:macau|macao)(?![a-z])|澳門/i, "MOP"],
+    [/(?<![a-z])(?:china|shenzhen|shanghai|beijing|guangzhou)(?![a-z])|內地|大陸|深圳|上海|北京|廣州|珠海/i, "CNY"], [/(?<![a-z])(?:singapore)(?![a-z])|新加坡/i, "SGD"],
+    [/(?<![a-z])(?:usa?|america|new york|los angeles|san francisco)(?![a-z])|美國|紐約/i, "USD"], [/(?<![a-z])(?:uk|london|britain)(?![a-z])|英國|倫敦/i, "GBP"],
+    [/(?<![a-z])(?:paris|france|italy|rome|germany|spain|europe)(?![a-z])|法國|巴黎|意大利|德國|西班牙|歐洲/i, "EUR"], [/(?<![a-z])(?:australia|sydney|melbourne)(?![a-z])|澳洲|悉尼/i, "AUD"],
   ];
   // Food, goods and flights named after a place but bought in Hong Kong: "日本料理", "Korean bbq", "Tokyo flight".
   // A trip names the place on its own ("日本 晚飯", "Tokyo dinner"), or a currency is written.
-  const FROM_THERE = /japanese|korean|taiwanese|日本城|京都念慈|(日本|韓國|台灣|泰國|上海|北京|新加坡|法國|意大利|德國|西班牙|美國|英國|澳洲)(料理|菜|餐|燒肉|烤肉|炸雞|火鍋|放題|拉麵|壽司|刺身|牛|豬|雞|羊|海鮮|生蠔|水果|士多啤梨|米|麵|包|飲品|奶茶|咖啡|甜品|零食|小食|食品|酒莊|紅酒|白酒|清酒|護膚|化妝|家品|用品|貨|填鴨|小籠包)|(shanghai|singapore|taiwan|japan|korea|thailand|beijing) (restaurant|noodles?|cuisine|food|bbq|beef|snacks?|skincare|cosmetics)|[^\s\d]*\s*(機票|航班)\s*[^\s\d]*|([a-z]+ )?(flights?|air ?tickets?)( to)?( [a-z]+)?/gi;
+  const FROM_THERE = /japanese|korean|taiwanese|日本城|京都念慈|(日本|韓國|台灣|泰國|上海|北京|新加坡|法國|意大利|德國|西班牙|美國|英國|澳洲)(料理|菜|餐|燒肉|烤肉|炸雞|火鍋|放題|拉麵|壽司|刺身|牛|豬|雞|羊|海鮮|生蠔|水果|士多啤梨|米|麵|包|飲品|奶茶|咖啡|甜品|零食|小食|食品|酒莊|紅酒|白酒|清酒|護膚|化妝|家品|用品|貨|填鴨|小籠包)|(shanghai|singapore|taiwan|japan|korea|thailand|beijing) (restaurant|noodles?|cuisine|food|bbq|beef|beer|tea|snacks?|skincare|cosmetics)|(bone|fine) china|paris baguette|[^\s\d]*\s*(機票|航班)\s*[^\s\d]*|([a-z]+ )?(flights?|air ?tickets?)( to)?( [a-z]+)?/gi;
   // Merchants: [pattern, canonical name, category, channel?, overseas-registered (charges HKD from abroad)?]
   const MERCHANTS = [
     [/sushiro|壽司郎/i, "Sushiro", "dining"], [/tam ?jai|譚仔/i, "TamJai", "dining"], [/mcdonald|麥當勞/i, "McDonald's", "dining"], [/starbucks|星巴克/i, "Starbucks", "dining"],
-    [/maxim|美心/i, "Maxim's", "dining"], [/foodpanda/i, "foodpanda", "dining", "online"], [/keeta/i, "Keeta", "dining", "online"], [/deliveroo/i, "Deliveroo", "dining", "online"],
-    [/wellcome|惠康/i, "Wellcome", "supermarket"], [/park ?n ?shop|百佳/i, "ParknShop", "supermarket"], [/aeon|永旺/i, "AEON", "supermarket"], [/yata|一田/i, "YATA", "supermarket"],
-    [/city'?super/i, "city'super", "supermarket"], [/\bfusion\b|\btaste\b/i, "Fusion/Taste", "supermarket"], [/759/i, "759 Store", "supermarket"], [/hktv ?mall/i, "HKTVmall", "shopping", "online"],
-    [/uniqlo/i, "Uniqlo", "shopping"], [/muji|無印/i, "MUJI", "shopping"], [/ikea/i, "IKEA", "shopping"], [/sephora/i, "Sephora", "shopping"], [/decathlon/i, "Decathlon", "shopping"],
+    [/\bmaxim('?s)?\b|美心/i, "Maxim's", "dining"], [/foodpanda/i, "foodpanda", "dining", "online"], [/\bkeeta/i, "Keeta", "dining", "online"], [/deliveroo/i, "Deliveroo", "dining", "online"],
+    [/wellcome|惠康/i, "Wellcome", "supermarket"], [/park ?n ?shop|百佳/i, "ParknShop", "supermarket"], [/\baeon|永旺/i, "AEON", "supermarket"], [/\byata\b|一田/i, "YATA", "supermarket"],
+    [/city'?super/i, "city'super", "supermarket"], [/\bfusion\b|\btaste\b/i, "Fusion/Taste", "supermarket"], [/759 ?(store|阿信屋)|阿信屋|(?<![\d.,])759(?![\d.,]).*\d|\d.*\D759(?![\d.,])/i, "759 Store", "supermarket"], [/hktv ?mall/i, "HKTVmall", "shopping", "online"],
+    [/uniqlo/i, "Uniqlo", "shopping"], [/\bmuji|無印/i, "MUJI", "shopping"], [/\bikea/i, "IKEA", "shopping"], [/sephora/i, "Sephora", "shopping"], [/decathlon/i, "Decathlon", "shopping"],
     [/fortress|豐澤/i, "Fortress", "shopping"], [/broadway|百老滙/i, "Broadway", "shopping"], [/mannings|萬寧/i, "Mannings", "shopping"], [/watsons|屈臣氏/i, "Watsons", "shopping"],
     [/apple store|apple\.com/i, "Apple Store", "shopping"], [/taobao|淘寶/i, "Taobao", "shopping", "online", true], [/amazon/i, "Amazon", "shopping", "online", true],
     [/familymart/i, "FamilyMart", "shopping"], [/olive ?young/i, "OLIVE YOUNG", "shopping"], [/\bsuica\b/i, "Suica", "travel"], [/t-?money/i, "Tmoney", "travel"],
     [/agoda/i, "Agoda", "travel", "online", true], [/booking\.com|\bbooking\b/i, "Booking.com", "travel", "online", true], [/airbnb/i, "Airbnb", "travel", "online", true],
     [/trip\.com|攜程/i, "Trip.com", "travel", "online"], [/klook/i, "Klook", "travel", "online"], [/cathay|國泰/i, "Cathay Pacific", "travel"], [/hk ?express|香港快運/i, "HK Express", "travel"],
-    [/uber/i, "Uber", "travel", "online", true], [/netflix/i, "Netflix", "shopping", "online", true], [/spotify/i, "Spotify", "shopping", "online", true],
+    [/\buber/i, "Uber", "travel", "online", true], [/netflix/i, "Netflix", "shopping", "online", true], [/spotify/i, "Spotify", "shopping", "online", true],
     [/xiaomi|小米/i, "Xiaomi", "shopping"], [/sogo|崇光/i, "SOGO", "shopping"], [/k11/i, "K11", "shopping"],
-    [/clp|中電/i, "CLP", "bills"], [/hk ?electric|港燈/i, "HK Electric", "bills"], [/towngas|煤氣/i, "Towngas", "bills"],
+    [/\bclp\b|中電/i, "CLP", "bills"], [/hk ?electric|港燈/i, "HK Electric", "bills"], [/towngas|煤氣/i, "Towngas", "bills"],
   ];
 
   // Hong Kong restaurant chains (traditional and simplified spellings), all dining
@@ -1546,20 +1579,20 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   ];
   // Restaurants inside hotels are their own category: HSBC's RYC dining (Visa Signature extra 3X) excludes them.
   const HOTEL = /st\.? ?regis|four seasons|mandarin oriental|landmark mandarin|peninsula|ritz[- ]?carlton|rosewood|grand hyatt|park hyatt|hyatt|conrad|shangri-?la|intercontinental|regent hong kong|\bregent\b|cordis|langham|marriott|\bw hong kong\b|upper house|the murray|hotel icon|eaton hk|harbour grand|sheraton|kerry hotel|the mira|hilton|半島|文華|四季|瑞吉|麗晶|香格里拉|萬豪|朗廷|君悅|酒店/i;
-  const STAY = /\bstay\b|room|night|nights|booking|booked|agoda|booking\.com|trip\.com|expedia|hotels\.com|check[- ]?in|住宿|訂房|房間/i;
+  const STAY = /\bstay\b|\brooms?\b|\bnights?\b|booking|booked|agoda|booking\.com|trip\.com|expedia|hotels\.com|check[- ]?in|住宿|訂房|房間/i;
 
   // Words that say a name is a place to eat ("中華小館", "XX Kitchen"), used only when nothing else set a category
   const EATERY = /小館|小馆|菜館|菜馆|酒家|酒樓|酒楼|茶樓|茶楼|茶居|茶室|飯店|饭店|食堂|冰室|冰廳|冰厅|燒臘|烧腊|燒味|烧味|麵家|麵館|面馆|面家|粉麵|粉面|粥|點心|点心|甜品|糖水|餐室|餐廳|餐厅|小廚|小厨|私房菜|火鍋|火锅|打邊爐|鍋物|串燒|串烧|燒鳥|烧鸟|烤肉|燒肉|烧肉|野菜|拉麵|拉面|丼|定食|壽司|寿司|鮨|和食|洋食|居酒屋|料理|食府|美食|咖啡|酒吧|bistro|grill|trattoria|osteria|pizzeria|pizza|steak|bbq|barbecue|noodle|dumpling|burger|bakery|patisserie|tea ?house|eatery|diner|canteen|brasserie|tavern|\bpub\b|omakase|yakiniku|yakitori|shabu|hot ?pot|\bthai\b|vietnam|\bpho\b|curry|tapas|taqueria/i;
   // What's left of the text once amounts, currencies, payment and time words are taken out: the name she typed
-  const NOISE = /hk\$|nt\$|us\$|s\$|a\$|hkd|rmb|cny|jpy|usd|eur|gbp|[¥￥$€£₩฿]|\d[\d,.]*\s*(?:萬|k\b)?\s*(?:元|円|蚊)?|\b(?:online|in ?store|apple ?pay|google ?pay|samsung ?pay|card|credit card|octopus|alipay|wechat ?pay|wechat|payme|today|yesterday|paid|for|at|on|in|with|the|hk|hong kong)\b|琴日|昨日|今日|碌卡|信用卡|八達通|支付寶|微信|網購|網上|門市|[,.;:!?()\[\]\/+\-–—_·、，。；：！？「」]/gi;
+  const NOISE = /hk\$|nt\$|us\$|s\$|a\$|(?<![a-z])(?:hkd|rmb|cny|jpy|yen|krw|won|twd|ntd|thb|baht|sgd|aud|cad|nzd|usd|euros?|eur|gbp)(?=\s*\d)|(?<=\d\s*)(?:hkd|rmb|cny|jpy|yen|krw|won|twd|ntd|thb|baht|mop|sgd|aud|cad|nzd|usd|euros?|eur|gbp)(?![a-z])|[¥￥$€£₩฿]|\d[\d,.]*\s*(?:萬|k\b)?\s*(?:元|円|蚊)?|\b(?:online|in ?store|apple ?pay|google ?pay|samsung ?pay|card|credit card|octopus|alipay|wechat ?pay|wechat|payme|today|yesterday|paid|for|at|on|in|with|the|hk|hong kong)\b|琴日|昨日|今日|碌卡|信用卡|八達通|支付寶|微信|網購|網上|門市|[,.;:!?()\[\]\/+\-–—_·、，。；：！？「」]/gi;
   const CATS = [
     [/\btax(es)?\b|交稅|稅單|稅款/i, "tax"], [/tuition|學費|exam fee|考試費|course fee|cuhk fee/i, "tuition"],
-    [/dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|bar\b|食飯|晚飯|午餐|早餐|餐廳|茶餐廳|ramen|sushi|izakaya|居酒屋|拉麵|壽司|燒肉|火鍋|dim sum|飲茶|meal|dining/i, "dining"],
+    [/dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|americano|cappuccino|\blattes?\b|flat white|(?<!(?:chocolate|candy|energy|protein|granola|cereal) )\bbar\b|食飯|晚飯|午餐|早餐|餐廳|茶餐廳|ramen|sushi|izakaya|居酒屋|拉麵|壽司|燒肉|火鍋|dim sum|飲茶|\bmeals?\b|dining/i, "dining"],
     [/supermarket|grocer|超市|買餸/i, "supermarket"],
-    [/hotel|flight|air ?ticket|airline|機票|酒店|train|jr pass|taxi|的士|transport|交通/i, "travel"],
-    [/insurance|保險|保費|premium/i, "insurance"],
-    [/bill|electricity|water|gas bill|broadband|phone bill|電費|水費|差餉|管理費|rent|租/i, "bills"],
-    [/shop|shopping|clothes|shoes|bag|cosmetic|skincare|phone|laptop|iphone|ipad|camera|electronics|買衫|購物|電器/i, "shopping"],
+    [/hotel|flight|air ?ticket|airline|機票|酒店|\btrains?\b|jr pass|taxi|的士|transport|交通/i, "travel"],
+    [/insurance|保險|保費|(policy|life|medical) premium|^[\s\d.,$hk]*premiums?[\s\d.,$hk]*$/i, "insurance"],
+    [/\bbills?\b|electricity|\bwater (bill|fees?|charges?)|gas bill|broadband|phone bill|電費|水費|差餉|管理費|\brent\b|租/i, "bills"],
+    [/(?<!barber|photo|work|pawn)shop|clothes|shoes|trainers|sneakers|\b(hand|back)?bags?\b|cosmetic|skincare|phone|laptop|iphone|ipad|camera|electronics|買衫|購物|電器/i, "shopping"],
   ];
 
   // Schools and exam bodies in Hang Seng's tuition offer (clause 6). The name decides the rate, so it is read from the whole text.
@@ -1601,7 +1634,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     if (m) return parseFloat(m[1]) * 1000;
     const nums = [...text.matchAll(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g)].map((x) => parseFloat(x[0].replace(/,/g, "")));
     const big = nums.filter((n) => !(n === 759)); // store name
-    return big.length ? Math.max(...big) : null;
+    return big.length ? Math.max(...big) : nums.length && !/759 ?(store|阿信屋)/i.test(text) ? 759 : null; // "lunch 759" is an amount
   }
 
 
@@ -1657,7 +1690,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     if (/top ?up|增值|充值/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) ? "octopus" : "ewallet_topup";
     else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
     else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
-    else if (/(online|e)[- ]?banking|網上理財|網上銀行|電子銀行|bill ?pay|繳費靈|ppS\b/i.test(t)) out.payment = "billpay";
+    else if (/(online|e)[- ]?banking|網上理財|網上銀行|電子銀行|bill ?pay|繳費靈|\bpps\b/i.test(t)) out.payment = "billpay";
     if (/apple ?pay|google ?pay|samsung ?pay/i.test(t)) out.mobile = true;
     if (!out.payment && /apple ?pay|google ?pay|samsung ?pay|card|碌卡|信用卡/i.test(t)) out.payment = "card";
 
@@ -2147,11 +2180,12 @@ $("#ledger").addEventListener("change", (e) => {
 
 function renderCaps() {
   const d = $("#fDate").value || today();
-  const caps = E.capStatus(RULES, profile.wallet, cardTx(), effSettings(), d).filter((c) => c.active);
+  const caps = []; // a cap shared by several cards (extra 5X, Travel Guru) shows once, with their names
+  for (const c of E.capStatus(RULES, profile.wallet, cardTx(), effSettings(), d).filter((x) => x.active)) { const same = caps.find((x) => x.pool === c.pool); if (same) same.names.push(c.name); else caps.push(Object.assign({ names: [c.name] }, c)); }
   const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
   const dt = (x) => { const [y, m, dd] = x.split("-").map(Number); return dd + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + " " + y; };
   const perTxt = { month: "resets every month", year: "resets every year", april: "resets every 1 April", half: "resets every half-year", promo: "for the whole offer", statement: "resets every statement" };
-  $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="meter"><div class="rq"><span><span class="small mute">' + esc(c.name) + "</span><br><strong>" + esc(c.label.replace(/\s*\(.*?\)/g, "")) + '</strong></span><span class="num">' + m0(c.left) + ' left</span></div><div class="pbar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small mute">' + m0(c.used) + " of " + m0(c.cap) + " used · " + (perTxt[c.per] || "") + (c.validTo ? " · bank terms run to " + esc(dt(c.validTo)) + (c.assumedTo ? ", assumed to continue" : "") : "") + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards today.</p>';
+  $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="meter"><div class="rq"><span><span class="small mute">' + esc(c.names.join(", ").replace(/, ([^,]*)$/, " and $1")) + (c.names.length > 1 ? " (shared)" : "") + "</span><br><strong>" + esc(c.label.replace(/\s*\(.*?\)/g, "")) + '</strong></span><span class="num">' + m0(c.left) + ' left</span></div><div class="pbar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small mute">' + m0(c.used) + " of " + m0(c.cap) + " used · " + (perTxt[c.per] || "") + (c.validTo ? " · bank terms run to " + esc(dt(c.validTo)) + (c.assumedTo ? ", assumed to continue" : "") : "") + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards today.</p>';
 }
 
 let editingReg = null; // offer id whose registration date is being edited
@@ -2259,22 +2293,29 @@ function promoteRequests() {
   if (!add.length) return false;
   profile.wallet = [...new Set([...profile.wallet, ...add])]; profile.cardRequests = left; saveProfile(); return true;
 }
+let editCard = null; // the card whose options are open in Wallet
 function renderWallet() {
   if (promoteRequests()) render();
+  const at = (document.activeElement || {}).id; // a save redraws the list: keep the keyboard on the same dropdown
   const mine = profile.wallet.map((id) => RULES.cards.find((c) => c.id === id)).filter(Boolean);
   const reqs = profile.cardRequests || [];
-  // Cards of one bank stay together, and what you picked at the bank (extra 5X, Travel Guru) sits under the card it belongs to (Agnes, 26 Dec 2026)
+  // Cards of one bank stay together. A card with options shows what you picked, and Edit opens them (Agnes, 26 Dec 2026)
   const banks = [...new Set(mine.map((c) => c.issuer))], rows = banks.flatMap((k) => mine.filter((c) => c.issuer === k)), sub = {};
-  for (const [k, c] of Object.entries(RULES.choices || {})) { const on = rows.filter((x) => x.earn.some((e) => e.choice && e.choice.key === k)); if (on.length) (sub[on[on.length - 1].id] = sub[on[on.length - 1].id] || []).push([k, c, on]); }
+  for (const [k, c] of Object.entries(RULES.choices || {})) { const on = rows.filter((x) => x.earn.some((e) => e.choice && e.choice.key === k)); for (const x of on) (sub[x.id] = sub[x.id] || []).push([k, c, on]); }
+  const brief = (t) => t.replace(/\s*\(.*\)/, "").split(":")[0];
+  const picked = (c) => [...(sub[c.id] || []).map(([k, d]) => brief(d.label) + ": " + brief(d.options[(profile.settings.choices || {})[k] ?? d.default] || "")), ...(byStatement(c) ? ["Statement date: " + (closeOf(c.id) ? "day " + closeOf(c.id) : "not set")] : [])];
   const stmt = (c) => { const v = closeOf(c.id); return '<div class="choice"><label for="st-' + esc(c.id) + '">Statement date</label><select id="st-' + esc(c.id) + '" data-stmt="' + esc(c.id) + '"><option value="0">Not set (month end)</option>' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '"' + (i + 1 === v ? " selected" : "") + ">Day " + (i + 1) + " of the month</option>").join("") + "</select></div>"; };
   const choice = ([k, c, on]) => { const v = (profile.settings.choices || {})[k] ?? c.default; return '<div class="choice"><label for="ch-' + esc(k) + '">' + esc(c.label) + (on.length > 1 ? on.length === rows.filter((x) => x.issuer === on[0].issuer).length ? " (all " + esc(on[0].issuer) + " cards)" : " (" + esc(on.map((x) => x.name).join(", ").replace(/, ([^,]*)$/, " and $1")) + ")" : "") + '</label><select id="ch-' + esc(k) + '" data-choice="' + esc(k) + '">' + Object.entries(c.options).map(([o, t]) => '<option value="' + esc(o) + '"' + (o === v ? " selected" : "") + ">" + esc(t) + "</option>").join("") + "</select></div>"; };
-  $("#walletList").innerHTML = rows.map((c) => '<div class="cardrow' + (sub[c.id] || byStatement(c) ? " has" : "") + '"><span>' + esc(c.name) + netTag(c) + '</span><button type="button" class="link" data-rmcard="' + esc(c.id) + '">Remove</button></div>' + (sub[c.id] || byStatement(c) ? '<div class="cardsub">' + (sub[c.id] || []).map(choice).join("") + (byStatement(c) ? stmt(c) : "") + "</div>" : "")).join("") +
+  $("#walletList").innerHTML = rows.map((c) => { const opts = picked(c), open = opts.length && editCard === c.id;
+    return '<div class="cardrow' + (open ? " has" : "") + '"><span>' + esc(c.name) + netTag(c) + (open ? "" : opts.map((t) => '<span class="small mute picked">' + esc(t) + "</span>").join("")) + '</span>' + (opts.length ? '<button type="button" class="link" data-editcard="' + esc(c.id) + '" aria-expanded="' + !!open + '" aria-label="' + (open ? "Done with " : "Edit ") + esc(c.name) + '">' + (open ? "Done" : "Edit") + "</button>" : "") + '<button type="button" class="link" data-rmcard="' + esc(c.id) + '" aria-label="Remove ' + esc(c.name) + '">Remove</button></div>' + (open ? '<div class="cardsub">' + (sub[c.id] || []).map(choice).join("") + (byStatement(c) ? stmt(c) : "") + "</div>" : ""); }).join("") +
     reqs.map((r, i) => '<div class="cardrow pending"><span>' + esc(r.name) + ' <span class="small warn">Being set up</span><br><span class="small mute">Its terms, fees and offers are being checked. It switches on here by itself.</span></span><button type="button" class="link" data-rmreq="' + i + '">Cancel</button></div>').join("") ||
     '<p class="mute">Add the cards you hold, and every purchase is compared across them.</p>';
+  if (at && /^(ch|st)-/.test(at) && $("#" + at)) $("#" + at).focus({ preventScroll: true });
   $("#cardPick").innerHTML = RULES.cards.filter((c) => !profile.wallet.includes(c.id)).map((c) => '<div class="cardrow"><span>' + esc(c.name) + netTag(c) + '</span><button type="button" class="link" data-addcard="' + esc(c.id) + '" aria-label="Add ' + esc(c.name) + '">Add</button></div>').join("");
 }
 $("#walletList").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.editcard) { const id = b.dataset.editcard; editCard = editCard === id ? null : id; renderWallet(); const n = $('[data-editcard="' + id + '"]'); if (n) n.focus({ preventScroll: true }); return; }
   if (b.dataset.rmcard) { const c = RULES.cards.find((x) => x.id === b.dataset.rmcard); if (!confirm("Remove " + (c ? c.name : "this card") + " from your cards? Purchases you logged with it stay in your log.")) return; profile.wallet = profile.wallet.filter((x) => x !== b.dataset.rmcard); }
   else if (b.dataset.rmreq !== undefined) { const r = [...(profile.cardRequests || [])]; r.splice(+b.dataset.rmreq, 1); profile.cardRequests = r; }
   else return;

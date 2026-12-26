@@ -95,6 +95,13 @@ create or replace view private.card_requests as
   from public.ines_docs d cross join lateral jsonb_array_elements(case when jsonb_typeof(d.data -> 'cardRequests') = 'array' then d.data -> 'cardRequests' else '[]' end) r
   where d.path = 'me/profile' group by 1 order by 2 desc, 1;
 
+-- Feedback friends sent, newest first:  select * from private.feedback;
+create or replace view private.feedback as
+  select (d.data ->> 'at')::timestamptz as sent, u.email as friend, d.data ->> 'text' as feedback, d.data ->> 'screen' as screen
+  from public.ines_docs d join auth.users u on u.id = d.user_id
+  where d.path like 'me/feedback/%' order by 1 desc;
+revoke all on private.feedback from public, anon, authenticated;
+
 -- Makes 15 invites in all. Running it again only fills up to 15.
 select count(private.new_invite()) as invites_made from generate_series(1, 15 - (select count(*)::int from private.invites));
 
