@@ -114,6 +114,20 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 27 Dec 2026: Claude (Ines' own app is "Moolah - Me")
+
+**What:** Ines' own app (`docs/cash-rebate/`) is named **Moolah - Me** when installed, in the browser tab and on its sign-in screen. The friends' app stays **Moolah**. **Why:** Agnes asked for a way to tell the one she uses from the test one; both had the same name and icon. Set in `app/manifest.webmanifest` and the `make()` titles in `build.js`. Don't change either manifest `id`.
+
+### 27 Dec 2026: Claude (friends' app: words for someone new, account page in sections)
+
+**What:** the friends' sign-up says what Moolah does, that it never asks for card numbers or bank logins, and where the invite code comes from. Its settings screen is now "Account and backup" (`app/friends/account.html`, put in by `build.js`): account, backup, sign out, delete account, each in its own section. **Why:** Agnes: "think about whether a real app will say other friends", "treating the person who open this know nothing", "make clear separation".
+
+**Do not revert:** no "Ines" or "other friends" in the friends' app; the build stops if either appears. Say "the person who runs Moolah" or "the person who invited you". This replaces the "Ines stays" note in the entry below, for the friends' app only. Delete account stays last. Agnes took the notes on who can see the data and on usage counts off sign-up and the account page (27 Dec 2026: "feels weird"); don't put them back, and never claim that nobody can see the data. A privacy notice is needed before a public launch.
+
+**Ines' own app:** same words and layout as before. Its Import button is now as tall as Export.
+
+**Open (`you`):** the live database's `private.set_password` still answers "under Your data and backup". The updated text is in `friends.sql`; it matters only to Agnes, and changes when that file is next run.
+
 ### 27 Dec 2026: Claude (the app is called Moolah)
 
 **What:** both apps, the Claude page and the READMEs now say **Moolah** (before: "Ines finance" and "Cash Rebate"). The installed name, browser tab, sign-in screen and backup file name change with it. **Why:** Agnes chose the name; "Ines finance" "seems self centered". Use Moolah in every new screen and text.

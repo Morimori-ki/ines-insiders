@@ -79,7 +79,7 @@ begin
   if length(new_password) < 8 then raise exception 'use 8 characters or more'; end if;
   update auth.users set encrypted_password = extensions.crypt(new_password, extensions.gen_salt('bf')), updated_at = now() where lower(email) = lower(trim(email_in));
   if not found then return 'No account with that email.'; end if;
-  return 'Done. Ask them to change it under Your data and backup, in Wallet.';
+  return 'Done. Ask them to change it under Account and backup, in Wallet.';
 end $$;
 
 -- One more invite:  select private.new_invite('Name');

@@ -121,11 +121,11 @@
   function renderAccount() {
     const el = document.getElementById("account"); if (!el) return;
     if (el.querySelector("#crPwForm:not([hidden])")) return; // typing a new password: leave it alone
-    if (mode === "cloud") el.innerHTML = "<p>Signed in as <strong>" + esc(user.email) + "</strong>. Your data syncs between your phone and computer." + (waiting() ? ' <span class="mute">' + waiting() + (waiting() > 1 ? " changes" : " change") + " waiting to sync.</span>" : "") + '</p><p class="crAct"><button type="button" id="crSignOut">Sign out</button><button type="button" id="crPwBtn" class="link">Change password</button>' + (FRIENDS ? '<button type="button" id="crDelete" class="link">Delete account</button>' : "") + '</p><form id="crPwForm" hidden><label for="crPw2">New password (8 characters or more)</label><input id="crPw2" type="password" autocomplete="new-password" minlength="8" required><button type="submit" class="primary">Save password</button></form><p class="small mute" id="crAccMsg"></p>' +
-      (FRIENDS ? '<p class="small mute">Other people using this app can’t see your data. Ines runs its database and could open it there.</p><p class="small mute">' + COUNTS + "</p>" : "");
+    if (FRIENDS) { if (user) document.getElementById("crWho").textContent = user.email; } // its page is app/friends/account.html
+    else if (mode === "cloud") el.innerHTML = "<p>Signed in as <strong>" + esc(user.email) + "</strong>. Your data syncs between your phone and computer." + (waiting() ? ' <span class="mute">' + waiting() + (waiting() > 1 ? " changes" : " change") + " waiting to sync.</span>" : "") + '</p><p class="crAct"><button type="button" id="crSignOut">Sign out</button><button type="button" id="crPwBtn" class="link">Change password</button></p><form id="crPwForm" hidden><label for="crPw2">New password (8 characters or more)</label><input id="crPw2" type="password" autocomplete="new-password" minlength="8" required><button type="submit" class="primary">Save password</button></form><p class="small mute" id="crAccMsg"></p>';
     else el.innerHTML = "<p>Saved on this device only.</p>" + (hasCloud ? '<button type="button" id="crSignIn">Sign in to sync</button>' : '<p class="small mute">Sync isn’t set up yet.</p>');
     const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
-    const say = (t) => { const m = document.getElementById("crAccMsg"); if (m) m.textContent = t; };
+    const say = (t, id) => { const m = document.getElementById(id || "crAccMsg"); if (m) m.textContent = t; };
     on("crSignOut", async () => {
       await flush();
       if (waiting() && !confirm(waiting() + " change(s) haven’t synced yet. Signing out now deletes them. Sign out anyway?")) return;
@@ -141,13 +141,12 @@
       say(error ? "Couldn’t change it: " + error.message : "Password changed.");
     };
     on("crDelete", async () => {
-      if (!confirm("Delete your account and everything saved in it? This can’t be undone. Export a backup first if you want to keep your data.")) return;
+      if (!confirm("Delete your account and everything saved in it? This can’t be undone. Save a backup first if you want to keep your data.")) return;
       const { error } = await sb.rpc("delete_my_account");
-      if (error) return say("Couldn’t delete it: " + error.message);
+      if (error) return say("Couldn’t delete it: " + error.message, "crDelMsg");
       await sb.auth.signOut({ scope: "local" }).catch(() => {}); wipe(); location.reload();
     });
   }
-  const COUNTS = "The app counts how often you open it and which parts you use, so Ines can improve it. The counts leave out amounts, shops and card names.";
   // Friends' edition: a tally per day and device, such as { open: 2, compare: 3, followed: 1, wallet: 1 }, by Hong Kong day. Nothing about what was bought.
   // Logs and corrections aren't counted here: the saved purchases already have those times. Read in private.metrics (supabase/friends.sql).
   let counting = false, away = 0;
@@ -191,8 +190,8 @@
     const bar = document.querySelector(".bar"); if (!FRIENDS || !bar || document.getElementById("crFb")) return;
     const b = document.createElement("button"); b.id = "crFb"; b.type = "button"; b.className = "link"; b.textContent = "Feedback"; bar.appendChild(b);
     const d = document.createElement("dialog"); d.id = "crFbBox"; d.setAttribute("aria-labelledby", "crFbH");
-    d.innerHTML = '<form><h2 id="crFbH">Feedback for Ines</h2><label for="crFbText">What’s wrong, or what would you like?</label><textarea id="crFbText" rows="5" maxlength="2000" required></textarea>' +
-      '<p class="small mute">Ines sees your email with it, and which screen you were on.</p><p class="crAct"><button type="submit" class="primary">Send feedback</button><button type="button" class="link" data-x>Cancel</button></p></form>' +
+    d.innerHTML = '<form><h2 id="crFbH">Send feedback</h2><label for="crFbText">What’s wrong, or what would you like?</label><textarea id="crFbText" rows="5" maxlength="2000" required></textarea>' +
+      '<p class="small mute">It goes to the person who runs Moolah, with your email address and the screen you were on.</p><p class="crAct"><button type="submit" class="primary">Send feedback</button><button type="button" class="link" data-x>Cancel</button></p></form>' +
       '<div hidden><h2 id="crFbDone" tabindex="-1"></h2><p id="crFbNote"></p><p class="crAct"><button type="button" data-x>Close</button></p></div>';
     document.body.appendChild(d);
     const [form, done] = d.children, text = d.querySelector("textarea");
@@ -206,7 +205,7 @@
       countUp("feedback"); await flush(); send.disabled = false; form.reset();
       const sent = !outbox.some((x) => x.path === path);
       document.getElementById("crFbDone").textContent = sent ? "Sent. Thank you!" : "Saved on this device";
-      document.getElementById("crFbNote").textContent = sent ? "Ines can read it now." : "It goes to Ines when the app can connect.";
+      document.getElementById("crFbNote").textContent = sent ? "The person who runs Moolah can read it now." : "It will be sent when you’re back online.";
       form.hidden = true; done.hidden = false; document.getElementById("crFbDone").focus();
     };
   }
@@ -215,27 +214,28 @@
   function showGate(msg) {
     let g = document.getElementById("crGate");
     if (!g) {
+      const code = (location.hash.match(/invite=([\w-]+)/) || [])[1] || "";
       g = document.createElement("div"); g.id = "crGate";
       g.innerHTML = '<form id="crForm" autocomplete="on"><div class="crLogo">' + (document.querySelector(".bar svg") ? document.querySelector(".bar svg").outerHTML : "") + '<strong>' + esc(NAME) + "</strong></div>" +
         '<p class="mute" id="crLead"></p>' +
+        (FRIENDS ? '<p class="mute" id="crSafe">You pick your cards by name. Moolah never asks for card numbers or bank logins.</p>' : "") +
         '<label for="crEmail">Email</label><input id="crEmail" type="email" autocomplete="username" required>' +
         '<label for="crPw" id="crPwL">Password</label><input id="crPw" type="password" autocomplete="current-password" minlength="8" required>' +
-        (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><p class="small mute" id="crNote"></p>' : "") +
+        (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="crCodeHint"><p class="small mute" id="crCodeHint">' + (code ? "Filled in from your invite link." : "You need an invite to join. The code is in the invite you were sent.") + '</p></div>' : "") +
         '<button class="primary" type="submit" id="crGo"></button><p id="crMsg" class="small" role="status"></p>' +
         (FRIENDS ? '<button type="button" id="crForgot" class="link" aria-expanded="false" aria-controls="crForgotMsg">Forgot password?</button><p id="crForgotMsg" role="status"></p>' : "") + '<button type="button" id="crSwap" class="link"></button>' +
         (FRIENDS ? "" : '<button type="button" id="crLocal" class="link">Use on this device only</button>') + "</form>";
       document.body.appendChild(g);
       let joining = false;
-      const code = (location.hash.match(/invite=([\w-]+)/) || [])[1] || "";
-      const forgot = (open) => { g.querySelector("#crForgot").setAttribute("aria-expanded", open); g.querySelector("#crForgotMsg").textContent = open ? "Ask Ines to reset it. Ines will send you a temporary password, and you can change it once you’ve signed in." : ""; };
+      const forgot = (open) => { g.querySelector("#crForgot").setAttribute("aria-expanded", open); g.querySelector("#crForgotMsg").textContent = open ? "Ask the person who invited you. They can give you a temporary password, and you can change it once you’ve signed in." : ""; };
       const set = (j) => {
         joining = j;
-        g.querySelector("#crLead").textContent = j ? (FRIENDS ? "Create your account with the invite code Ines sent you." : "Create your account to sync your cards and purchases.") : "Sign in to see your cards and purchases on any device.";
+        g.querySelector("#crLead").textContent = FRIENDS ? "See which of your Hong Kong credit cards earns the most on each purchase." : j ? "Create your account to sync your cards and purchases." : "Sign in to see your cards and purchases on any device.";
         g.querySelector("#crGo").textContent = j ? "Create account" : "Sign in";
         g.querySelector("#crSwap").textContent = j ? "I already have an account" : "Create an account";
         g.querySelector("#crPw").autocomplete = j ? "new-password" : "current-password";
         g.querySelector("#crPwL").textContent = j ? "Password (8 characters or more)" : "Password";
-        if (FRIENDS) { g.querySelector("#crNote").textContent = j ? "Other friends can’t see your data. Ines runs the database and could open it there. " + COUNTS : ""; g.querySelector("#crForgot").hidden = j; forgot(false);
+        if (FRIENDS) { g.querySelector("#crSafe").hidden = !j; g.querySelector("#crForgot").hidden = j; forgot(false);
           g.querySelector("#crInv").hidden = !j; g.querySelector("#crCode").required = j; }
         msgSet("");
       };
@@ -252,7 +252,7 @@
             return startCloud(data.user);
           }
           const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname, data: FRIENDS ? { invite: val("crCode") } : {} } });
-          if (error) return msgSet(/database error/i.test(error.message) && FRIENDS ? "That invite code isn’t valid, or it has been used. Check it with Ines." : /already registered/i.test(error.message) ? "This email already has an account. Sign in instead." : error.message);
+          if (error) return msgSet(/database error/i.test(error.message) && FRIENDS ? "That invite code isn’t valid, or it has been used. Ask the person who invited you for a new one." : /already registered/i.test(error.message) ? "This email already has an account. Sign in instead." : error.message);
           if (data.session) { if (FRIENDS) location.hash = "wallet"; return startCloud(data.user); }
           msgSet("Check your email and tap the confirmation link, then come back and sign in.");
         } catch (err) { msgSet("Couldn’t connect. Check your internet and try again."); }
@@ -271,7 +271,7 @@
   const hideGate = () => { const g = document.getElementById("crGate"); if (g) g.hidden = true; };
 
   async function boot() {
-    if (FRIENDS && (!CFG.supabaseUrl || !window.supabase)) return closed(CFG.supabaseUrl ? "The app couldn’t load fully. Check your internet and open it again." : "Not open yet. Ines will send you an invite when it is.");
+    if (FRIENDS && (!CFG.supabaseUrl || !window.supabase)) return closed(CFG.supabaseUrl ? "The app couldn’t load fully. Check your internet and open it again." : "Moolah isn’t open yet. Try your invite link again later.");
     if (CFG.supabaseUrl && !window.supabase && ls.get(K_MODE) !== "local") { startLocal(); return status("Sync couldn't start (the sync library didn't load). Purchases are saved on this device for now; reopen the app to try again."); }
     if (!hasCloud || ls.get(K_MODE) === "local") return startLocal();
     const { data } = await sb.auth.getSession();

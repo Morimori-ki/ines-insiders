@@ -62,18 +62,21 @@ html details.other>summary>span:last-of-type{margin-left:auto}
 #crGate .crLogo{display:flex;align-items:center;gap:8px;font-size:20px;margin-bottom:4px}
 #crGate label{font-size:14px;color:var(--mute);margin-top:6px}
 #crGate input{min-height:44px;padding:0 12px;border:1.5px solid var(--edge);border-radius:14px;background:var(--card)}
-#crGate button{margin-top:6px}#crGate #crNote{margin:4px 0 0}
+#crGate button{margin-top:6px}
 #crGate .link{border:0;background:none;color:var(--ink);text-decoration:underline;min-height:44px;margin-top:14px}
 @media (display-mode: standalone){body{padding-top:env(safe-area-inset-top)}}
 #crInstall{position:fixed;right:16px;top:calc(8px + env(safe-area-inset-top));z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:22px;padding:0 18px}
 #crGate button:disabled{opacity:.6}
 .crAct{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#crPwForm{display:grid;gap:8px;max-width:360px}#crPwForm[hidden],#crInv[hidden]{display:none}
-#crForgot[hidden],#crForgotMsg:empty,#crNote:empty{display:none}#crGate #crForgot{margin-top:4px}#crGate #crForgot+p:empty+#crSwap{margin-top:0}#crForgotMsg{margin:0}
+#crForgot[hidden],#crForgotMsg:empty{display:none}#crGate #crForgot{margin-top:4px}#crGate #crForgot+p:empty+#crSwap{margin-top:0}#crForgotMsg{margin:0}
 #crInstall.inWallet{position:static;box-shadow:none;width:100%;min-height:48px;margin-bottom:20px}
 #crFb{margin-left:auto;padding:0 4px}
 #crFbBox{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);color:var(--ink)}#crFbBox::backdrop{background:rgba(0,0,0,.45)}
 #crFbBox form{display:grid;gap:8px}#crFbBox form[hidden]{display:none}#crFbBox h2{margin:0;outline:0}#crFbBox p{margin:4px 0}
 #crFbBox textarea{width:100%;box-sizing:border-box;padding:12px;font-size:16px;line-height:1.4;border:1.5px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
+/* Friends' account page: one section for each thing, a line between them */
+.acc{padding:24px 0;border-top:1px solid var(--line)}h2+.acc{border-top:0;padding-top:12px}.acc h3{margin:0 0 6px}.acc p{margin:0 0 12px}.acc p:last-child,.acc p:empty{margin-bottom:0}.acc p:empty{display:none}.acc button+p,.acc .row2+p{margin-top:10px}#crDelete{color:var(--red);border-color:var(--red)}
+#crGate #crSafe{margin:0 0 12px}#crGate #crSafe[hidden]{display:none}#crGate #crCodeHint{margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -235,7 +238,7 @@ h2.sp{margin-top:48px}
       <div id="cardPick" role="group" aria-labelledby="addCardH"></div>
       <label for="addCardName">Not on this list?</label>
       <div class="say"><input id="addCardName" placeholder="Card name"><button type="submit" class="primary">Add</button></div>
-      <p class="small mute" id="addCardMsg">Ines sees which card you asked for, checks the bank’s terms and adds it. Then it switches on here.</p>
+      <p class="small mute" id="addCardMsg">Your request goes to the person who runs Moolah. The card switches on here once they’ve checked the bank’s terms and added it.</p>
     </form>
   </div>
 
@@ -265,7 +268,7 @@ h2.sp{margin-top:48px}
   <div id="importBox" hidden class="drop"></div>
   <div id="recons"></div>
 
-  <p class="foot"><a href="#settings">Your data and backup</a></p>
+  <p class="foot"><a href="#settings">Account and backup</a></p>
   <div id="walletScene"></div>
 </div></section>
 
@@ -276,12 +279,32 @@ h2.sp{margin-top:48px}
 </style>
 <section class="view" id="v-settings" data-view="settings" hidden><div class="col">
   <p class="foot top"><a href="#wallet">‹ Wallet</a></p>
-  <h2>Your data and backup</h2>
-  <p class="small mute" id="saveState">Connecting to your saved data…</p>
-  <div id="account"></div>
-  <p class="small mute" style="margin-top:8px">A backup file holds your cards, offers, purchases and statement checks.</p>
-  <div class="row2" style="margin-top:8px"><button type="button" id="bkExport">Export backup</button><label class="btnlike" for="bkFile">Import backup<input type="file" id="bkFile" accept="application/json,.json" hidden></label></div>
-  <p class="small mute" id="bkState"></p>
+  <h2>Account and backup</h2>
+  <section class="acc" id="account">
+    <p>Signed in as <strong id="crWho"></strong></p>
+    <p class="small mute">Sign in with this email on any phone or computer to see the same cards and purchases.</p>
+    <p class="small mute" id="saveState">Connecting to your saved data…</p>
+    <button type="button" id="crPwBtn" class="link">Change password</button>
+    <form id="crPwForm" hidden><label for="crPw2">New password (8 characters or more)</label><input id="crPw2" type="password" autocomplete="new-password" minlength="8" required><button type="submit" class="primary">Save password</button></form>
+    <p class="small mute" id="crAccMsg" role="status"></p>
+  </section>
+  <section class="acc">
+    <h3>Backup</h3>
+    <p class="small mute">Save your cards, offers, purchases and statement checks as a file. Restore it here if you ever need them back.</p>
+    <div class="row2"><button type="button" id="bkExport">Save backup</button><label class="btnlike" for="bkFile">Restore backup<input type="file" id="bkFile" accept="application/json,.json" hidden></label></div>
+    <p class="small mute" id="bkState" role="status"></p>
+  </section>
+  <section class="acc">
+    <h3>Sign out</h3>
+    <p class="small mute">Your data stays in your account for when you sign in again.</p>
+    <button type="button" id="crSignOut">Sign out</button>
+  </section>
+  <section class="acc">
+    <h3>Delete account</h3>
+    <p class="small mute">This permanently deletes your account and everything saved in it. You can’t undo it.</p>
+    <button type="button" id="crDelete">Delete account</button>
+    <p class="small mute" id="crDelMsg" role="status"></p>
+  </section>
 </div></section>
 </main>
 
@@ -475,7 +498,7 @@ label,.others>p,.targets .th,.exdayh,.bankh,.flagh{font-size:14px;font-weight:70
 .view{padding-top:12px}.col{max-width:640px;padding:0 22px}
 /* controls */
 button,input,select,.file,.btnlike,.seg button,.chips button,.logrow select{border:1.5px solid var(--edge);border-radius:14px;background-color:var(--card);color:var(--ink);font-size:16px;font-weight:500;min-height:48px;text-transform:none}
-button,.file,.btnlike{font-weight:700}.btnlike{text-align:center}button:hover,.file:hover,.btnlike:hover{background-color:var(--soft)}
+button,.file,.btnlike{font-weight:700}.btnlike{text-align:center;margin:0}button:hover,.file:hover,.btnlike:hover{background-color:var(--soft)}
 button.primary,.logrow button.primary{background:var(--blue);color:var(--onblue);border-color:var(--blue);font-size:17px;font-weight:700;min-height:52px;border-radius:16px}button.primary:hover{background:var(--blue);opacity:.9}
 .seg button,.chips button{font-size:15px;min-height:44px}.seg button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
 .sum button,.sum button.chk,button.link,.undo,.exarrows button,.reg button,.exitem .exdel{background:none;border:0;color:var(--ink);font-size:15px;font-weight:700;min-height:44px;border-radius:6px}
@@ -701,11 +724,11 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   function renderAccount() {
     const el = document.getElementById("account"); if (!el) return;
     if (el.querySelector("#crPwForm:not([hidden])")) return; // typing a new password: leave it alone
-    if (mode === "cloud") el.innerHTML = "<p>Signed in as <strong>" + esc(user.email) + "</strong>. Your data syncs between your phone and computer." + (waiting() ? ' <span class="mute">' + waiting() + (waiting() > 1 ? " changes" : " change") + " waiting to sync.</span>" : "") + '</p><p class="crAct"><button type="button" id="crSignOut">Sign out</button><button type="button" id="crPwBtn" class="link">Change password</button>' + (FRIENDS ? '<button type="button" id="crDelete" class="link">Delete account</button>' : "") + '</p><form id="crPwForm" hidden><label for="crPw2">New password (8 characters or more)</label><input id="crPw2" type="password" autocomplete="new-password" minlength="8" required><button type="submit" class="primary">Save password</button></form><p class="small mute" id="crAccMsg"></p>' +
-      (FRIENDS ? '<p class="small mute">Other people using this app can’t see your data. Ines runs its database and could open it there.</p><p class="small mute">' + COUNTS + "</p>" : "");
+    if (FRIENDS) { if (user) document.getElementById("crWho").textContent = user.email; } // its page is app/friends/account.html
+    else if (mode === "cloud") el.innerHTML = "<p>Signed in as <strong>" + esc(user.email) + "</strong>. Your data syncs between your phone and computer." + (waiting() ? ' <span class="mute">' + waiting() + (waiting() > 1 ? " changes" : " change") + " waiting to sync.</span>" : "") + '</p><p class="crAct"><button type="button" id="crSignOut">Sign out</button><button type="button" id="crPwBtn" class="link">Change password</button></p><form id="crPwForm" hidden><label for="crPw2">New password (8 characters or more)</label><input id="crPw2" type="password" autocomplete="new-password" minlength="8" required><button type="submit" class="primary">Save password</button></form><p class="small mute" id="crAccMsg"></p>';
     else el.innerHTML = "<p>Saved on this device only.</p>" + (hasCloud ? '<button type="button" id="crSignIn">Sign in to sync</button>' : '<p class="small mute">Sync isn’t set up yet.</p>');
     const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
-    const say = (t) => { const m = document.getElementById("crAccMsg"); if (m) m.textContent = t; };
+    const say = (t, id) => { const m = document.getElementById(id || "crAccMsg"); if (m) m.textContent = t; };
     on("crSignOut", async () => {
       await flush();
       if (waiting() && !confirm(waiting() + " change(s) haven’t synced yet. Signing out now deletes them. Sign out anyway?")) return;
@@ -721,13 +744,12 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
       say(error ? "Couldn’t change it: " + error.message : "Password changed.");
     };
     on("crDelete", async () => {
-      if (!confirm("Delete your account and everything saved in it? This can’t be undone. Export a backup first if you want to keep your data.")) return;
+      if (!confirm("Delete your account and everything saved in it? This can’t be undone. Save a backup first if you want to keep your data.")) return;
       const { error } = await sb.rpc("delete_my_account");
-      if (error) return say("Couldn’t delete it: " + error.message);
+      if (error) return say("Couldn’t delete it: " + error.message, "crDelMsg");
       await sb.auth.signOut({ scope: "local" }).catch(() => {}); wipe(); location.reload();
     });
   }
-  const COUNTS = "The app counts how often you open it and which parts you use, so Ines can improve it. The counts leave out amounts, shops and card names.";
   // Friends' edition: a tally per day and device, such as { open: 2, compare: 3, followed: 1, wallet: 1 }, by Hong Kong day. Nothing about what was bought.
   // Logs and corrections aren't counted here: the saved purchases already have those times. Read in private.metrics (supabase/friends.sql).
   let counting = false, away = 0;
@@ -771,8 +793,8 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     const bar = document.querySelector(".bar"); if (!FRIENDS || !bar || document.getElementById("crFb")) return;
     const b = document.createElement("button"); b.id = "crFb"; b.type = "button"; b.className = "link"; b.textContent = "Feedback"; bar.appendChild(b);
     const d = document.createElement("dialog"); d.id = "crFbBox"; d.setAttribute("aria-labelledby", "crFbH");
-    d.innerHTML = '<form><h2 id="crFbH">Feedback for Ines</h2><label for="crFbText">What’s wrong, or what would you like?</label><textarea id="crFbText" rows="5" maxlength="2000" required></textarea>' +
-      '<p class="small mute">Ines sees your email with it, and which screen you were on.</p><p class="crAct"><button type="submit" class="primary">Send feedback</button><button type="button" class="link" data-x>Cancel</button></p></form>' +
+    d.innerHTML = '<form><h2 id="crFbH">Send feedback</h2><label for="crFbText">What’s wrong, or what would you like?</label><textarea id="crFbText" rows="5" maxlength="2000" required></textarea>' +
+      '<p class="small mute">It goes to the person who runs Moolah, with your email address and the screen you were on.</p><p class="crAct"><button type="submit" class="primary">Send feedback</button><button type="button" class="link" data-x>Cancel</button></p></form>' +
       '<div hidden><h2 id="crFbDone" tabindex="-1"></h2><p id="crFbNote"></p><p class="crAct"><button type="button" data-x>Close</button></p></div>';
     document.body.appendChild(d);
     const [form, done] = d.children, text = d.querySelector("textarea");
@@ -786,7 +808,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
       countUp("feedback"); await flush(); send.disabled = false; form.reset();
       const sent = !outbox.some((x) => x.path === path);
       document.getElementById("crFbDone").textContent = sent ? "Sent. Thank you!" : "Saved on this device";
-      document.getElementById("crFbNote").textContent = sent ? "Ines can read it now." : "It goes to Ines when the app can connect.";
+      document.getElementById("crFbNote").textContent = sent ? "The person who runs Moolah can read it now." : "It will be sent when you’re back online.";
       form.hidden = true; done.hidden = false; document.getElementById("crFbDone").focus();
     };
   }
@@ -795,27 +817,28 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   function showGate(msg) {
     let g = document.getElementById("crGate");
     if (!g) {
+      const code = (location.hash.match(/invite=([\w-]+)/) || [])[1] || "";
       g = document.createElement("div"); g.id = "crGate";
       g.innerHTML = '<form id="crForm" autocomplete="on"><div class="crLogo">' + (document.querySelector(".bar svg") ? document.querySelector(".bar svg").outerHTML : "") + '<strong>' + esc(NAME) + "</strong></div>" +
         '<p class="mute" id="crLead"></p>' +
+        (FRIENDS ? '<p class="mute" id="crSafe">You pick your cards by name. Moolah never asks for card numbers or bank logins.</p>' : "") +
         '<label for="crEmail">Email</label><input id="crEmail" type="email" autocomplete="username" required>' +
         '<label for="crPw" id="crPwL">Password</label><input id="crPw" type="password" autocomplete="current-password" minlength="8" required>' +
-        (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><p class="small mute" id="crNote"></p>' : "") +
+        (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="crCodeHint"><p class="small mute" id="crCodeHint">' + (code ? "Filled in from your invite link." : "You need an invite to join. The code is in the invite you were sent.") + '</p></div>' : "") +
         '<button class="primary" type="submit" id="crGo"></button><p id="crMsg" class="small" role="status"></p>' +
         (FRIENDS ? '<button type="button" id="crForgot" class="link" aria-expanded="false" aria-controls="crForgotMsg">Forgot password?</button><p id="crForgotMsg" role="status"></p>' : "") + '<button type="button" id="crSwap" class="link"></button>' +
         (FRIENDS ? "" : '<button type="button" id="crLocal" class="link">Use on this device only</button>') + "</form>";
       document.body.appendChild(g);
       let joining = false;
-      const code = (location.hash.match(/invite=([\w-]+)/) || [])[1] || "";
-      const forgot = (open) => { g.querySelector("#crForgot").setAttribute("aria-expanded", open); g.querySelector("#crForgotMsg").textContent = open ? "Ask Ines to reset it. Ines will send you a temporary password, and you can change it once you’ve signed in." : ""; };
+      const forgot = (open) => { g.querySelector("#crForgot").setAttribute("aria-expanded", open); g.querySelector("#crForgotMsg").textContent = open ? "Ask the person who invited you. They can give you a temporary password, and you can change it once you’ve signed in." : ""; };
       const set = (j) => {
         joining = j;
-        g.querySelector("#crLead").textContent = j ? (FRIENDS ? "Create your account with the invite code Ines sent you." : "Create your account to sync your cards and purchases.") : "Sign in to see your cards and purchases on any device.";
+        g.querySelector("#crLead").textContent = FRIENDS ? "See which of your Hong Kong credit cards earns the most on each purchase." : j ? "Create your account to sync your cards and purchases." : "Sign in to see your cards and purchases on any device.";
         g.querySelector("#crGo").textContent = j ? "Create account" : "Sign in";
         g.querySelector("#crSwap").textContent = j ? "I already have an account" : "Create an account";
         g.querySelector("#crPw").autocomplete = j ? "new-password" : "current-password";
         g.querySelector("#crPwL").textContent = j ? "Password (8 characters or more)" : "Password";
-        if (FRIENDS) { g.querySelector("#crNote").textContent = j ? "Other friends can’t see your data. Ines runs the database and could open it there. " + COUNTS : ""; g.querySelector("#crForgot").hidden = j; forgot(false);
+        if (FRIENDS) { g.querySelector("#crSafe").hidden = !j; g.querySelector("#crForgot").hidden = j; forgot(false);
           g.querySelector("#crInv").hidden = !j; g.querySelector("#crCode").required = j; }
         msgSet("");
       };
@@ -832,7 +855,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
             return startCloud(data.user);
           }
           const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname, data: FRIENDS ? { invite: val("crCode") } : {} } });
-          if (error) return msgSet(/database error/i.test(error.message) && FRIENDS ? "That invite code isn’t valid, or it has been used. Check it with Ines." : /already registered/i.test(error.message) ? "This email already has an account. Sign in instead." : error.message);
+          if (error) return msgSet(/database error/i.test(error.message) && FRIENDS ? "That invite code isn’t valid, or it has been used. Ask the person who invited you for a new one." : /already registered/i.test(error.message) ? "This email already has an account. Sign in instead." : error.message);
           if (data.session) { if (FRIENDS) location.hash = "wallet"; return startCloud(data.user); }
           msgSet("Check your email and tap the confirmation link, then come back and sign in.");
         } catch (err) { msgSet("Couldn’t connect. Check your internet and try again."); }
@@ -851,7 +874,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   const hideGate = () => { const g = document.getElementById("crGate"); if (g) g.hidden = true; };
 
   async function boot() {
-    if (FRIENDS && (!CFG.supabaseUrl || !window.supabase)) return closed(CFG.supabaseUrl ? "The app couldn’t load fully. Check your internet and open it again." : "Not open yet. Ines will send you an invite when it is.");
+    if (FRIENDS && (!CFG.supabaseUrl || !window.supabase)) return closed(CFG.supabaseUrl ? "The app couldn’t load fully. Check your internet and open it again." : "Moolah isn’t open yet. Try your invite link again later.");
     if (CFG.supabaseUrl && !window.supabase && ls.get(K_MODE) !== "local") { startLocal(); return status("Sync couldn't start (the sync library didn't load). Purchases are saved on this device for now; reopen the app to try again."); }
     if (!hasCloud || ls.get(K_MODE) === "local") return startLocal();
     const { data } = await sb.auth.getSession();
@@ -2849,7 +2872,7 @@ function renderWallet() {
   const choice = ([k, c, on]) => { const v = (profile.settings.choices || {})[k] ?? c.default; return '<div class="choice"><label for="ch-' + esc(k) + '">' + esc(c.label) + (on.length > 1 ? on.length === rows.filter((x) => x.issuer === on[0].issuer).length ? " (all " + esc(on[0].issuer) + " cards)" : " (" + esc(on.map((x) => x.name).join(", ").replace(/, ([^,]*)$/, " and $1")) + ")" : "") + '</label><select id="ch-' + esc(k) + '" data-choice="' + esc(k) + '">' + Object.entries(c.options).map(([o, t]) => '<option value="' + esc(o) + '"' + (o === v ? " selected" : "") + ">" + esc(t) + "</option>").join("") + "</select></div>"; };
   $("#walletList").innerHTML = rows.map((c) => { const opts = picked(c), open = opts.length && editCard === c.id;
     return '<div class="cardrow' + (open ? " has" : "") + '"><span>' + esc(c.name) + netTag(c) + (open ? "" : opts.map((t) => '<span class="small mute picked">' + esc(t) + "</span>").join("")) + '</span>' + (opts.length ? '<button type="button" class="link" data-editcard="' + esc(c.id) + '" aria-expanded="' + !!open + '" aria-label="' + (open ? "Done with " : "Edit ") + esc(c.name) + '">' + (open ? "Done" : "Edit") + "</button>" : "") + '<button type="button" class="link" data-rmcard="' + esc(c.id) + '" aria-label="Remove ' + esc(c.name) + '">Remove</button></div>' + (open ? '<div class="cardsub">' + (sub[c.id] || []).map(choice).join("") + (byStatement(c) ? stmt(c) : "") + "</div>" : ""); }).join("") +
-    reqs.map((r, i) => '<div class="cardrow pending"><span>' + esc(r.name) + ' <span class="small warn">Being set up</span><br><span class="small mute">Ines is asked to add it. It switches on here once that’s done.</span></span><button type="button" class="link" data-rmreq="' + i + '">Cancel</button></div>').join("") ||
+    reqs.map((r, i) => '<div class="cardrow pending"><span>' + esc(r.name) + ' <span class="small warn">Being set up</span><br><span class="small mute">You’ve asked for this card. It switches on here once it’s been added.</span></span><button type="button" class="link" data-rmreq="' + i + '">Cancel</button></div>').join("") ||
     '<p class="mute">Add the cards you hold, and every purchase is compared across them.</p>';
   if (at && /^(ch|st)-/.test(at) && $("#" + at)) $("#" + at).focus({ preventScroll: true });
   $("#cardPick").innerHTML = RULES.cards.filter((c) => !profile.wallet.includes(c.id)).map((c) => '<div class="cardrow"><span>' + esc(c.name) + netTag(c) + '</span><button type="button" class="link" data-addcard="' + esc(c.id) + '" aria-label="Add ' + esc(c.name) + '">Add</button></div>').join("");
@@ -3270,15 +3293,15 @@ $("#bkFile").addEventListener("change", async (e) => {
     if (b.app !== "cash-rebate" || !b.profile) throw new Error("This isn’t a backup from this app.");
     const have = new Set(txs.map((t) => t.id));
     const add = (b.tx || []).filter((t) => t.id && !have.has(t.id));
-    if (!confirm("Import " + add.length + " new purchases and replace your cards, settings and offers with the backup's?")) return;
+    if (!confirm("Restore this backup? It adds " + add.length + (add.length === 1 ? " new purchase" : " new purchases") + " and replaces your cards, settings and offers.")) return;
     profile = toProfile(b.profile);
     await saveProfile();
     for (const t of add) await addTx(Object.assign({}, t));
     const rhave = new Set(recons.map((r) => r.id));
     for (const r of (b.recon || []).filter((r) => r.id && !rhave.has(r.id))) { recons.push(r); if (db) try { await db.doc("me/profile/recon/" + r.id).set(r); } catch (_) {} }
     renderWallet(); render(); renderRecons();
-    $("#bkState").textContent = "Imported " + add.length + " purchases" + ((b.tx || []).length - add.length ? " (" + ((b.tx || []).length - add.length) + " were already here)" : "") + ".";
-  } catch (err) { $("#bkState").textContent = "Couldn't import: " + (err.message || err); }
+    $("#bkState").textContent = "Restored " + add.length + (add.length === 1 ? " purchase" : " purchases") + ((b.tx || []).length - add.length ? " (" + ((b.tx || []).length - add.length) + " were already here)" : "") + ".";
+  } catch (err) { $("#bkState").textContent = "Couldn’t restore: " + (err.message || err); }
   e.target.value = "";
 });
 
