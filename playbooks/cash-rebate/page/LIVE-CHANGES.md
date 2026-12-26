@@ -106,4 +106,4 @@
 
 ## 26 Dec 2026 (Claude · PR #27)
 
-- Wallet: "Last statement date" with a calendar replaces the day-of-month list. "How this is worked out" shows points and miles step by step. UX review: project files `ux-design/reviews/finance-statement-2026-12-26/`.
+- Wallet: "Last statement date" with a calendar replaces the day-of-month list. "How this is worked out" shows points and miles step by step. HK$ values use each bank's own cash rate, and a "Best for cash / Best for miles" switch changes the ranking. UX review: project files `ux-design/reviews/finance-statement-2026-12-26/`.

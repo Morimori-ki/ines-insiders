@@ -90,10 +90,11 @@
     return byStatement ? nextReset(first, per, statementDay) : first;
   }
 
-  // HK$ one unit is worth: its cash value or its miles, whichever is more. mileFee = the bank's charge per mile, when it grows with the miles.
+  // HK$ one unit is worth: what the bank pays for it in cash (Ines, 26 Dec 2026). Only a reward with no cash rate, such as miles paid
+  // straight to Cathay, falls back to the app's estimate of a mile, less mileFee (the bank's charge per mile, when it grows with the miles).
   function unitValue(rules, unit, mileValue) {
     const u = rules.units[unit] || { cash: 1, miles: 0 };
-    return Math.max(u.cash || 0, (u.miles || 0) * (mileValue - (u.mileFee || 0)));
+    return u.cash || (u.miles || 0) * (mileValue - (u.mileFee || 0));
   }
 
   // Some bonuses depend on a category the cardholder picked at the bank (rules.choices), e.g. HSBC's extra 5X.

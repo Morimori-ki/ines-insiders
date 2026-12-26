@@ -1,5 +1,5 @@
 {
-  "about": "Hand-worked purchases for the card rebate agent. Expected values were calculated by hand from the published rules (rules.json, verified 2026-12-09), not by running the engine. Miles are valued at HK$0.10 unless a case says otherwise. Net = rebate value minus foreign-currency or cross-border fees.",
+  "about": "Hand-worked purchases for the card rebate agent. Expected values were calculated by hand from the published rules (rules.json, verified 2026-12-09), not by running the engine. Rewards count at the bank’s cash rate (Ines, 26 Dec 2026); only miles with no cash rate (Standard Chartered Cathay) are valued at HK$0.10 unless a case says otherwise. Net = rebate value minus foreign-currency or cross-border fees.",
   "wallet": [
     "hsbc-red",
     "hsbc-vs",
@@ -9,7 +9,7 @@
   "cases": [
     {
       "id": "online-hkd",
-      "why": "Red 4% online beats everything; VS gets 1.6% because HKTVmall is an RYC designated merchant (extra 3X)",
+      "why": "Red 4% online beats everything; VS gets 1.6% because HKTVmall is an RYC designated merchant (extra 3X) (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "purchase": {
         "date": "2026-12-09",
         "amount": 1000,
@@ -22,7 +22,7 @@
         "net": {
           "hsbc-red": 40,
           "hsbc-vs": 16,
-          "citi-pm": 12.5,
+          "citi-pm": 7.32,
           "hs-cuhk": 4
         }
       }
@@ -57,7 +57,7 @@
     },
     {
       "id": "online-cap-full",
-      "why": "Red's online cap is used up; HKTVmall is an RYC merchant so VS's extra 3X (1.6%) beats Citi's 1.25%",
+      "why": "Red's online cap is used up; HKTVmall is an RYC merchant so VS's extra 3X (1.6%) beats Citi's 1.25% (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "history": [
         {
           "date": "2026-12-01",
@@ -77,7 +77,7 @@
         "best": "hsbc-vs",
         "net": {
           "hsbc-red": 4,
-          "citi-pm": 12.5,
+          "citi-pm": 7.32,
           "hsbc-vs": 16
         }
       }
@@ -107,7 +107,7 @@
     },
     {
       "id": "japan-fx",
-      "why": "VS with 5X on 賞世界 gives 3.6% overseas; minus the 1.95% fee it still wins",
+      "why": "VS with 5X on 賞世界 gives 3.6% overseas; minus the 1.95% fee it still wins (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "purchase": {
         "date": "2026-12-09",
         "amount": 5000,
@@ -120,7 +120,7 @@
         "best": "hsbc-vs",
         "net": {
           "hsbc-vs": 82.5,
-          "citi-pm": 27.5,
+          "citi-pm": -24.33,
           "hsbc-red": -77.5,
           "hs-cuhk": -77.5
         }
@@ -147,7 +147,7 @@
     },
     {
       "id": "hk-dining",
-      "why": "VS earns 1.6% on HK dining (base + extra 3X) without the 5X",
+      "why": "VS earns 1.6% on HK dining (base + extra 3X) without the 5X (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "purchase": {
         "date": "2026-12-09",
         "amount": 600,
@@ -158,7 +158,7 @@
         "best": "hsbc-vs",
         "net": {
           "hsbc-vs": 9.6,
-          "citi-pm": 7.5,
+          "citi-pm": 4.39,
           "hsbc-red": 2.4,
           "hs-cuhk": 2.4
         }
@@ -200,7 +200,7 @@
     },
     {
       "id": "supermarket",
-      "why": "Wellcome isn't on HSBC's RYC supermarket list, so no bonus anywhere; Citi's HK$8/mile (1.25%) wins. Hang Seng credits whole +FUN Dollars only",
+      "why": "Wellcome isn't on HSBC's RYC supermarket list, so no bonus anywhere; Citi's HK$8/mile (1.25%) wins. Hang Seng credits whole +FUN Dollars only (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "purchase": {
         "date": "2026-12-09",
         "amount": 800,
@@ -210,7 +210,7 @@
       "expect": {
         "best": "citi-pm",
         "net": {
-          "citi-pm": 10,
+          "citi-pm": 5.85,
           "hsbc-red": 3.2,
           "hsbc-vs": 3.2,
           "hs-cuhk": 3.2
@@ -237,7 +237,7 @@
     },
     {
       "id": "tuition-2026",
-      "why": "CUHK's continuing studies school is on Hang Seng's by-card list (clause 6(i)(b)): 2.4%",
+      "why": "CUHK's continuing studies school is on Hang Seng's by-card list (clause 6(i)(b)): 2.4% (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "purchase": {
         "date": "2026-12-09",
         "amount": 8000,
@@ -248,13 +248,13 @@
         "best": "hs-cuhk",
         "net": {
           "hs-cuhk": 192,
-          "citi-pm": 100
+          "citi-pm": 58.54
         }
       }
     },
     {
       "id": "tuition-expired",
-      "why": "Tuition offer ends 31 Dec 2026; must warn and fall back",
+      "why": "Tuition offer ends 31 Dec 2026; must warn and fall back (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "purchase": {
         "date": "2027-01-10",
         "amount": 8000,
@@ -265,7 +265,7 @@
         "best": "citi-pm",
         "net": {
           "hs-cuhk": 32,
-          "citi-pm": 100
+          "citi-pm": 58.54
         },
         "warning": {
           "hs-cuhk": "ended on 31 Dec 2026"
@@ -274,7 +274,7 @@
     },
     {
       "id": "red-online-2027",
-      "why": "Ines keeps Red's online 4% through 2027 (assumed; HSBC terms end 31 Dec 2026): HK$40, and the answer says it is assumed",
+      "why": "Ines keeps Red's online 4% through 2027 (assumed; HSBC terms end 31 Dec 2026): HK$40, and the answer says it is assumed (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "purchase": {
         "date": "2027-01-05",
         "amount": 1000,
@@ -284,7 +284,7 @@
         "best": "hsbc-red",
         "net": {
           "hsbc-red": 40,
-          "citi-pm": 12.5
+          "citi-pm": 7.32
         },
         "warning": {
           "hsbc-red": "assumed to continue in 2027"
@@ -370,7 +370,7 @@
     },
     {
       "id": "citi-20k-tier",
-      "why": "Citi HK$3/mile once the statement reaches HK$20,000",
+      "why": "Citi HK$3/mile once the statement reaches HK$20,000 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "settings": {
         "statementDay": {
           "citi-pm": 1
@@ -394,14 +394,14 @@
       "expect": {
         "best": "hsbc-vs",
         "net": {
-          "citi-pm": 13.83,
+          "citi-pm": 0.01,
           "hsbc-vs": 16.5
         }
       }
     },
     {
       "id": "mile-value-high",
-      "why": "At HK$0.20/mile, HSBC RC is worth more as miles (10 miles per RC)",
+      "why": "The mile estimate no longer moves cards with a bank cash rate: at HK$0.20 a mile, HSBC still counts $1 = HK$1 and Citi 205 points = HK$1",
       "settings": {
         "mileValue": 0.2
       },
@@ -414,14 +414,14 @@
       "expect": {
         "best": "hsbc-vs",
         "net": {
-          "hsbc-vs": 52.5,
-          "citi-pm": 30.5
+          "hsbc-vs": 16.5,
+          "citi-pm": -4.87
         }
       }
     },
     {
       "id": "ryc-cap-used",
-      "why": "The HK$100,000 a year RYC cap and the 3X cap (same first HK$100,000) are used up",
+      "why": "The HK$100,000 a year RYC cap and the 3X cap (same first HK$100,000) are used up (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "history": [
         {
           "date": "2026-06-01",
@@ -441,13 +441,13 @@
         "best": "citi-pm",
         "net": {
           "hsbc-vs": -15.5,
-          "citi-pm": 5.5
+          "citi-pm": -4.87
         }
       }
     },
     {
       "id": "ryc-cap-new-year",
-      "why": "Caps reset in 2027 and she registered for RYC 2027: VS earns 0.4% + 2% = HK$24 minus the 1.95% fee = HK$4.50 (the extra 3X has no 2027 terms yet). Citi HK$4/mile: 250 miles = HK$25 − 19.50 = HK$5.50 wins",
+      "why": "Caps reset in 2027 and she registered for RYC 2027: VS earns 0.4% + 2% = HK$24 minus the 1.95% fee = HK$4.50 (the extra 3X has no 2027 terms yet). Citi: 250 miles = 3,000 points / 205 = HK$14.63 - 19.50 = -HK$4.87, so VS wins",
       "history": [
         {
           "date": "2026-06-01",
@@ -464,10 +464,10 @@
         "region": "overseas"
       },
       "expect": {
-        "best": "citi-pm",
+        "best": "hsbc-vs",
         "net": {
           "hsbc-vs": 4.5,
-          "citi-pm": 5.5
+          "citi-pm": -4.87
         }
       },
       "settings": {
@@ -559,7 +559,7 @@
     },
     {
       "id": "visa-spread-small",
-      "why": "Visa's JPY rate 1% worse than market still leaves Visa Signature ahead (CUHK card is Mastercard since Nov 2026, so not hit) (the CUHK card is Visa too)",
+      "why": "Visa's JPY rate 1% worse than market still leaves Visa Signature ahead (CUHK card is Mastercard since Nov 2026, so not hit) (the CUHK card is Visa too) (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "settings": {
         "networkSpread": {
           "Visa": {
@@ -578,7 +578,7 @@
         "best": "hsbc-vs",
         "net": {
           "hsbc-vs": 32.5,
-          "citi-pm": 27.5,
+          "citi-pm": -24.33,
           "hs-cuhk": -127.5,
           "hsbc-red": -77.5
         }
@@ -586,7 +586,7 @@
     },
     {
       "id": "visa-spread-large",
-      "why": "A 2% worse Visa JPY rate flips the pick to the Mastercard (Citi PremierMiles)",
+      "why": "A 2% worse Visa JPY rate costs VS HK$100, but at 205 points = HK$1 Citi still pays less: 15,000 points = HK$73.17 - 97.50 = -HK$24.33, against VS -HK$17.50",
       "settings": {
         "networkSpread": {
           "Visa": {
@@ -602,16 +602,16 @@
         "region": "overseas"
       },
       "expect": {
-        "best": "citi-pm",
+        "best": "hsbc-vs",
         "net": {
           "hsbc-vs": -17.5,
-          "citi-pm": 27.5
+          "citi-pm": -24.33
         }
       }
     },
     {
       "id": "mc-spread-any-currency",
-      "why": "A Mastercard spread set for all currencies ('*') hits Red and Citi",
+      "why": "A Mastercard spread set for all currencies ('*') hits Red and Citi (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "settings": {
         "networkSpread": {
           "Mastercard": {
@@ -628,7 +628,7 @@
       "expect": {
         "best": "hsbc-vs",
         "net": {
-          "citi-pm": 0.5,
+          "citi-pm": -9.87,
           "hsbc-vs": 16.5,
           "hsbc-red": -20.5
         }
@@ -794,7 +794,7 @@
     },
     {
       "id": "citi-cny",
-      "why": "RMB is not foreign currency for PremierMiles: HK$8 a mile, still 1.95% fee",
+      "why": "RMB is not foreign currency for PremierMiles: HK$8 a mile, still 1.95% fee (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "purchase": {
         "date": "2026-12-09",
         "amount": 1000,
@@ -804,13 +804,13 @@
       },
       "expect": {
         "net": {
-          "citi-pm": -7
+          "citi-pm": -12.18
         }
       }
     },
     {
       "id": "citi-tier-lifts-cycle",
-      "why": "Crossing HK$20,000 in the statement lifts all foreign spend in it to HK$3 a mile",
+      "why": "Crossing HK$20,000 in the statement lifts all foreign spend in it to HK$3 a mile (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "history": [
         {
           "date": "2026-12-03",
@@ -828,13 +828,13 @@
       },
       "expect": {
         "net": {
-          "citi-pm": 205.33
+          "citi-pm": 87.85
         }
       }
     },
     {
       "id": "citi-statement-date",
-      "why": "Statement dated the 1st: spend on 1 Dec still belongs to the cycle that closes that day",
+      "why": "Statement dated the 1st: spend on 1 Dec still belongs to the cycle that closes that day (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "settings": {
         "statementDay": {
           "citi-pm": 1
@@ -857,13 +857,13 @@
       },
       "expect": {
         "net": {
-          "citi-pm": 194.17
+          "citi-pm": 73.23
         }
       }
     },
     {
       "id": "hotel-restaurant",
-      "why": "Restaurants inside hotels aren't RYC dining, so Visa Signature earns 0.4% only and Citi's HK$8/mile wins",
+      "why": "Restaurants inside hotels aren't RYC dining, so Visa Signature earns 0.4% only and Citi's HK$8/mile wins (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "purchase": {
         "date": "2026-12-09",
         "amount": 1200,
@@ -873,7 +873,7 @@
       "expect": {
         "best": "citi-pm",
         "net": {
-          "citi-pm": 15,
+          "citi-pm": 8.78,
           "hsbc-vs": 4.8,
           "hsbc-red": 4.8
         }
@@ -881,7 +881,7 @@
     },
     {
       "id": "hk-restaurant-1200",
-      "why": "The same HK$1,200 at a stand-alone Hong Kong restaurant: Visa Signature 1.6% wins",
+      "why": "The same HK$1,200 at a stand-alone Hong Kong restaurant: Visa Signature 1.6% wins (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "purchase": {
         "date": "2026-12-09",
         "amount": 1200,
@@ -891,13 +891,13 @@
         "best": "hsbc-vs",
         "net": {
           "hsbc-vs": 19.2,
-          "citi-pm": 15
+          "citi-pm": 8.78
         }
       }
     },
     {
       "id": "vs-3x-ends-2026",
-      "why": "HK dining on 31 Dec 2026 still gets the extra 3X (0.4% + 1.2% = HK$16 on HK$1,000); on 5 Jan 2027 VS earns 0.4% (HK$4) until HSBC publishes 2027 terms, so Citi's HK$8/mile (HK$12.50) wins",
+      "why": "HK dining on 31 Dec 2026 still gets the extra 3X (0.4% + 1.2% = HK$16 on HK$1,000); on 5 Jan 2027 VS earns 0.4% (HK$4) until HSBC publishes 2027 terms, so Citi's HK$8/mile (HK$12.50) wins (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "purchase": {
         "date": "2027-01-05",
         "amount": 1000,
@@ -907,7 +907,7 @@
         "best": "citi-pm",
         "net": {
           "hsbc-vs": 4,
-          "citi-pm": 12.5
+          "citi-pm": 7.32
         }
       }
     },
@@ -1014,7 +1014,7 @@
     },
     {
       "id": "eminent-registered",
-      "why": "DBS$50 = 694 miles x HK$0.08 (HK$0.10 less DBS's HK$0.02 a mile fee) = 55.56",
+      "why": "DBS$50 = 694 miles x HK$0.08 (HK$0.10 less DBS's HK$0.02 a mile fee) = 55.56 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs",
         "dbs-eminent-pt"
@@ -1026,8 +1026,8 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 55.56,
-          "dbs-eminent-pt": 55.56
+          "dbs-eminent-vs": 50.0,
+          "dbs-eminent-pt": 50.0
         }
       },
       "settings": {
@@ -1038,7 +1038,7 @@
     },
     {
       "id": "eminent-not-registered",
-      "why": "Without registration only 0.4%: DBS$4 = 55.6 miles x 0.08 = 4.44",
+      "why": "Without registration only 0.4%: DBS$4 = 55.6 miles x 0.08 = 4.44 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs",
         "dbs-eminent-pt"
@@ -1050,14 +1050,14 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 4.44,
-          "dbs-eminent-pt": 4.44
+          "dbs-eminent-vs": 4.0,
+          "dbs-eminent-pt": 4.0
         }
       }
     },
     {
       "id": "eminent-under-300",
-      "why": "Under HK$300 the 5% does not apply: 1% of 200 = DBS$2 = 27.8 miles x 0.08 = 2.22",
+      "why": "Under HK$300 the 5% does not apply: 1% of 200 = DBS$2 = 27.8 miles x 0.08 = 2.22 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs",
         "dbs-eminent-pt"
@@ -1069,8 +1069,8 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 2.22,
-          "dbs-eminent-pt": 2.22
+          "dbs-eminent-vs": 2.0,
+          "dbs-eminent-pt": 2.0
         }
       },
       "settings": {
@@ -1081,7 +1081,7 @@
     },
     {
       "id": "eminent-cap",
-      "why": "Signature 7,500 of 8,000 used: 500 x 4.6% + 4 = DBS$27 = 375 miles x 0.08 = 30",
+      "why": "Signature 7,500 of 8,000 used: 500 x 4.6% + 4 = DBS$27 = 375 miles x 0.08 = 30 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -1092,7 +1092,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 30
+          "dbs-eminent-vs": 27.0
         }
       },
       "settings": {
@@ -1111,7 +1111,7 @@
     },
     {
       "id": "eminent-gym",
-      "why": "A gym counts as 5%, by name: DBS$50 = 694 miles x 0.08",
+      "why": "A gym counts as 5%, by name: DBS$50 = 694 miles x 0.08 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -1123,7 +1123,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 55.56
+          "dbs-eminent-vs": 50.0
         }
       },
       "settings": {
@@ -1179,7 +1179,7 @@
     },
     {
       "id": "miles-eminent-15c",
-      "why": "At HK$0.15 a mile: 694.4 miles x 0.13 = 90.28",
+      "why": "At HK$0.15 a mile, DBS$50 still counts as HK$50: DBS pays DBS$1 = HK$1",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -1190,7 +1190,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 90.28
+          "dbs-eminent-vs": 50.0
         }
       },
       "settings": {
@@ -1222,7 +1222,7 @@
     },
     {
       "id": "miles-all-cards-6000",
-      "why": "HK$6,000 in a local shop, HK$0.10 a mile. Red 24 RC = 240 miles = 24. Eminent unregistered DBS$24 = 333 miles x 0.08 = 26.67. Black DBS$48 = 1,000 miles = 100. PremierMiles 6000/8 = 750 miles = 75. SC Cathay 6000/6 = 1,000 miles = 100. Citi Rewards 6,000 points / 15 = 400 miles = 40. CUHK 24 +FUN = 24. Simply Cash 1.5% = 90",
+      "why": "HK$6,000 in a local shop, HK$0.10 a mile. Red 24 RC = 240 miles = 24. Eminent unregistered DBS$24 = 333 miles x 0.08 = 26.67. Black DBS$48 = 1,000 miles = 100. PremierMiles 6000/8 = 750 miles = 75. SC Cathay 6000/6 = 1,000 miles = 100. Citi Rewards 6,000 points / 15 = 400 miles = 40. CUHK 24 +FUN = 24. Simply Cash 1.5% = 90 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "hsbc-red",
         "dbs-eminent-vs",
@@ -1241,11 +1241,11 @@
       "expect": {
         "net": {
           "hsbc-red": 24,
-          "dbs-eminent-vs": 26.67,
-          "dbs-black": 100,
-          "citi-pm": 75,
+          "dbs-eminent-vs": 24.0,
+          "dbs-black": 48.0,
+          "citi-pm": 43.9,
           "sc-cathay": 100,
-          "citi-rewards": 40,
+          "citi-rewards": 22.22,
           "hs-cuhk": 24,
           "sc-simply": 90
         }
@@ -1313,7 +1313,7 @@
     },
     {
       "id": "eminent-octopus",
-      "why": "DBS terms 3.4 count Octopus top-ups with e-wallets: DBS$2 on HK$500 = 27.8 miles x 0.08 = 2.22",
+      "why": "DBS terms 3.4 count Octopus top-ups with e-wallets: DBS$2 on HK$500 = 27.8 miles x 0.08 = 2.22 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -1324,13 +1324,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 2.22
+          "dbs-eminent-vs": 2.0
         }
       }
     },
     {
       "id": "black-local",
-      "why": "DBS$2 per HK$250: 9.6 DBS$ = 200 miles = HK$20",
+      "why": "DBS$2 per HK$250: 9.6 DBS$ = 200 miles = HK$20 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -1341,13 +1341,13 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 20
+          "dbs-black": 9.6
         }
       }
     },
     {
       "id": "black-fx",
-      "why": "DBS$3 per HK$250: 12 DBS$ = 250 miles = 25, minus 19.50",
+      "why": "DBS$3 per HK$250: 12 DBS$ = 250 miles = 25, minus 19.50 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -1360,13 +1360,13 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 5.5
+          "dbs-black": -7.5
         }
       }
     },
     {
       "id": "black-fx-20k",
-      "why": "Registered and HK$20,000 spent this month: HK$2 = 1 mile, 500 miles = 50, minus 19.50",
+      "why": "Registered and HK$20,000 spent this month: HK$2 = 1 mile, 500 miles = 50, minus 19.50 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -1379,7 +1379,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 30.5
+          "dbs-black": 4.5
         }
       },
       "settings": {
@@ -1397,7 +1397,7 @@
     },
     {
       "id": "citi-rewards-shopping",
-      "why": "8.1 points per HK$1: 8,100 / 15 = 540 miles",
+      "why": "8.1 points per HK$1: 8,100 / 15 = 540 miles (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "citi-rewards"
       ],
@@ -1409,13 +1409,13 @@
       },
       "expect": {
         "net": {
-          "citi-rewards": 54
+          "citi-rewards": 30.0
         }
       }
     },
     {
       "id": "citi-rewards-electronics",
-      "why": "Electronics shops are not on the list: 1,000 points = 66.67 miles",
+      "why": "Electronics shops are not on the list: 1,000 points = 66.67 miles (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "citi-rewards"
       ],
@@ -1427,13 +1427,13 @@
       },
       "expect": {
         "net": {
-          "citi-rewards": 6.67
+          "citi-rewards": 3.71
         }
       }
     },
     {
       "id": "citi-rewards-mobile",
-      "why": "Apple Pay in Hong Kong 2.7X: 2,700 / 15 = 180 miles",
+      "why": "Apple Pay in Hong Kong 2.7X: 2,700 / 15 = 180 miles (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "citi-rewards"
       ],
@@ -1445,13 +1445,13 @@
       },
       "expect": {
         "net": {
-          "citi-rewards": 18
+          "citi-rewards": 10.0
         }
       }
     },
     {
       "id": "citi-rewards-capped",
-      "why": "HK$15,972 of shopping already this statement: basic only",
+      "why": "HK$15,972 of shopping already this statement: basic only (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "citi-rewards"
       ],
@@ -1463,7 +1463,7 @@
       },
       "expect": {
         "net": {
-          "citi-rewards": 6.67
+          "citi-rewards": 3.71
         }
       },
       "history": [
@@ -1657,7 +1657,7 @@
     },
     {
       "id": "sc-beats-black-dining",
-      "why": "Same purchase, both miles cards: 25 beats 16.67",
+      "why": "Same purchase, both miles cards: 25 beats 16.67 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "sc-cathay",
         "dbs-black"
@@ -1670,7 +1670,7 @@
       "expect": {
         "net": {
           "sc-cathay": 25,
-          "dbs-black": 16.67
+          "dbs-black": 8.0
         },
         "best": "sc-cathay"
       }
@@ -2288,7 +2288,7 @@
     },
     {
       "id": "simply-best-shop",
-      "why": "A shop on no card's list: 1.5% = 15 beats Citi PremierMiles (HK$8 = 1 mile, 12.50) and HSBC Red (0.4%)",
+      "why": "A shop on no card's list: 1.5% = 15 beats Citi PremierMiles (HK$8 = 1 mile, 12.50) and HSBC Red (0.4%) (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "sc-simply",
         "citi-pm",
@@ -2304,13 +2304,13 @@
         "best": "sc-simply",
         "net": {
           "sc-simply": 15,
-          "citi-pm": 12.5
+          "citi-pm": 7.32
         }
       }
     },
     {
       "id": "eminent-ewallet-registered",
-      "why": "2026 terms 5-6: e-wallet reloads earn the 1%: DBS$10 = 138.9 miles x 0.08 = 11.11",
+      "why": "2026 terms 5-6: e-wallet reloads earn the 1%: DBS$10 = 138.9 miles x 0.08 = 11.11 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -2326,13 +2326,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 11.11
+          "dbs-eminent-vs": 10.0
         }
       }
     },
     {
       "id": "eminent-ewallet-unregistered",
-      "why": "Not registered: basic DBS$4 = 55.6 miles x 0.08 = 4.44",
+      "why": "Not registered: basic DBS$4 = 55.6 miles x 0.08 = 4.44 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -2343,13 +2343,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 4.44
+          "dbs-eminent-vs": 4.0
         }
       }
     },
     {
       "id": "eminent-ewallet-over-5000",
-      "why": "HK$4,500 of e-wallet already this month: only HK$500 of HK$1,000 earns, DBS$5 = 5.56",
+      "why": "HK$4,500 of e-wallet already this month: only HK$500 of HK$1,000 earns, DBS$5 = 5.56 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -2365,7 +2365,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 5.56
+          "dbs-eminent-vs": 5.0
         }
       },
       "history": [
@@ -2379,7 +2379,7 @@
     },
     {
       "id": "eminent-ewallet-dining",
-      "why": "A restaurant paid by AlipayHK still earns 5%: DBS$50 = 694.4 miles x 0.08 = 55.56",
+      "why": "A restaurant paid by AlipayHK still earns 5%: DBS$50 = 694.4 miles x 0.08 = 55.56 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -2396,13 +2396,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 55.56
+          "dbs-eminent-vs": 50.0
         }
       }
     },
     {
       "id": "eminent-octopus-registered",
-      "why": "2026 terms 7: Octopus auto top-up gets no 5% or 1%, basic DBS$2 only = 2.22",
+      "why": "2026 terms 7: Octopus auto top-up gets no 5% or 1%, basic DBS$2 only = 2.22 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -2418,13 +2418,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 2.22
+          "dbs-eminent-vs": 2.0
         }
       }
     },
     {
       "id": "dbs-ewallet-new-month",
-      "why": "The HK$5,000 starts again each calendar month: full DBS$8 on Black = 166.7 miles = 16.67",
+      "why": "The HK$5,000 starts again each calendar month: full DBS$8 on Black = 166.7 miles = 16.67 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -2435,7 +2435,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 16.67
+          "dbs-black": 8.0
         }
       },
       "history": [
@@ -2474,7 +2474,7 @@
     },
     {
       "id": "citi-rewards-octopus",
-      "why": "Octopus is left out of extra points only: 500 basic points / 15 = 33.3 miles = 3.33",
+      "why": "Octopus is left out of extra points only: 500 basic points / 15 = 33.3 miles = 3.33 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "citi-rewards"
       ],
@@ -2485,13 +2485,13 @@
       },
       "expect": {
         "net": {
-          "citi-rewards": 3.33
+          "citi-rewards": 1.85
         }
       }
     },
     {
       "id": "citi-rewards-shared-cap",
-      "why": "113,400 extra points are shared: HK$15,000 of shopping used 106,500, so HK$5,000 by Apple Pay gets 5,000 basic + 6,901 extra = 793.4 miles = 79.34",
+      "why": "113,400 extra points are shared: HK$15,000 of shopping used 106,500, so HK$5,000 by Apple Pay gets 5,000 basic + 6,901 extra = 793.4 miles = 79.34 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "citi-rewards"
       ],
@@ -2503,7 +2503,7 @@
       },
       "expect": {
         "net": {
-          "citi-rewards": 79.34
+          "citi-rewards": 44.08
         }
       },
       "history": [
@@ -2595,7 +2595,7 @@
     },
     {
       "id": "eminent-dining-over-cap",
-      "why": "Clause 5: dining above the HK$8,000 cap earns the basic rate, not the 1%: DBS$4 = 4.44",
+      "why": "Clause 5: dining above the HK$8,000 cap earns the basic rate, not the 1%: DBS$4 = 4.44 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -2611,7 +2611,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 4.44
+          "dbs-eminent-vs": 4.0
         }
       },
       "history": [
@@ -2625,7 +2625,7 @@
     },
     {
       "id": "eminent-small-dining",
-      "why": "Dining under HK$300 earns the 1%: DBS$2 on HK$200 = 2.22",
+      "why": "Dining under HK$300 earns the 1%: DBS$2 on HK$200 = 2.22 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -2641,13 +2641,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 2.22
+          "dbs-eminent-vs": 2.0
         }
       }
     },
     {
       "id": "eminent-registered-today",
-      "why": "Rewards start the day after registering: basic only",
+      "why": "Rewards start the day after registering: basic only (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -2663,13 +2663,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 4.44
+          "dbs-eminent-vs": 4.0
         }
       }
     },
     {
       "id": "eminent-tax-by-ewallet",
-      "why": "Tax earns nothing, so it doesn't use up the HK$5,000: DBS$4 = 4.44",
+      "why": "Tax earns nothing, so it doesn't use up the HK$5,000: DBS$4 = 4.44 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -2680,7 +2680,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 4.44
+          "dbs-eminent-vs": 4.0
         }
       },
       "history": [
@@ -2695,7 +2695,7 @@
     },
     {
       "id": "pm-local-crosses-goal",
-      "why": "Local spend counts to HK$20,000: 1,250 miles + 833 lifted on HK$10,000 of yen = 208.33",
+      "why": "Local spend counts to HK$20,000: 1,250 miles + 833 lifted on HK$10,000 of yen = 208.33 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "citi-pm"
       ],
@@ -2705,7 +2705,7 @@
       },
       "expect": {
         "net": {
-          "citi-pm": 208.33
+          "citi-pm": 121.95
         }
       },
       "history": [
@@ -2721,7 +2721,7 @@
     },
     {
       "id": "pm-cny-not-lifted",
-      "why": "Renminbi isn't in the foreign rate, so nothing is lifted: 1,250 miles",
+      "why": "Renminbi isn't in the foreign rate, so nothing is lifted: 1,250 miles (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "citi-pm"
       ],
@@ -2731,7 +2731,7 @@
       },
       "expect": {
         "net": {
-          "citi-pm": 125
+          "citi-pm": 73.17
         }
       },
       "history": [
@@ -2747,7 +2747,7 @@
     },
     {
       "id": "black-local-crosses-goal",
-      "why": "DBS$80 basic + DBS$120 extra on HK$10,000 of yen = 416.67",
+      "why": "DBS$80 basic + DBS$120 extra on HK$10,000 of yen = 416.67 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -2762,7 +2762,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 416.67
+          "dbs-black": 200.0
         }
       },
       "history": [
@@ -2778,7 +2778,7 @@
     },
     {
       "id": "black-goal-calendar-month",
-      "why": "The goal runs by calendar month, not statement: November's yen isn't lifted, DBS$80 = 166.67",
+      "why": "The goal runs by calendar month, not statement: November's yen isn't lifted, DBS$80 = 166.67 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -2796,7 +2796,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 166.67
+          "dbs-black": 80.0
         }
       },
       "history": [
@@ -2812,7 +2812,7 @@
     },
     {
       "id": "black-ewallet-goal",
-      "why": "Only HK$5,000 of e-wallet counts, so the month stops at HK$19,000: DBS$60 = 125, less 126.75 fee",
+      "why": "Only HK$5,000 of e-wallet counts, so the month stops at HK$19,000: DBS$60 = 125, less 126.75 fee (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -2831,7 +2831,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": -1.75
+          "dbs-black": -66.75
         }
       },
       "history": [
@@ -2926,7 +2926,7 @@
     },
     {
       "id": "black-dcc-not-in-goal",
-      "why": "HKD charged abroad doesn't count to HK$20,000 (clause 5(i)): DBS$40 = 83.33",
+      "why": "HKD charged abroad doesn't count to HK$20,000 (clause 5(i)): DBS$40 = 83.33 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -2941,7 +2941,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 83.33
+          "dbs-black": 40.0
         }
       },
       "history": [
@@ -2964,7 +2964,7 @@
     },
     {
       "id": "pm-dcc-not-in-goal",
-      "why": "HKD charged abroad earns nothing and isn't counted: 625 miles",
+      "why": "HKD charged abroad earns nothing and isn't counted: 625 miles (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "citi-pm"
       ],
@@ -2974,7 +2974,7 @@
       },
       "expect": {
         "net": {
-          "citi-pm": 62.5
+          "citi-pm": 36.59
         }
       },
       "history": [
@@ -2997,7 +2997,7 @@
     },
     {
       "id": "black-mop-not-in-goal",
-      "why": "Patacas don't count to HK$20,000 (clause 5(i)): DBS$60 on yen = 125, less 97.50 fee",
+      "why": "Patacas don't count to HK$20,000 (clause 5(i)): DBS$60 on yen = 125, less 97.50 fee (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -3015,7 +3015,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 27.5
+          "dbs-black": -37.5
         }
       },
       "history": [
@@ -3031,7 +3031,7 @@
     },
     {
       "id": "black-mop-crossing",
-      "why": "DBS Black Conversion Rates cl. 1(a): MOP earns local 2X (DBS$40 = HK$83.33), less 1.95% FX fee (HK$97.50) = -14.17",
+      "why": "DBS Black Conversion Rates cl. 1(a): MOP earns local 2X (DBS$40 = HK$83.33), less 1.95% FX fee (HK$97.50) = -14.17 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -3049,7 +3049,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": -14.17
+          "dbs-black": -57.5
         }
       },
       "history": [
@@ -3065,7 +3065,7 @@
     },
     {
       "id": "eminent-2027-from-jan-1",
-      "why": "2027 terms: registering 17-31 Dec 2026 counts from 1 Jan: 5% = DBS$50 = 694.4 miles x 0.08 = 55.56",
+      "why": "2027 terms: registering 17-31 Dec 2026 counts from 1 Jan: 5% = DBS$50 = 694.4 miles x 0.08 = 55.56 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3081,13 +3081,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 55.56
+          "dbs-eminent-vs": 50.0
         }
       }
     },
     {
       "id": "eminent-2027-old-registration",
-      "why": "The 2026 registration does not carry over: basic DBS$4 = 4.44",
+      "why": "The 2026 registration does not carry over: basic DBS$4 = 4.44 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3103,13 +3103,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 4.44
+          "dbs-eminent-vs": 4.0
         }
       }
     },
     {
       "id": "eminent-2027-registered-same-day",
-      "why": "Registering during 2027 counts from the next day: basic only",
+      "why": "Registering during 2027 counts from the next day: basic only (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3125,13 +3125,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 4.44
+          "dbs-eminent-vs": 4.0
         }
       }
     },
     {
       "id": "eminent-2027-next-day",
-      "why": "The day after registering: 5%",
+      "why": "The day after registering: 5% (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3147,13 +3147,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 55.56
+          "dbs-eminent-vs": 50.0
         }
       }
     },
     {
       "id": "eminent-2027-not-before-jan",
-      "why": "A 2027 registration pays nothing extra in December 2026",
+      "why": "A 2027 registration pays nothing extra in December 2026 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3169,13 +3169,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 4.44
+          "dbs-eminent-vs": 4.0
         }
       }
     },
     {
       "id": "eminent-pt-2027-cap",
-      "why": "Platinum 3,500 of 4,000 used: 500 x 4.6% + 4 = DBS$27 = 375 miles x 0.08 = 30",
+      "why": "Platinum 3,500 of 4,000 used: 500 x 4.6% + 4 = DBS$27 = 375 miles x 0.08 = 30 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-pt"
       ],
@@ -3191,7 +3191,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-pt": 30
+          "dbs-eminent-pt": 27.0
         }
       },
       "history": [
@@ -3205,7 +3205,7 @@
     },
     {
       "id": "eminent-2027-vet",
-      "why": "Vets join the 5% in 2027: DBS$25 on HK$500 = 347.2 miles x 0.08 = 27.78",
+      "why": "Vets join the 5% in 2027: DBS$25 on HK$500 = 347.2 miles x 0.08 = 27.78 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3221,13 +3221,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 27.78
+          "dbs-eminent-vs": 25.0
         }
       }
     },
     {
       "id": "eminent-2027-pet-shop",
-      "why": "Pet shops too: DBS$25 = 27.78",
+      "why": "Pet shops too: DBS$25 = 27.78 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3243,13 +3243,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 27.78
+          "dbs-eminent-vs": 25.0
         }
       }
     },
     {
       "id": "eminent-2027-pet-under-300",
-      "why": "Under HK$300: 1% = DBS$2 on HK$200 = 2.22",
+      "why": "Under HK$300: 1% = DBS$2 on HK$200 = 2.22 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3265,13 +3265,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 2.22
+          "dbs-eminent-vs": 2.0
         }
       }
     },
     {
       "id": "eminent-2027-pet-grooming",
-      "why": "Grooming is not in the terms: 1% = DBS$5 on HK$500 = 5.56",
+      "why": "Grooming is not in the terms: 1% = DBS$5 on HK$500 = 5.56 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3287,13 +3287,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 5.56
+          "dbs-eminent-vs": 5.0
         }
       }
     },
     {
       "id": "eminent-2026-vet",
-      "why": "Vets are outside the 5% in 2026: 1% = DBS$5 = 5.56",
+      "why": "Vets are outside the 5% in 2026: 1% = DBS$5 = 5.56 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3309,13 +3309,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 5.56
+          "dbs-eminent-vs": 5.0
         }
       }
     },
     {
       "id": "eminent-ewallet-jan-2027",
-      "why": "January keeps HK$5,000: 4,500 used, HK$500 earns 1% = DBS$5 = 5.56",
+      "why": "January keeps HK$5,000: 4,500 used, HK$500 earns 1% = DBS$5 = 5.56 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3331,7 +3331,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 5.56
+          "dbs-eminent-vs": 5.0
         }
       },
       "history": [
@@ -3345,7 +3345,7 @@
     },
     {
       "id": "eminent-ewallet-feb-2027",
-      "why": "From 1 Feb it is HK$3,000: 2,500 used, HK$500 earns 1% = 5.56",
+      "why": "From 1 Feb it is HK$3,000: 2,500 used, HK$500 earns 1% = 5.56 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3361,7 +3361,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 5.56
+          "dbs-eminent-vs": 5.0
         }
       },
       "history": [
@@ -3405,7 +3405,7 @@
     },
     {
       "id": "eminent-ewallet-feb-2027-unregistered",
-      "why": "Not registered: the DBS$ terms and their HK$5,000 apply, basic DBS$4 = 4.44",
+      "why": "Not registered: the DBS$ terms and their HK$5,000 apply, basic DBS$4 = 4.44 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3416,7 +3416,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 4.44
+          "dbs-eminent-vs": 4.0
         }
       },
       "history": [
@@ -3430,7 +3430,7 @@
     },
     {
       "id": "eminent-octopus-feb-2027",
-      "why": "Octopus auto top-up is under the DBS$ terms (HK$5,000), so HK$2,000 is left: DBS$2 = 2.22",
+      "why": "Octopus auto top-up is under the DBS$ terms (HK$5,000), so HK$2,000 is left: DBS$2 = 2.22 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3446,7 +3446,7 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 2.22
+          "dbs-eminent-vs": 2.0
         }
       },
       "history": [
@@ -3460,7 +3460,7 @@
     },
     {
       "id": "black-2027-goal",
-      "why": "Registered for 2027 and HK$20,000 spent: HK$2 a mile, 500 miles = 50, less 19.50",
+      "why": "Registered for 2027 and HK$20,000 spent: HK$2 a mile, 500 miles = 50, less 19.50 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -3478,7 +3478,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 30.5
+          "dbs-black": 4.5
         }
       },
       "history": [
@@ -3491,7 +3491,7 @@
     },
     {
       "id": "black-2027-old-registration",
-      "why": "The 2026 registration does not carry over: 250 miles = 25, less 19.50",
+      "why": "The 2026 registration does not carry over: 250 miles = 25, less 19.50 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -3509,7 +3509,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 5.5
+          "dbs-black": -7.5
         }
       },
       "history": [
@@ -3522,7 +3522,7 @@
     },
     {
       "id": "black-ewallet-goal-jan-2027",
-      "why": "January: all HK$4,000 of e-wallet counts, 16,000 + 4,000 + 500 passes 20,000: DBS$12 = 250 miles = 25, less 9.75",
+      "why": "January: all HK$4,000 of e-wallet counts, 16,000 + 4,000 + 500 passes 20,000: DBS$12 = 250 miles = 25, less 9.75 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -3540,7 +3540,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 15.25
+          "dbs-black": 2.25
         }
       },
       "history": [
@@ -3559,7 +3559,7 @@
     },
     {
       "id": "black-ewallet-goal-feb-2027",
-      "why": "February: only HK$3,000 of e-wallet counts, so the month stops at 19,500: DBS$6 = 12.50, less 9.75",
+      "why": "February: only HK$3,000 of e-wallet counts, so the month stops at 19,500: DBS$6 = 12.50, less 9.75 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -3577,7 +3577,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 2.75
+          "dbs-black": -3.75
         }
       },
       "history": [
@@ -3596,7 +3596,7 @@
     },
     {
       "id": "black-ewallet-base-feb-2027",
-      "why": "The basic rate still pays on HK$5,000 of e-wallet: DBS$32 on HK$4,000 = 666.7 miles = 66.67",
+      "why": "The basic rate still pays on HK$5,000 of e-wallet: DBS$32 on HK$4,000 = 666.7 miles = 66.67 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -3612,13 +3612,13 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 66.67
+          "dbs-black": 32.0
         }
       }
     },
     {
       "id": "black-ewallet-extra-feb-2027",
-      "why": "Goal met: DBS$48 on HK$4,000 of yen + DBS$36 extra on the first HK$3,000 = 1,750 miles = 175, less 78",
+      "why": "Goal met: DBS$48 on HK$4,000 of yen + DBS$36 extra on the first HK$3,000 = 1,750 miles = 175, less 78 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -3637,7 +3637,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 97
+          "dbs-black": 6.0
         }
       },
       "history": [
@@ -3650,7 +3650,7 @@
     },
     {
       "id": "black-goal-after-octopus-feb-2027",
-      "why": "HK$4,000 of Octopus auto top-up uses the DBS$ limit but not the goal's own: 3,000 e-wallet + 17,000 yen reaches 20,000. DBS$408 = 8,500 miles = 850, less 331.50",
+      "why": "HK$4,000 of Octopus auto top-up uses the DBS$ limit but not the goal's own: 3,000 e-wallet + 17,000 yen reaches 20,000. DBS$408 = 8,500 miles = 850, less 331.50 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -3668,7 +3668,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 518.5
+          "dbs-black": 76.5
         }
       },
       "history": [
@@ -3688,7 +3688,7 @@
     },
     {
       "id": "eminent-2027-pet-boarding",
-      "why": "Boarding is not in the terms: 1% = DBS$5 on HK$500 = 5.56",
+      "why": "Boarding is not in the terms: 1% = DBS$5 on HK$500 = 5.56 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-eminent-vs"
       ],
@@ -3704,13 +3704,13 @@
       },
       "expect": {
         "net": {
-          "dbs-eminent-vs": 5.56
+          "dbs-eminent-vs": 5.0
         }
       }
     },
     {
       "id": "black-2026-goal-after-octopus",
-      "why": "2026 terms 5(ii): e-wallet has its own HK$5,000, so 5,000 + 15,000 yen reaches 20,000: DBS$360 = 7,500 miles = 750, less 292.50",
+      "why": "2026 terms 5(ii): e-wallet has its own HK$5,000, so 5,000 + 15,000 yen reaches 20,000: DBS$360 = 7,500 miles = 750, less 292.50 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -3728,7 +3728,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 457.5
+          "dbs-black": 67.5
         }
       },
       "history": [
@@ -3748,7 +3748,7 @@
     },
     {
       "id": "black-2027-mop-ewallet",
-      "why": "Patacas don't count (5(i)), so they leave the HK$3,000 alone: 3,000 + 17,000 yen reaches 20,000: DBS$408 = 850, less 331.50",
+      "why": "Patacas don't count (5(i)), so they leave the HK$3,000 alone: 3,000 + 17,000 yen reaches 20,000: DBS$408 = 850, less 331.50 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "wallet": [
         "dbs-black"
       ],
@@ -3766,7 +3766,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 518.5
+          "dbs-black": 76.5
         }
       },
       "history": [
@@ -3786,6 +3786,80 @@
           "payment": "ewallet"
         }
       ]
+    },
+    {
+      "id": "cash-pm-200",
+      "why": "HK$200 / 8 = 25 miles = 300 points; 300 / 205 = HK$1.46",
+      "wallet": [
+        "citi-pm"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 200,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "citi-pm": 1.46
+        }
+      }
+    },
+    {
+      "id": "cash-rewards-540",
+      "why": "HK$540 = 540 points; 540 / 270 = HK$2.00",
+      "wallet": [
+        "citi-rewards"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 540,
+        "category": "supermarket"
+      },
+      "expect": {
+        "net": {
+          "citi-rewards": 2.0
+        }
+      }
+    },
+    {
+      "id": "cash-cathay-estimate",
+      "why": "No cash rate: 1,200 / 6 = 200 miles at the app’s estimate. HK$0.10 a mile = HK$20.00",
+      "wallet": [
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1200,
+        "category": "supermarket"
+      },
+      "expect": {
+        "net": {
+          "sc-cathay": 20.0
+        }
+      }
+    },
+    {
+      "id": "cash-cathay-estimate-20c",
+      "why": "Only Standard Chartered Cathay follows the mile estimate: 200 miles at HK$0.20 = HK$40.00; DBS Black 1,200 x 0.8% = DBS$9.60 = HK$9.60",
+      "wallet": [
+        "sc-cathay",
+        "dbs-black"
+      ],
+      "settings": {
+        "mileValue": 0.2
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1200,
+        "category": "supermarket"
+      },
+      "expect": {
+        "best": "sc-cathay",
+        "net": {
+          "sc-cathay": 40.0,
+          "dbs-black": 9.6
+        }
+      }
     }
   ],
   "promoCases": [
@@ -3882,8 +3956,7 @@
       "id": "hsbc-winter-unregistered",
       "why": "Not registered: alert to register and count nothing",
       "date": "2026-12-09",
-      "registrations": {
-      },
+      "registrations": {},
       "history": [
         {
           "date": "2026-12-03",
@@ -3974,11 +4047,8 @@
       "id": "ryc-2027-reminder",
       "why": "RYC 2027 needs a new registration",
       "date": "2026-12-09",
-      "registrations": {
-      },
-      "history": [
-
-      ],
+      "registrations": {},
+      "history": [],
       "expect": {
         "alert": {
           "hsbc-ryc-2027": "Register"
@@ -4195,7 +4265,7 @@
   "merchantCases": [
     {
       "id": "hs-fortress-registered",
-      "why": "Registered Hang Seng × Fortress: HK$9,000 single purchase earns the HK$8,000 tier (+$200) on top of 0.4%",
+      "why": "Registered Hang Seng × Fortress: HK$9,000 single purchase earns the HK$8,000 tier (+$200) on top of 0.4% (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "registrations": {
         "hs-fortress-2026": "2026-11-05"
       },
@@ -4209,7 +4279,7 @@
         "best": "hs-cuhk",
         "net": {
           "hs-cuhk": 236,
-          "citi-pm": 112.5,
+          "citi-pm": 65.85,
           "hsbc-red": 36
         }
       }
@@ -4217,8 +4287,7 @@
     {
       "id": "hs-fortress-not-registered",
       "why": "Not registered: the +$200 is shown as 'if you register' but not counted (Fortress/豐澤 is an RYC appliance merchant, so VS earns 1.6%)",
-      "registrations": {
-      },
+      "registrations": {},
       "purchase": {
         "date": "2026-12-09",
         "merchant": "Fortress 豐澤",
@@ -4264,7 +4333,7 @@
     },
     {
       "id": "hs-fortress-lower-tier-still-free",
-      "why": "HK$8,000 tier used, but the HK$4,000–7,999 tier is still available",
+      "why": "HK$8,000 tier used, but the HK$4,000–7,999 tier is still available (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "registrations": {
         "hs-fortress-2026": "2026-11-05"
       },
@@ -4286,13 +4355,13 @@
         "best": "hs-cuhk",
         "net": {
           "hs-cuhk": 120,
-          "citi-pm": 62.5
+          "citi-pm": 36.59
         }
       }
     },
     {
       "id": "mannings-friday",
-      "why": "HSBC's own example: HK$1,000 at Mannings on a Friday = $4 + $50 + $50 = $104 RC",
+      "why": "HSBC's own example: HK$1,000 at Mannings on a Friday = $4 + $50 + $50 = $104 RC (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "registrations": {
         "hsbc-mannings-2026": "2026-12-01"
       },
@@ -4306,13 +4375,13 @@
         "net": {
           "hsbc-red": 104,
           "hsbc-vs": 104,
-          "citi-pm": 12.5
+          "citi-pm": 7.32
         }
       }
     },
     {
       "id": "mannings-below-threshold",
-      "why": "HK$600 on a Monday is below the HK$1,000 total needed: no extra yet",
+      "why": "HK$600 on a Monday is below the HK$1,000 total needed: no extra yet (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "registrations": {
         "hsbc-mannings-2026": "2026-12-01"
       },
@@ -4325,7 +4394,7 @@
         "best": "citi-pm",
         "net": {
           "hsbc-red": 2.4,
-          "citi-pm": 7.5
+          "citi-pm": 4.39
         }
       }
     },
@@ -4356,7 +4425,7 @@
     },
     {
       "id": "broadway-3500-tier",
-      "why": "HK$4,000 at Broadway reaches the 3% tier, capped at $120 RC; plus 0.4% basic; VS adds its extra 3X because Broadway is an RYC merchant",
+      "why": "HK$4,000 at Broadway reaches the 3% tier, capped at $120 RC; plus 0.4% basic; VS adds its extra 3X because Broadway is an RYC merchant (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "registrations": {
         "hsbc-broadway-2026": "2026-12-01"
       },
@@ -4371,15 +4440,14 @@
         "net": {
           "hsbc-red": 136,
           "hsbc-vs": 184,
-          "citi-pm": 50
+          "citi-pm": 29.27
         }
       }
     },
     {
       "id": "xiaomi-ended",
-      "why": "HSBC × Xiaomi instant discount ended 13 Dec 2026: HK$7,500 at Xiaomi on 14 Dec gets no discount; VS/Red 0.4% = HK$30, Citi HK$8/mile = 937.5 miles = HK$93.75",
-      "registrations": {
-      },
+      "why": "HSBC × Xiaomi instant discount ended 13 Dec 2026: HK$7,500 at Xiaomi on 14 Dec gets no discount; VS/Red 0.4% = HK$30, Citi HK$8/mile = 937.5 miles = HK$93.75 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
+      "registrations": {},
       "purchase": {
         "date": "2026-12-14",
         "amount": 7500,
@@ -4390,13 +4458,13 @@
         "net": {
           "hsbc-vs": 30,
           "hsbc-red": 30,
-          "citi-pm": 93.75
+          "citi-pm": 54.88
         }
       }
     },
     {
       "id": "hsbc-fortress-unconfirmed",
-      "why": "The unconfirmed HSBC × Fortress offer is not counted (Fortress/豐澤 is an RYC appliance merchant, so VS earns 1.6%)",
+      "why": "The unconfirmed HSBC × Fortress offer is not counted (Fortress/豐澤 is an RYC appliance merchant, so VS earns 1.6%) (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "registrations": {
         "hsbc-fortress": "2026-12-01"
       },
@@ -4410,7 +4478,7 @@
         "best": "hsbc-vs",
         "net": {
           "hsbc-red": 28,
-          "citi-pm": 87.5
+          "citi-pm": 51.22
         }
       }
     },
@@ -4435,9 +4503,8 @@
     },
     {
       "id": "k11-musea-16k",
-      "why": "HK$16,000 at K11 MUSEA on Visa Signature earns 100 + 600 = 700 K Dollars (tiers add up). K Dollars are shown, not ranked: VS still nets 0.4% = HK$64; Citi's HK$8/mile (2,000 miles = HK$200) wins",
-      "registrations": {
-      },
+      "why": "HK$16,000 at K11 MUSEA on Visa Signature earns 100 + 600 = 700 K Dollars (tiers add up). K Dollars are shown, not ranked: VS still nets 0.4% = HK$64; Citi's HK$8/mile (2,000 miles = HK$200) wins (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
+      "registrations": {},
       "purchase": {
         "date": "2026-12-10",
         "merchant": "K11 MUSEA",
@@ -4451,15 +4518,14 @@
         },
         "net": {
           "hsbc-vs": 64,
-          "citi-pm": 200
+          "citi-pm": 117.07
         }
       }
     },
     {
       "id": "k11-musea-same-day",
       "why": "HK$3,500 earlier the same day on VS already paid the HK$3,000 tier (100); another HK$12,000 takes the day to HK$15,500 and adds only the HK$15,000 tier: 600",
-      "registrations": {
-      },
+      "registrations": {},
       "history": [
         {
           "date": "2026-12-10",
@@ -4484,8 +4550,7 @@
     {
       "id": "k11-musea-next-day",
       "why": "Yesterday's HK$3,500 doesn't count today: HK$3,000 today earns the HK$3,000 tier again (100)",
-      "registrations": {
-      },
+      "registrations": {},
       "history": [
         {
           "date": "2026-12-09",
@@ -4510,8 +4575,7 @@
     {
       "id": "k11-artmall-2k",
       "why": "HK$2,000 at K11 Art Mall reaches only the HK$1,800 tier: 50 K Dollars; Red is Mastercard so gets none",
-      "registrations": {
-      },
+      "registrations": {},
       "purchase": {
         "date": "2026-12-10",
         "merchant": "K11 Art Mall",
@@ -4988,9 +5052,7 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [
-
-      ],
+      "history": [],
       "purchase": {
         "date": "2026-12-19",
         "amount": 7000,
@@ -5010,9 +5072,7 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [
-
-      ],
+      "history": [],
       "purchase": {
         "date": "2026-12-19",
         "amount": 3000,
@@ -5031,9 +5091,7 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [
-
-      ],
+      "history": [],
       "purchase": {
         "date": "2026-12-19",
         "amount": 1040,
@@ -5059,9 +5117,7 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [
-
-      ],
+      "history": [],
       "purchase": {
         "date": "2026-12-19",
         "amount": 200,
@@ -5086,9 +5142,7 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [
-
-      ],
+      "history": [],
       "purchase": {
         "date": "2026-12-19",
         "amount": 800,
@@ -5113,9 +5167,7 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [
-
-      ],
+      "history": [],
       "purchase": {
         "date": "2026-12-19",
         "amount": 150,
@@ -5141,9 +5193,7 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [
-
-      ],
+      "history": [],
       "purchase": {
         "date": "2026-12-19",
         "amount": 20000,
@@ -5163,9 +5213,7 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [
-
-      ],
+      "history": [],
       "purchase": {
         "date": "2026-12-19",
         "amount": 7000,
@@ -5191,9 +5239,7 @@
       "registrations": {
         "hs-winter-2026": "2026-12-09"
       },
-      "history": [
-
-      ],
+      "history": [],
       "purchase": {
         "date": "2026-12-19",
         "amount": 8000,
@@ -5212,9 +5258,7 @@
       "registrations": {
         "hs-winter-2026": "2026-12-09"
       },
-      "history": [
-
-      ],
+      "history": [],
       "purchase": {
         "date": "2026-12-19",
         "amount": 200,
@@ -5233,9 +5277,7 @@
       "registrations": {
         "hs-winter-2026": "2026-12-09"
       },
-      "history": [
-
-      ],
+      "history": [],
       "purchase": {
         "date": "2026-12-19",
         "amount": 600,

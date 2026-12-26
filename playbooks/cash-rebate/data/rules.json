@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26v",
+  "version": "2026-12-26w",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -6933,7 +6933,7 @@
   "mileValue": {
     "default": 0.1,
     "basis": "assumption",
-    "note": "We found no bank that says what a mile is worth when you spend it. HK$0.10 is this app's estimate, and it equals HSBC's own choice of HK$1 or 10 miles. Change it to what your flights are worth.",
+    "note": "Used only for Standard Chartered Cathay, whose miles have no cash rate. Every other card counts at its bank's own cash rate (Ines, 26 Dec 2026). HK$0.10 is this app's estimate: no bank says what a mile is worth when you spend it.",
     "sources": [
       "https://av.sc.com/hk/content/docs/hk-amtd-tnc.pdf"
     ],

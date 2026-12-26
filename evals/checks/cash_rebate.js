@@ -47,6 +47,25 @@ for (const c of set.cases) {
   }
 }
 
+// Each card keeps its own bank's rates (Ines, 26 Dec 2026: "do not mix it up"). Typed here from the bank and Cathay pages, never read from rules.json:
+// card: [reward unit, units that make HK$1 in cash (0 = no cash rate), units that make 1,000 miles (0 = can't be converted)]
+const RATES = {
+  "hsbc-red": ["RC", 1, 100], "hsbc-vs": ["RC", 1, 100], "hsbc-premier": ["RC", 1, 100], // $1 = 10 miles
+  "hs-cuhk": ["FUN", 1, 0],
+  "citi-pm": ["MILE", 205 / 12, 1000], // counted in miles: 12 points = 1 mile, 205 points = HK$1
+  "citi-rewards": ["CPT", 270, 15000], // 15 points = 1 mile, 270 points = HK$1
+  "dbs-black": ["DBSB", 1, 48], "dbs-eminent-vs": ["DBSE", 1, 72], "dbs-eminent-pt": ["DBSE", 1, 72],
+  "sc-cathay": ["CXM", 0, 1000], "sc-simply": ["SCC", 1, 0],
+};
+for (const c of rules.cards) {
+  const want = RATES[c.id], u = rules.units[c.unit] || {};
+  if (!check("rates", c.id + " is pinned", !!want)) continue;
+  check("rates", c.id + " reward", c.unit === want[0], c.unit);
+  check("rates", c.id + " cash", want[1] ? Math.abs(1 / u.cash - want[1]) < 0.001 : !u.cash, String(u.cash));
+  check("rates", c.id + " miles", want[2] ? Math.abs(1000 / u.miles - want[2]) < 0.001 : !u.miles, String(u.miles));
+  check("rates", c.id + " HK$ value", Math.abs(E.unitValue(rules, c.unit, 0.1) - (want[1] ? 1 / want[1] : 0.1)) < 1e-6);
+}
+
 for (const c of set.promoCases) {
   const st = E.promoStatus(promos, c.history, set.wallet, c.registrations, c.date);
   const by = Object.fromEntries(st.map((p) => [p.id, p]));

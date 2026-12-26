@@ -21,7 +21,8 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
   - `me/profile/tx/<id>`: one purchase, `{date, card, amount (HKD), currency: hkd|fx|dcc, fxCurrency, fxAmount, region: hk|overseas, channel: instore|online, category, merchant, payment: card|ewallet|ewallet_topup|octopus|billpay, mobile: true for Apple/Google/Samsung Pay, source}`. No `card` = paid another way (`cash`, `octopus_spend`, `ewallet`, `uk_chase`).
   - `me/profile/recon/<id>`: statement checks (predicted vs credited).
   - `config/rules`, `config/promos`, `config/fxrates`: the shared rule data. (`config/flags` is no longer shown: open source questions live in the [Card source tracker](https://claude.ai/artifact/386vggq6Lwz9XUT1jVefU7).) The page uses whichever is newer, this repo's copy or the database's.
-- **Mile value:** HK$0.10 unless `settings.mileValue` says otherwise. It is the app's estimate: no bank terms found give a HK$ value for a mile when spent (Standard Chartered charges HK$0.1 for each mile taken back on a time deposit). Say so whenever an answer depends on it.
+- **HK$ value of a reward (Ines, 26 Dec 2026):** each card counts at its own bank's cash rate (`units.*.cash`): RewardCash, DBS$, +FUN and CashBack $1 = HK$1, PremierMiles 205 points = HK$1, Citi Rewards 270 points = HK$1. Only Standard Chartered Cathay, whose miles have no cash rate, uses HK$0.10 a mile, the app's estimate; say so when an answer depends on it. Never use one bank's rate for another.
+- **Cash or miles:** ranking is by cash after fees unless `settings.rankBy` is `miles` (the switch under the answer). Miles view ranks by miles at the bank's own rate (`miles` in the cli output); HK$ offers and fees stay in HK$ and only break ties; a card that can't earn miles counts as 0.
 - **Points to miles and cash** differ by bank. They live in `units` in `rules.json`, each with its `sources`, `checked` date and where it comes from (`milesBasis`, `cashBasis`: `bank` = the bank's or Cathay's own words, `example` = worked out from a bank's example, `app` = read in the bank's own app by Ines, `blog` = a card site only, `absent` = the bank offers or publishes none). The [Card source tracker](https://claude.ai/artifact/386vggq6Lwz9XUT1jVefU7) is the readable record: rates, terms by card, and terms still missing. Change both together.
   - `mileFee` is a fee that grows with the miles (DBS Eminent, HK$100 per 5,000) and is taken off the value. `transferFee` is a flat fee per transfer (Citi, HK$200): shown, not taken off, because it depends on the batch.
   - Read rate tables in the page's HTML. DBS's table has one merged cell for all its other cards; as plain text those rows look blank, which once led the app to call the Eminent rate unconfirmed.
@@ -115,16 +116,19 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 ### 26 Dec 2026: Claude (PR #27: friends' app connected to its database, icon files renamed)
 
-**For Gemini.** No rates, offers or engine code changed. UX review: project files `ux-design/reviews/finance-statement-2026-12-26/`.
+**For Gemini.** No earn rates or offers changed. The HK$ value of rewards did, below. UX review: project files `ux-design/reviews/finance-statement-2026-12-26/`.
 
 | What changed | Why |
 |---|---|
 | The friends' Project URL and publishable key are in `app/friends/config.js`. | Ines created the friends' Supabase project and sent both. They are public by design; the invite code and Row Level Security are the locks. Never add the secret key. |
 | Icon files are now `*-bird.png` (`icon-192-bird.png` and so on) in the manifests, `sw.js`, `build.js` and `usage.html`. The pictures are yours, unchanged. | Ines' phone kept the old icon: Chrome looks for a new icon only when the manifest's `icons` entry changes ([source](https://developer.chrome.com/blog/improvements-to-web-app-updates)). **Give icon files a new name every time the picture changes.** |
 | Wallet asks for the **last statement date** with a calendar, says what it moves on that card, and calls the next reset "about". | Ines: "people won't know their exact statement date right? until the statement is out". |
-| "How this is worked out" shows miles cards in steps: 1 mile per HK$8 on HK$200 → 25 miles, then 25 miles at HK$0.10 each → HK$2.50. Transfer terms show only on the suggested card. | "HK$8 = 1 mile" (spend) next to HK$8 = 80 miles (reward) read as a contradiction to Ines. No amounts or ranking changed. |
+| **HK$ values use each bank's own cash rate**, not HK$0.10 a mile (`unitValue` in `engine.js`). 99 expected values were converted by hand ratios, not copied from the engine; two best-card cases changed. | Ines: "you should base on the conversion … if 205 points = $1 in Cash then work out that". HK$0.10 is HSBC's swap only. |
+| **Best for cash / Best for miles** switch under the answer, saved as `settings.rankBy`. | Ines: "make the default recommendation based on cash then with a toggle to rank against mile". |
+| "How this is worked out" goes step by step: 12 points per HK$8 on HK$200 → 300 points, 300 points at 205 = HK$1 → HK$1.46. Transfer terms show only on the suggested card. | "HK$8 = 1 mile" next to HK$8 = 80 miles read as a contradiction to Ines. |
+| `RATES` in `evals/checks/cash_rebate.js` pins the cash and miles rate of all 11 cards. | Ines: "Check carefully about the rate for each bank - do not mix it up". |
 
-**Do not revert:** keep the friends' project separate from Ines' own (the build stops if they match), and keep "Confirm email" off in the friends' project, or sign-up fails.
+**Do not revert:** the bank cash rates and `RATES` (change a rate only with a bank source, in both places); keep the friends' project separate from Ines' own (the build stops if they match), and keep "Confirm email" off in the friends' project, or sign-up fails.
 
 ### 26 Dec 2026: Claude (PR #24, now includes all of PR #26)
 
