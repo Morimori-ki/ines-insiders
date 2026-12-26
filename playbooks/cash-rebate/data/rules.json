@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26n",
+  "version": "2026-12-26o",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -5454,7 +5454,7 @@
   ],
   "choices": {
     "ryc": {
-      "label": "Your HSBC extra 5X (最紅自主獎賞) is on",
+      "label": "Extra 5X category (最紅自主獎賞)",
       "default": "world",
       "options": {
         "dining": "Dining in Hong Kong (賞滋味)",
@@ -5465,7 +5465,7 @@
       }
     },
     "tg": {
-      "label": "Your HSBC Travel Guru level",
+      "label": "Travel Guru level",
       "default": "none",
       "options": {
         "none": "Not a member",
