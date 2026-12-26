@@ -113,6 +113,16 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 26 Dec 2026: Claude (friends' app connected to its database)
+
+**For Gemini.** Only `app/friends/config.js` changed, then `app/build.js` was run. No rates, offers, engine or page code changed.
+
+| What changed | Why |
+|---|---|
+| The friends' Project URL and publishable key are in `app/friends/config.js`. | Ines created the friends' Supabase project and sent both. They are public by design; the invite code and Row Level Security are the locks. Never add the secret key. |
+
+**Do not revert:** keep the friends' project separate from Ines' own (the build stops if they match), and keep "Confirm email" off in the friends' project, or sign-up fails.
+
 ### 26 Dec 2026: Claude (PR #24, now includes all of PR #26)
 
 **For Gemini.** Ines said on 26 Dec 2026 that you and Claude now work on this project interchangeably, and asked for this note. Your PR #26 is in unchanged except for the points below. None of your rates, offers or checks were removed; 20 checks were added.
