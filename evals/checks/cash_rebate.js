@@ -66,6 +66,30 @@ for (const c of rules.cards) {
   check("rates", c.id + " HK$ value", Math.abs(E.unitValue(rules, c.unit, 0.1) - (want[1] ? 1 / want[1] : 0.1)) < 1e-6);
 }
 
+// Tax offers pay by tier and need other spending too; a reached rate keeps paying (found by the independent review, 26 Dec 2026)
+{
+  const T = (card, regs, hist, p) => E.targetsFor(promos, hist, [card], regs, Object.assign({ date: "2026-12-26" }, p), rules, 0.1);
+  const h = (amount, category) => ({ date: "2026-12-05", card: "hsbc-red", amount, category }), hs = { "hs-visa-tax-2026": "2026-11-25" }, hk = { "hsbc-tax-2026": "2026-11-25" };
+  for (const [amount, want] of [[10000, 80], [50000, 150], [100000, 250], [200000, 350], [300000, 700]]) {
+    const g = T("hs-cuhk", hs, [], { amount, category: "tax" })[0].gain;
+    check("tax-tiers", "Hang Seng " + amount, g.units === want && g.needs.left === 5000 && g.kind === "share", JSON.stringify(g));
+  }
+  for (const [amount, want] of [[30000, 50], [50000, 100], [75000, 150], [100000, 300], [200000, 400]]) {
+    const g = T("hsbc-red", hk, [h(15000, "shopping")], { amount, category: "tax" })[0].gain;
+    check("tax-tiers", "HSBC " + amount + ", other spending met", g.units === want && !g.needs && g.kind === "complete", JSON.stringify(g));
+  }
+  // 50,000 paid earlier ($100) + 50,000 now = the 100,000 tier ($300): this payment adds $200
+  const add = T("hsbc-red", hk, [h(15000, "shopping"), h(50000, "tax")], { amount: 50000, category: "tax" }).find((t) => t.req === "tax30k");
+  check("tax-tiers", "second payment adds the difference", add && add.gain.units === 200, JSON.stringify(add && add.gain));
+  // HK$16,000 logged: the 3% is certain (1,000 x 3% = 30), the 5% still depends on HK$30,000
+  const w = T("hsbc-red", { "hsbc-winter-2026": "2026-12-01" }, [h(16000, "shopping")], { amount: 1000, category: "dining" });
+  const g3 = w.find((t) => t.req === "t15k"), g5 = w.find((t) => t.req === "t30k");
+  check("reached-rate", "3% certain", g3 && g3.gain.units === 30 && g3.gain.reached, JSON.stringify(g3));
+  check("reached-rate", "5% still open", g5 && g5.gain.units === 50 && !g5.gain.reached, JSON.stringify(g5));
+  const n = E.recommend(rules, { date: "2026-12-26", amount: 500, category: "dining" }, ["dbs-eminent-vs"], [], { mileValue: 0.1, registrations: { "dbs-eminent-2026": "2026-12-01" } })[0];
+  check("registered", "no 'needs registration' note once registered", !n.notes.some((x) => /needs registration/.test(x)), n.notes.join(" "));
+}
+
 for (const c of set.promoCases) {
   const st = E.promoStatus(promos, c.history, set.wallet, c.registrations, c.date);
   const by = Object.fromEntries(st.map((p) => [p.id, p]));

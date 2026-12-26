@@ -234,7 +234,7 @@
         assumed(r);
         if (r.capUnknown) warnings.push(r.label + ": HSBC does not publish a cap. Check your statement.");
         if (r.condition) notes.push(r.label + ": " + r.condition + ".");
-        if (r.needsRegistration) notes.push(r.label + " needs registration.");
+        if (r.needsRegistration && !(r.registration && registeredFor(r, DAY(p.date), settings))) notes.push(r.label + " needs registration.");
         const g = r.group || r.id;
         const prev = groups[g];
         if (!prev || cand.priority > prev.priority || (cand.priority === prev.priority && cand.units > prev.units)) groups[g] = cand;
@@ -786,6 +786,12 @@
       return { kind: "rate", rate: req.bonus.rate, units: u, unit, value: val(u), reached: p.amount >= r.left, note: req.bonus.label || null };
     }
     if (!req.reward) return { kind: "progress", units: 0, unit: null, value: 0 };
+    if (req.tiers) { // e.g. tax: a bigger total pays a bigger fixed reward, so this purchase adds the difference between two tiers
+      const at = (sum) => req.tiers.reduce((u, [from, units]) => (sum >= from ? units : u), 0);
+      const u = at(r.spent + p.amount) - at(r.spent);
+      if (u > 0) return { kind: "complete", units: u, unit, value: val(u) };
+      if (r.done) return { kind: "progress", units: 0, unit, value: 0 };
+    }
     if (p.amount >= r.left) return { kind: "complete", units: req.reward.units, unit, value: val(req.reward.units) };
     const u = round2(req.reward.units * Math.min(1, p.amount / r.target));
     return { kind: "share", units: u, unit, value: val(u) };
@@ -808,8 +814,10 @@
       const reqById = Object.fromEntries(o.requirements.map((x) => [x.id, x]));
       const stoppedTracks = new Set();
       for (const r of o.requirements) {
-        if (r.done || !r.window || date < r.window.from || date > r.window.to) continue;
-        const req = def.requirements.find((x) => x.id === r.id);
+        const def1 = def.requirements.find((x) => x.id === r.id);
+        // a reached target is finished, unless it pays a rate on every purchase or has higher tiers
+        if ((r.done && !def1.bonus && !def1.tiers) || !r.window || date < r.window.from || date > r.window.to) continue;
+        const req = def1;
         if (req.inRates) continue; // the card's own rate already pays this: counting it here would double it
         const track = req.track || o.id;
         if (stoppedTracks.has(track)) continue;
@@ -818,7 +826,12 @@
         const cards = wallet.filter((c) => reqCounts(req, Object.assign({}, pNorm, { card: c }), registrations));
         if (!cards.length) continue;
         const gain = targetGain(req, r, pNorm, history, req.cards || wallet, rules, mileValue, regSince, registrations);
-        out.push({ promo: o.id, title: o.title, req: r.id, track, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards, gain });
+        if (r.done && !gain.units) continue;
+        const t = { promo: o.id, title: o.title, req: r.id, track, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards, gain };
+        // a second condition (other spending, for the tax offers) that isn't met yet: the reward isn't certain
+        const need = req.needs && reqById[req.needs];
+        if (need && !need.done) { gain.needs = { target: need.target, left: need.left }; if (gain.kind === "complete") gain.kind = "share"; }
+        out.push(t);
         if (pNorm.amount < r.left) stoppedTracks.add(track); // keep checking higher tier in same track if this purchase crosses this tier
       }
     }

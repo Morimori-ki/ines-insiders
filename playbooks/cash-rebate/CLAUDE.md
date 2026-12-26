@@ -116,7 +116,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 ### 26 Dec 2026: Claude (PR #27: friends' app connected to its database, icon files renamed)
 
-**For Gemini.** No earn rates or offers changed. The HK$ value of rewards did, below. UX review: project files `ux-design/reviews/finance-statement-2026-12-26/`.
+**For Gemini.** No earn rates changed. The HK$ value of rewards did, below. UX review: project files `ux-design/reviews/finance-statement-2026-12-26/`.
 
 | What changed | Why |
 |---|---|
@@ -126,6 +126,8 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 | **HK$ values use each bank's own cash rate**, not HK$0.10 a mile (`unitValue` in `engine.js`). 99 expected values were converted by hand ratios, not copied from the engine; two best-card cases changed. | Ines: "you should base on the conversion … if 205 points = $1 in Cash then work out that". HK$0.10 is HSBC's swap only. |
 | **Best for cash / Best for miles** switch under the answer, saved as `settings.rankBy`. | Ines: "make the default recommendation based on cash then with a toggle to rank against mile". |
 | "How this is worked out" goes step by step: 12 points per HK$8 on HK$200 → 300 points, 300 points at 205 = HK$1 → HK$1.46. Transfer terms show only on the suggested card. | "HK$8 = 1 mile" next to HK$8 = 80 miles read as a contradiction to Ines. |
+| Tax offers pay by `tiers` and only once `needs` (the other spending) is met; a spend-target rate already reached keeps paying and is counted as certain. | Found by an independent review: HK$100,000 of tax showed HK$80 on Hang Seng and HK$50 on HSBC instead of $250 and $300, and called them certain. |
+| Zara, H&M, Harvey Nichols and Massimo Dutti are read as shopping. | They fell back to the basic rate on Citi Rewards. |
 | `RATES` in `evals/checks/cash_rebate.js` pins the cash and miles rate of all 11 cards. | Ines: "Check carefully about the rate for each bank - do not mix it up". |
 
 **Do not revert:** the bank cash rates and `RATES` (change a rate only with a bank source, in both places); keep the friends' project separate from Ines' own (the build stops if they match), and keep "Confirm email" off in the friends' project, or sign-up fails.
