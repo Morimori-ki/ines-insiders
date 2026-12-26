@@ -116,9 +116,9 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 ### 27 Dec 2026: Claude (friends' app: words for someone new, account page in sections)
 
-**What:** the friends' sign-up says what Moolah does, that it never asks for card numbers or bank logins, and where the invite code comes from. Its settings screen is now "Account and backup" (`app/friends/account.html`, put in by `build.js`): account, backup, who can see your data, sign out, delete account, each in its own section. **Why:** Agnes: "think about whether a real app will say other friends", "treating the person who open this know nothing", "make clear separation".
+**What:** the friends' sign-up says what Moolah does, that it never asks for card numbers or bank logins, and where the invite code comes from. Its settings screen is now "Account and backup" (`app/friends/account.html`, put in by `build.js`): account, backup, sign out, delete account, each in its own section. **Why:** Agnes: "think about whether a real app will say other friends", "treating the person who open this know nothing", "make clear separation".
 
-**Do not revert:** no "Ines" or "other friends" in the friends' app; the build stops if either appears. Say "the person who runs Moolah" or "the person who invited you". This replaces the "Ines stays" note in the entry below, for the friends' app only. The account page says who can see the data and that use is counted; keep both facts there. Sign-up doesn't mention it (Agnes, 27 Dec 2026: "remove sentence at all - feels weird"). Delete account stays last.
+**Do not revert:** no "Ines" or "other friends" in the friends' app; the build stops if either appears. Say "the person who runs Moolah" or "the person who invited you". This replaces the "Ines stays" note in the entry below, for the friends' app only. Delete account stays last. Agnes took the notes on who can see the data and on usage counts off sign-up and the account page (27 Dec 2026: "feels weird"); don't put them back, and never claim that nobody can see the data. A privacy notice is needed before a public launch.
 
 **Ines' own app:** same words and layout as before. Its Import button is now as tall as Export.
 
