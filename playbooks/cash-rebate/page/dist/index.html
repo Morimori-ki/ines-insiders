@@ -2058,6 +2058,11 @@ function renderLedger() {
       .replace(/: the next terms are not published yet\.$/, ". New terms aren’t out yet.")
       .replace(/paid only once you spend (HK\$[\d,]+) in person overseas within 3 months in a row; that spending counts too/, "starts once you spend $1 in shops abroad within 3 months");
     out.push(...[...r.warnings, ...r.notes].filter((x) => !/ is under the cap; /.test(x) && !(win && r.unsure.includes(x))).map(named));
+    // an offer she joined that this purchase is too small for (Agnes, 27 Dec 2026: a ¥2,000 JR pass and Hang Seng's HK$500 minimum)
+    for (const o of PROMOS.promos) {
+      const mins = (o.requirements || []).map((q) => q.minTxn || 0), min = mins.length ? Math.min(...mins) : 0;
+      if (min > p.amount && E.targetsFor(PROMOS, cardTx(), profile.wallet, profile.registrations, Object.assign({}, p, { amount: min }), RULES).some((t) => t.promo === o.id && t.cards.includes(r.card))) out.push(tshort(o) + " only counts purchases of " + whole(min) + " or more.");
+    }
     // offers this card moves along without paying more today; the ones that pay are in the rows
     const also = win ? tg.filter((t) => t.cards.includes(w.card) && t.left > 0 && !tgMine.some((m) => m.title === t.title)) : [];
     for (const t of also) out.push("Also counts toward " + tshort(t) + ": " + whole(t.spent) + " of " + whole(t.target) + " so far.");
@@ -2100,11 +2105,12 @@ function renderLedger() {
     const open = tgIf.flatMap((t) => { const n = t.gain.needs, other = n && [whole(n.target) + " of other spending", t, n.left]; return !n ? [[total(t), t, left(t)]] : p.amount >= t.left ? [other] : [[total(t), t, left(t)], other]; });
     const t0 = open[0][1], same = open.every(([, t]) => t.promo === t0.promo && t.until === t0.until), one = same && open.every(([, t, l]) => l === open[0][2] && !t.gain.needs);
     const kind = open[0][0].replace(/^HK\$[\d,]+\+? */, "").replace(/^in total$|^this half-year.*$/, ""); // "tax", "insurance": what the offer counts
+    const min = Math.max(...open.map(([, t]) => promoReq(t).minTxn || 0));
     const only = open.map(([l]) => (l.match(/ (on .*)$/) || [])[1]).find(Boolean); // spending there counts toward every goal of the offer
-    const rows = [["If not, this card earns", "", MW ? nf(milesOf(w, sureFor(w))) + " miles" : say(sureS)]];
+    const rows = [!MW && sureS < 0 ? ["If not, this card costs you", "", money(-sureS)] : ["If not, this card earns", "", MW ? nf(milesOf(w, sureFor(w))) + " miles" : say(sureS)]];
     if (alt.card !== w.card && altS > sureS) rows.push(["If not, " + esc(alt.name) + " earns", "", say(altS)]);
-    return one ? tip("* Spend " + whole(open[0][2]) + " more" + by(t0), "For " + esc(tshort(t0)) + (only ? ", all " + esc(only) : kind ? " (" + esc(kind) + ")" : ""), rows)
-      : tip("* Only if you reach these targets", same ? esc(tshort(t0)) + by(t0) : "", [...open.map(([l, t, n]) => [esc(l), same ? "" : esc(tshort(t)) + by(t), whole(n) + " to go"]), ...rows]);
+    return one ? tip("* Spend " + whole(open[0][2]) + " more" + by(t0), "For " + esc(tshort(t0)) + (only || kind || min ? ". Only " + (only ? esc(only.slice(3)) + " purchases" : kind ? esc(kind) : "purchases") + (min ? " of " + whole(min) + " or more count." : " count.") : ""), rows)
+      : tip("* Only if you reach these targets", same ? esc(tshort(t0)) + by(t0) + (min ? ". Only purchases of " + whole(min) + " or more count." : "") : "", [...open.map(([l, t, n]) => [esc(l), same ? "" : esc(tshort(t)) + by(t), whole(n) + " to go"]), ...rows]);
   })() : "");
   let html = '<div class="ans"><h2 class="n">Use ' + esc(w.name) + '</h2>' +
     '<p class="earn"><span class="v num' + ((MW ? wSay : money(topV)).length > 8 ? " long" : "") + '">' + (MW ? wSay : money(topV)) + (tgIf.length || (MW && hasTfee) ? "*" : "") + "</span>" +

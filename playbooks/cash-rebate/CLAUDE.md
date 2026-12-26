@@ -120,6 +120,8 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **Hotels:** "hotel buffet dinner" was read as ordinary dining and earned the HSBC 5X. It is now a hotel restaurant (`hoteldining`), and the answer names the cards whose dining bonus it misses. HSBC 2026 Rewards of Your Choice terms, clause 5(i): dining excludes 「設於酒店／百貨公司／俱樂部／會所內的飲食專櫃／商戶」, and Visa, Mastercard or UnionPay merchant codes decide. "2026-12-24" in the text is now a date, not the amount.
 
+**Minimum purchase:** the spend-target note says which purchases count ("Only dining or online purchases of HK$500 or more count"), and a card's notes say when an offer skips a purchase for being too small. Hang Seng Winter terms, clauses 5 and 7 (read 26 Dec 2026): each purchase HK$500 or more after conversion to HK$; online spending counts in HK$ or foreign currency.
+
 ### 27 Dec 2026: Claude (friends' app gets its own install ID)
 
 **What:** `app/friends/manifest.webmanifest` `id` is now `/ines-insiders/friends/`. **Why:** a relative `id` resolves against the site's origin, not the folder, so `./` gave both apps the ID `https://morimori-ki.github.io/` and a browser could take one for the other. **Do not revert**, and don't change either `id` again: a changed ID makes installed copies a different app. The Cash Rebate app keeps `./` because Ines has it installed.
