@@ -114,6 +114,10 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 27 Dec 2026: Claude (friends' app gets its own install ID)
+
+**What:** `app/friends/manifest.webmanifest` `id` is now `/ines-insiders/friends/`. **Why:** a relative `id` resolves against the site's origin, not the folder, so `./` gave both apps the ID `https://morimori-ki.github.io/` and a browser could take one for the other. **Do not revert**, and don't change either `id` again: a changed ID makes installed copies a different app. The Cash Rebate app keeps `./` because Ines has it installed.
+
 ### 26 Dec 2026: Claude (PR #27: friends' app connected to its database, icon files renamed)
 
 **For Gemini.** No earn rates changed. The HK$ value of rewards did, below. UX review: project files `ux-design/reviews/finance-statement-2026-12-26/`.

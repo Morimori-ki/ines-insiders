@@ -2,7 +2,7 @@
   "name": "Ines finance",
   "short_name": "Ines finance",
   "description": "Which of my cards earns the most for this purchase, after fees, caps and offers.",
-  "id": "./",
+  "id": "/ines-insiders/friends/",
   "start_url": "./#pay",
   "scope": "./",
   "display": "standalone",
