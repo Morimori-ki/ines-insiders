@@ -68,6 +68,11 @@ html details.other>summary>span:last-of-type{margin-left:auto}
 #crInstall{position:fixed;right:16px;top:calc(8px + env(safe-area-inset-top));z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:22px;padding:0 18px}
 #crGate button:disabled{opacity:.6}
 .crAct{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#crPwForm{display:grid;gap:8px;max-width:360px}#crPwForm[hidden],#crInv[hidden]{display:none}
+#crInstall.inWallet{position:static;box-shadow:none;width:100%;min-height:48px;margin-bottom:20px}
+#crFb{margin-left:auto;padding:0 4px}
+#crFbBox{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);color:var(--ink)}#crFbBox::backdrop{background:rgba(0,0,0,.45)}
+#crFbBox form{display:grid;gap:8px}#crFbBox form[hidden]{display:none}#crFbBox h2{margin:0;outline:0}#crFbBox p{margin:4px 0}
+#crFbBox textarea{width:100%;box-sizing:border-box;padding:12px;font-size:16px;line-height:1.4;border:1.5px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
 </style>
 </head>
 <body>
@@ -721,11 +726,36 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
       if (!last && Object.keys(cache).length) ls.set(K_KEEP, cache); else ls.del(K_KEEP);
       cache = {}; outbox = []; ls.set(K_USER, u.id); persist();
     }
-    hideGate(); resolveDb(db); status();
+    hideGate(); resolveDb(db); status(); feedback();
     await flush(); await pull();
     sb.channel("ines_docs").on("postgres_changes", { event: "*", schema: "public", table: "ines_docs" }, pullSoon).subscribe();
     addEventListener("online", pullSoon);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) pullSoon(); });
+  }
+  // Friends' edition: a note to Ines from any screen. Saved like the friend's other data, so it also works offline;
+  // Ines reads the notes in her database (private.feedback in supabase/friends.sql).
+  function feedback() {
+    const bar = document.querySelector(".bar"); if (!FRIENDS || !bar || document.getElementById("crFb")) return;
+    const b = document.createElement("button"); b.id = "crFb"; b.type = "button"; b.className = "link"; b.textContent = "Feedback"; bar.appendChild(b);
+    const d = document.createElement("dialog"); d.id = "crFbBox"; d.setAttribute("aria-labelledby", "crFbH");
+    d.innerHTML = '<form><h2 id="crFbH">Feedback for Ines</h2><label for="crFbText">What’s wrong, or what would you like?</label><textarea id="crFbText" rows="5" maxlength="2000" required></textarea>' +
+      '<p class="small mute">Ines sees your email with it, and which screen you were on.</p><p class="crAct"><button type="submit" class="primary">Send feedback</button><button type="button" class="link" data-x>Cancel</button></p></form>' +
+      '<div hidden><h2 id="crFbDone" tabindex="-1"></h2><p id="crFbNote"></p><p class="crAct"><button type="button" data-x>Close</button></p></div>';
+    document.body.appendChild(d);
+    const [form, done] = d.children, text = d.querySelector("textarea");
+    b.onclick = () => { form.hidden = false; done.hidden = true; d.showModal(); text.focus(); };
+    d.onclick = (e) => { if (e.target.closest("[data-x]")) d.close(); }; // what was typed stays until it's sent
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const t = text.value.trim(); if (!t) return;
+      const send = form.querySelector(".primary"), path = "me/feedback/" + Date.now().toString(36); send.disabled = true;
+      await db.doc(path).set({ text: t, at: new Date().toISOString(), screen: (location.hash.slice(1) || "pay").split("=")[0] });
+      await flush(); send.disabled = false; form.reset();
+      const sent = !outbox.some((x) => x.path === path);
+      document.getElementById("crFbDone").textContent = sent ? "Sent. Thank you!" : "Saved on this device";
+      document.getElementById("crFbNote").textContent = sent ? "Ines can read it now." : "It goes to Ines when the app can connect.";
+      form.hidden = true; done.hidden = false; document.getElementById("crFbDone").focus();
+    };
   }
   function startLocal(chosen) { mode = "local"; if (chosen) ls.set(K_MODE, "local"); hideGate(); resolveDb(db); status(); }
 
@@ -790,7 +820,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     if (!hasCloud || ls.get(K_MODE) === "local") return startLocal();
     const { data } = await sb.auth.getSession();
     if (data.session) return startCloud(data.session.user);
-    if (!navigator.onLine && ls.get(K_MODE) === "cloud" && ls.get(K_USER)) { mode = "cloud"; user = { id: ls.get(K_USER), email: "your account" }; hideGate(); resolveDb(db);
+    if (!navigator.onLine && ls.get(K_MODE) === "cloud" && ls.get(K_USER)) { mode = "cloud"; user = { id: ls.get(K_USER), email: "your account" }; hideGate(); resolveDb(db); feedback();
       addEventListener("online", async () => { const { data: d } = await sb.auth.getSession(); mode = null; if (d.session) startCloud(d.session.user); else showGate("Please sign in again to sync."); }, { once: true });
       return status();
     }
@@ -821,7 +851,8 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     if (document.getElementById("crInstall")) return;
     const b = document.createElement("button"); b.id = "crInstall"; b.type = "button"; b.className = "primary"; b.textContent = "Install app";
     b.onclick = async () => { b.remove(); installEvt.prompt(); try { await installEvt.userChoice; } catch (_) {} installEvt = null; };
-    document.body.appendChild(b);
+    const w = document.getElementById("walletList"); // Feedback has the corner: Install goes at the top of Wallet, where a new friend lands
+    if (FRIENDS && w) { b.classList.add("inWallet"); w.parentNode.insertBefore(b, w.parentNode.firstChild); } else document.body.appendChild(b);
   });
   addEventListener("appinstalled", () => { const b = document.getElementById("crInstall"); if (b) b.remove(); });
 })();

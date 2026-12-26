@@ -21,6 +21,7 @@ The same app for up to 15 friends, with its own database. A friend needs an invi
 | A friend forgot their password | `select private.set_password('email', 'temporary-password');` |
 | You need another invite | `select private.new_invite('Name');` |
 | See who has joined | `select * from private.invites;` |
+| Read friends' feedback | `select * from private.feedback;` |
 | See cards friends asked for | `select * from private.card_requests;` |
 
 ## Limits
