@@ -1,0 +1,32 @@
+  <p class="foot top"><a href="#wallet">‹ Wallet</a></p>
+  <h2>Account and backup</h2>
+  <section class="acc" id="account">
+    <p>Signed in as <strong id="crWho"></strong></p>
+    <p class="small mute">Sign in with this email on any phone or computer to see the same cards and purchases.</p>
+    <p class="small mute" id="saveState">Connecting to your saved data…</p>
+    <button type="button" id="crPwBtn" class="link">Change password</button>
+    <form id="crPwForm" hidden><label for="crPw2">New password (8 characters or more)</label><input id="crPw2" type="password" autocomplete="new-password" minlength="8" required><button type="submit" class="primary">Save password</button></form>
+    <p class="small mute" id="crAccMsg" role="status"></p>
+  </section>
+  <section class="acc">
+    <h3>Backup</h3>
+    <p class="small mute">Save your cards, offers, purchases and statement checks as a file. Restore it here if you ever need them back.</p>
+    <div class="row2"><button type="button" id="bkExport">Save backup</button><label class="btnlike" for="bkFile">Restore backup<input type="file" id="bkFile" accept="application/json,.json" hidden></label></div>
+    <p class="small mute" id="bkState" role="status"></p>
+  </section>
+  <section class="acc">
+    <h3>Who can see your data</h3>
+    <p class="small mute">Other users can’t see it. The person who runs Moolah can open it in the app’s database.</p>
+    <p class="small mute">They also see how often you open Moolah and use each feature, to improve it. Those counts leave out amounts, shops and card names.</p>
+  </section>
+  <section class="acc">
+    <h3>Sign out</h3>
+    <p class="small mute">Your data stays in your account for when you sign in again.</p>
+    <button type="button" id="crSignOut">Sign out</button>
+  </section>
+  <section class="acc">
+    <h3>Delete account</h3>
+    <p class="small mute">This permanently deletes your account and everything saved in it. You can’t undo it.</p>
+    <button type="button" id="crDelete">Delete account</button>
+    <p class="small mute" id="crDelMsg" role="status"></p>
+  </section>

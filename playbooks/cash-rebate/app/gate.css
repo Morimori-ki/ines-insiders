@@ -16,3 +16,6 @@
 #crFbBox{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);color:var(--ink)}#crFbBox::backdrop{background:rgba(0,0,0,.45)}
 #crFbBox form{display:grid;gap:8px}#crFbBox form[hidden]{display:none}#crFbBox h2{margin:0;outline:0}#crFbBox p{margin:4px 0}
 #crFbBox textarea{width:100%;box-sizing:border-box;padding:12px;font-size:16px;line-height:1.4;border:1.5px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
+/* Friends' account page: one section for each thing, a line between them */
+.acc{padding:24px 0;border-top:1px solid var(--line)}h2+.acc{border-top:0;padding-top:12px}.acc h3{margin:0 0 6px}.acc p{margin:0 0 12px}.acc p:last-child,.acc p:empty{margin-bottom:0}.acc p:empty{display:none}.acc button+p,.acc .row2+p{margin-top:10px}#crDelete{color:var(--red);border-color:var(--red)}
+#crGate #crSafe{margin:0 0 12px}#crGate #crSafe[hidden]{display:none}#crGate #crCodeHint{margin:6px 0 0}
