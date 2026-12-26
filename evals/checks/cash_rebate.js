@@ -170,7 +170,7 @@ for (const [text, want] of [
 }
 // 元 is Hong Kong dollars here, and the local money in a named place
 for (const [text, cur] of [["晚飯 500元", undefined], ["惠康 200元", undefined], ["元朗 晚飯 300元", undefined], ["深圳 晚飯 300元", "CNY"], ["淘寶 200元", "CNY"], ["台北 晚飯 800元", "TWD"], ["東京拉麵 1000元", "JPY"], ["晚飯 1000日元", "JPY"], ["晚飯 100美元", "USD"],
-  ["日幣3000元 晚飯", "JPY"], ["Korean bbq 30000won", "KRW"], ["台灣餐廳 800 NTD", "TWD"], ["CA$100 dinner", "CAD"], ["澳洲牛扒 AU$50", "AUD"], ["新加坡餐廳 SG$80", "SGD"], ["澳門餐廳 500", "MOP"], ["日本超市 3000", "JPY"], ["參加元朗 晚飯 300", undefined], ["wonton 60", undefined], ["酒店 1000加元", "CAD"], ["日本料理 500元", undefined], ["日本菜 500", undefined], ["Japanese restaurant 500", undefined], ["Korean bbq 300", undefined], ["台灣牛肉麵 90", undefined], ["Tokyo flight 3000", undefined], ["Tokyo dinner 3000", "JPY"], ["日本 晚飯 3000", "JPY"], ["首爾 晚飯 30000", "KRW"]]) {
+  ["日幣3000元 晚飯", "JPY"], ["Korean bbq 30000won", "KRW"], ["台灣餐廳 800 NTD", "TWD"], ["CA$100 dinner", "CAD"], ["澳洲牛扒 AU$50", "AUD"], ["新加坡餐廳 SG$80", "SGD"], ["澳門餐廳 500", "MOP"], ["日本超市 3000", "JPY"], ["參加元朗 晚飯 300", undefined], ["wonton 60", undefined], ["won ton 60", undefined], ["新元朗中心 晚飯 300", undefined], ["生日蛋糕 2鎊 380", undefined], ["晚飯 80新元", "SGD"], ["晚飯 30英鎊", "GBP"], ["酒店 1000加元", "CAD"], ["日本料理 500元", undefined], ["日本菜 500", undefined], ["Japanese restaurant 500", undefined], ["Korean bbq 300", undefined], ["台灣牛肉麵 90", undefined], ["Tokyo flight 3000", undefined], ["Tokyo dinner 3000", "JPY"], ["日本 晚飯 3000", "JPY"], ["首爾 晚飯 30000", "KRW"]]) {
   const q = P.quickParse(text);
   check("元: " + text, "currency", q.fxCurrency === cur && (cur || q.region === "hk"), "got " + q.fxCurrency + " " + q.region);
 }

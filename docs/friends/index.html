@@ -1511,9 +1511,9 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 
   // currency tokens, checked in order (longer/more specific first)
   const CUR = [
-    [/hk\$|hkd|港幣|港元/i, "HKD"], [/(?<![a-z])nt\$|twd|(?<![a-z])ntd(?![a-z])|台元|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/(?<![a-z])sg?\$|sgd|新元|新加坡元|新幣|坡元|坡幣|坡紙/i, "SGD"],
+    [/hk\$|hkd|港幣|港元/i, "HKD"], [/(?<![a-z])nt\$|twd|(?<![a-z])ntd(?![a-z])|\d\s*台元(?!朗)|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/(?<![a-z])sg?\$|sgd|\d\s*新元(?!朗)|新加坡元|新幣|坡元|坡幣|坡紙/i, "SGD"],
     [/(?<![a-z])au?\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/(?<![a-z])ca?\$|(?<![a-z])cad(?![a-z])|加元(?![旦朗宵])|加幣/i, "CAD"], [/nz\$|nzd|紐元|紐幣/i, "NZD"], [/rmb|cny|人民幣|￥(?=\s*\d)/i, "CNY"], [/jpy|yen|円|日圓|日元|日幣/i, "JPY"], [/¥/, "JPY?"],
-    [/₩|krw|(?<![a-z])won(?![a-z])|韓圜|韓元|韓幣/i, "KRW"], [/฿|thb|baht|泰銖|泰幣/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|鎊/i, "GBP"],
+    [/₩|krw|\d\s*won(?![a-z]| ?ton)|韓圜|韓元|韓幣/i, "KRW"], [/฿|thb|baht|泰銖|泰幣/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|英鎊/i, "GBP"],
   ];
   const PLACES = [
     [/japan|tokyo|osaka|kyoto|fukuoka|sapporo|okinawa|日本|東京|大阪|京都|福岡|北海道|沖繩/i, "JPY"],
@@ -2392,7 +2392,7 @@ function exAmount(seg) {
     const s = m.index, e = s + m[0].length, before = seg[s - 1] || "", after = seg[e] || "", after2 = seg[e + 1] || "";
     if (/[\d.\-\/:]/.test(before) && !m[1]) continue;
     if (/[\-\/:]/.test(after) && /\d/.test(after2)) continue;
-    if (/[a-z]/i.test(after) && !m[4]) continue;
+    if (/[a-z]/i.test(after) && !m[4] && !/^(won|yen|jpy|krw|usd|twd|ntd|thb|baht|sgd|aud|cad|nzd|eur|gbp|mop|rmb|cny)(?![a-z])/i.test(seg.slice(e))) continue; // "30000won", "100usd"
     found.push({ s, e, v: parseFloat(m[2].replace(/,/g, "") + (m[3] || "")), marked: !!(m[1] || m[4]) });
   }
   if (!found.length) return null;
