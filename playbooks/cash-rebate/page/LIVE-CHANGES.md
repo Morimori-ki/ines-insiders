@@ -115,3 +115,5 @@ Short rows (name, how it's counted, result) replace the bullet paragraphs. Stand
 ## 27 Dec 2026 (Claude: short notes, A to Z payment lists, hotels)
 
 - Notes above "How this is worked out" are one bold line, one quieter line, then rows of amounts. "Paid with something else" replaces "Paid another way". Payment lists run A to Z. A hotel meal shows "Hotel restaurants don't count as dining". UX review: project files `ux-design/reviews/finance-notes-2026-12-27/`.
+- Alipay and WeChat Pay top-ups now take off the wallet's own fee, and the answer suggests FPS when every card loses money.
+- The notes box is about the recommended card only. Another card is named only when registering, or paying tuition its way, would beat the pick.

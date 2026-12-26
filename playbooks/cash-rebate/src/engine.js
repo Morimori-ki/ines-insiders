@@ -135,7 +135,8 @@
     }
     // what the wallet itself charges to top up from a card, e.g. PayMe's 1.2% on cards that aren't HSBC's
     const w = p.payment === "ewallet_topup" && (f.walletTopup || {})[p.wallet];
-    if (w && !(w.free || []).includes(card.id)) lines.push({ label: w.label + " " + pctTxt(w.rate), amount: p.amount * w.rate });
+    const wr = w ? (w.cardRates || {})[card.id] ?? w.rate : 0;
+    if (w && !(w.free || []).includes(card.id)) lines.push({ label: w.label + " " + pctTxt(wr), amount: p.amount * wr });
     return lines.filter((l) => l.amount);
   }
   function pctTxt(x) { return (Math.round(x * 10000) / 100) + "%"; }
@@ -254,7 +255,7 @@
     const unsure = units ? (card.unsure || []).filter((u) => u.payment.includes(p.payment)).map((u) => u.text) : [];
     warnings.push(...unsure);
     // A better way to pay on this card (card.tips), shown whichever card comes first.
-    const tips = (card.tips || []).filter((t) => matches(t.when, p, ctx) && !(t.to && date > t.to)).map((t) => t.text);
+    const tips = (card.tips || []).filter((t) => matches(t.when, p, ctx) && !(t.to && date > t.to)).map((t) => ({ text: t.text, most: t.upTo ? Math.min(p.amount * t.upTo.rate, t.upTo.max) : 0 }));
 
     // What the bank actually credits for this purchase (whole units, carry-over, rounding).
     const cr = creditFor(card, lines, ctx.acc || {}, date);
