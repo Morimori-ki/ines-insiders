@@ -255,7 +255,7 @@
     const unsure = units ? (card.unsure || []).filter((u) => u.payment.includes(p.payment)).map((u) => u.text) : [];
     warnings.push(...unsure);
     // A better way to pay on this card (card.tips), shown whichever card comes first.
-    const tips = (card.tips || []).filter((t) => matches(t.when, p, ctx) && !(t.to && date > t.to)).map((t) => t.text);
+    const tips = (card.tips || []).filter((t) => matches(t.when, p, ctx) && !(t.to && date > t.to)).map((t) => ({ text: t.text, most: t.upTo ? Math.min(p.amount * t.upTo.rate, t.upTo.max) : 0 }));
 
     // What the bank actually credits for this purchase (whole units, carry-over, rounding).
     const cr = creditFor(card, lines, ctx.acc || {}, date);

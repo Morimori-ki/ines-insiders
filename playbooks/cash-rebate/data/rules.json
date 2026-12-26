@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-27b",
+  "version": "2026-12-27c",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -2889,6 +2889,7 @@
               "都會大學專業"
             ]
           },
+          "upTo": { "rate": 0.024, "max": 200 },
           "text": "Hang Seng CUHK pays 2.4% on tuition only through e-Banking. To compare, tap Edit details, then Paid by: Bank bill payment.",
           "to": "2026-12-31"
         },
@@ -2899,7 +2900,8 @@
             ],
             "noMerchant": true
           },
-          "text": "Add the school’s name. Hang Seng’s 2.4% depends on it. For example, “CUHK tuition 5000”.",
+          "upTo": { "rate": 0.024, "max": 200 },
+          "text": "Add the school’s name. Hang Seng CUHK’s 2.4% depends on it. For example, “CUHK tuition 5000”.",
           "to": "2026-12-31"
         },
         {
@@ -3251,7 +3253,8 @@
               "都會大學專業"
             ]
           },
-          "text": "Hang Seng’s 2.4% isn’t counted. The app can’t find this school on the bank’s list. Try its full name, for example “Lingnan University”.",
+          "upTo": { "rate": 0.024, "max": 200 },
+          "text": "Hang Seng CUHK’s 2.4% isn’t counted. The app can’t find this school on the bank’s list. Try its full name, for example “Lingnan University”.",
           "to": "2026-12-31"
         },
         {
@@ -3443,7 +3446,8 @@
               "都會大學專業"
             ]
           },
-          "text": "Is this tuition? Hang Seng pays more on it. Tap Edit details, then Category: Tuition.",
+          "upTo": { "rate": 0.024, "max": 200 },
+          "text": "Is this tuition? Hang Seng CUHK pays more on it. Tap Edit details, then Category: Tuition.",
           "to": "2026-12-31"
         }
       ]

@@ -114,6 +114,10 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 27 Dec 2026: Claude (the notes box is about the recommended card)
+
+**What:** Notes between the buttons and "How this is worked out" describe only the recommended card. **Why:** Ines: "Why did you put the HSBC Visa Signature note when the card pick is CUHK?" The hotel, ended-bonus and tuition notes for other cards moved to those cards' own details. The "Pay in the local currency" cost is now worked out on the recommended card (it used whichever card paid most without offers). **Two exceptions, each naming the other card:** "[Card] earns more if you register", and a tuition tip whose `upTo` in `rules.json` beats the pick. **Do not revert.** `card.tips` now come from the engine as `{ text, most }`. Rules 2026-12-27c.
+
 ### 27 Dec 2026: Claude (AlipayHK and WeChat Pay top-up fees)
 
 **What:** `fees.walletTopup` now has `alipay` (1.5% on Standard Chartered, 2.5% on other cards, from [AlipayHK's fee page](https://www.alipayhk.com/zh/faq-shoppers/%E4%BB%98%E6%AC%BE%E6%89%8B%E7%BA%8C%E8%B2%BB/)) and `wechat` (at least 1.5%, up to 2.5%, from the Consumer Council, May 2026). `parse.js` names the wallet; the answer suggests FPS when every card loses money. Rules 2026-12-27b. **Why:** Ines asked which top-ups count. Which cards earn didn't change: HSBC, Hang Seng and Standard Chartered nothing; Citi and DBS the basic rate (DBS on HK$5,000 a month). **Open (`claude`):** which cards pay 1.5% and which 2.5% on WeChat Pay; Hang Seng isn't named on AlipayHK's top-up list; Mr Miles, miss-card and debitbaba list PayMe top-ups as earning on Standard Chartered cards (debitbaba: Simply Cash only), while the bank's terms exclude wallet top-ups.
