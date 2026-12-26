@@ -237,7 +237,7 @@
     },
     {
       "id": "tuition-2026",
-      "why": "Hang Seng affinity card 2.4% on tuition",
+      "why": "CUHK's continuing studies school is on Hang Seng's by-card list (clause 6(i)(b)): 2.4%",
       "purchase": {
         "date": "2026-12-09",
         "amount": 8000,
@@ -258,7 +258,8 @@
       "purchase": {
         "date": "2027-01-10",
         "amount": 8000,
-        "category": "tuition"
+        "category": "tuition",
+        "merchant": "CUHK School of Continuing Studies"
       },
       "expect": {
         "best": "citi-pm",
@@ -639,7 +640,8 @@
       "purchase": {
         "date": "2026-12-09",
         "amount": 1230,
-        "category": "tuition"
+        "category": "tuition",
+        "merchant": "CUHK School of Continuing Studies"
       },
       "expect": {
         "net": {
@@ -2836,9 +2838,163 @@
           "amount": 14000
         }
       ]
+    },
+    {
+      "id": "cuhk-university-card",
+      "why": "CUHK itself earns 2.4% only through e-Banking (clause 4(i)(a)): by card, basic HK$20",
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000,
+        "category": "tuition",
+        "merchant": "CUHK"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 20
+        }
+      }
+    },
+    {
+      "id": "cuhk-university-ebanking",
+      "why": "HK$5,000 of CUHK tuition through e-Banking: 2.4% = HK$120",
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000,
+        "category": "tuition",
+        "merchant": "CUHK",
+        "payment": "billpay"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 120
+        }
+      }
+    },
+    {
+      "id": "cuhk-bookstore",
+      "why": "Listed bookstore, by card in the shop: 2 basic + 10 extra on HK$500",
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 500,
+        "category": "shopping",
+        "merchant": "Eslite"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 12
+        }
+      }
+    },
+    {
+      "id": "cuhk-cap-rounded",
+      "why": "HK$1,040 credited $20 of the $200, so HK$9,500 gets 38 + 180",
+      "wallet": [
+        "hs-cuhk"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 9500,
+        "category": "tuition",
+        "merchant": "HKCC"
+      },
+      "expect": {
+        "net": {
+          "hs-cuhk": 218
+        }
+      },
+      "history": [
+        {
+          "card": "hs-cuhk",
+          "date": "2026-12-05",
+          "amount": 1040,
+          "category": "tuition",
+          "merchant": "HKCC"
+        }
+      ]
+    },
+    {
+      "id": "black-dcc-not-in-goal",
+      "why": "HKD charged abroad doesn't count to HK$20,000 (clause 5(i)): DBS$40 = 83.33",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-11-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 83.33
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-12-05",
+          "amount": 10000,
+          "currency": "fx",
+          "fxCurrency": "JPY",
+          "region": "overseas"
+        },
+        {
+          "card": "dbs-black",
+          "date": "2026-12-06",
+          "amount": 5000,
+          "currency": "dcc",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "pm-dcc-not-in-goal",
+      "why": "HKD charged abroad earns nothing and isn't counted: 625 miles",
+      "wallet": [
+        "citi-pm"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000
+      },
+      "expect": {
+        "net": {
+          "citi-pm": 62.5
+        }
+      },
+      "history": [
+        {
+          "card": "citi-pm",
+          "date": "2026-12-05",
+          "amount": 10000,
+          "currency": "fx",
+          "fxCurrency": "JPY",
+          "region": "overseas"
+        },
+        {
+          "card": "citi-pm",
+          "date": "2026-12-06",
+          "amount": 5000,
+          "currency": "dcc",
+          "region": "overseas"
+        }
+      ]
     }
   ],
   "promoCases": [
+    {"id": "hs-tuition-by-card-not-counted", "why": "University tuition moves the Hang Seng tuition target only through e-Banking (clause 4(i)(a)); a listed college also counts by card", "date": "2026-12-20", "registrations": {"hs-tuition-2026": "2026-09-01"}, "history": [{"date": "2026-12-05", "card": "hs-cuhk", "amount": 5000, "category": "tuition", "merchant": "CUHK"}, {"date": "2026-12-06", "card": "hs-cuhk", "amount": 2000, "category": "tuition", "merchant": "CUHK", "payment": "billpay"}, {"date": "2026-12-07", "card": "hs-cuhk", "amount": 1000, "category": "tuition", "merchant": "HKCC"}], "expect": {"hs-tuition-2026": {"tuition": {"spent": 3000, "left": 7000}}}},
     {
       "id": "hs-winter-progress",
       "why": "Counts registered spend of HK$500+ per transaction in the phase",

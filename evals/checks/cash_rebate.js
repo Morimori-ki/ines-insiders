@@ -102,6 +102,13 @@ for (const c of set.targetCases || []) {
   }
 }
 
+// The Hang Seng tuition target counts exactly what the card's own tuition rates pay on.
+{
+  const earn = rules.cards.find((c) => c.id === "hs-cuhk").earn, when = (id) => earn.find((e) => e.id === id).when;
+  const got = promos.promos.find((p) => p.id === "hs-tuition-2026").requirements[0].onlyWhen;
+  check("hs-tuition-2026", "target matches the rates", JSON.stringify(got) === JSON.stringify({ any: [when("cuhk-tuition-ebanking"), when("cuhk-tuition")] }), "onlyWhen differs from rules.json");
+}
+
 // Every spend target must say where spend counts (onlyWhen, or anyRegion: true once the terms are read)
 // and leave out tax, unless it is marked "unchecked" with what isn't confirmed. Added 26 Dec 2026 after the
 // HSBC tax target counted HKD charged by overseas merchants (Agoda) that its terms leave out.
@@ -134,6 +141,12 @@ for (const [id, u] of Object.entries(rules.units)) {
 for (const id of ["sc-cathay", "sc-simply"]) for (const payment of ["ewallet", "card", "ewallet_topup"]) {
   const r = E.recommend(rules, { date: "2026-12-26", amount: 500, payment }, [id], [], {})[0];
   check(id + " " + payment, "unclear-terms warning", (r.unsure.length > 0) === (payment === "ewallet"));
+}
+
+// CUHK tuition by card: point to e-Banking, whichever card wins; no tip once it is paid that way, at a listed college, or after the offer ends.
+for (const [label, p, want] of [["by card", {}, 1], ["by e-Banking", { payment: "billpay" }, 0], ["listed college", { merchant: "HKCC" }, 0], ["2027", { date: "2027-01-05" }, 0]]) {
+  const r = E.recommend(rules, Object.assign({ date: "2026-12-26", amount: 5000, category: "tuition" }, p), ["hs-cuhk", "citi-pm"], [], {});
+  check("tuition tip " + label, "tips", r.flatMap((x) => x.tips).length === want);
 }
 
 const summary = {

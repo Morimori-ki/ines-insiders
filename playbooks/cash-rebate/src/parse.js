@@ -131,7 +131,7 @@
     if (/top ?up|增值|充值/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) ? "octopus" : "ewallet_topup";
     else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
     else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
-    else if (/(online|e-?)banking|網上理財|bill ?pay|繳費靈|ppS\b/i.test(t)) out.payment = "billpay";
+    else if (/(online|e)[- ]?banking|網上理財|bill ?pay|繳費靈|ppS\b/i.test(t)) out.payment = "billpay";
     if (/apple ?pay|google ?pay|samsung ?pay/i.test(t)) out.mobile = true;
     if (!out.payment && /apple ?pay|google ?pay|samsung ?pay|card|碌卡|信用卡/i.test(t)) out.payment = "card";
 
@@ -142,6 +142,11 @@
     if (!out.merchant) {
       const rest = t.replace(NOISE, " ").replace(/\s+/g, " ").trim();
       if (rest.length >= 2 && !out.category) { out.merchant = rest.slice(0, 40); out.merchantGuess = true; }
+    }
+    // the school's name decides the Hang Seng tuition rate, so keep it
+    if (!out.merchant && out.category === "tuition") {
+      const school = t.replace(NOISE, " ").replace(/tuition|學費|考試費|\b(e[- ]?banking|banking|exams?|courses?|fees?|at|for|to|by|via|through|hang seng)\b/gi, " ").replace(/\s+/g, " ").trim();
+      if (school.length >= 2) { out.merchant = school.slice(0, 40); out.merchantGuess = true; }
     }
     if (!out.category && EATERY.test(t)) { out.category = "dining"; out.categoryGuess = true; out.found.push("category"); }
     if (out.category === "tax" && !out.payment) out.payment = "billpay";

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26e",
+  "version": "2026-12-26f",
   "verifiedOn": "2026-12-26",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -653,7 +653,7 @@
     {
       "id": "hs-tuition-2026",
       "bank": "Hang Seng",
-      "title": "Hang Seng affinity card: 2.4% on tuition, exam fees and bookstores",
+      "title": "Hang Seng affinity card: 2.4% on university tuition by e-Banking, and at listed colleges and bookstores",
       "cards": [
         "hs-cuhk"
       ],
@@ -668,23 +668,94 @@
       "requirements": [
         {
           "id": "tuition",
-          "label": "Extra 2% on up to HK$10,000 of tuition per half-year (max $200 +FUN Dollars each, $400 a year). e-Banking bill payment counts",
+          "label": "2.4% in all, with the extra capped at $200 +FUN Dollars per half-year ($400 a year). University tuition counts only through Hang Seng e-Banking; by card, only the colleges, exam bodies and bookstores in clause 6 count",
           "target": 10000,
           "per": "phase",
           "cards": [
             "hs-cuhk"
           ],
-          "onlyCategory": [
-            "tuition"
-          ],
           "reward": {
             "units": 200,
             "unit": "FUN"
           },
-          "short": "Tuition HK$10,000 this half → +$200",
-          "spend": "HK$10,000 tuition this half-year",
-          "rebate": "2% extra (max $200 +FUN)",
-          "inRates": true
+          "short": "Tuition by e-Banking, HK$10,000 this half → $200",
+          "spend": "HK$10,000 this half-year",
+          "rebate": "2.4% (extra max $200 +FUN). Pay university tuition through Hang Seng e-Banking, not by card",
+          "inRates": true,
+          "excludeCategory": [
+            "tax"
+          ],
+          "onlyWhen": {
+            "any": [
+              {
+                "category": [
+                  "tuition"
+                ],
+                "payment": [
+                  "billpay"
+                ]
+              },
+              {
+                "notPayment": [
+                  "billpay"
+                ],
+                "any": [
+                  {
+                    "category": [
+                      "tuition"
+                    ],
+                    "merchant": [
+                      "cuscs",
+                      "cuhk scs",
+                      "中大專業進修",
+                      "中大進修",
+                      "中文大學進修",
+                      "中文大學專業進修",
+                      "hkbu cie",
+                      "浸大國際學院",
+                      "浸會大學國際學院",
+                      "hkbu sce",
+                      "浸大持續教育",
+                      "浸會大學持續教育",
+                      "lingnan institute of further education",
+                      "嶺大持續進修",
+                      "嶺南大學持續進修",
+                      "hkcc",
+                      "hong kong community college",
+                      "香港專上學院",
+                      "cfa",
+                      "cfa institute",
+                      "hkicpa",
+                      "會計師公會",
+                      "hkma",
+                      "hong kong management association",
+                      "管理專業協會",
+                      "school of continuing and professional studies",
+                      "school of continuing studies",
+                      "school of continuing education"
+                    ]
+                  },
+                  {
+                    "channel": [
+                      "instore"
+                    ],
+                    "merchant": [
+                      "commercial press",
+                      "商務印書館",
+                      "joint publishing",
+                      "三聯書店",
+                      "chung hwa",
+                      "中華書局",
+                      "eslite",
+                      "誠品",
+                      "academic & professional book",
+                      "學術專業圖書"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
         }
       ],
       "sources": [
