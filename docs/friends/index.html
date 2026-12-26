@@ -68,6 +68,7 @@ html details.other>summary>span:last-of-type{margin-left:auto}
 #crInstall{position:fixed;right:16px;top:calc(8px + env(safe-area-inset-top));z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:22px;padding:0 18px}
 #crGate button:disabled{opacity:.6}
 .crAct{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#crPwForm{display:grid;gap:8px;max-width:360px}#crPwForm[hidden],#crInv[hidden]{display:none}
+#crForgot[hidden],#crForgotMsg:empty,#crNote:empty{display:none}#crGate #crForgot{margin-top:4px}#crGate #crForgot+p:empty+#crSwap{margin-top:0}#crForgotMsg{margin:0}
 #crInstall.inWallet{position:static;box-shadow:none;width:100%;min-height:48px;margin-bottom:20px}
 #crFb{margin-left:auto;padding:0 4px}
 #crFbBox{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);color:var(--ink)}#crFbBox::backdrop{background:rgba(0,0,0,.45)}
@@ -792,11 +793,13 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
         '<label for="crEmail">Email</label><input id="crEmail" type="email" autocomplete="username" required>' +
         '<label for="crPw" id="crPwL">Password</label><input id="crPw" type="password" autocomplete="current-password" minlength="8" required>' +
         (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><p class="small mute" id="crNote"></p>' : "") +
-        '<button class="primary" type="submit" id="crGo"></button><p id="crMsg" class="small" role="status"></p><button type="button" id="crSwap" class="link"></button>' +
+        '<button class="primary" type="submit" id="crGo"></button><p id="crMsg" class="small" role="status"></p>' +
+        (FRIENDS ? '<button type="button" id="crForgot" class="link" aria-expanded="false" aria-controls="crForgotMsg">Forgot password?</button><p id="crForgotMsg" role="status"></p>' : "") + '<button type="button" id="crSwap" class="link"></button>' +
         (FRIENDS ? "" : '<button type="button" id="crLocal" class="link">Use on this device only</button>') + "</form>";
       document.body.appendChild(g);
       let joining = false;
       const code = (location.hash.match(/invite=([\w-]+)/) || [])[1] || "";
+      const forgot = (open) => { g.querySelector("#crForgot").setAttribute("aria-expanded", open); g.querySelector("#crForgotMsg").textContent = open ? "Ask Ines to reset it. Ines will send you a temporary password, and you can change it once you’ve signed in." : ""; };
       const set = (j) => {
         joining = j;
         g.querySelector("#crLead").textContent = j ? (FRIENDS ? "Create your account with the invite code Ines sent you." : "Create your account to sync your cards and purchases.") : "Sign in to see your cards and purchases on any device.";
@@ -804,10 +807,11 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
         g.querySelector("#crSwap").textContent = j ? "I already have an account" : "Create an account";
         g.querySelector("#crPw").autocomplete = j ? "new-password" : "current-password";
         g.querySelector("#crPwL").textContent = j ? "Password (8 characters or more)" : "Password";
-        if (FRIENDS) { g.querySelector("#crNote").textContent = j ? "Other friends can’t see your data. Ines runs the database and could open it there. " + COUNTS : "Forgot your password? Ask Ines to reset it.";
+        if (FRIENDS) { g.querySelector("#crNote").textContent = j ? "Other friends can’t see your data. Ines runs the database and could open it there. " + COUNTS : ""; g.querySelector("#crForgot").hidden = j; forgot(false);
           g.querySelector("#crInv").hidden = !j; g.querySelector("#crCode").required = j; }
         msgSet("");
       };
+      if (FRIENDS) g.querySelector("#crForgot").addEventListener("click", (e) => forgot(e.target.getAttribute("aria-expanded") !== "true"));
       g.querySelector("#crSwap").addEventListener("click", () => set(!joining));
       g.querySelector("#crForm").addEventListener("submit", async (e) => {
         e.preventDefault();

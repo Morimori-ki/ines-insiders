@@ -221,11 +221,13 @@
         '<label for="crEmail">Email</label><input id="crEmail" type="email" autocomplete="username" required>' +
         '<label for="crPw" id="crPwL">Password</label><input id="crPw" type="password" autocomplete="current-password" minlength="8" required>' +
         (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><p class="small mute" id="crNote"></p>' : "") +
-        '<button class="primary" type="submit" id="crGo"></button><p id="crMsg" class="small" role="status"></p><button type="button" id="crSwap" class="link"></button>' +
+        '<button class="primary" type="submit" id="crGo"></button><p id="crMsg" class="small" role="status"></p>' +
+        (FRIENDS ? '<button type="button" id="crForgot" class="link" aria-expanded="false" aria-controls="crForgotMsg">Forgot password?</button><p id="crForgotMsg" role="status"></p>' : "") + '<button type="button" id="crSwap" class="link"></button>' +
         (FRIENDS ? "" : '<button type="button" id="crLocal" class="link">Use on this device only</button>') + "</form>";
       document.body.appendChild(g);
       let joining = false;
       const code = (location.hash.match(/invite=([\w-]+)/) || [])[1] || "";
+      const forgot = (open) => { g.querySelector("#crForgot").setAttribute("aria-expanded", open); g.querySelector("#crForgotMsg").textContent = open ? "Ask Ines to reset it. Ines will send you a temporary password, and you can change it once you’ve signed in." : ""; };
       const set = (j) => {
         joining = j;
         g.querySelector("#crLead").textContent = j ? (FRIENDS ? "Create your account with the invite code Ines sent you." : "Create your account to sync your cards and purchases.") : "Sign in to see your cards and purchases on any device.";
@@ -233,10 +235,11 @@
         g.querySelector("#crSwap").textContent = j ? "I already have an account" : "Create an account";
         g.querySelector("#crPw").autocomplete = j ? "new-password" : "current-password";
         g.querySelector("#crPwL").textContent = j ? "Password (8 characters or more)" : "Password";
-        if (FRIENDS) { g.querySelector("#crNote").textContent = j ? "Other friends can’t see your data. Ines runs the database and could open it there. " + COUNTS : "Forgot your password? Ask Ines to reset it.";
+        if (FRIENDS) { g.querySelector("#crNote").textContent = j ? "Other friends can’t see your data. Ines runs the database and could open it there. " + COUNTS : ""; g.querySelector("#crForgot").hidden = j; forgot(false);
           g.querySelector("#crInv").hidden = !j; g.querySelector("#crCode").required = j; }
         msgSet("");
       };
+      if (FRIENDS) g.querySelector("#crForgot").addEventListener("click", (e) => forgot(e.target.getAttribute("aria-expanded") !== "true"));
       g.querySelector("#crSwap").addEventListener("click", () => set(!joining));
       g.querySelector("#crForm").addEventListener("submit", async (e) => {
         e.preventDefault();
