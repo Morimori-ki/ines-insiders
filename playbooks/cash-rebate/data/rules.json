@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26b",
+  "version": "2026-12-26c",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -1972,7 +1972,7 @@
             "octopus"
           ],
           "rate": 0,
-          "label": "Octopus auto top-up: treated as no miles, because Citi's terms don't say"
+          "label": "Octopus auto top-up: treated as no miles (Citi's terms mention it only indirectly)"
         },
         {
           "regionCurrency": "overseas-hkd",
@@ -2013,7 +2013,11 @@
           "kind": "base",
           "label": "Basic 0.4% +FUN Dollars",
           "rate": 0.004,
-          "when": {},
+          "when": {
+            "notPayment": [
+              "billpay"
+            ]
+          },
           "sources": [
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf",
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
@@ -2028,6 +2032,9 @@
           "when": {
             "category": [
               "tuition"
+            ],
+            "notPayment": [
+              "billpay"
             ]
           },
           "cap": {
@@ -2045,6 +2052,38 @@
             "https://www.mrmiles.hk/hang-seng-student/"
           ],
           "note": "2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
+          "roundDown": true
+        },
+        {
+          "id": "cuhk-tuition-ebanking",
+          "kind": "bonus",
+          "label": "Tuition through Hang Seng e-Banking 2.4% (capped at $200 per half-year)",
+          "rate": 0.024,
+          "when": {
+            "category": [
+              "tuition"
+            ],
+            "payment": [
+              "billpay"
+            ]
+          },
+          "cap": {
+            "spend": 10000,
+            "per": "half",
+            "pool": "cuhk-tuition",
+            "label": "Tuition extra 2%",
+            "weight": 1.2
+          },
+          "valid": {
+            "to": "2026-12-31"
+          },
+          "needsRegistration": false,
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf",
+            "https://www.mrmiles.hk/hang-seng-student/"
+          ],
+          "note": "Through e-Banking the 2.4% doesn't include the basic 0.4% (tuition offer, clause 4), and bills paid through e-Banking earn no basic +FUN Dollars (+FUN terms, clause 3). So it stops at $200 a phase. 2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
           "roundDown": true
         }
       ],
@@ -2099,7 +2138,7 @@
             "insurance"
           ],
           "rate": 0.004,
-          "label": "Bills and insurance charged straight to the card earn basic 0.4% (nothing through e-Banking)",
+          "label": "Bills and insurance charged straight to the card: counted at basic 0.4%, because Hang Seng's terms don't name them",
           "sources": [
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
           ]
@@ -3345,7 +3384,8 @@
             "pool": "dbs-eminent-vs-5",
             "label": "Dining, medical, sport 5%"
           },
-          "note": "One purchase must be HK$300 or more. Food counters in hotels, banquets, department stores, clubs and vets don't count. DBS decides by merchant code."
+          "note": "One purchase must be HK$300 or more. Food counters in hotels, banquets, department stores, clubs and vets don't count. DBS decides by merchant code.",
+          "registrationNextDay": true
         },
         {
           "kind": "bonus",
@@ -3365,13 +3405,61 @@
           "id": "dbs-eminent-vs-1",
           "label": "Other shopping 1% (first HK$20,000 a month)",
           "rate": 0.006,
-          "when": {},
+          "when": {
+            "not": {
+              "minAmount": 300,
+              "any": [
+                {
+                  "category": [
+                    "dining"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "decathlon",
+                    "nike",
+                    "adidas",
+                    "lululemon",
+                    "under armour",
+                    "new balance",
+                    "asics",
+                    "puma",
+                    "skechers",
+                    "columbia",
+                    "marathon sports",
+                    "gigasports",
+                    "royal sporting house",
+                    "pure",
+                    "snap fitness",
+                    "square fitness",
+                    "anytime fitness",
+                    "24/7 fitness",
+                    "fitness",
+                    "gym",
+                    "clinic",
+                    "doctor",
+                    "dentist",
+                    "dental",
+                    "hospital",
+                    "medical",
+                    "診所",
+                    "醫生",
+                    "牙醫",
+                    "醫院",
+                    "健身"
+                  ]
+                }
+              ]
+            }
+          },
           "cap": {
             "spend": 20000,
             "per": "month",
             "pool": "dbs-eminent-vs-1",
             "label": "Other shopping 1%"
-          }
+          },
+          "note": "Dining, medical, sportswear and gym spending of HK$300 or more never earns this 1%: above the 5% cap it drops to the basic 0.4% (2026 terms, clause 5).",
+          "registrationNextDay": true
         }
       ],
       "exclude": [
@@ -3429,7 +3517,7 @@
           "per": "month",
           "pool": "dbs-ewallet",
           "label": "DBS e-wallet and Octopus limit",
-          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Apple Pay, Google Pay and Samsung Pay don't count as e-wallets. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder. Eminent's 5% and 1% pay on e-wallets within that HK$5,000, but not on Octopus auto top-up (2026 terms, clauses 5 to 7).",
+          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Paying a shop by Apple Pay, Google Pay or Samsung Pay isn't e-wallet spending, but topping up Octopus through them is. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder. Eminent's 5% and 1% pay on e-wallets within that HK$5,000, but not on Octopus auto top-up (2026 terms, clauses 5 to 7).",
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
           ]
@@ -3526,7 +3614,8 @@
             "pool": "dbs-eminent-pt-5",
             "label": "Dining, medical, sport 5%"
           },
-          "note": "One purchase must be HK$300 or more. Food counters in hotels, banquets, department stores, clubs and vets don't count. DBS decides by merchant code."
+          "note": "One purchase must be HK$300 or more. Food counters in hotels, banquets, department stores, clubs and vets don't count. DBS decides by merchant code.",
+          "registrationNextDay": true
         },
         {
           "kind": "bonus",
@@ -3546,13 +3635,61 @@
           "id": "dbs-eminent-pt-1",
           "label": "Other shopping 1% (first HK$15,000 a month)",
           "rate": 0.006,
-          "when": {},
+          "when": {
+            "not": {
+              "minAmount": 300,
+              "any": [
+                {
+                  "category": [
+                    "dining"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "decathlon",
+                    "nike",
+                    "adidas",
+                    "lululemon",
+                    "under armour",
+                    "new balance",
+                    "asics",
+                    "puma",
+                    "skechers",
+                    "columbia",
+                    "marathon sports",
+                    "gigasports",
+                    "royal sporting house",
+                    "pure",
+                    "snap fitness",
+                    "square fitness",
+                    "anytime fitness",
+                    "24/7 fitness",
+                    "fitness",
+                    "gym",
+                    "clinic",
+                    "doctor",
+                    "dentist",
+                    "dental",
+                    "hospital",
+                    "medical",
+                    "診所",
+                    "醫生",
+                    "牙醫",
+                    "醫院",
+                    "健身"
+                  ]
+                }
+              ]
+            }
+          },
           "cap": {
             "spend": 15000,
             "per": "month",
             "pool": "dbs-eminent-pt-1",
             "label": "Other shopping 1%"
-          }
+          },
+          "note": "Dining, medical, sportswear and gym spending of HK$300 or more never earns this 1%: above the 5% cap it drops to the basic 0.4% (2026 terms, clause 5).",
+          "registrationNextDay": true
         }
       ],
       "exclude": [
@@ -3610,7 +3747,7 @@
           "per": "month",
           "pool": "dbs-ewallet",
           "label": "DBS e-wallet and Octopus limit",
-          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Apple Pay, Google Pay and Samsung Pay don't count as e-wallets. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder. Eminent's 5% and 1% pay on e-wallets within that HK$5,000, but not on Octopus auto top-up (2026 terms, clauses 5 to 7).",
+          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Paying a shop by Apple Pay, Google Pay or Samsung Pay isn't e-wallet spending, but topping up Octopus through them is. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder. Eminent's 5% and 1% pay on e-wallets within that HK$5,000, but not on Octopus auto top-up (2026 terms, clauses 5 to 7).",
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
           ]
@@ -3687,7 +3824,9 @@
             "https://www.mrmiles.hk/dbs-black-card-world-master/",
             "https://flyformiles.hk/3009/dbs-black-world-mastercard"
           ],
-          "note": "Extra capped at DBS$240 a month and DBS$2,880 for 2026."
+          "note": "Extra capped at DBS$240 a month and DBS$2,880 for 2026.",
+          "goalPer": "month",
+          "registrationNextDay": true
         }
       ],
       "exclude": [
@@ -3745,7 +3884,7 @@
           "per": "month",
           "pool": "dbs-ewallet",
           "label": "DBS e-wallet and Octopus limit",
-          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Apple Pay, Google Pay and Samsung Pay don't count as e-wallets. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder.",
+          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Paying a shop by Apple Pay, Google Pay or Samsung Pay isn't e-wallet spending, but topping up Octopus through them is. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder.",
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
           ]
@@ -3836,7 +3975,7 @@
             ]
           },
           "cap": {
-            "spend": 15972,
+            "spend": 15971.83,
             "per": "statement",
             "pool": "citi-rw",
             "label": "Extra points, counted as 8.1X shopping"
@@ -3864,7 +4003,7 @@
             ]
           },
           "cap": {
-            "spend": 15972,
+            "spend": 15971.83,
             "per": "statement",
             "pool": "citi-rw",
             "weight": 0.23943661971830987,
@@ -3899,7 +4038,7 @@
             "octopus"
           ],
           "rate": 1,
-          "label": "Octopus auto top-up earns the basic point only"
+          "label": "Octopus auto top-up: counted at the basic point only (Citi's terms exclude it from extra points)"
         },
         {
           "payment": [
@@ -4145,7 +4284,7 @@
             "octopus"
           ],
           "rate": 0,
-          "label": "Octopus auto top-up earns nothing since 28 June 2026"
+          "label": "Octopus auto top-up earns nothing"
         },
         {
           "payment": [
