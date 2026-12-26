@@ -507,7 +507,7 @@
         if (seen.has(c.id + "|" + key)) continue; // rules sharing one cap (e.g. Red 8% HK + Japan/Korea) show once
         seen.add(c.id + "|" + key);
         const u = used[key] || 0;
-        out.push({ card: c.id, name: c.name, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).published || (r.valid || {}).to || null, assumedTo: (r.valid || {}).published ? r.valid.to : null });
+        out.push({ card: c.id, name: c.name, pool: key, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).published || (r.valid || {}).to || null, assumedTo: (r.valid || {}).published ? r.valid.to : null });
       }
     }
     return out;

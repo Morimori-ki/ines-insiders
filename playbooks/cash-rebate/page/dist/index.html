@@ -211,6 +211,10 @@ h2.sp{margin-top:48px}
     </form>
   </div>
 
+  <h2 class="sp">Spending caps</h2>
+  <p class="intro" id="capsNote">What’s left of each capped bonus, from the purchases you logged.</p>
+  <div id="caps"></div>
+
   <h2 class="sp" id="offersH">Offers</h2>
   <p class="intro" id="offersNote"></p>
   <div id="offers"></div>
@@ -226,10 +230,6 @@ h2.sp{margin-top:48px}
       <div class="ownbtn"><button type="submit" class="primary">Add offer</button><button type="button" id="ownCancel" class="link">Cancel</button></div>
     </form>
   </div>
-
-  <h2 class="sp">Spending caps</h2>
-  <p class="intro" id="capsNote">What’s left of each capped bonus, from the purchases you logged.</p>
-  <div id="caps"></div>
 
   <h2 class="sp">Import a statement</h2>
   <p class="intro">Adds its purchases to your log, then checks the rewards the bank gave you.</p>
@@ -532,7 +532,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 .k1{--k:light-dark(#1f8050,#35a06c)}.k2{--k:light-dark(#4f5fc8,#7486ea)}.k3{--k:light-dark(#c0600f,#e07a2a)}.k4{--k:light-dark(#0a7799,#2a9cc0)}.k5{--k:light-dark(#7a9a10,#86a823)}.k6{--k:light-dark(#8447ad,#a86fd0)}.k7{--k:light-dark(#d4596f,#e06c80)}.k8{--k:light-dark(#a88400,#b59212)}.k9{--k:light-dark(#5c6b61,#a9b8ad)}.k0{--k:light-dark(#8b9a8f,#7c8f82)}
 /* wallet */
 #v-wallet h2.sp{margin:32px calc(50% - 50vw) 0;padding:22px calc(50vw - 50%) 0;border-top:1px solid var(--line)}
-.cardrow,.meter{border-color:var(--line)}.meter:last-child{border:0}.cardrow:last-child,.cardrow.has,.cardsub:last-child{border:0}.cardrow{padding:2px 0}.cardsub{margin:0 0 0 16px;padding:0 0 14px}.cardsub+.cardrow{border-top:1px solid var(--line)}.cardsub .choice{margin:0 0 12px;padding:0}.cardsub .choice:last-child{margin:0}.cardsub label{margin:0 0 4px}.cardsub select{width:100%}#v-settings .row2{align-items:stretch}#v-settings .row2>*{min-height:52px;box-sizing:border-box}#v-settings .row2>div{display:flex;flex-direction:column;justify-content:flex-end}
+.cardrow,.meter{border-color:var(--line)}.meter:last-child{border:0}.cardrow:last-child,.cardrow.has,.cardsub:last-child{border:0}.cardrow{padding:2px 0}.cardrow>span{flex:1;min-width:0}.picked{display:block}.cardrow:has(.picked){padding:8px 0}.cardsub{margin:0 0 0 16px;padding:0 0 14px}.cardsub+.cardrow{border-top:1px solid var(--line)}.cardsub .choice{margin:0 0 12px;padding:0}.cardsub .choice:last-child{margin:0}.cardsub label{margin:0 0 4px}.cardsub select{width:100%}#v-settings .row2{align-items:stretch}#v-settings .row2>*{min-height:52px;box-sizing:border-box}#v-settings .row2>div{display:flex;flex-direction:column;justify-content:flex-end}
 .addcard>button,.file{width:100%;justify-content:center;min-height:50px;background-color:var(--card);border:1.5px solid var(--edge);border-radius:16px;font-size:16px;font-weight:700}
 .offer,.oopen{border-top:1px solid var(--line)}.intro{font-size:15px;color:var(--mute);margin-top:4px}
 .pbar{height:12px;border-radius:6px;background:var(--card);box-shadow:0 0 0 1px var(--edge);margin:8px 1px 6px!important}.pbar i{border-radius:6px;background:light-dark(#2f7a55,#5bbd86)!important}
@@ -1051,7 +1051,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
         if (seen.has(c.id + "|" + key)) continue; // rules sharing one cap (e.g. Red 8% HK + Japan/Korea) show once
         seen.add(c.id + "|" + key);
         const u = used[key] || 0;
-        out.push({ card: c.id, name: c.name, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).published || (r.valid || {}).to || null, assumedTo: (r.valid || {}).published ? r.valid.to : null });
+        out.push({ card: c.id, name: c.name, pool: key, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).published || (r.valid || {}).to || null, assumedTo: (r.valid || {}).published ? r.valid.to : null });
       }
     }
     return out;
@@ -1861,11 +1861,12 @@ $("#ledger").addEventListener("change", (e) => {
 
 function renderCaps() {
   const d = $("#fDate").value || today();
-  const caps = E.capStatus(RULES, profile.wallet, cardTx(), effSettings(), d).filter((c) => c.active);
+  const caps = []; // a cap shared by several cards (extra 5X, Travel Guru) shows once, with their names
+  for (const c of E.capStatus(RULES, profile.wallet, cardTx(), effSettings(), d).filter((x) => x.active)) { const same = caps.find((x) => x.pool === c.pool); if (same) same.names.push(c.name); else caps.push(Object.assign({ names: [c.name] }, c)); }
   const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
   const dt = (x) => { const [y, m, dd] = x.split("-").map(Number); return dd + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + " " + y; };
   const perTxt = { month: "resets every month", year: "resets every year", april: "resets every 1 April", half: "resets every half-year", promo: "for the whole offer", statement: "resets every statement" };
-  $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="meter"><div class="rq"><span><span class="small mute">' + esc(c.name) + "</span><br><strong>" + esc(c.label.replace(/\s*\(.*?\)/g, "")) + '</strong></span><span class="num">' + m0(c.left) + ' left</span></div><div class="pbar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small mute">' + m0(c.used) + " of " + m0(c.cap) + " used · " + (perTxt[c.per] || "") + (c.validTo ? " · bank terms run to " + esc(dt(c.validTo)) + (c.assumedTo ? ", assumed to continue" : "") : "") + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards today.</p>';
+  $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="meter"><div class="rq"><span><span class="small mute">' + esc(c.names.join(", ").replace(/, ([^,]*)$/, " and $1")) + (c.names.length > 1 ? " (shared)" : "") + "</span><br><strong>" + esc(c.label.replace(/\s*\(.*?\)/g, "")) + '</strong></span><span class="num">' + m0(c.left) + ' left</span></div><div class="pbar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small mute">' + m0(c.used) + " of " + m0(c.cap) + " used · " + (perTxt[c.per] || "") + (c.validTo ? " · bank terms run to " + esc(dt(c.validTo)) + (c.assumedTo ? ", assumed to continue" : "") : "") + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards today.</p>';
 }
 
 let editingReg = null; // offer id whose registration date is being edited
@@ -1973,22 +1974,29 @@ function promoteRequests() {
   if (!add.length) return false;
   profile.wallet = [...new Set([...profile.wallet, ...add])]; profile.cardRequests = left; saveProfile(); return true;
 }
+let editCard = null; // the card whose options are open in Wallet
 function renderWallet() {
   if (promoteRequests()) render();
+  const at = (document.activeElement || {}).id; // a save redraws the list: keep the keyboard on the same dropdown
   const mine = profile.wallet.map((id) => RULES.cards.find((c) => c.id === id)).filter(Boolean);
   const reqs = profile.cardRequests || [];
-  // Cards of one bank stay together, and what you picked at the bank (extra 5X, Travel Guru) sits under the card it belongs to (Agnes, 26 Dec 2026)
+  // Cards of one bank stay together. A card with options shows what you picked, and Edit opens them (Agnes, 26 Dec 2026)
   const banks = [...new Set(mine.map((c) => c.issuer))], rows = banks.flatMap((k) => mine.filter((c) => c.issuer === k)), sub = {};
-  for (const [k, c] of Object.entries(RULES.choices || {})) { const on = rows.filter((x) => x.earn.some((e) => e.choice && e.choice.key === k)); if (on.length) (sub[on[on.length - 1].id] = sub[on[on.length - 1].id] || []).push([k, c, on]); }
+  for (const [k, c] of Object.entries(RULES.choices || {})) { const on = rows.filter((x) => x.earn.some((e) => e.choice && e.choice.key === k)); for (const x of on) (sub[x.id] = sub[x.id] || []).push([k, c, on]); }
+  const brief = (t) => t.replace(/\s*\(.*\)/, "").split(":")[0];
+  const picked = (c) => [...(sub[c.id] || []).map(([k, d]) => brief(d.label) + ": " + brief(d.options[(profile.settings.choices || {})[k] ?? d.default] || "")), ...(byStatement(c) ? ["Statement date: " + (closeOf(c.id) ? "day " + closeOf(c.id) : "not set")] : [])];
   const stmt = (c) => { const v = closeOf(c.id); return '<div class="choice"><label for="st-' + esc(c.id) + '">Statement date</label><select id="st-' + esc(c.id) + '" data-stmt="' + esc(c.id) + '"><option value="0">Not set (month end)</option>' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '"' + (i + 1 === v ? " selected" : "") + ">Day " + (i + 1) + " of the month</option>").join("") + "</select></div>"; };
   const choice = ([k, c, on]) => { const v = (profile.settings.choices || {})[k] ?? c.default; return '<div class="choice"><label for="ch-' + esc(k) + '">' + esc(c.label) + (on.length > 1 ? on.length === rows.filter((x) => x.issuer === on[0].issuer).length ? " (all " + esc(on[0].issuer) + " cards)" : " (" + esc(on.map((x) => x.name).join(", ").replace(/, ([^,]*)$/, " and $1")) + ")" : "") + '</label><select id="ch-' + esc(k) + '" data-choice="' + esc(k) + '">' + Object.entries(c.options).map(([o, t]) => '<option value="' + esc(o) + '"' + (o === v ? " selected" : "") + ">" + esc(t) + "</option>").join("") + "</select></div>"; };
-  $("#walletList").innerHTML = rows.map((c) => '<div class="cardrow' + (sub[c.id] || byStatement(c) ? " has" : "") + '"><span>' + esc(c.name) + netTag(c) + '</span><button type="button" class="link" data-rmcard="' + esc(c.id) + '">Remove</button></div>' + (sub[c.id] || byStatement(c) ? '<div class="cardsub">' + (sub[c.id] || []).map(choice).join("") + (byStatement(c) ? stmt(c) : "") + "</div>" : "")).join("") +
+  $("#walletList").innerHTML = rows.map((c) => { const opts = picked(c), open = opts.length && editCard === c.id;
+    return '<div class="cardrow' + (open ? " has" : "") + '"><span>' + esc(c.name) + netTag(c) + (open ? "" : opts.map((t) => '<span class="small mute picked">' + esc(t) + "</span>").join("")) + '</span>' + (opts.length ? '<button type="button" class="link" data-editcard="' + esc(c.id) + '" aria-expanded="' + !!open + '" aria-label="' + (open ? "Done with " : "Edit ") + esc(c.name) + '">' + (open ? "Done" : "Edit") + "</button>" : "") + '<button type="button" class="link" data-rmcard="' + esc(c.id) + '" aria-label="Remove ' + esc(c.name) + '">Remove</button></div>' + (open ? '<div class="cardsub">' + (sub[c.id] || []).map(choice).join("") + (byStatement(c) ? stmt(c) : "") + "</div>" : ""); }).join("") +
     reqs.map((r, i) => '<div class="cardrow pending"><span>' + esc(r.name) + ' <span class="small warn">Being set up</span><br><span class="small mute">Its terms, fees and offers are being checked. It switches on here by itself.</span></span><button type="button" class="link" data-rmreq="' + i + '">Cancel</button></div>').join("") ||
     '<p class="mute">Add the cards you hold, and every purchase is compared across them.</p>';
+  if (at && /^(ch|st)-/.test(at) && $("#" + at)) $("#" + at).focus({ preventScroll: true });
   $("#cardPick").innerHTML = RULES.cards.filter((c) => !profile.wallet.includes(c.id)).map((c) => '<div class="cardrow"><span>' + esc(c.name) + netTag(c) + '</span><button type="button" class="link" data-addcard="' + esc(c.id) + '" aria-label="Add ' + esc(c.name) + '">Add</button></div>').join("");
 }
 $("#walletList").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.editcard) { const id = b.dataset.editcard; editCard = editCard === id ? null : id; renderWallet(); const n = $('[data-editcard="' + id + '"]'); if (n) n.focus({ preventScroll: true }); return; }
   if (b.dataset.rmcard) { const c = RULES.cards.find((x) => x.id === b.dataset.rmcard); if (!confirm("Remove " + (c ? c.name : "this card") + " from your cards? Purchases you logged with it stay in your log.")) return; profile.wallet = profile.wallet.filter((x) => x !== b.dataset.rmcard); }
   else if (b.dataset.rmreq !== undefined) { const r = [...(profile.cardRequests || [])]; r.splice(+b.dataset.rmreq, 1); profile.cardRequests = r; }
   else return;
