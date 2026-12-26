@@ -1966,7 +1966,7 @@ function renderLedger() {
     const u = RULES.units[r.unit] || {}, U = unitTxt(r.unit), out = [];
     for (const l of r.lines) { const c = (l.label.match(/\(((?:HK\$300\+|Hong Kong stores|Japan|overseas shops|first|about|capped|extra capped)[^()]*)\)$/) || [])[1]; if (c) out.push(lineName(l) + ": " + c.replace(/^about/, "up to about") + "."); }
     if (r.units) {
-      out.push([byMiles(r.unit) && !/^(MILE|CXM)$/.test(r.unit) && !(U.app && r.card === w.card) ? "You earn " + U.full(r.units) + "." : "", U.worth() ? U.worth() + "." : "", perMile(r.unit) ? u.limits || "" : ""].filter(Boolean).join(" "));
+      out.push([byMiles(r.unit) && !/^(MILE|CXM)$/.test(r.unit) && !(U.app && r.card === w.card) ? "You earn " + U.full(r.units) + "." : "", U.worth() ? U.worth() + "." : "", perMile(r.unit) && u.limits ? (u.transferFee ? "* " : "") + u.limits : ""].filter(Boolean).join(" "));
       if (byMiles(r.unit)) out.push("Each mile is counted as HK$" + mv.toFixed(2) + ", this app’s estimate" + (u.mileFee ? ", less the bank’s HK$" + u.mileFee.toFixed(2) + " fee" : "") + "." + (u.cash ? " Taken as cash, you get " + money(r.units * u.cash - r.fee) + (r.fee ? " after fees." : ".") : ""));
       const moU = r.lines.filter((l) => l.merchantOffer).reduce((t, l) => t + (l.units || 0), 0);
       if (U.app && r.card === w.card) out.push("The " + U.bank + " app should show " + U.app(r.credited) + "." + (U.why && (r.unit === "CPT" || Math.abs(r.credited - (r.units - moU)) > 0.004) ? " " + U.why : "") + (moU ? " The offer’s " + U.short(moU) + " comes later." : ""));
@@ -1992,7 +1992,8 @@ function renderLedger() {
   const topV = sureV + tgIf.reduce((s, t) => s + t.gain.value, 0);
   // The same rewards as miles, second to the HK$ (Agnes, 25 Dec 2026). Fees are paid in HK$ whichever way the reward is taken.
   const wMiles = (w.units * perMile(w.unit)) + tgMine.reduce((s, t) => s + (t.gain.unit && t.gain.unit !== "HKD" ? t.gain.units * perMile(t.gain.unit) : 0), 0);
-  const orMiles = !w.units ? "No rewards on this" : perMile(w.unit) ? "or " + nf(wMiles) + " Asia Miles" + [w.fee ? "the " + money(w.fee) + " fee" : "", (RULES.units[w.unit] || {}).transferFee ? "HK$" + RULES.units[w.unit].transferFee + " per transfer" : ""].filter(Boolean).map((t, i) => (i ? " and " : ", less ") + t).join("") : "Can’t be turned into miles";
+  const hasTfee = !!(RULES.units[w.unit] || {}).transferFee;
+  const orMiles = !w.units ? "No rewards on this" : perMile(w.unit) ? "or " + nf(wMiles) + " Asia Miles" + (hasTfee ? "*" : "") + (w.fee ? " · " + money(w.fee) + " FX fee" : "") : "Can’t be turned into miles";
   const tshort = (t) => tname(t).split(":")[0].trim();
   // Reminder sits below the buttons, Appendix below it (Ines, 20 Dec 2026; UX review CORE-03)
   const whole = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
@@ -2019,7 +2020,10 @@ function renderLedger() {
         const o = openOffers.find((q) => (x.merchantOffers || []).some((m) => m.id === q.id && (m.units || m.hkd))) ||
           openOffers.find((q) => x.lines.some((l) => (c.earn.find((e) => e.id === l.id) || {}).registration === q.id)) ||
           openOffers.find((q) => xTg.some((t) => t.promo === q.id));
+        const tgtHit = xTg.find((t) => t.promo === (o && o.id));
+        const tgtCond = tgtHit && !tSure(tgtHit);
         if (o && o.register.nextDay) html += '<p class="tip">Register for <strong>' + esc(o.title) + "</strong>. From the next day, a purchase like this earns " + money(xTot) + (x.card === w.card ? " on this card" : " on <strong>" + esc(x.name) + "</strong>") + '. <a href="#offers">See the offer</a></p>';
+        else if (o && tgtCond) html += '<p class="tip">Register for <strong>' + esc(o.title) + "</strong> before you pay — " + (x.card === w.card ? "this card" : "<strong>" + esc(x.name) + "</strong>") + " could earn up to " + money(xTot) + "* once you hit the " + whole(tgtHit.target) + ' spend target. <a href="#offers">See the offer</a></p>';
         else if (o) html += '<p class="tip">Register for <strong>' + esc(o.title) + "</strong> before you pay and " + (x.card === w.card ? "this card" : "<strong>" + esc(x.name) + "</strong>") + " earns " + money(xTot) + '. <a href="#offers">See the offer</a></p>';
       }
     }
