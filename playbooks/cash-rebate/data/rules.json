@@ -4668,7 +4668,12 @@
                   "boarding",
                   "pet hotel",
                   "寵物美容",
-                  "寵物酒店"
+                  "寵物酒店",
+                  "pet spa",
+                  "pet salon",
+                  "寄養",
+                  "善終",
+                  "寵物沙龍"
                 ]
               }
             ]
@@ -4762,7 +4767,12 @@
                     "boarding",
                     "pet hotel",
                     "寵物美容",
-                    "寵物酒店"
+                    "寵物酒店",
+                    "pet spa",
+                    "pet salon",
+                    "寄養",
+                    "善終",
+                    "寵物沙龍"
                   ]
                 }
               ]
@@ -4852,7 +4862,7 @@
           },
           "registration": "dbs-eminent-2027",
           "label": "DBS Eminent e-wallet limit from February 2027",
-          "note": "2027 terms: for registered Eminent cards, e-wallet payments, e-wallet top-ups and Octopus top-ups through Apple, Google or Samsung Pay earn on the first HK$5,000 a month until 31 January 2027 and the first HK$3,000 from 1 February 2027. Octopus auto top-up stays under the DBS$ terms' HK$5,000.",
+          "note": "2027 terms: for registered Eminent cards, e-wallet payments, e-wallet top-ups and Octopus top-ups through Apple, Google or Samsung Pay earn on the first HK$5,000 a month until 31 January 2027 and the first HK$3,000 from 1 February 2027. Octopus auto top-up stays under the DBS$ terms' HK$5,000. The terms don't say whether the limit is per card or per person; the app shares it across Eminent cards, the cautious reading. DBS counts by posting date, the app by purchase date.",
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf"
           ],
@@ -5140,7 +5150,12 @@
                   "boarding",
                   "pet hotel",
                   "寵物美容",
-                  "寵物酒店"
+                  "寵物酒店",
+                  "pet spa",
+                  "pet salon",
+                  "寄養",
+                  "善終",
+                  "寵物沙龍"
                 ]
               }
             ]
@@ -5234,7 +5249,12 @@
                     "boarding",
                     "pet hotel",
                     "寵物美容",
-                    "寵物酒店"
+                    "寵物酒店",
+                    "pet spa",
+                    "pet salon",
+                    "寄養",
+                    "善終",
+                    "寵物沙龍"
                   ]
                 }
               ]
@@ -5324,7 +5344,7 @@
           },
           "registration": "dbs-eminent-2027",
           "label": "DBS Eminent e-wallet limit from February 2027",
-          "note": "2027 terms: for registered Eminent cards, e-wallet payments, e-wallet top-ups and Octopus top-ups through Apple, Google or Samsung Pay earn on the first HK$5,000 a month until 31 January 2027 and the first HK$3,000 from 1 February 2027. Octopus auto top-up stays under the DBS$ terms' HK$5,000.",
+          "note": "2027 terms: for registered Eminent cards, e-wallet payments, e-wallet top-ups and Octopus top-ups through Apple, Google or Samsung Pay earn on the first HK$5,000 a month until 31 January 2027 and the first HK$3,000 from 1 February 2027. Octopus auto top-up stays under the DBS$ terms' HK$5,000. The terms don't say whether the limit is per card or per person; the app shares it across Eminent cards, the cautious reading. DBS counts by posting date, the app by purchase date.",
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf"
           ],
@@ -5515,6 +5535,27 @@
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
           ]
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet-black-2027",
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-01-31"
+          },
+          "registration": "dbs-black-2027",
+          "rule": "db-fx-extra-2027",
+          "label": "DBS Black e-wallet limit for the extra miles, January 2027",
+          "note": "2027 terms: from 1 February 2027 only the first HK$3,000 of e-wallet spending a month counts toward the HK$20,000 goal and the extra miles (HK$5,000 in January). The DBS$ terms still pay the basic rate on the first HK$5,000.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/TNC_Black_MC_Overseas_HKD2_1_Mile_2027_ENG.pdf"
+          ],
+          "registrationNextDay": true
         },
         {
           "payment": [

@@ -3647,6 +3647,66 @@
           "amount": 20000
         }
       ]
+    },
+    {
+      "id": "black-goal-after-octopus-feb-2027",
+      "why": "HK$4,000 of Octopus auto top-up uses the DBS$ limit but not the goal's own: 3,000 e-wallet + 17,000 yen reaches 20,000. DBS$408 = 8,500 miles = 850, less 331.50",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-02-20",
+        "amount": 17000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 518.5
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2027-02-03",
+          "amount": 4000,
+          "payment": "octopus"
+        },
+        {
+          "card": "dbs-black",
+          "date": "2027-02-05",
+          "amount": 3000,
+          "payment": "ewallet"
+        }
+      ]
+    },
+    {
+      "id": "eminent-2027-pet-boarding",
+      "why": "Boarding is not in the terms: 1% = DBS$5 on HK$500 = 5.56",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 500,
+        "merchant": "寵物寄養"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 5.56
+        }
+      }
     }
   ],
   "promoCases": [

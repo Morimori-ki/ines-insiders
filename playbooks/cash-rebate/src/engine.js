@@ -164,11 +164,11 @@
     let tightest = null;
     for (const x of limits) if (!x.l.rule && x.left < amt) { amt = x.left; tightest = x.l; }
     for (const x of limits) {
-      const n = Math.min(amt, x.left);
+      const n = Math.min(x.l.rule ? p.amount : amt, x.left); // a goal has its own count, whatever the basic rate has left
       if (x.l.rule) ruleAmt[x.l.rule] = n;
       allocations.push({ poolKey: x.key, spend: n });
     }
-    if (tightest) warnings.push("Only HK$" + round2(amt).toLocaleString("en-US") + " of this purchase earns: e-wallets and Octopus top-ups stop earning after HK$" + tightest.spend.toLocaleString("en-US") + " a month.");
+    if (tightest) warnings.push("Only HK$" + round2(amt).toLocaleString("en-US") + " of this purchase earns: " + (tightest.payment.includes("octopus") ? "e-wallets and Octopus top-ups" : "e-wallets") + " stop earning after HK$" + tightest.spend.toLocaleString("en-US") + " a month.");
 
     if (ex) {
       const r = ex.rate || 0;
@@ -203,6 +203,7 @@
           if (goal.spend < min) lifted = goal.lift;
         }
         if (!hit && !lifted) continue;
+        if (hit && amtR < p.amount) warnings.push(r.label + ": only HK$" + round2(amtR).toLocaleString("en-US") + " of this purchase counts, because of the monthly e-wallet limit.");
         if (!isActive(r, date)) {
           if (r.valid && r.valid.to && date > r.valid.to && !card.earn.some((o) => o !== r && o.kind === "bonus" && isActive(o, date) && o.cap && r.cap && o.cap.pool === r.cap.pool))
             { warnings.push(r.label + " ended on " + dayText(r.valid.to) + ": the next terms are not published yet."); if (!r.registration || (settings.registrations || {})[r.registration]) ended.push({ label: r.label, on: r.valid.to }); }

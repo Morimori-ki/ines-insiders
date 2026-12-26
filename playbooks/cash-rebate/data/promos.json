@@ -1413,7 +1413,7 @@
         "url": "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate",
         "early": {
           "by": "2026-12-31",
-          "text": "by 31 Dec to count from 1 Jan"
+          "text": "by 31 Dec, even if you registered for 2026, to count from 1 Jan"
         },
         "nextDay": true
       },
@@ -1429,8 +1429,8 @@
           "text": "Register again even if you registered for 2026. Registering from 17 to 31 December 2026 counts from 1 January 2027; during 2027 it counts from the next day. Register each card."
         },
         {
-          "who": "tip",
-          "text": "Same rates and caps as 2026. New: pet shops, pet food and supplies, and vets earn the 5% on purchases of HK$300 or more. From 1 February 2027 e-wallets earn on the first HK$3,000 a month instead of HK$5,000."
+          "who": "you",
+          "text": "New in 2027: pet shops and vets count for the 5%. From 1 Feb, e-wallets earn on the first HK$3,000 a month, not HK$5,000."
         }
       ],
       "checked": {
@@ -1452,7 +1452,7 @@
       "register": {
         "required": true,
         "where": "DBS Card+ app",
-        "by": "2026-12-31",
+        "by": "2026-12-30",
         "beforeSpend": true,
         "url": "https://www.dbs.com.hk/personal/promotion/black-mc-cvp",
         "nextDay": true
@@ -1492,7 +1492,7 @@
         "url": "https://www.dbs.com.hk/personal/promotion/black-mc-cvp",
         "early": {
           "by": "2026-12-31",
-          "text": "by 31 Dec (closed on 30 Dec) to count from 1 Jan"
+          "text": "by 31 Dec (closed on 30 Dec), even if you registered for 2026, to count from 1 Jan"
         },
         "nextDay": true
       },
@@ -1508,8 +1508,8 @@
           "text": "Register again even if you registered for 2026. Registering from 17 to 31 December 2026 counts from 1 January 2027; during 2027 it counts from the next day. Registration is closed on 30 December 2026."
         },
         {
-          "who": "tip",
-          "text": "Same rate and caps as 2026: HK$20,000 a calendar month unlocks it, up to DBS$240 extra a month. From 1 February 2027 only the first HK$3,000 of e-wallet spending a month counts, instead of HK$5,000."
+          "who": "you",
+          "text": "From 1 Feb, only the first HK$3,000 of e-wallet spending a month counts toward the HK$20,000 and the extra miles, not HK$5,000."
         }
       ],
       "checked": {

@@ -368,6 +368,20 @@
         "merchant": "Pet food",
         "amount": 400
       }
+    },
+    {
+      "text": "top up Octopus 500 with Apple Pay",
+      "expect": {
+        "payment": "ewallet_topup",
+        "amount": 500
+      }
+    },
+    {
+      "text": "Octopus top up 500",
+      "expect": {
+        "payment": "octopus",
+        "amount": 500
+      }
     }
   ]
 }
