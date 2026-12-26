@@ -39,13 +39,19 @@
     [/agoda/i, "Agoda", "travel", "online", true], [/booking\.com|\bbooking\b/i, "Booking.com", "travel", "online", true], [/airbnb/i, "Airbnb", "travel", "online", true],
     [/trip\.com|攜程/i, "Trip.com", "travel", "online"], [/klook/i, "Klook", "travel", "online"], [/cathay|國泰/i, "Cathay Pacific", "travel"], [/hk ?express|香港快運/i, "HK Express", "travel"],
     [/\buber/i, "Uber", "travel", "online", true], [/netflix/i, "Netflix", "shopping", "online", true], [/spotify/i, "Spotify", "shopping", "online", true],
-    [/xiaomi|小米/i, "Xiaomi", "shopping"], [/sogo|崇光/i, "SOGO", "shopping"], [/k11/i, "K11", "shopping"],
+    [/xiaomi|小米/i, "Xiaomi", "shopping"], [/sogo|崇光/i, "SOGO", "shopping"],
+    [/k11 ?musea/i, "K11 MUSEA", "shopping"], [/k11 ?art ?mall/i, "K11 Art Mall", "shopping"], [/k11/i, "K11", "shopping"],
+    [/sportshouse|運動家|运动家/i, "Sportshouse", "shopping"], [/24\/7 ?fitness/i, "24/7 Fitness", "shopping"],
+    [/\b1[o0]1[o0]\b/i, "1O1O", "bills"],
+    // not a pet service (grooming, boarding…): DBS Eminent's 5% covers shops, food, supplies and vets only
+    [/^(?!.*(groom|boarding|\bspas?\b|salon|training|sitt|day ?care|hotel|funeral|burial|cremat|memorial|insur|shop boys|美容|水[療疗]|寄[養养]|酒店|[訓训][練练]|日托|火化|殯|殡|[紀纪]念|善[終终後后]|沙[龍龙]|保[險险]|小精靈)).*(\bpets? ?(shop|store|suppl(y|ies)|clothes|toys?)s?\b|[寵宠]物(店|超市|用品))/i, "Pet shop", "shopping"],
+    [/^(?!.*(groom|boarding|\bspas?\b|salon|training|sitt|day ?care|hotel|funeral|burial|cremat|memorial|insur|shop boys|美容|水[療疗]|寄[養养]|酒店|[訓训][練练]|日托|火化|殯|殡|[紀纪]念|善[終终後后]|沙[龍龙]|保[險险]|小精靈)).*(\b(pet|dog|cat) ?(food|treats?|litter)\b|[寵宠]物(糧|粮|食品)|[貓猫狗][糧粮砂])/i, "Pet food", "shopping"],
     [/\bclp\b|中電/i, "CLP", "bills"], [/hk ?electric|港燈/i, "HK Electric", "bills"], [/towngas|煤氣/i, "Towngas", "bills"],
   ];
 
   // Hong Kong restaurant chains (traditional and simplified spellings), all dining
   const DINING_CHAINS = [
-    [/on-?yasai|溫野菜|温野菜/i, "On-Yasai 溫野菜"], [/caf[eé] de coral|大家樂|大家乐/i, "Café de Coral"], [/fairwood|大快活/i, "Fairwood"],
+    [/on[- ]?yasai|溫野菜|温野菜/i, "On-Yasai 溫野菜"], [/caf[eé] de coral|大家樂|大家乐/i, "Café de Coral"], [/fairwood|大快活/i, "Fairwood"],
     [/yoshinoya|吉野家/i, "Yoshinoya"], [/sukiya|すき家/i, "Sukiya"], [/tai ?hing|太興|太兴/i, "Tai Hing"], [/tsui ?wah|翠華|翠华/i, "Tsui Wah"],
     [/genki|元氣壽司|元气寿司/i, "Genki Sushi"], [/itamae|板長|板长/i, "Itamae Sushi"], [/sen-?ryo|千両|千兩|爭鮮|争鲜/i, "Sen-ryo"], [/kura sushi|藏壽司|藏寿司/i, "Kura Sushi"],
     [/gyu-?kaku|牛角/i, "Gyu-Kaku"], [/ichiran|一蘭|一兰/i, "Ichiran"], [/ippudo|一風堂|一风堂/i, "Ippudo"], [/din tai fung|鼎泰豐|鼎泰丰/i, "Din Tai Fung"],
@@ -108,14 +114,17 @@
   }
 
   function amountIn(text) {
+    const clean = text.replace(/\b24\/7\b/g, " ").replace(/\b7-?11\b/gi, " ");
     // 1.2萬 / 12k / 12,000.50
-    let m = text.match(/(\d+(?:\.\d+)?)\s*萬/);
+    let m = clean.match(/(\d+(?:\.\d+)?)\s*萬/);
     if (m) return parseFloat(m[1]) * 10000;
-    m = text.match(/(\d+(?:\.\d+)?)\s*k\b/i);
+    m = clean.match(/(\d+(?:\.\d+)?)\s*k\b/i);
     if (m) return parseFloat(m[1]) * 1000;
-    const nums = [...text.matchAll(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g)].map((x) => parseFloat(x[0].replace(/,/g, "")));
-    const big = nums.filter((n) => !(n === 759)); // store name
-    return big.length ? Math.max(...big) : nums.length && !/759 ?(store|阿信屋)/i.test(text) ? 759 : null; // "lunch 759" is an amount
+    const nums = [...clean.matchAll(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g)].map((x) => parseFloat(x[0].replace(/,/g, "")));
+    const big = nums.filter((n) => n !== 759 && !(n === 1010 && /\b1010\b/i.test(clean) && nums.length > 1)); // store/telecom names
+    if (big.length) return Math.max(...big);
+    if (nums.length && nums.includes(1010) && !/\b1010\b/i.test(clean.replace(/1010/i, ""))) return 1010;
+    return nums.length && !/759 ?(store|阿信屋)/i.test(clean) ? 759 : null; // "lunch 759" is an amount
   }
 
 
@@ -128,7 +137,7 @@
   function dateIn(text, todayStr) {
     const t = String(text || ""), base = todayStr || localToday();
     let m, d, mo, y;
-    if ((m = t.match(/(?<![\d\/.$])(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d\/])/))) { const a = +m[1], b = +m[2]; if (a > 12) { d = a; mo = b; } else { mo = a; d = b; } y = m[3]; }
+    if ((m = t.match(/(?<![\d\/.$])(?!24\/7(?![\d\/]))(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d\/])/))) { const a = +m[1], b = +m[2]; if (a > 12) { d = a; mo = b; } else { mo = a; d = b; } y = m[3]; }
     else if ((m = t.match(/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})[日號号]?/))) { y = m[1]; mo = +m[2]; d = +m[3]; }
     else if ((m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?![a-z])\.?(?:\s+(\d{4}))?(?![a-z])/i))) { d = +m[1]; mo = MON[m[2].slice(0, 3).toLowerCase()]; y = m[3]; }
     else if ((m = t.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?![a-z])\.?\s*(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4}))?/i))) { mo = MON[m[1].slice(0, 3).toLowerCase()]; d = +m[2]; y = m[3]; }
@@ -136,7 +145,11 @@
     const yr = y ? (+y < 100 ? 2000 + +y : +y) : +base.slice(0, 4);
     let iso = yr + "-" + pad2(mo) + "-" + pad2(d);
     if (new Date(iso + "T12:00:00Z").getUTCDate() !== d) return null; // 31/11
-    if (!y && iso > base) iso = yr - 1 + iso.slice(4);
+    if (!y) {
+      const diff = Math.round((Date.parse(iso + "T00:00:00Z") - Date.parse(base + "T00:00:00Z")) / 86400000);
+      if (diff > 180) iso = yr - 1 + iso.slice(4);
+      else if (diff < -180) iso = yr + 1 + iso.slice(4);
+    }
     return { date: iso, rest: (t.slice(0, m.index) + " " + t.slice(m.index + m[0].length)).replace(/\s+/g, " ").trim() };
   }
 
@@ -168,7 +181,7 @@
     // channel / payment
     if (/online|網購|網上|\bapp\b|website|\.com\b|e-?shop/i.test(t)) out.channel = "online";
     if (/in ?store|門市|實體/i.test(t)) out.channel = "instore";
-    if (/top ?up|增值|充值/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) ? "octopus" : "ewallet_topup";
+    if (/top[- ]?up|add[- ]?value|\breload|增值|充值|加錢/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) && (/\bauto(matic(ally)?)?\b|自動/i.test(t) || !/(apple|google|samsung) ?pay/i.test(t)) ? "octopus" : "ewallet_topup"; // topping up Octopus through Apple Pay is e-wallet spending, not auto top-up
     else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
     else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
     else if (/(online|e)[- ]?banking|網上理財|網上銀行|電子銀行|bill ?pay|繳費靈|\bpps\b/i.test(t)) out.payment = "billpay";

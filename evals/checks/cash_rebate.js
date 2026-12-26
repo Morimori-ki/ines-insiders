@@ -89,11 +89,11 @@ for (const c of set.creditCases || []) {
 // Registered spend targets: which cards a purchase counts toward (hand-worked from the offer terms).
 for (const c of set.targetCases || []) {
   const got = E.targetsFor(promos, c.history || [], c.wallet || set.wallet, c.registrations || {}, c.purchase, rules, 0.1);
-  const by = Object.fromEntries(got.map((t) => [t.promo, t]));
   for (const [promo, want] of Object.entries(c.expect)) {
-    const t = by[promo];
-    if (want === null) { check(c.id, promo + " absent", !t, t ? "got " + JSON.stringify(t.cards) : ""); continue; }
-    check(c.id, promo + " present", !!t, "missing");
+    const matches = got.filter((t) => t.promo === promo);
+    if (want === null) { check(c.id, promo + " absent", !matches.length, matches.length ? "got " + JSON.stringify(matches.map((t) => t.cards)) : ""); continue; }
+    const t = want.req ? matches.find((x) => x.req === want.req) : matches[0];
+    check(c.id, promo + " present", !!t, "missing (got " + JSON.stringify(matches.map((x) => x.req)) + ")");
     if (!t) continue;
     if (want.req) check(c.id, promo + " req", t.req === want.req, "got " + t.req);
     if (want.spent !== undefined) check(c.id, promo + " spent", Math.abs(t.spent - want.spent) < 0.01, "got " + t.spent);
@@ -158,11 +158,11 @@ for (const [text, want] of [
   ["HKCC tuition 5000 e-banking", 100],
   ["CFA exam 8000", 192], ["HKICPA QP exam 3000", 72], ["Hong Kong Institute of Certified Public Accountants exam fee 3000", 72], ["香港會計師公會考試費 3000", 72], ["Hong Kong Management Association exam fee 1000", 24],
   ["特許公認會計師公會考試費 3000", 12], ["澳洲會計師公會考試費 3000", 12], ["CPA Australia exam fee 3000", 12], ["HKMA diploma course fee 5000", 20], ["Kaplan CFA course fee 8000", 32],
-  ["Eslite 500", 12], ["Academic and Professional Book Centre 500", 12], ["HKCC canteen 100", 0], ["3 course dinner near HKU 500", 2], ["5000 Education University tuition e-banking", 120], ["tuition fee Baptist University 5000 e-banking", 120], ["HK$5000 Metropolitan University tuition e-banking", 120],
+  ["Eslite 500", 12], ["Academic and Professional Book Centre 500", 12], ["HKCC canteen 100", 0.4], ["3 course dinner near HKU 500", 2], ["5000 Education University tuition e-banking", 120], ["tuition fee Baptist University 5000 e-banking", 120], ["HK$5000 Metropolitan University tuition e-banking", 120],
   ["交理工大學學費 5000 網上理財", 120], ["繳交科技大學學費 5000 網上理財", 120], ["港大李嘉誠醫學院學費 5000 網上理財", 120], ["Hong Kong University tuition 5000 e-banking", 120], ["City University tuition 5000 e-banking", 120],
   ["Poly U tuition 5000 e-banking", 120], ["恆生大學學費 5000 網上理財", 120], ["HKU semester fee 5000 e-banking", 120], ["CFA考試教材 1000", 4], ["CUHK fees 5000 e-banking", 120], ["幫囡囡交香港大學學費 5000元 網上理財", 120], ["City University school fee 5000 e-banking", 120], ["paid City University fee 5000 e-banking today", 120], ["Baptist University composition fee 5000 bank bill payment", 120], ["HKCC semester fee 5000", 120], ["香港專上學院學期費 5000", 120], ["HKU library fee 5000", 20], ["HKCC semester fee 5000 e-banking", 100], ["HKU fee 5000 bank bill payment", 120], ["paid HKU fee 5000 e-banking today", 120], ["HKU composition fee 5000 e-banking", 120], ["港大學期費 5000 網上理財", 120], ["The Chinese University of Hong Kong fee 5000 e-banking", 120], ["HKUST accommodation fee 8000 e-banking", 0], ["PolyU student halls fee 8000 e-banking", 0], ["CUHK medical centre fee 3000 e-banking", 0], ["Lingnan Garden management fee 2500 e-banking", 0],
   ["HKU School of Professional and Continuing Education tuition 5000 e-banking", 0], ["Hong Kong University School of Professional and Continuing Education tuition 5000 e-banking", 0], ["CityU School of Continuing and Professional Education tuition 5000 e-banking", 0], ["PolyU School of Professional Education and Executive Development tuition 5000 e-banking", 0], ["HKMU Li Ka Shing School of Professional and Continuing Education tuition 5000 e-banking", 0], ["CUHK School of Continuing and Professional Studies tuition 5000", 120], ["golf course green fee CUHK 1000", 4], ["中大醫院 身體檢查課程 1000", 4], ["台灣會計師公會考試費 3000 hkd", -105.38], ["Lingnan Hang Yee Memorial Secondary tuition 5000 e-banking", 0], ["CityU residence semester rent 7000", 28],
-  ["CFA考試班 8000", 32], ["CFA exam books 800", 3], ["CFA exam tutorial 3000", 12], ["Lingnan tuition 5000 e-banking", 120], ["Chu Hai tuition 5000 e-banking", 120], ["Lingnan University tuition 5000 e-banking", 120],
+  ["CFA考試班 8000", 32], ["CFA exam books 800", 3.2], ["CFA exam tutorial 3000", 12], ["Lingnan tuition 5000 e-banking", 120], ["Chu Hai tuition 5000 e-banking", 120], ["Lingnan University tuition 5000 e-banking", 120],
   ["理工大學學費 5000 網上理財", 120], ["北京理工大學學費 5000 hkd 網上理財", -50], ["Manchester Metropolitan University tuition 5000 e-banking", 0], ["HKMU LiPACE tuition 5000 e-banking", 0], ["piano tuition 3000", 12],
 ]) {
   const q = P.quickParse(text), r = E.recommend(rules, Object.assign({ date: "2026-12-26" }, q), ["hs-cuhk"], [], {})[0];
@@ -180,9 +180,114 @@ for (const [text, cur, category] of [
 // When a cap starts again: the day after the statement, or the first day of the next month, half, year or April
 for (const [d, per, day, want] of [["2026-12-26", "month", 0, "2027-01-01"], ["2026-12-26", "half", 0, "2027-01-01"], ["2026-06-30", "half", 0, "2026-07-01"], ["2026-12-26", "year", 0, "2027-01-01"], ["2026-12-26", "april", 0, "2027-04-01"], ["2027-02-01", "april", 0, "2027-04-01"], ["2026-12-20", "statement", 25, "2026-12-26"], ["2026-12-26", "statement", 25, "2027-01-26"], ["2027-02-10", "statement", 28, "2027-03-01"], ["2027-01-31", "statement", 30, "2027-03-01"], ["2026-12-26", "promo", 0, null]])
   check("resets: " + [d, per, day].join(" "), "date", E.nextReset(d, per, day) === want, "got " + E.nextReset(d, per, day));
-for (const [card, settings, want] of [["hsbc-red", {}, "2027-01-01"], ["hsbc-vs", { choices: { ryc: "dining" } }, "2027-01-01"], ["dbs-black", { registrations: { [rules.cards.find((c) => c.id === "dbs-black").earn.find((e) => e.registration).registration]: "2026-07-01" } }, null]]) {
+for (const [card, settings, want, renew] of [["hsbc-red", {}, "2027-01-01"], ["hsbc-vs", { choices: { ryc: "dining" } }, "2027-01-01"], ["dbs-black", { registrations: { "dbs-black-2026": "2026-07-01" } }, "2027-01-01", true], ["dbs-black", { registrations: { "dbs-black-2026": "2026-07-01", "dbs-black-2027": "2026-12-20" } }, "2027-01-01", false], ["hs-cuhk", {}, null]]) {
   const c = E.capStatus(rules, [card], [], settings, "2026-12-26")[0];
-  check("cap of " + card, "resets", c.resets === want && (want || c.ends === "2026-12-31"), JSON.stringify(c));
+  check("cap of " + card, "resets", c.resets === want && (want || c.ends === "2026-12-31") && (renew === undefined || c.renew === renew), JSON.stringify(c));
+}
+// DBS Eminent's 5% in 2027 covers pet shops, food, supplies and vets, not pet services; none of them in 2026.
+for (const [text, five] of [["pet shop 500", 1], ["pet supplies shop 500", 1], ["pet clothes 500", 1], ["cat litter 500", 1], ["veterinarian 500", 1], ["寵物超市 500", 1], ["宠物店 500", 1], ["兽医 500", 1], ["animal hospital 500", 1], ["dentist 500", 1], ["Clinic and Spa 500", 1],
+  ["pet groomer 500", 0], ["Pet shop grooming 500", 0], ["寵物店美容 500", 0], ["pet food boarding 500", 0], ["pet care spa 500", 0], ["pet cremation 500", 0], ["pet training 500", 0], ["寵物火化 500", 0], ["寵物SPA 500", 0], ["pet insurance 500", null], ["Pet Shop Boys 500", 0], ["寵物小精靈 500", 0],
+  ["pet doctor 500", 1], ["pet clinic 500", 1], ["pet shop Boardwalk 500", 1], ["动物医院 500", 1], ["PET-CT scan 500", 1], ["pet spa clinic 500", 0], ["pet grooming clinic 500", 0], ["pet gym 500", 0], ["宠物寄养 500", 0], ["宠物店训练 500", 0], ["寵物店沙龍 500", 0], ["pet shop day care 500", 0], ["pet food training 500", 0], ["pet burial 500", 0]]) {
+  const r = E.recommend(rules, Object.assign(P.quickParse(text), { date: "2027-01-10" }), ["dbs-eminent-vs"], [], { registrations: { "dbs-eminent-2027": "2026-12-20" } })[0];
+  check("pets 2027: " + text, "5% or 1%", r.units === (five === null ? 0 : five ? 25 : 5), "got " + r.units);
+}
+for (const [text, units] of [["vet 500", 5], ["pet hospital 500", 5], ["pet dentist 500", 5], ["pet gym 500", 5], ["pet spa clinic 500", 5], ["PET scan hospital 500", 25], ["獸醫診所 500", 5], ["牙醫診所 500", 25]]) {
+  const r = E.recommend(rules, Object.assign(P.quickParse(text), { date: "2026-12-20" }), ["dbs-eminent-vs"], [], { registrations: { "dbs-eminent-2026": "2026-12-01" } })[0];
+  check("pets 2026: " + text, "vets stay out of the 5%", r.units === units, "got " + r.units);
+}
+check("Citi Rewards pet shop", "pet shops are not on Citi's shopping list: basic points only", E.recommend(rules, Object.assign(P.quickParse("pet shop 500"), { date: "2027-01-10" }), ["citi-rewards"], [], {})[0].units === 500);
+check("DBS terms ended", "one ended line per rate, for the latest terms", E.recommend(rules, { date: "2028-01-10", amount: 500, currency: "hkd", region: "hk", merchant: "Nike" }, ["dbs-eminent-vs"], [], {})[0].warnings.filter((x) => /5%.* ended on/.test(x)).length === 1);
+// One clear line for each e-wallet limit, and none from last year's rule.
+{
+  const h = [{ card: "dbs-black", date: "2027-02-03", amount: 5000, payment: "octopus" }, { card: "dbs-black", date: "2027-02-04", amount: 20000 }];
+  const w = E.recommend(rules, { date: "2027-02-20", amount: 5000, currency: "fx", fxCurrency: "JPY", region: "overseas", payment: "ewallet" }, ["dbs-black"], h, { registrations: { "dbs-black-2026": "2026-07-01", "dbs-black-2027": "2026-12-20" } })[0].warnings;
+  check("Black e-wallet warnings", "basic and extra told apart", w.length === 2 && /HK\$0 of this purchase earns the basic rate/.test(w[0]) && /only HK\$3,000 of this purchase counts/.test(w[1]), JSON.stringify(w));
+}
+// HSBC pays Broadway's extra on the single highest-spend HSBC card only (Cl. 6, Y26-U8-CAMH0520), and Premier qualifies.
+{
+  const buy = (amount, history) => E.recommend(rules, { date: "2026-12-26", amount, merchant: "Broadway", category: "shopping" }, ["hsbc-premier"], history, { promos, registrations: { "hsbc-broadway-2026": "2026-12-01" } })[0].net;
+  check("Broadway on Premier", "3% extra, capped at $120, plus 0.4%", Math.abs(buy(4000, []) - 136) < 0.01, "got " + buy(4000, []));
+  const other = [{ date: "2026-12-10", card: "hsbc-red", amount: 6000, merchant: "Broadway", category: "shopping" }];
+  check("Broadway on lower-spend 2nd HSBC card", "earns basic 0.4% only when Red leads", Math.abs(buy(4000, other) - 16) < 0.01, "got " + buy(4000, other));
+  check("Broadway overtaking higher-spend HSBC card", "net lift when Premier overtakes Red", Math.abs(buy(7000, other) - (28 + (280 - 240))) < 0.01, "got " + buy(7000, other));
+}
+
+// Raw-PDF T&C audit regression checks (verified 26 Dec 2026)
+{
+  // 1. HSBC Red Cl. 5: 8% Designated Merchant strictly overrides 4% Online above HK$1,250
+  const r = E.recommend(rules, { date: "2026-12-26", amount: 5000, channel: "online", merchant: "Decathlon HK", category: "shopping" }, ["hsbc-red"], [], {})[0];
+  check("Red Cl.5 Decathlon online 5000", "8% on 1250 + 0.4% on 3750 = 115", Math.abs(r.net - 115) < 0.01, "got " + r.net);
+
+  // 2. HSBC Red Cl. 4(a): Overseas 8% restricted to JP physical FamilyMart & KR physical OLIVE YOUNG
+  const tw = E.recommend(rules, { date: "2026-12-26", amount: 500, currency: "fx", fxCurrency: "TWD", region: "overseas", channel: "instore", merchant: "全家 FamilyMart" }, ["hsbc-red"], [], {})[0];
+  check("Red Cl.4(a) Taiwan FamilyMart", "no 8% in Taiwan (basic 0.4% minus FX fee)", tw.units === 2, "got units " + tw.units);
+  const krStore = E.recommend(rules, { date: "2026-12-26", amount: 500, currency: "fx", fxCurrency: "KRW", region: "overseas", channel: "instore", merchant: "OLIVE YOUNG" }, ["hsbc-red"], [], {})[0];
+  check("Red Cl.4(a) Korea physical OLIVE YOUNG", "8% = 40 RC", krStore.units === 40, "got units " + krStore.units);
+  const krOnline = E.recommend(rules, { date: "2026-12-26", amount: 500, currency: "fx", fxCurrency: "KRW", region: "overseas", channel: "online", merchant: "OLIVE YOUNG Global" }, ["hsbc-red"], [], {})[0];
+  check("Red Cl.4(a) OLIVE YOUNG Global online", "4% online = 20 RC (not 8%)", krOnline.units === 20, "got units " + krOnline.units);
+
+  // 3. HSBC Travel Guru Cl. 15(c): Suica / Tmoney reloads excluded from Travel Guru
+  const suica = E.recommend(rules, { date: "2026-12-26", amount: 1000, currency: "fx", fxCurrency: "JPY", region: "overseas", channel: "instore", merchant: "Suica" }, ["hsbc-red"], [], { choices: { tg: "guru" } })[0];
+  check("Travel Guru Cl.15(c) Suica", "Red 8% only = 80 RC (no +6% TG)", suica.units === 80, "got units " + suica.units);
+
+  // 4. HSBC RewardCash Cl. 7(d): Online bill payment HK$10,000 per statement cycle cap
+  const bp = E.recommend(rules, { date: "2026-12-26", amount: 15000, payment: "billpay", category: "bills" }, ["hsbc-red"], [], {})[0];
+  check("HSBC Cl.7(d) billpay cap", "first HK$10k earns 0.4% = 40 RC", bp.units === 40, "got units " + bp.units);
+
+  // 5. HSBC Mannings Cl. 6: single highest-spend HSBC card + HK/HKD + regDate guards
+  const red3k = [{ date: "2026-12-12", card: "hsbc-red", amount: 3000, merchant: "Mannings", category: "shopping" }];
+  const manVs = E.recommend(rules, { date: "2026-12-26", amount: 1000, merchant: "Mannings", category: "shopping" }, ["hsbc-vs"], red3k, { promos, registrations: { "hsbc-mannings-2026": "2026-12-01" } })[0];
+  check("Mannings Cl.6 2nd HSBC card", "VS earns basic $4 only when Red leads", Math.abs(manVs.net - 4) < 0.01, "got " + manVs.net);
+  const manMacau = E.recommend(rules, { date: "2026-12-26", amount: 1000, currency: "fx", fxCurrency: "MOP", region: "overseas", merchant: "Mannings", category: "shopping" }, ["hsbc-red"], [], { promos, registrations: { "hsbc-mannings-2026": "2026-12-01" } })[0];
+  check("Mannings Cl.24 Macau MOP", "no HK merchant promo in Macau", !(manMacau.merchantOffers || []).length, JSON.stringify(manMacau.merchantOffers));
+  const sogoPre = E.recommend(rules, { date: "2026-12-01", amount: 2000, merchant: "SOGO", category: "shopping" }, ["hsbc-vs"], [], { promos, registrations: { "hsbc-sogo-2026": "2026-12-10" } })[0];
+  check("SOGO Cl.26 pre-registration", "no promo reward before regDate", (sogoPre.merchantOffers[0] || {}).units === 0, JSON.stringify(sogoPre.merchantOffers));
+
+  // 6. Hang Seng Fortress Gen Cl. 7: max 1 highest-reward purchase per day
+  const f1 = [{ date: "2026-12-10", card: "hs-cuhk", amount: 4000, merchant: "Fortress", category: "shopping" }];
+  const f2Same = E.recommend(rules, { date: "2026-12-10", amount: 4000, merchant: "Fortress", category: "shopping" }, ["hs-cuhk"], f1, { promos, registrations: { "hs-fortress-2026": "2026-12-01" } })[0];
+  check("Fortress Gen Cl.7 2nd same-day txn", "no 2nd reward on same day", (f2Same.merchantOffers[0] || {}).units === 0, JSON.stringify(f2Same.merchantOffers));
+  const f2Higher = E.recommend(rules, { date: "2026-12-10", amount: 12500, merchant: "Fortress", category: "shopping" }, ["hs-cuhk"], f1, { promos, registrations: { "hs-fortress-2026": "2026-12-01" } })[0];
+  check("Fortress Gen Cl.7 higher same-day txn", "incremental upgrade 350 - 100 = 250", (f2Higher.merchantOffers[0] || {}).units === 250, JSON.stringify(f2Higher.merchantOffers));
+
+  // 7. HSBC Winter Delight Cl. 35(b)(i) SOGO cutoff 3 Jan 2027 + pre-reg & same-day targetGain
+  const sogoJan2 = E.targetsFor(promos, [], ["hsbc-vs"], { "hsbc-winter-2026": "2026-12-01" }, { date: "2027-01-02", amount: 2000, merchant: "SOGO", category: "shopping" }, rules, 0.1);
+  check("Winter Delight SOGO 2 Jan 2027", "excluded through 3 Jan", !sogoJan2.some((t) => t.promo === "hsbc-winter-2026"));
+  const sogoJan5 = E.targetsFor(promos, [], ["hsbc-vs"], { "hsbc-winter-2026": "2026-12-01" }, { date: "2027-01-05", amount: 2000, merchant: "SOGO", category: "shopping" }, rules, 0.1);
+  check("Winter Delight SOGO 5 Jan 2027", "counts from 4 Jan", sogoJan5.some((t) => t.promo === "hsbc-winter-2026"));
+  const sameDayHist = [
+    { date: "2026-12-02", card: "hsbc-vs", amount: 5000, category: "dining" }, // before reg 12-05 -> must NOT eat cap
+    { date: "2026-12-20", card: "hsbc-vs", amount: 4000, category: "dining" }, // same day -> MUST eat 120 of 150 cap
+  ];
+  const tgSame = E.targetsFor(promos, sameDayHist, ["hsbc-vs"], { "hsbc-winter-2026": "2026-12-05" }, { date: "2026-12-20", amount: 2000, category: "dining" }, rules, 0.1).find((t) => t.req === "t15k");
+  check("Winter Delight pre-reg & same-day cap", "only 30 RC left of 150 cap", tgSame && tgSame.gain.units === 30, JSON.stringify(tgSame));
+
+  // 8. Hang Seng CUHK block-carry: 5 x HK$50 TamJai = $1 credited
+  const tamjai5 = Array.from({ length: 5 }, (_, i) => ({ date: "2026-12-0" + (i + 1), card: "hs-cuhk", amount: 50, merchant: "TamJai", category: "dining" }));
+  const cuhk5 = E.predictCredited(rules, tamjai5, { mileValue: 0.1 }, "hs-cuhk", "2026-12-01", "2026-12-31");
+  check("Hang Seng CUHK block-carry", "5 x HK$50 TamJai credits $1", cuhk5.credited === 1 && cuhk5.exact === 1, JSON.stringify(cuhk5));
+
+  // 9. HSBC RYC 2026 missing merchants + 2027 GOURMET split
+  const rycUniqlo = E.recommend(rules, { date: "2026-12-20", amount: 1000, merchant: "UNIQLO", category: "shopping" }, ["hsbc-vs"], [], { choices: { ryc: "shopping" } })[0];
+  check("RYC 2026 Shopping UNIQLO", "0.4% + 2% RYC + 1.2% VS 3X = 36 RC", Math.abs(rycUniqlo.units - 36) < 0.01, "got " + rycUniqlo.units);
+  const rycFresh = E.recommend(rules, { date: "2026-12-20", amount: 1000, merchant: "FRESH", category: "supermarket" }, ["hsbc-vs"], [], { choices: { ryc: "home" } })[0];
+  check("RYC 2026 Home FRESH", "36 RC", Math.abs(rycFresh.units - 36) < 0.01, "got " + rycFresh.units);
+
+  // 10. SC Cathay block-carry & SC Simply Cash floor-cent
+  const sc2 = E.predictCredited(rules, [{ date: "2026-12-01", card: "sc-cathay", amount: 3 }, { date: "2026-12-02", card: "sc-cathay", amount: 3 }], { mileValue: 0.1 }, "sc-cathay", "2026-12-01", "2026-12-31");
+  check("SC Cathay block-carry", "two HK$3 txns credit 1 mile", sc2.credited === 1, JSON.stringify(sc2));
+  const scSimple = E.predictCredited(rules, [{ date: "2026-12-01", card: "sc-simply", amount: 1 }], { mileValue: 0.1 }, "sc-simply", "2026-12-01", "2026-12-31");
+  check("SC Simply Cash floor-cent", "HK$1 x 1.5% rounds down to $0.01", Math.abs(scSimple.credited - 0.01) < 0.001, JSON.stringify(scSimple));
+
+  // 11. Parser fixes: On Yasai, Sportshouse (運動家), 24/7 Fitness, 1010 bill, K11 MUSEA, upcoming 12/29
+  check("parse On Yasai", "dining", P.quickParse("320 On Yasai").category === "dining");
+  check("parse 運動家", "Sportshouse -> DBS Eminent 5%", E.recommend(rules, Object.assign(P.quickParse("1200 hkd 運動家"), { date: "2026-12-26" }), ["dbs-eminent-vs"], [], { registrations: { "dbs-eminent-2026": "2026-12-01" } })[0].units === 60);
+  const p247 = P.quickParse("24/7 Fitness 500");
+  check("parse 24/7 Fitness", "amount 500, no date", p247.amount === 500 && !p247.date, JSON.stringify(p247));
+  const p1010 = P.quickParse("1010 bill 200");
+  check("parse 1010 bill 200", "amount 200, merchant 1O1O", p1010.amount === 200 && p1010.merchant === "1O1O", JSON.stringify(p1010));
+  check("parse K11 MUSEA", "K11 MUSEA preserved", P.quickParse("K11 MUSEA 5000").merchant === "K11 MUSEA");
+  check("parse upcoming 12/29", "stays 2026-12-29 on 2026-12-26", P.dateIn("5000 yen Japan l12/29 lunch", "2026-12-26").date === "2026-12-29");
 }
 // 元 is Hong Kong dollars here, and the local money in a named place
 for (const [text, cur] of [["晚飯 500元", undefined], ["惠康 200元", undefined], ["元朗 晚飯 300元", undefined], ["深圳 晚飯 300元", "CNY"], ["淘寶 200元", "CNY"], ["台北 晚飯 800元", "TWD"], ["東京拉麵 1000元", "JPY"], ["晚飯 1000日元", "JPY"], ["晚飯 100美元", "USD"],

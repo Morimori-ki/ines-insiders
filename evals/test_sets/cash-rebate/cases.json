@@ -160,7 +160,7 @@
           "hsbc-vs": 9.6,
           "citi-pm": 7.5,
           "hsbc-red": 2.4,
-          "hs-cuhk": 2
+          "hs-cuhk": 2.4
         }
       }
     },
@@ -213,7 +213,7 @@
           "citi-pm": 10,
           "hsbc-red": 3.2,
           "hsbc-vs": 3.2,
-          "hs-cuhk": 3
+          "hs-cuhk": 3.2
         }
       }
     },
@@ -645,7 +645,7 @@
       },
       "expect": {
         "net": {
-          "hs-cuhk": 28
+          "hs-cuhk": 28.92
         }
       }
     },
@@ -3031,7 +3031,7 @@
     },
     {
       "id": "black-mop-crossing",
-      "why": "A pataca purchase can't reach the goal, so nothing is lifted: DBS$60 = 125, less 97.50",
+      "why": "DBS Black Conversion Rates cl. 1(a): MOP earns local 2X (DBS$40 = HK$83.33), less 1.95% FX fee (HK$97.50) = -14.17",
       "wallet": [
         "dbs-black"
       ],
@@ -3049,7 +3049,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 27.5
+          "dbs-black": -14.17
         }
       },
       "history": [
@@ -3060,6 +3060,730 @@
           "currency": "fx",
           "fxCurrency": "JPY",
           "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "eminent-2027-from-jan-1",
+      "why": "2027 terms: registering 17-31 Dec 2026 counts from 1 Jan: 5% = DBS$50 = 694.4 miles x 0.08 = 55.56",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-01",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 55.56
+        }
+      }
+    },
+    {
+      "id": "eminent-2027-old-registration",
+      "why": "The 2026 registration does not carry over: basic DBS$4 = 4.44",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-05",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 4.44
+        }
+      }
+    },
+    {
+      "id": "eminent-2027-registered-same-day",
+      "why": "Registering during 2027 counts from the next day: basic only",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2027-01-05"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-05",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 4.44
+        }
+      }
+    },
+    {
+      "id": "eminent-2027-next-day",
+      "why": "The day after registering: 5%",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2027-01-05"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-06",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 55.56
+        }
+      }
+    },
+    {
+      "id": "eminent-2027-not-before-jan",
+      "why": "A 2027 registration pays nothing extra in December 2026",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-28",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 4.44
+        }
+      }
+    },
+    {
+      "id": "eminent-pt-2027-cap",
+      "why": "Platinum 3,500 of 4,000 used: 500 x 4.6% + 4 = DBS$27 = 375 miles x 0.08 = 30",
+      "wallet": [
+        "dbs-eminent-pt"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-pt": 30
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-eminent-pt",
+          "date": "2027-01-05",
+          "amount": 3500,
+          "category": "dining"
+        }
+      ]
+    },
+    {
+      "id": "eminent-2027-vet",
+      "why": "Vets join the 5% in 2027: DBS$25 on HK$500 = 347.2 miles x 0.08 = 27.78",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 500,
+        "merchant": "Animal hospital"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 27.78
+        }
+      }
+    },
+    {
+      "id": "eminent-2027-pet-shop",
+      "why": "Pet shops too: DBS$25 = 27.78",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 500,
+        "merchant": "寵物店"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 27.78
+        }
+      }
+    },
+    {
+      "id": "eminent-2027-pet-under-300",
+      "why": "Under HK$300: 1% = DBS$2 on HK$200 = 2.22",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 200,
+        "merchant": "Pet shop"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 2.22
+        }
+      }
+    },
+    {
+      "id": "eminent-2027-pet-grooming",
+      "why": "Grooming is not in the terms: 1% = DBS$5 on HK$500 = 5.56",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 500,
+        "merchant": "Pet grooming"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 5.56
+        }
+      }
+    },
+    {
+      "id": "eminent-2026-vet",
+      "why": "Vets are outside the 5% in 2026: 1% = DBS$5 = 5.56",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 500,
+        "merchant": "Animal hospital"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 5.56
+        }
+      }
+    },
+    {
+      "id": "eminent-ewallet-jan-2027",
+      "why": "January keeps HK$5,000: 4,500 used, HK$500 earns 1% = DBS$5 = 5.56",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-20",
+        "amount": 1000,
+        "payment": "ewallet_topup"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 5.56
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-eminent-vs",
+          "date": "2027-01-05",
+          "amount": 4500,
+          "payment": "ewallet_topup"
+        }
+      ]
+    },
+    {
+      "id": "eminent-ewallet-feb-2027",
+      "why": "From 1 Feb it is HK$3,000: 2,500 used, HK$500 earns 1% = 5.56",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-02-20",
+        "amount": 1000,
+        "payment": "ewallet_topup"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 5.56
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-eminent-vs",
+          "date": "2027-02-05",
+          "amount": 2500,
+          "payment": "ewallet_topup"
+        }
+      ]
+    },
+    {
+      "id": "eminent-ewallet-feb-2027-used",
+      "why": "HK$3,000 used in February: nothing, basic included",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-02-20",
+        "amount": 1000,
+        "payment": "ewallet_topup"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 0
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-eminent-vs",
+          "date": "2027-02-05",
+          "amount": 3000,
+          "payment": "ewallet_topup"
+        }
+      ]
+    },
+    {
+      "id": "eminent-ewallet-feb-2027-unregistered",
+      "why": "Not registered: the DBS$ terms and their HK$5,000 apply, basic DBS$4 = 4.44",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2027-02-20",
+        "amount": 1000,
+        "payment": "ewallet_topup"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 4.44
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-eminent-vs",
+          "date": "2027-02-05",
+          "amount": 3000,
+          "payment": "ewallet_topup"
+        }
+      ]
+    },
+    {
+      "id": "eminent-octopus-feb-2027",
+      "why": "Octopus auto top-up is under the DBS$ terms (HK$5,000), so HK$2,000 is left: DBS$2 = 2.22",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-02-20",
+        "amount": 500,
+        "payment": "octopus"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 2.22
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-eminent-vs",
+          "date": "2027-02-05",
+          "amount": 3000,
+          "payment": "ewallet_topup"
+        }
+      ]
+    },
+    {
+      "id": "black-2027-goal",
+      "why": "Registered for 2027 and HK$20,000 spent: HK$2 a mile, 500 miles = 50, less 19.50",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-20",
+        "amount": 1000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 30.5
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2027-01-05",
+          "amount": 20000
+        }
+      ]
+    },
+    {
+      "id": "black-2027-old-registration",
+      "why": "The 2026 registration does not carry over: 250 miles = 25, less 19.50",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-07-01"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-20",
+        "amount": 1000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 5.5
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2027-01-05",
+          "amount": 20000
+        }
+      ]
+    },
+    {
+      "id": "black-ewallet-goal-jan-2027",
+      "why": "January: all HK$4,000 of e-wallet counts, 16,000 + 4,000 + 500 passes 20,000: DBS$12 = 250 miles = 25, less 9.75",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-20",
+        "amount": 500,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 15.25
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2027-01-05",
+          "amount": 16000
+        },
+        {
+          "card": "dbs-black",
+          "date": "2027-01-06",
+          "amount": 4000,
+          "payment": "ewallet"
+        }
+      ]
+    },
+    {
+      "id": "black-ewallet-goal-feb-2027",
+      "why": "February: only HK$3,000 of e-wallet counts, so the month stops at 19,500: DBS$6 = 12.50, less 9.75",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-02-20",
+        "amount": 500,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 2.75
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2027-02-05",
+          "amount": 16000
+        },
+        {
+          "card": "dbs-black",
+          "date": "2027-02-06",
+          "amount": 4000,
+          "payment": "ewallet"
+        }
+      ]
+    },
+    {
+      "id": "black-ewallet-base-feb-2027",
+      "why": "The basic rate still pays on HK$5,000 of e-wallet: DBS$32 on HK$4,000 = 666.7 miles = 66.67",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-02-20",
+        "amount": 4000,
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 66.67
+        }
+      }
+    },
+    {
+      "id": "black-ewallet-extra-feb-2027",
+      "why": "Goal met: DBS$48 on HK$4,000 of yen + DBS$36 extra on the first HK$3,000 = 1,750 miles = 175, less 78",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-02-20",
+        "amount": 4000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas",
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 97
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2027-02-05",
+          "amount": 20000
+        }
+      ]
+    },
+    {
+      "id": "black-goal-after-octopus-feb-2027",
+      "why": "HK$4,000 of Octopus auto top-up uses the DBS$ limit but not the goal's own: 3,000 e-wallet + 17,000 yen reaches 20,000. DBS$408 = 8,500 miles = 850, less 331.50",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-02-20",
+        "amount": 17000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 518.5
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2027-02-03",
+          "amount": 4000,
+          "payment": "octopus"
+        },
+        {
+          "card": "dbs-black",
+          "date": "2027-02-05",
+          "amount": 3000,
+          "payment": "ewallet"
+        }
+      ]
+    },
+    {
+      "id": "eminent-2027-pet-boarding",
+      "why": "Boarding is not in the terms: 1% = DBS$5 on HK$500 = 5.56",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-01-10",
+        "amount": 500,
+        "merchant": "寵物寄養"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 5.56
+        }
+      }
+    },
+    {
+      "id": "black-2026-goal-after-octopus",
+      "why": "2026 terms 5(ii): e-wallet has its own HK$5,000, so 5,000 + 15,000 yen reaches 20,000: DBS$360 = 7,500 miles = 750, less 292.50",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-12-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 15000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 457.5
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-12-03",
+          "amount": 4000,
+          "payment": "octopus"
+        },
+        {
+          "card": "dbs-black",
+          "date": "2026-12-05",
+          "amount": 5000,
+          "payment": "ewallet"
+        }
+      ]
+    },
+    {
+      "id": "black-2027-mop-ewallet",
+      "why": "Patacas don't count (5(i)), so they leave the HK$3,000 alone: 3,000 + 17,000 yen reaches 20,000: DBS$408 = 850, less 331.50",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-02-20",
+        "amount": 17000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 518.5
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2027-02-03",
+          "amount": 3000,
+          "currency": "fx",
+          "fxCurrency": "MOP",
+          "region": "overseas",
+          "payment": "ewallet"
+        },
+        {
+          "card": "dbs-black",
+          "date": "2027-02-05",
+          "amount": 3000,
+          "payment": "ewallet"
         }
       ]
     }
@@ -3158,7 +3882,8 @@
       "id": "hsbc-winter-unregistered",
       "why": "Not registered: alert to register and count nothing",
       "date": "2026-12-09",
-      "registrations": {},
+      "registrations": {
+      },
       "history": [
         {
           "date": "2026-12-03",
@@ -3249,8 +3974,11 @@
       "id": "ryc-2027-reminder",
       "why": "RYC 2027 needs a new registration",
       "date": "2026-12-09",
-      "registrations": {},
-      "history": [],
+      "registrations": {
+      },
+      "history": [
+
+      ],
       "expect": {
         "alert": {
           "hsbc-ryc-2027": "Register"
@@ -3489,7 +4217,8 @@
     {
       "id": "hs-fortress-not-registered",
       "why": "Not registered: the +$200 is shown as 'if you register' but not counted (Fortress/豐澤 is an RYC appliance merchant, so VS earns 1.6%)",
-      "registrations": {},
+      "registrations": {
+      },
       "purchase": {
         "date": "2026-12-09",
         "merchant": "Fortress 豐澤",
@@ -3649,7 +4378,8 @@
     {
       "id": "xiaomi-ended",
       "why": "HSBC × Xiaomi instant discount ended 13 Dec 2026: HK$7,500 at Xiaomi on 14 Dec gets no discount; VS/Red 0.4% = HK$30, Citi HK$8/mile = 937.5 miles = HK$93.75",
-      "registrations": {},
+      "registrations": {
+      },
       "purchase": {
         "date": "2026-12-14",
         "amount": 7500,
@@ -3706,7 +4436,8 @@
     {
       "id": "k11-musea-16k",
       "why": "HK$16,000 at K11 MUSEA on Visa Signature earns 100 + 600 = 700 K Dollars (tiers add up). K Dollars are shown, not ranked: VS still nets 0.4% = HK$64; Citi's HK$8/mile (2,000 miles = HK$200) wins",
-      "registrations": {},
+      "registrations": {
+      },
       "purchase": {
         "date": "2026-12-10",
         "merchant": "K11 MUSEA",
@@ -3727,7 +4458,8 @@
     {
       "id": "k11-musea-same-day",
       "why": "HK$3,500 earlier the same day on VS already paid the HK$3,000 tier (100); another HK$12,000 takes the day to HK$15,500 and adds only the HK$15,000 tier: 600",
-      "registrations": {},
+      "registrations": {
+      },
       "history": [
         {
           "date": "2026-12-10",
@@ -3752,7 +4484,8 @@
     {
       "id": "k11-musea-next-day",
       "why": "Yesterday's HK$3,500 doesn't count today: HK$3,000 today earns the HK$3,000 tier again (100)",
-      "registrations": {},
+      "registrations": {
+      },
       "history": [
         {
           "date": "2026-12-09",
@@ -3777,7 +4510,8 @@
     {
       "id": "k11-artmall-2k",
       "why": "HK$2,000 at K11 Art Mall reaches only the HK$1,800 tier: 50 K Dollars; Red is Mastercard so gets none",
-      "registrations": {},
+      "registrations": {
+      },
       "purchase": {
         "date": "2026-12-10",
         "merchant": "K11 Art Mall",
@@ -4254,7 +4988,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 7000,
@@ -4274,7 +5010,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 3000,
@@ -4293,7 +5031,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 1040,
@@ -4319,7 +5059,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 200,
@@ -4344,7 +5086,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 800,
@@ -4369,7 +5113,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 150,
@@ -4395,7 +5141,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 20000,
@@ -4415,7 +5163,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 7000,
@@ -4441,7 +5191,9 @@
       "registrations": {
         "hs-winter-2026": "2026-12-09"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 8000,
@@ -4460,7 +5212,9 @@
       "registrations": {
         "hs-winter-2026": "2026-12-09"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 200,
@@ -4479,7 +5233,9 @@
       "registrations": {
         "hs-winter-2026": "2026-12-09"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 600,

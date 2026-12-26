@@ -347,6 +347,62 @@
         "merchant": "CUHK",
         "payment": "billpay"
       }
+    },
+    {
+      "text": "pet shop 500",
+      "expect": {
+        "merchant": "Pet shop",
+        "amount": 500
+      }
+    },
+    {
+      "text": "寵物店 500",
+      "expect": {
+        "merchant": "Pet shop",
+        "amount": 500
+      }
+    },
+    {
+      "text": "dog food 400",
+      "expect": {
+        "merchant": "Pet food",
+        "amount": 400
+      }
+    },
+    {
+      "text": "top up Octopus 500 with Apple Pay",
+      "expect": {
+        "payment": "ewallet_topup",
+        "amount": 500
+      }
+    },
+    {
+      "text": "Octopus top up 500",
+      "expect": {
+        "payment": "octopus",
+        "amount": 500
+      }
+    },
+    {
+      "text": "Octopus top-up 500 Apple Pay",
+      "expect": {
+        "payment": "ewallet_topup",
+        "amount": 500
+      }
+    },
+    {
+      "text": "八達通加錢 500 Apple Pay",
+      "expect": {
+        "payment": "ewallet_topup",
+        "amount": 500
+      }
+    },
+    {
+      "text": "Octopus auto add value 500",
+      "expect": {
+        "payment": "octopus",
+        "amount": 500
+      }
     }
   ]
 }
