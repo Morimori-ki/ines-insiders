@@ -155,14 +155,20 @@
 
     const ex = findExclusion(card, p);
     // Some payment types earn on only the first HK$ of a period (DBS: e-wallets, HK$5,000 a month).
+    // A limit with a rule holds back that bonus and its goal only; the rest still earns.
     let amt = p.amount;
-    const lim = (card.spendLimits || []).find((l) => l.payment.includes(p.payment));
-    if (lim && !(ex && !ex.rate)) { // spending that earns nothing anyway doesn't use the limit up
-      const key = lim.pool + ":" + periodKey(date, lim.per, (settings.statementDay || {})[card.id]);
-      amt = Math.min(p.amount, Math.max(0, lim.spend - (ctx.used[key] || 0)));
-      allocations.push({ poolKey: key, spend: amt });
-      if (amt < p.amount) warnings.push("Only HK$" + round2(amt).toLocaleString("en-US") + " of this purchase earns: e-wallets and Octopus top-ups stop earning after HK$" + lim.spend.toLocaleString("en-US") + " a month.");
+    const ruleAmt = {}; // { ruleId: HK$ of this purchase that counts for it }
+    const limits = ex && !ex.rate ? [] // spending that earns nothing anyway doesn't use the limit up
+      : (card.spendLimits || []).filter((l) => l.payment.includes(p.payment) && isActive(l, date) && (!l.registration || registeredFor(l, date, settings)))
+        .map((l) => { const key = l.pool + ":" + periodKey(date, l.per, (settings.statementDay || {})[card.id]); return { l, key, left: Math.max(0, l.spend - (ctx.used[key] || 0)) }; });
+    let tightest = null;
+    for (const x of limits) if (!x.l.rule && x.left < amt) { amt = x.left; tightest = x.l; }
+    for (const x of limits) {
+      const n = Math.min(amt, x.left);
+      if (x.l.rule) ruleAmt[x.l.rule] = n;
+      allocations.push({ poolKey: x.key, spend: n });
     }
+    if (tightest) warnings.push("Only HK$" + round2(amt).toLocaleString("en-US") + " of this purchase earns: e-wallets and Octopus top-ups stop earning after HK$" + tightest.spend.toLocaleString("en-US") + " a month.");
 
     if (ex) {
       const r = ex.rate || 0;
@@ -186,13 +192,14 @@
       for (const r of card.earn) {
         if (r.kind !== "bonus" || !chosen(rules, r, settings)) continue;
         const hit = matches(r.when, p, ctx);
+        const amtR = ruleAmt[r.id] ?? amt;
         // A spending goal (minStatementSpend) pays on all matching spend in the period once reached, so the purchase
         // that crosses it also lifts earlier matching spend, even when it doesn't match itself (HK$ spend counts too).
         const min = r.when && r.when.minStatementSpend;
         let lifted = 0;
         if (min) {
           const goal = (ctx.goals || {})[goalKey(card, r, date, settings)] || { spend: 0, lift: 0 };
-          if (goal.spend + (countsToGoal(r, p) ? amt : 0) < min) continue;
+          if (goal.spend + (countsToGoal(r, p) ? amtR : 0) < min) continue;
           if (goal.spend < min) lifted = goal.lift;
         }
         if (!hit && !lifted) continue;
@@ -204,7 +211,7 @@
         if (r.registration) {
           if (!registeredFor(r, date, settings)) { notes.push(r.label + ": not counted — you haven't registered (" + (r.registerWhere || "with the bank") + ")."); continue; }
         }
-        let eligible = (hit ? amt : 0) + lifted;
+        let eligible = (hit ? amtR : 0) + lifted;
         let poolKey = null;
         let capLeft = null;
         const weight = (r.cap && r.cap.weight) || 1; // cap used per HK$1, when bonuses with different rates share one cap
@@ -255,6 +262,7 @@
       feeLines: feeLines.map((l) => ({ label: l.label, amount: round2(l.amount) })),
       unit: card.unit,
       earning: amt,
+      ruleEarning: ruleAmt,
       units: round2(units),
       unitsExact: units,
       value: round2(value),
@@ -330,13 +338,14 @@
   }
   // Some spending never counts to a goal (rule.goalWhen), e.g. Macau patacas on DBS Black.
   function countsToGoal(rule, p) { return !rule.goalWhen || matches(rule.goalWhen, p, {}); }
-  function addToGoals(goals, card, t0, earning, settings) {
+  function addToGoals(goals, card, t0, res, settings) {
     const t = settled(t0);
     if (findExclusion(card, t)) return;
     const date = DAY(t.date);
     for (const r of card.earn) {
       if (!(r.when && r.when.minStatementSpend) || (r.registration && !registeredFor(r, date, settings)) || !countsToGoal(r, t)) continue;
       const g = goals[goalKey(card, r, date, settings)] || (goals[goalKey(card, r, date, settings)] = { spend: 0, lift: 0 });
+      const earning = res.ruleEarning[r.id] ?? res.earning;
       g.spend += earning;
       if (matches(r.when, t, {})) g.lift += earning;
     }
@@ -356,7 +365,7 @@
       const r = evaluateCard(rules, card, t, { used, acc, goals, settings });
       for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
       applyAcc(acc, r.accUpdates);
-      addToGoals(goals, card, t, r.earning, settings);
+      addToGoals(goals, card, t, r, settings);
     }
     return { used, goals, acc };
   }
@@ -498,7 +507,7 @@
       const r = evaluateCard(rules, c, t, { used, acc, goals, settings });
       for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
       applyAcc(acc, r.accUpdates);
-      addToGoals(goals, c, t, r.earning, settings);
+      addToGoals(goals, c, t, r, settings);
       if (t.card === cardId && DAY(t.date) >= from) {
         out.exact += r.unitsExact; out.credited += r.credited; out.count++;
         for (const l of r.creditedLines) { const rule = c.earn.find((e) => e.id === l.id); if (rule && rule.kind === "base") out.basic += l.credited ?? 0; }
@@ -525,8 +534,10 @@
         seen.add(c.id + "|" + key);
         const u = used[key] || 0, day = (settings.statementDay || {})[c.id], next = nextReset(date, r.cap.per, day);
         // It resets only if a rate sharing this cap is known to run then; otherwise it ends with the offer.
-        const resets = next && c.earn.some((x) => x.cap && x.cap.pool === r.cap.pool && isActive(x, next)) ? next : null;
-        out.push({ card: c.id, name: c.name, pool: key, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), resets, ends: resets ? null : (r.valid || {}).to || null });
+        const again = next ? c.earn.filter((x) => x.cap && x.cap.pool === r.cap.pool && isActive(x, next)) : [];
+        const resets = again.length ? next : null;
+        const renew = !!resets && again.every((x) => x.registration && !registeredFor(x, next, settings)); // the next terms need a new registration
+        out.push({ card: c.id, name: c.name, pool: key, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), resets, renew, ends: resets ? null : (r.valid || {}).to || null });
       }
     }
     return out;

@@ -347,6 +347,27 @@
         "merchant": "CUHK",
         "payment": "billpay"
       }
+    },
+    {
+      "text": "pet shop 500",
+      "expect": {
+        "merchant": "Pet shop",
+        "amount": 500
+      }
+    },
+    {
+      "text": "寵物店 500",
+      "expect": {
+        "merchant": "Pet shop",
+        "amount": 500
+      }
+    },
+    {
+      "text": "dog food 400",
+      "expect": {
+        "merchant": "Pet food",
+        "amount": 400
+      }
     }
   ]
 }

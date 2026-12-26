@@ -1,12 +1,12 @@
 {
-  "version": "2026-12-26o",
+  "version": "2026-12-26p",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
     "Caps are on spend (HK$), counted per pool and period. Pools can be shared across cards.",
     "Rules in the same group do not stack: only the most valuable one applies to a purchase.",
-    "spendLimits: a card earns on only the first HK$ of some payment types per period (DBS e-wallets). cap.weight: how much of a shared cap HK$1 uses, when bonuses with different rates share one cap."
+    "spendLimits: a card earns on only the first HK$ of some payment types per period (DBS e-wallets). With valid it applies between two dates, with registration only once registered, and with rule only to that bonus and its spending goal. cap.weight: how much of a shared cap HK$1 uses, when bonuses with different rates share one cap."
   ],
   "units": {
     "RC": {
@@ -4468,6 +4468,23 @@
                   "牙醫",
                   "醫院",
                   "健身"
+                ],
+                "notMerchant": [
+                  "pet",
+                  "pets",
+                  "petshop",
+                  "pet shop",
+                  "vet",
+                  "vets",
+                  "veterinary",
+                  "vivipet",
+                  "q-pets",
+                  "寵物",
+                  "獸醫",
+                  "動物醫院",
+                  "動物診所",
+                  "animal hospital",
+                  "animal clinic"
                 ]
               }
             ]
@@ -4541,6 +4558,23 @@
                     "牙醫",
                     "醫院",
                     "健身"
+                  ],
+                  "notMerchant": [
+                    "pet",
+                    "pets",
+                    "petshop",
+                    "pet shop",
+                    "vet",
+                    "vets",
+                    "veterinary",
+                    "vivipet",
+                    "q-pets",
+                    "寵物",
+                    "獸醫",
+                    "動物醫院",
+                    "動物診所",
+                    "animal hospital",
+                    "animal clinic"
                   ]
                 }
               ]
@@ -4553,6 +4587,194 @@
             "label": "Other shopping 1%"
           },
           "note": "Dining, medical, sportswear and gym spending of HK$300 or more never earns this 1%: above the 5% cap it drops to the basic 0.4% (2026 terms, clause 5).",
+          "registrationNextDay": true
+        },
+        {
+          "kind": "bonus",
+          "group": "dbs-eminent-vs",
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-eminent-2027",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf",
+            "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate"
+          ],
+          "id": "dbs-eminent-vs-5-2027",
+          "label": "Dining, medical, sportswear, gyms and pets 5% (HK$300+ each; first HK$8,000 a month)",
+          "rate": 0.046,
+          "when": {
+            "minAmount": 300,
+            "any": [
+              {
+                "category": [
+                  "dining"
+                ]
+              },
+              {
+                "merchant": [
+                  "decathlon",
+                  "nike",
+                  "adidas",
+                  "lululemon",
+                  "under armour",
+                  "new balance",
+                  "asics",
+                  "puma",
+                  "skechers",
+                  "columbia",
+                  "marathon sports",
+                  "gigasports",
+                  "royal sporting house",
+                  "pure",
+                  "snap fitness",
+                  "square fitness",
+                  "anytime fitness",
+                  "24/7 fitness",
+                  "fitness",
+                  "gym",
+                  "clinic",
+                  "doctor",
+                  "dentist",
+                  "dental",
+                  "hospital",
+                  "medical",
+                  "診所",
+                  "醫生",
+                  "牙醫",
+                  "醫院",
+                  "健身",
+                  "pet",
+                  "pets",
+                  "petshop",
+                  "pet shop",
+                  "vet",
+                  "vets",
+                  "veterinary",
+                  "vivipet",
+                  "q-pets",
+                  "寵物",
+                  "獸醫",
+                  "動物醫院",
+                  "動物診所"
+                ],
+                "notMerchant": [
+                  "insurance",
+                  "保險",
+                  "grooming",
+                  "boarding",
+                  "pet hotel",
+                  "寵物美容",
+                  "寵物酒店"
+                ]
+              }
+            ]
+          },
+          "cap": {
+            "spend": 8000,
+            "per": "month",
+            "pool": "dbs-eminent-vs-5",
+            "label": "Dining, medical, sport, pets 5%"
+          },
+          "note": "One purchase must be HK$300 or more. New in 2027: pet shops, pet food and supplies, and vets; pet insurance, grooming and boarding aren't in the terms' list. Dining in hotels, department stores and clubs, and banquets, don't count. DBS decides by merchant code.",
+          "registrationNextDay": true
+        },
+        {
+          "kind": "bonus",
+          "group": "dbs-eminent-vs",
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-eminent-2027",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf",
+            "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate"
+          ],
+          "id": "dbs-eminent-vs-1-2027",
+          "label": "Other shopping 1% (first HK$20,000 a month)",
+          "rate": 0.006,
+          "when": {
+            "not": {
+              "minAmount": 300,
+              "any": [
+                {
+                  "category": [
+                    "dining"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "decathlon",
+                    "nike",
+                    "adidas",
+                    "lululemon",
+                    "under armour",
+                    "new balance",
+                    "asics",
+                    "puma",
+                    "skechers",
+                    "columbia",
+                    "marathon sports",
+                    "gigasports",
+                    "royal sporting house",
+                    "pure",
+                    "snap fitness",
+                    "square fitness",
+                    "anytime fitness",
+                    "24/7 fitness",
+                    "fitness",
+                    "gym",
+                    "clinic",
+                    "doctor",
+                    "dentist",
+                    "dental",
+                    "hospital",
+                    "medical",
+                    "診所",
+                    "醫生",
+                    "牙醫",
+                    "醫院",
+                    "健身",
+                    "pet",
+                    "pets",
+                    "petshop",
+                    "pet shop",
+                    "vet",
+                    "vets",
+                    "veterinary",
+                    "vivipet",
+                    "q-pets",
+                    "寵物",
+                    "獸醫",
+                    "動物醫院",
+                    "動物診所"
+                  ],
+                  "notMerchant": [
+                    "insurance",
+                    "保險",
+                    "grooming",
+                    "boarding",
+                    "pet hotel",
+                    "寵物美容",
+                    "寵物酒店"
+                  ]
+                }
+              ]
+            }
+          },
+          "cap": {
+            "spend": 20000,
+            "per": "month",
+            "pool": "dbs-eminent-vs-1",
+            "label": "Other shopping 1%"
+          },
+          "note": "Purchases of HK$300 or more in the 5% categories never earn this 1%: above the 5% cap they drop to the basic 0.4%.",
           "registrationNextDay": true
         }
       ],
@@ -4615,6 +4837,26 @@
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
           ]
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "spend": 3000,
+          "per": "month",
+          "pool": "dbs-ewallet-eminent-2027",
+          "valid": {
+            "from": "2027-02-01",
+            "to": "2027-12-31"
+          },
+          "registration": "dbs-eminent-2027",
+          "label": "DBS Eminent e-wallet limit from February 2027",
+          "note": "2027 terms: for registered Eminent cards, e-wallet payments, e-wallet top-ups and Octopus top-ups through Apple, Google or Samsung Pay earn on the first HK$5,000 a month until 31 January 2027 and the first HK$3,000 from 1 February 2027. Octopus auto top-up stays under the DBS$ terms' HK$5,000.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf"
+          ],
+          "registrationNextDay": true
         }
       ]
     },
@@ -4698,6 +4940,23 @@
                   "牙醫",
                   "醫院",
                   "健身"
+                ],
+                "notMerchant": [
+                  "pet",
+                  "pets",
+                  "petshop",
+                  "pet shop",
+                  "vet",
+                  "vets",
+                  "veterinary",
+                  "vivipet",
+                  "q-pets",
+                  "寵物",
+                  "獸醫",
+                  "動物醫院",
+                  "動物診所",
+                  "animal hospital",
+                  "animal clinic"
                 ]
               }
             ]
@@ -4771,6 +5030,23 @@
                     "牙醫",
                     "醫院",
                     "健身"
+                  ],
+                  "notMerchant": [
+                    "pet",
+                    "pets",
+                    "petshop",
+                    "pet shop",
+                    "vet",
+                    "vets",
+                    "veterinary",
+                    "vivipet",
+                    "q-pets",
+                    "寵物",
+                    "獸醫",
+                    "動物醫院",
+                    "動物診所",
+                    "animal hospital",
+                    "animal clinic"
                   ]
                 }
               ]
@@ -4783,6 +5059,194 @@
             "label": "Other shopping 1%"
           },
           "note": "Dining, medical, sportswear and gym spending of HK$300 or more never earns this 1%: above the 5% cap it drops to the basic 0.4% (2026 terms, clause 5).",
+          "registrationNextDay": true
+        },
+        {
+          "kind": "bonus",
+          "group": "dbs-eminent-pt",
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-eminent-2027",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf",
+            "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate"
+          ],
+          "id": "dbs-eminent-pt-5-2027",
+          "label": "Dining, medical, sportswear, gyms and pets 5% (HK$300+ each; first HK$4,000 a month)",
+          "rate": 0.046,
+          "when": {
+            "minAmount": 300,
+            "any": [
+              {
+                "category": [
+                  "dining"
+                ]
+              },
+              {
+                "merchant": [
+                  "decathlon",
+                  "nike",
+                  "adidas",
+                  "lululemon",
+                  "under armour",
+                  "new balance",
+                  "asics",
+                  "puma",
+                  "skechers",
+                  "columbia",
+                  "marathon sports",
+                  "gigasports",
+                  "royal sporting house",
+                  "pure",
+                  "snap fitness",
+                  "square fitness",
+                  "anytime fitness",
+                  "24/7 fitness",
+                  "fitness",
+                  "gym",
+                  "clinic",
+                  "doctor",
+                  "dentist",
+                  "dental",
+                  "hospital",
+                  "medical",
+                  "診所",
+                  "醫生",
+                  "牙醫",
+                  "醫院",
+                  "健身",
+                  "pet",
+                  "pets",
+                  "petshop",
+                  "pet shop",
+                  "vet",
+                  "vets",
+                  "veterinary",
+                  "vivipet",
+                  "q-pets",
+                  "寵物",
+                  "獸醫",
+                  "動物醫院",
+                  "動物診所"
+                ],
+                "notMerchant": [
+                  "insurance",
+                  "保險",
+                  "grooming",
+                  "boarding",
+                  "pet hotel",
+                  "寵物美容",
+                  "寵物酒店"
+                ]
+              }
+            ]
+          },
+          "cap": {
+            "spend": 4000,
+            "per": "month",
+            "pool": "dbs-eminent-pt-5",
+            "label": "Dining, medical, sport, pets 5%"
+          },
+          "note": "One purchase must be HK$300 or more. New in 2027: pet shops, pet food and supplies, and vets; pet insurance, grooming and boarding aren't in the terms' list. Dining in hotels, department stores and clubs, and banquets, don't count. DBS decides by merchant code.",
+          "registrationNextDay": true
+        },
+        {
+          "kind": "bonus",
+          "group": "dbs-eminent-pt",
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-eminent-2027",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf",
+            "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate"
+          ],
+          "id": "dbs-eminent-pt-1-2027",
+          "label": "Other shopping 1% (first HK$15,000 a month)",
+          "rate": 0.006,
+          "when": {
+            "not": {
+              "minAmount": 300,
+              "any": [
+                {
+                  "category": [
+                    "dining"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "decathlon",
+                    "nike",
+                    "adidas",
+                    "lululemon",
+                    "under armour",
+                    "new balance",
+                    "asics",
+                    "puma",
+                    "skechers",
+                    "columbia",
+                    "marathon sports",
+                    "gigasports",
+                    "royal sporting house",
+                    "pure",
+                    "snap fitness",
+                    "square fitness",
+                    "anytime fitness",
+                    "24/7 fitness",
+                    "fitness",
+                    "gym",
+                    "clinic",
+                    "doctor",
+                    "dentist",
+                    "dental",
+                    "hospital",
+                    "medical",
+                    "診所",
+                    "醫生",
+                    "牙醫",
+                    "醫院",
+                    "健身",
+                    "pet",
+                    "pets",
+                    "petshop",
+                    "pet shop",
+                    "vet",
+                    "vets",
+                    "veterinary",
+                    "vivipet",
+                    "q-pets",
+                    "寵物",
+                    "獸醫",
+                    "動物醫院",
+                    "動物診所"
+                  ],
+                  "notMerchant": [
+                    "insurance",
+                    "保險",
+                    "grooming",
+                    "boarding",
+                    "pet hotel",
+                    "寵物美容",
+                    "寵物酒店"
+                  ]
+                }
+              ]
+            }
+          },
+          "cap": {
+            "spend": 15000,
+            "per": "month",
+            "pool": "dbs-eminent-pt-1",
+            "label": "Other shopping 1%"
+          },
+          "note": "Purchases of HK$300 or more in the 5% categories never earn this 1%: above the 5% cap they drop to the basic 0.4%.",
           "registrationNextDay": true
         }
       ],
@@ -4845,6 +5309,26 @@
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
           ]
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "spend": 3000,
+          "per": "month",
+          "pool": "dbs-ewallet-eminent-2027",
+          "valid": {
+            "from": "2027-02-01",
+            "to": "2027-12-31"
+          },
+          "registration": "dbs-eminent-2027",
+          "label": "DBS Eminent e-wallet limit from February 2027",
+          "note": "2027 terms: for registered Eminent cards, e-wallet payments, e-wallet top-ups and Octopus top-ups through Apple, Google or Samsung Pay earn on the first HK$5,000 a month until 31 January 2027 and the first HK$3,000 from 1 February 2027. Octopus auto top-up stays under the DBS$ terms' HK$5,000.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf"
+          ],
+          "registrationNextDay": true
         }
       ]
     },
@@ -4928,6 +5412,48 @@
               ]
             }
           }
+        },
+        {
+          "id": "db-fx-extra-2027",
+          "kind": "bonus",
+          "label": "Foreign currency extra 1.2% (HK$2 = 1 mile) once you spend HK$20,000 in the month",
+          "rate": 0.012,
+          "when": {
+            "currency": [
+              "fx"
+            ],
+            "notFxCurrency": [
+              "MOP"
+            ],
+            "minStatementSpend": 20000
+          },
+          "cap": {
+            "spend": 20000,
+            "per": "month",
+            "pool": "db-fx-extra",
+            "label": "Foreign currency extra"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-black-2027",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/TNC_Black_MC_Overseas_HKD2_1_Mile_2027_ENG.pdf",
+            "https://www.dbs.com.hk/personal/promotion/black-mc-cvp"
+          ],
+          "note": "Extra capped at DBS$240 a month and DBS$2,880 for 2027.",
+          "goalPer": "month",
+          "registrationNextDay": true,
+          "goalWhen": {
+            "not": {
+              "fxCurrency": [
+                "MOP"
+              ]
+            }
+          }
         }
       ],
       "exclude": [
@@ -4989,6 +5515,27 @@
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
           ]
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "spend": 3000,
+          "per": "month",
+          "pool": "dbs-ewallet-black-2027",
+          "valid": {
+            "from": "2027-02-01",
+            "to": "2027-12-31"
+          },
+          "registration": "dbs-black-2027",
+          "rule": "db-fx-extra-2027",
+          "label": "DBS Black e-wallet limit for the extra miles from February 2027",
+          "note": "2027 terms: from 1 February 2027 only the first HK$3,000 of e-wallet spending a month counts toward the HK$20,000 goal and the extra miles (HK$5,000 in January). The DBS$ terms still pay the basic rate on the first HK$5,000.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/TNC_Black_MC_Overseas_HKD2_1_Mile_2027_ENG.pdf"
+          ],
+          "registrationNextDay": true
         }
       ]
     },

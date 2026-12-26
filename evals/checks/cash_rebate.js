@@ -180,9 +180,16 @@ for (const [text, cur, category] of [
 // When a cap starts again: the day after the statement, or the first day of the next month, half, year or April
 for (const [d, per, day, want] of [["2026-12-26", "month", 0, "2027-01-01"], ["2026-12-26", "half", 0, "2027-01-01"], ["2026-06-30", "half", 0, "2026-07-01"], ["2026-12-26", "year", 0, "2027-01-01"], ["2026-12-26", "april", 0, "2027-04-01"], ["2027-02-01", "april", 0, "2027-04-01"], ["2026-12-20", "statement", 25, "2026-12-26"], ["2026-12-26", "statement", 25, "2027-01-26"], ["2027-02-10", "statement", 28, "2027-03-01"], ["2027-01-31", "statement", 30, "2027-03-01"], ["2026-12-26", "promo", 0, null]])
   check("resets: " + [d, per, day].join(" "), "date", E.nextReset(d, per, day) === want, "got " + E.nextReset(d, per, day));
-for (const [card, settings, want] of [["hsbc-red", {}, "2027-01-01"], ["hsbc-vs", { choices: { ryc: "dining" } }, "2027-01-01"], ["dbs-black", { registrations: { [rules.cards.find((c) => c.id === "dbs-black").earn.find((e) => e.registration).registration]: "2026-07-01" } }, null]]) {
+for (const [card, settings, want, renew] of [["hsbc-red", {}, "2027-01-01"], ["hsbc-vs", { choices: { ryc: "dining" } }, "2027-01-01"], ["dbs-black", { registrations: { "dbs-black-2026": "2026-07-01" } }, "2027-01-01", true], ["dbs-black", { registrations: { "dbs-black-2026": "2026-07-01", "dbs-black-2027": "2026-12-20" } }, "2027-01-01", false], ["hs-cuhk", {}, null]]) {
   const c = E.capStatus(rules, [card], [], settings, "2026-12-26")[0];
-  check("cap of " + card, "resets", c.resets === want && (want || c.ends === "2026-12-31"), JSON.stringify(c));
+  check("cap of " + card, "resets", c.resets === want && (want || c.ends === "2026-12-31") && (renew === undefined || c.renew === renew), JSON.stringify(c));
+}
+// HSBC pays Broadway's extra on one card's spend only, and Premier qualifies (terms Y26-U8-CAMH0520, read 26 Dec 2026).
+{
+  const buy = (history) => E.recommend(rules, { date: "2026-12-26", amount: 4000, merchant: "Broadway", category: "shopping" }, ["hsbc-premier"], history, { promos, registrations: { "hsbc-broadway-2026": "2026-12-01" } })[0].net;
+  check("Broadway on Premier", "3% extra, capped at $120, plus 0.4%", Math.abs(buy([]) - 136) < 0.01, "got " + buy([]));
+  const other = [{ date: "2026-12-10", card: "hsbc-red", amount: 6000, merchant: "Broadway", category: "shopping" }];
+  check("Broadway on two HSBC cards", "each card is counted on its own", Math.abs(buy(other) - 136) < 0.01, "got " + buy(other));
 }
 // 元 is Hong Kong dollars here, and the local money in a named place
 for (const [text, cur] of [["晚飯 500元", undefined], ["惠康 200元", undefined], ["元朗 晚飯 300元", undefined], ["深圳 晚飯 300元", "CNY"], ["淘寶 200元", "CNY"], ["台北 晚飯 800元", "TWD"], ["東京拉麵 1000元", "JPY"], ["晚飯 1000日元", "JPY"], ["晚飯 100美元", "USD"],
