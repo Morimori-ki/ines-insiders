@@ -1,12 +1,12 @@
 {
-  "version": "2026-12-26o",
+  "version": "2026-12-26v",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
     "Caps are on spend (HK$), counted per pool and period. Pools can be shared across cards.",
     "Rules in the same group do not stack: only the most valuable one applies to a purchase.",
-    "spendLimits: a card earns on only the first HK$ of some payment types per period (DBS e-wallets). cap.weight: how much of a shared cap HK$1 uses, when bonuses with different rates share one cap."
+    "spendLimits: a card earns on only the first HK$ of some payment types per period (DBS e-wallets). With valid it applies between two dates, with registration only once registered, and with rule only to that bonus and its spending goal. cap.weight: how much of a shared cap HK$1 uses, when bonuses with different rates share one cap."
   ],
   "units": {
     "RC": {
@@ -233,7 +233,8 @@
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
           ],
-          "note": "HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. HSBC has not published 2027 terms: the app assumes the 2026 rate, cap and shops carry on through 2027."
+          "note": "HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. HSBC has not published 2027 terms: the app assumes the 2026 rate, cap and shops carry on through 2027.",
+          "priority": 1
         },
         {
           "id": "red-merchants-overseas",
@@ -242,17 +243,70 @@
           "label": "Designated merchants 8% (Japan / Korea; shares the HK$1,250 monthly cap)",
           "rate": 0.076,
           "when": {
-            "region": [
-              "overseas"
-            ],
-            "merchant": [
-              "familymart",
-              "ファミリーマート",
-              "全家",
-              "suica",
-              "olive young",
-              "tmoney",
-              "t-money"
+            "any": [
+              {
+                "region": [
+                  "overseas"
+                ],
+                "channel": [
+                  "instore"
+                ],
+                "fxCurrency": [
+                  "JPY"
+                ],
+                "merchant": [
+                  "familymart",
+                  "ファミリーマート"
+                ]
+              },
+              {
+                "region": [
+                  "overseas"
+                ],
+                "channel": [
+                  "instore"
+                ],
+                "merchant": [
+                  "familymart japan"
+                ]
+              },
+              {
+                "region": [
+                  "overseas"
+                ],
+                "channel": [
+                  "instore"
+                ],
+                "fxCurrency": [
+                  "KRW"
+                ],
+                "merchant": [
+                  "olive young"
+                ]
+              },
+              {
+                "region": [
+                  "overseas"
+                ],
+                "channel": [
+                  "instore"
+                ],
+                "merchant": [
+                  "olive young korea",
+                  "olive young seoul",
+                  "olive young busan"
+                ]
+              },
+              {
+                "region": [
+                  "overseas"
+                ],
+                "merchant": [
+                  "suica",
+                  "tmoney",
+                  "t-money"
+                ]
+              }
             ]
           },
           "cap": {
@@ -267,7 +321,8 @@
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
           ],
-          "note": "Overseas list from 15 Jul 2026: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. Only Japan/Korea outlets count. The app assumes this carries on through 2027; HSBC has not published 2027 terms."
+          "note": "Overseas list from 15 Jul 2026: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. Only Japan/Korea outlets count. The app assumes this carries on through 2027; HSBC has not published 2027 terms.",
+          "priority": 1
         },
         {
           "id": "red-tg-go",
@@ -283,6 +338,11 @@
             ],
             "channel": [
               "instore"
+            ],
+            "notMerchant": [
+              "suica",
+              "tmoney",
+              "t-money"
             ]
           },
           "cap": {
@@ -306,7 +366,8 @@
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
           "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
-          "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too"
+          "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too",
+          "roundNearest": true
         },
         {
           "id": "red-tg-ging",
@@ -322,6 +383,11 @@
             ],
             "channel": [
               "instore"
+            ],
+            "notMerchant": [
+              "suica",
+              "tmoney",
+              "t-money"
             ]
           },
           "cap": {
@@ -344,7 +410,8 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "roundNearest": true
         },
         {
           "id": "red-tg-guru",
@@ -360,6 +427,11 @@
             ],
             "channel": [
               "instore"
+            ],
+            "notMerchant": [
+              "suica",
+              "tmoney",
+              "t-money"
             ]
           },
           "cap": {
@@ -382,7 +454,8 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "roundNearest": true
         }
       ],
       "exclude": [
@@ -427,6 +500,13 @@
           ],
           "rate": 0.004,
           "label": "Octopus auto top-up earns basic 0.4% only"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
@@ -445,6 +525,21 @@
         "Red card",
         "滙豐 Red",
         "匯豐Red卡"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "billpay"
+          ],
+          "spend": 10000,
+          "per": "statement",
+          "pool": "hsbc-red-billpay",
+          "label": "HSBC online bill payment limit",
+          "note": "HSBC RewardCash terms cl. 7(d): RewardCash is awarded only on the first HK$10,000 of eligible online bill payments per card in each monthly statement cycle.",
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/terms/"
+          ]
+        }
       ]
     },
     {
@@ -640,7 +735,6 @@
               "fusion",
               "taste",
               "food le parc",
-              "gourmet",
               "great food hall",
               "多來買",
               "at.home",
@@ -694,7 +788,6 @@
               "csl",
               "club sim",
               "hkt",
-              "mo+",
               "netvigator",
               "網上行",
               "now tv",
@@ -706,7 +799,18 @@
               "red carrot",
               "紅蘿蔔",
               "dog's garden",
-              "three little meow"
+              "three little meow",
+              "=fresh",
+              "taste x fresh",
+              "fresh supermarket",
+              "=international",
+              "international supermarket",
+              "$mart",
+              "=supreme",
+              "supreme mobile"
+            ],
+            "notMerchant": [
+              "broadway cinema"
             ]
           },
           "cap": {
@@ -842,7 +946,16 @@
               "petsorder",
               "寵物網",
               "pettington",
-              "柏靈頓"
+              "柏靈頓",
+              "=fresh",
+              "taste x fresh",
+              "fresh supermarket",
+              "=international",
+              "international supermarket",
+              "$mart"
+            ],
+            "notMerchant": [
+              "broadway cinema"
             ]
           },
           "cap": {
@@ -974,7 +1087,10 @@
               "la bohéme",
               "royce",
               "wing on",
-              "永安"
+              "永安",
+              "uniqlo",
+              "daiso",
+              "daiso japan"
             ],
             "notMerchant": [
               "wing on travel",
@@ -1227,7 +1343,10 @@
               "港鐵",
               "shell",
               "sinopec",
-              "tesla"
+              "tesla",
+              "go24",
+              "go24 fitness",
+              "=pit"
             ]
           },
           "cap": {
@@ -1350,7 +1469,8 @@
               "sense of touch",
               "senses studio",
               "ceremony wellness",
-              "ice bath club"
+              "ice bath club",
+              "=pit"
             ]
           },
           "cap": {
@@ -1420,7 +1540,6 @@
                   "fusion",
                   "taste",
                   "food le parc",
-                  "gourmet",
                   "great food hall",
                   "多來買",
                   "at.home",
@@ -1474,7 +1593,6 @@
                   "csl",
                   "club sim",
                   "hkt",
-                  "mo+",
                   "netvigator",
                   "網上行",
                   "now tv",
@@ -1656,7 +1774,24 @@
                   "sinopec",
                   "tesla",
                   "wing on",
-                  "永安"
+                  "永安",
+                  "uniqlo",
+                  "daiso",
+                  "daiso japan",
+                  "go24",
+                  "=pit",
+                  "=fresh",
+                  "taste x fresh",
+                  "fresh supermarket",
+                  "=international",
+                  "international supermarket",
+                  "$mart",
+                  "=supreme",
+                  "supreme mobile",
+                  "go24 fitness"
+                ],
+                "notMerchant": [
+                  "broadway cinema"
                 ]
               }
             ]
@@ -1694,6 +1829,11 @@
             ],
             "channel": [
               "instore"
+            ],
+            "notMerchant": [
+              "suica",
+              "tmoney",
+              "t-money"
             ]
           },
           "cap": {
@@ -1717,7 +1857,8 @@
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
           "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
-          "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too"
+          "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too",
+          "roundNearest": true
         },
         {
           "id": "vs-tg-ging",
@@ -1733,6 +1874,11 @@
             ],
             "channel": [
               "instore"
+            ],
+            "notMerchant": [
+              "suica",
+              "tmoney",
+              "t-money"
             ]
           },
           "cap": {
@@ -1755,7 +1901,8 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "roundNearest": true
         },
         {
           "id": "vs-tg-guru",
@@ -1771,6 +1918,11 @@
             ],
             "channel": [
               "instore"
+            ],
+            "notMerchant": [
+              "suica",
+              "tmoney",
+              "t-money"
             ]
           },
           "cap": {
@@ -1793,7 +1945,8 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "roundNearest": true
         }
       ],
       "exclude": [
@@ -1838,6 +1991,13 @@
           ],
           "rate": 0.004,
           "label": "Octopus auto top-up earns basic 0.4% only"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
@@ -1856,6 +2016,21 @@
         "HSBC VS",
         "Visa Signature",
         "滙豐 Visa Signature"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "billpay"
+          ],
+          "spend": 10000,
+          "per": "statement",
+          "pool": "hsbc-vs-billpay",
+          "label": "HSBC online bill payment limit",
+          "note": "HSBC RewardCash terms cl. 7(d): RewardCash is awarded only on the first HK$10,000 of eligible online bill payments per card in each monthly statement cycle.",
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/terms/"
+          ]
+        }
       ]
     },
     {
@@ -1978,6 +2153,13 @@
           "regionCurrency": "overseas-hkd",
           "rate": 0,
           "label": "Paying in HKD at an overseas merchant: treated as no points, because Citi's terms don't say (and a 1% fee)"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Citi fee schedule, 1 Dec 2025).",
@@ -2486,6 +2668,13 @@
           "sources": [
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
           ]
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Hang Seng CUHK key facts statement).",
@@ -2494,13 +2683,13 @@
       ],
       "networkNote": "Visa. Hang Seng's site says university cards move to World Mastercard from 2 Nov 2026; a replacement card may be a Mastercard.",
       "crediting": {
-        "basis": "floor",
-        "note": "Hang Seng credits whole +FUN Dollars and drops fractions under $1. Whether leftover basic spending carries over is not confirmed; assumed it does not.",
+        "basis": "block-carry",
+        "note": "Basic 0.4%: small purchases add up to HK$250 for $1 +FUN. From Mr Miles (own test) and MoneyHero, accepted by Ines on 26 Dec 2026; Hang Seng's terms only say rewards round down to the nearest dollar, and nobody says whether a leftover survives past the statement. The 2.4% tuition offer rounds down per transaction (Tuition T&C cl. 9).",
         "sources": [
-          "https://www.hangseng.com/content/dam/hase/rwd/personal/cards/pdfs/everyday_tnc_tc.pdf",
-          "https://www.hangseng.com/content/dam/hase/zh_hk/personal/card/pdfs/PPL1061C.pdf"
-        ],
-        "confirmed": false
+          "https://www.hangseng.com/content/dam/hase/rwd/personal/cards/pdfs/FunMerchants_TnC_EN_0419_accessible.pdf",
+          "https://www.mrmiles.hk/fun-dollar/",
+          "https://www.moneyhero.com.hk/zh/credit-card/blog/%E6%81%92%E7%94%9F-cash-dollar%E7%94%A8%E6%B3%95-%E8%A8%88%E7%AE%97-%E7%89%B9%E7%B4%84%E5%95%86%E6%88%B6"
+        ]
       },
       "aliases": [
         "CUHK Credit Card",
@@ -3462,7 +3651,6 @@
               "fusion",
               "taste",
               "food le parc",
-              "gourmet",
               "great food hall",
               "多來買",
               "at.home",
@@ -3516,7 +3704,6 @@
               "csl",
               "club sim",
               "hkt",
-              "mo+",
               "netvigator",
               "網上行",
               "now tv",
@@ -3528,7 +3715,18 @@
               "red carrot",
               "紅蘿蔔",
               "dog's garden",
-              "three little meow"
+              "three little meow",
+              "=fresh",
+              "taste x fresh",
+              "fresh supermarket",
+              "=international",
+              "international supermarket",
+              "$mart",
+              "=supreme",
+              "supreme mobile"
+            ],
+            "notMerchant": [
+              "broadway cinema"
             ]
           },
           "cap": {
@@ -3666,7 +3864,16 @@
               "petsorder",
               "寵物網",
               "pettington",
-              "柏靈頓"
+              "柏靈頓",
+              "=fresh",
+              "taste x fresh",
+              "fresh supermarket",
+              "=international",
+              "international supermarket",
+              "$mart"
+            ],
+            "notMerchant": [
+              "broadway cinema"
             ]
           },
           "cap": {
@@ -3800,7 +4007,10 @@
               "la bohéme",
               "royce",
               "wing on",
-              "永安"
+              "永安",
+              "uniqlo",
+              "daiso",
+              "daiso japan"
             ],
             "notMerchant": [
               "wing on travel",
@@ -4057,7 +4267,10 @@
               "港鐵",
               "shell",
               "sinopec",
-              "tesla"
+              "tesla",
+              "go24",
+              "go24 fitness",
+              "=pit"
             ]
           },
           "cap": {
@@ -4182,7 +4395,8 @@
               "sense of touch",
               "senses studio",
               "ceremony wellness",
-              "ice bath club"
+              "ice bath club",
+              "=pit"
             ]
           },
           "cap": {
@@ -4221,6 +4435,11 @@
             ],
             "channel": [
               "instore"
+            ],
+            "notMerchant": [
+              "suica",
+              "tmoney",
+              "t-money"
             ]
           },
           "cap": {
@@ -4244,7 +4463,8 @@
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
           "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
-          "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too"
+          "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too",
+          "roundNearest": true
         },
         {
           "id": "premier-tg-ging",
@@ -4260,6 +4480,11 @@
             ],
             "channel": [
               "instore"
+            ],
+            "notMerchant": [
+              "suica",
+              "tmoney",
+              "t-money"
             ]
           },
           "cap": {
@@ -4282,7 +4507,8 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "roundNearest": true
         },
         {
           "id": "premier-tg-guru",
@@ -4298,6 +4524,11 @@
             ],
             "channel": [
               "instore"
+            ],
+            "notMerchant": [
+              "suica",
+              "tmoney",
+              "t-money"
             ]
           },
           "cap": {
@@ -4320,7 +4551,8 @@
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027."
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "roundNearest": true
         }
       ],
       "exclude": [
@@ -4365,6 +4597,13 @@
           ],
           "rate": 0.004,
           "label": "Octopus auto top-up earns basic 0.4% only"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
@@ -4386,6 +4625,21 @@
         "HSBC Premier Account",
         "滙豐卓越理財信用卡",
         "匯豐卓越理財信用卡"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "billpay"
+          ],
+          "spend": 10000,
+          "per": "statement",
+          "pool": "hsbc-premier-billpay",
+          "label": "HSBC online bill payment limit",
+          "note": "HSBC RewardCash terms cl. 7(d): RewardCash is awarded only on the first HK$10,000 of eligible online bill payments per card in each monthly statement cycle.",
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/terms/"
+          ]
+        }
       ]
     },
     {
@@ -4467,7 +4721,39 @@
                   "醫生",
                   "牙醫",
                   "醫院",
-                  "健身"
+                  "健身",
+                  "sportshouse",
+                  "運動家",
+                  "馬拉松",
+                  "马拉松"
+                ],
+                "notMerchant": [
+                  "pet",
+                  "pets",
+                  "寵物",
+                  "宠物",
+                  "vet",
+                  "vets",
+                  "veterinary",
+                  "veterinarian",
+                  "獸醫",
+                  "兽医",
+                  "動物醫院",
+                  "动物医院",
+                  "動物診所",
+                  "动物诊所",
+                  "animal hospital",
+                  "animal clinic",
+                  "insurance",
+                  "保險"
+                ]
+              },
+              {
+                "merchant": [
+                  "pet scan",
+                  "pet-ct",
+                  "pet ct",
+                  "pet/ct"
                 ]
               }
             ]
@@ -4540,7 +4826,39 @@
                     "醫生",
                     "牙醫",
                     "醫院",
-                    "健身"
+                    "健身",
+                    "sportshouse",
+                    "運動家",
+                    "馬拉松",
+                    "马拉松"
+                  ],
+                  "notMerchant": [
+                    "pet",
+                    "pets",
+                    "寵物",
+                    "宠物",
+                    "vet",
+                    "vets",
+                    "veterinary",
+                    "veterinarian",
+                    "獸醫",
+                    "兽医",
+                    "動物醫院",
+                    "动物医院",
+                    "動物診所",
+                    "动物诊所",
+                    "animal hospital",
+                    "animal clinic",
+                    "insurance",
+                    "保險"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "pet scan",
+                    "pet-ct",
+                    "pet ct",
+                    "pet/ct"
                   ]
                 }
               ]
@@ -4553,6 +4871,438 @@
             "label": "Other shopping 1%"
           },
           "note": "Dining, medical, sportswear and gym spending of HK$300 or more never earns this 1%: above the 5% cap it drops to the basic 0.4% (2026 terms, clause 5).",
+          "registrationNextDay": true
+        },
+        {
+          "kind": "bonus",
+          "group": "dbs-eminent-vs",
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-eminent-2027",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf",
+            "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate"
+          ],
+          "id": "dbs-eminent-vs-5-2027",
+          "label": "Dining, medical, sportswear, gyms and pets 5% (HK$300+ each; first HK$8,000 a month)",
+          "rate": 0.046,
+          "when": {
+            "minAmount": 300,
+            "any": [
+              {
+                "category": [
+                  "dining"
+                ]
+              },
+              {
+                "merchant": [
+                  "decathlon",
+                  "nike",
+                  "adidas",
+                  "lululemon",
+                  "under armour",
+                  "new balance",
+                  "asics",
+                  "puma",
+                  "skechers",
+                  "columbia",
+                  "marathon sports",
+                  "gigasports",
+                  "royal sporting house",
+                  "pure",
+                  "snap fitness",
+                  "square fitness",
+                  "anytime fitness",
+                  "24/7 fitness",
+                  "fitness",
+                  "gym",
+                  "clinic",
+                  "doctor",
+                  "dentist",
+                  "dental",
+                  "hospital",
+                  "medical",
+                  "診所",
+                  "醫生",
+                  "牙醫",
+                  "醫院",
+                  "健身",
+                  "sportshouse",
+                  "運動家",
+                  "馬拉松",
+                  "马拉松"
+                ],
+                "notMerchant": [
+                  "pet",
+                  "pets",
+                  "寵物",
+                  "宠物",
+                  "vet",
+                  "vets",
+                  "veterinary",
+                  "veterinarian",
+                  "獸醫",
+                  "兽医",
+                  "動物醫院",
+                  "动物医院",
+                  "動物診所",
+                  "动物诊所",
+                  "animal hospital",
+                  "animal clinic",
+                  "insurance",
+                  "保險"
+                ]
+              },
+              {
+                "merchant": [
+                  "pet scan",
+                  "pet-ct",
+                  "pet ct",
+                  "pet/ct"
+                ]
+              },
+              {
+                "merchant": [
+                  "pet shop",
+                  "pet shops",
+                  "petshop",
+                  "pet store",
+                  "pet stores",
+                  "pet supply",
+                  "pet supplies",
+                  "pet food",
+                  "petfood",
+                  "pet treats",
+                  "pet clothes",
+                  "pet toys",
+                  "pet toy",
+                  "pet litter",
+                  "cat litter",
+                  "cat food",
+                  "dog food",
+                  "pet clinic",
+                  "pet hospital",
+                  "pet medical",
+                  "pet doctor",
+                  "pet dentist",
+                  "pet dental",
+                  "vivipet",
+                  "q-pets",
+                  "寵物店",
+                  "宠物店",
+                  "寵物超市",
+                  "宠物超市",
+                  "寵物用品",
+                  "宠物用品",
+                  "寵物糧",
+                  "宠物粮",
+                  "寵物食品",
+                  "宠物食品",
+                  "寵物醫院",
+                  "宠物医院",
+                  "寵物診所",
+                  "宠物诊所",
+                  "寵物醫療",
+                  "宠物医疗",
+                  "貓糧",
+                  "猫粮",
+                  "狗糧",
+                  "狗粮",
+                  "貓砂",
+                  "猫砂",
+                  "vet",
+                  "vets",
+                  "veterinary",
+                  "veterinarian",
+                  "獸醫",
+                  "兽医",
+                  "動物醫院",
+                  "动物医院",
+                  "動物診所",
+                  "动物诊所",
+                  "animal hospital",
+                  "animal clinic"
+                ],
+                "notMerchant": [
+                  "insurance",
+                  "groom",
+                  "groomer",
+                  "groomers",
+                  "grooming",
+                  "spa",
+                  "spas",
+                  "salon",
+                  "salons",
+                  "boarding",
+                  "hotel",
+                  "training",
+                  "trainer",
+                  "trainers",
+                  "sitting",
+                  "sitter",
+                  "sitters",
+                  "daycare",
+                  "day care",
+                  "memorial",
+                  "burial",
+                  "cremation",
+                  "crematorium",
+                  "funeral",
+                  "shop boys",
+                  "保險",
+                  "保险",
+                  "美容",
+                  "水療",
+                  "水疗",
+                  "寄養",
+                  "寄养",
+                  "酒店",
+                  "訓練",
+                  "训练",
+                  "日托",
+                  "火化",
+                  "殯",
+                  "殡",
+                  "紀念",
+                  "纪念",
+                  "善終",
+                  "善终",
+                  "善後",
+                  "善后",
+                  "沙龍",
+                  "沙龙"
+                ]
+              }
+            ]
+          },
+          "cap": {
+            "spend": 8000,
+            "per": "month",
+            "pool": "dbs-eminent-vs-5",
+            "label": "Dining, medical, sport, pets 5%"
+          },
+          "note": "One purchase must be HK$300 or more. New in 2027: pet shops, pet food and supplies, and vets; pet insurance, grooming and boarding aren't in the terms' list. Dining in hotels, department stores and clubs, and banquets, don't count. DBS decides by merchant code.",
+          "registrationNextDay": true
+        },
+        {
+          "kind": "bonus",
+          "group": "dbs-eminent-vs",
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-eminent-2027",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf",
+            "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate"
+          ],
+          "id": "dbs-eminent-vs-1-2027",
+          "label": "Other shopping 1% (first HK$20,000 a month)",
+          "rate": 0.006,
+          "when": {
+            "not": {
+              "minAmount": 300,
+              "any": [
+                {
+                  "category": [
+                    "dining"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "decathlon",
+                    "nike",
+                    "adidas",
+                    "lululemon",
+                    "under armour",
+                    "new balance",
+                    "asics",
+                    "puma",
+                    "skechers",
+                    "columbia",
+                    "marathon sports",
+                    "gigasports",
+                    "royal sporting house",
+                    "pure",
+                    "snap fitness",
+                    "square fitness",
+                    "anytime fitness",
+                    "24/7 fitness",
+                    "fitness",
+                    "gym",
+                    "clinic",
+                    "doctor",
+                    "dentist",
+                    "dental",
+                    "hospital",
+                    "medical",
+                    "診所",
+                    "醫生",
+                    "牙醫",
+                    "醫院",
+                    "健身",
+                    "sportshouse",
+                    "運動家",
+                    "馬拉松",
+                    "马拉松"
+                  ],
+                  "notMerchant": [
+                    "pet",
+                    "pets",
+                    "寵物",
+                    "宠物",
+                    "vet",
+                    "vets",
+                    "veterinary",
+                    "veterinarian",
+                    "獸醫",
+                    "兽医",
+                    "動物醫院",
+                    "动物医院",
+                    "動物診所",
+                    "动物诊所",
+                    "animal hospital",
+                    "animal clinic",
+                    "insurance",
+                    "保險"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "pet scan",
+                    "pet-ct",
+                    "pet ct",
+                    "pet/ct"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "pet shop",
+                    "pet shops",
+                    "petshop",
+                    "pet store",
+                    "pet stores",
+                    "pet supply",
+                    "pet supplies",
+                    "pet food",
+                    "petfood",
+                    "pet treats",
+                    "pet clothes",
+                    "pet toys",
+                    "pet toy",
+                    "pet litter",
+                    "cat litter",
+                    "cat food",
+                    "dog food",
+                    "pet clinic",
+                    "pet hospital",
+                    "pet medical",
+                    "pet doctor",
+                    "pet dentist",
+                    "pet dental",
+                    "vivipet",
+                    "q-pets",
+                    "寵物店",
+                    "宠物店",
+                    "寵物超市",
+                    "宠物超市",
+                    "寵物用品",
+                    "宠物用品",
+                    "寵物糧",
+                    "宠物粮",
+                    "寵物食品",
+                    "宠物食品",
+                    "寵物醫院",
+                    "宠物医院",
+                    "寵物診所",
+                    "宠物诊所",
+                    "寵物醫療",
+                    "宠物医疗",
+                    "貓糧",
+                    "猫粮",
+                    "狗糧",
+                    "狗粮",
+                    "貓砂",
+                    "猫砂",
+                    "vet",
+                    "vets",
+                    "veterinary",
+                    "veterinarian",
+                    "獸醫",
+                    "兽医",
+                    "動物醫院",
+                    "动物医院",
+                    "動物診所",
+                    "动物诊所",
+                    "animal hospital",
+                    "animal clinic"
+                  ],
+                  "notMerchant": [
+                    "insurance",
+                    "groom",
+                    "groomer",
+                    "groomers",
+                    "grooming",
+                    "spa",
+                    "spas",
+                    "salon",
+                    "salons",
+                    "boarding",
+                    "hotel",
+                    "training",
+                    "trainer",
+                    "trainers",
+                    "sitting",
+                    "sitter",
+                    "sitters",
+                    "daycare",
+                    "day care",
+                    "memorial",
+                    "burial",
+                    "cremation",
+                    "crematorium",
+                    "funeral",
+                    "shop boys",
+                    "保險",
+                    "保险",
+                    "美容",
+                    "水療",
+                    "水疗",
+                    "寄養",
+                    "寄养",
+                    "酒店",
+                    "訓練",
+                    "训练",
+                    "日托",
+                    "火化",
+                    "殯",
+                    "殡",
+                    "紀念",
+                    "纪念",
+                    "善終",
+                    "善终",
+                    "善後",
+                    "善后",
+                    "沙龍",
+                    "沙龙"
+                  ]
+                }
+              ]
+            }
+          },
+          "cap": {
+            "spend": 20000,
+            "per": "month",
+            "pool": "dbs-eminent-vs-1",
+            "label": "Other shopping 1%"
+          },
+          "note": "Purchases of HK$300 or more in the 5% categories never earn this 1%: above the 5% cap they drop to the basic 0.4%.",
           "registrationNextDay": true
         }
       ],
@@ -4588,6 +5338,13 @@
           "regionCurrency": "overseas-hkd",
           "rate": 0,
           "label": "HKD charged by a merchant outside Hong Kong earns nothing"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
@@ -4615,6 +5372,26 @@
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
           ]
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "spend": 3000,
+          "per": "month",
+          "pool": "dbs-ewallet-eminent-2027",
+          "valid": {
+            "from": "2027-02-01",
+            "to": "2027-12-31"
+          },
+          "registration": "dbs-eminent-2027",
+          "label": "DBS Eminent e-wallet limit from February 2027",
+          "note": "2027 terms: for registered Eminent cards, e-wallet payments, e-wallet top-ups and Octopus top-ups through Apple, Google or Samsung Pay earn on the first HK$5,000 a month until 31 January 2027 and the first HK$3,000 from 1 February 2027. Octopus auto top-up stays under the DBS$ terms' HK$5,000. The terms don't say whether the limit is per card or per person; the app shares it across Eminent cards, the cautious reading. DBS counts by posting date, the app by purchase date.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf"
+          ],
+          "registrationNextDay": true
         }
       ]
     },
@@ -4697,7 +5474,39 @@
                   "醫生",
                   "牙醫",
                   "醫院",
-                  "健身"
+                  "健身",
+                  "sportshouse",
+                  "運動家",
+                  "馬拉松",
+                  "马拉松"
+                ],
+                "notMerchant": [
+                  "pet",
+                  "pets",
+                  "寵物",
+                  "宠物",
+                  "vet",
+                  "vets",
+                  "veterinary",
+                  "veterinarian",
+                  "獸醫",
+                  "兽医",
+                  "動物醫院",
+                  "动物医院",
+                  "動物診所",
+                  "动物诊所",
+                  "animal hospital",
+                  "animal clinic",
+                  "insurance",
+                  "保險"
+                ]
+              },
+              {
+                "merchant": [
+                  "pet scan",
+                  "pet-ct",
+                  "pet ct",
+                  "pet/ct"
                 ]
               }
             ]
@@ -4770,7 +5579,39 @@
                     "醫生",
                     "牙醫",
                     "醫院",
-                    "健身"
+                    "健身",
+                    "sportshouse",
+                    "運動家",
+                    "馬拉松",
+                    "马拉松"
+                  ],
+                  "notMerchant": [
+                    "pet",
+                    "pets",
+                    "寵物",
+                    "宠物",
+                    "vet",
+                    "vets",
+                    "veterinary",
+                    "veterinarian",
+                    "獸醫",
+                    "兽医",
+                    "動物醫院",
+                    "动物医院",
+                    "動物診所",
+                    "动物诊所",
+                    "animal hospital",
+                    "animal clinic",
+                    "insurance",
+                    "保險"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "pet scan",
+                    "pet-ct",
+                    "pet ct",
+                    "pet/ct"
                   ]
                 }
               ]
@@ -4783,6 +5624,438 @@
             "label": "Other shopping 1%"
           },
           "note": "Dining, medical, sportswear and gym spending of HK$300 or more never earns this 1%: above the 5% cap it drops to the basic 0.4% (2026 terms, clause 5).",
+          "registrationNextDay": true
+        },
+        {
+          "kind": "bonus",
+          "group": "dbs-eminent-pt",
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-eminent-2027",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf",
+            "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate"
+          ],
+          "id": "dbs-eminent-pt-5-2027",
+          "label": "Dining, medical, sportswear, gyms and pets 5% (HK$300+ each; first HK$4,000 a month)",
+          "rate": 0.046,
+          "when": {
+            "minAmount": 300,
+            "any": [
+              {
+                "category": [
+                  "dining"
+                ]
+              },
+              {
+                "merchant": [
+                  "decathlon",
+                  "nike",
+                  "adidas",
+                  "lululemon",
+                  "under armour",
+                  "new balance",
+                  "asics",
+                  "puma",
+                  "skechers",
+                  "columbia",
+                  "marathon sports",
+                  "gigasports",
+                  "royal sporting house",
+                  "pure",
+                  "snap fitness",
+                  "square fitness",
+                  "anytime fitness",
+                  "24/7 fitness",
+                  "fitness",
+                  "gym",
+                  "clinic",
+                  "doctor",
+                  "dentist",
+                  "dental",
+                  "hospital",
+                  "medical",
+                  "診所",
+                  "醫生",
+                  "牙醫",
+                  "醫院",
+                  "健身",
+                  "sportshouse",
+                  "運動家",
+                  "馬拉松",
+                  "马拉松"
+                ],
+                "notMerchant": [
+                  "pet",
+                  "pets",
+                  "寵物",
+                  "宠物",
+                  "vet",
+                  "vets",
+                  "veterinary",
+                  "veterinarian",
+                  "獸醫",
+                  "兽医",
+                  "動物醫院",
+                  "动物医院",
+                  "動物診所",
+                  "动物诊所",
+                  "animal hospital",
+                  "animal clinic",
+                  "insurance",
+                  "保險"
+                ]
+              },
+              {
+                "merchant": [
+                  "pet scan",
+                  "pet-ct",
+                  "pet ct",
+                  "pet/ct"
+                ]
+              },
+              {
+                "merchant": [
+                  "pet shop",
+                  "pet shops",
+                  "petshop",
+                  "pet store",
+                  "pet stores",
+                  "pet supply",
+                  "pet supplies",
+                  "pet food",
+                  "petfood",
+                  "pet treats",
+                  "pet clothes",
+                  "pet toys",
+                  "pet toy",
+                  "pet litter",
+                  "cat litter",
+                  "cat food",
+                  "dog food",
+                  "pet clinic",
+                  "pet hospital",
+                  "pet medical",
+                  "pet doctor",
+                  "pet dentist",
+                  "pet dental",
+                  "vivipet",
+                  "q-pets",
+                  "寵物店",
+                  "宠物店",
+                  "寵物超市",
+                  "宠物超市",
+                  "寵物用品",
+                  "宠物用品",
+                  "寵物糧",
+                  "宠物粮",
+                  "寵物食品",
+                  "宠物食品",
+                  "寵物醫院",
+                  "宠物医院",
+                  "寵物診所",
+                  "宠物诊所",
+                  "寵物醫療",
+                  "宠物医疗",
+                  "貓糧",
+                  "猫粮",
+                  "狗糧",
+                  "狗粮",
+                  "貓砂",
+                  "猫砂",
+                  "vet",
+                  "vets",
+                  "veterinary",
+                  "veterinarian",
+                  "獸醫",
+                  "兽医",
+                  "動物醫院",
+                  "动物医院",
+                  "動物診所",
+                  "动物诊所",
+                  "animal hospital",
+                  "animal clinic"
+                ],
+                "notMerchant": [
+                  "insurance",
+                  "groom",
+                  "groomer",
+                  "groomers",
+                  "grooming",
+                  "spa",
+                  "spas",
+                  "salon",
+                  "salons",
+                  "boarding",
+                  "hotel",
+                  "training",
+                  "trainer",
+                  "trainers",
+                  "sitting",
+                  "sitter",
+                  "sitters",
+                  "daycare",
+                  "day care",
+                  "memorial",
+                  "burial",
+                  "cremation",
+                  "crematorium",
+                  "funeral",
+                  "shop boys",
+                  "保險",
+                  "保险",
+                  "美容",
+                  "水療",
+                  "水疗",
+                  "寄養",
+                  "寄养",
+                  "酒店",
+                  "訓練",
+                  "训练",
+                  "日托",
+                  "火化",
+                  "殯",
+                  "殡",
+                  "紀念",
+                  "纪念",
+                  "善終",
+                  "善终",
+                  "善後",
+                  "善后",
+                  "沙龍",
+                  "沙龙"
+                ]
+              }
+            ]
+          },
+          "cap": {
+            "spend": 4000,
+            "per": "month",
+            "pool": "dbs-eminent-pt-5",
+            "label": "Dining, medical, sport, pets 5%"
+          },
+          "note": "One purchase must be HK$300 or more. New in 2027: pet shops, pet food and supplies, and vets; pet insurance, grooming and boarding aren't in the terms' list. Dining in hotels, department stores and clubs, and banquets, don't count. DBS decides by merchant code.",
+          "registrationNextDay": true
+        },
+        {
+          "kind": "bonus",
+          "group": "dbs-eminent-pt",
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-eminent-2027",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf",
+            "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate"
+          ],
+          "id": "dbs-eminent-pt-1-2027",
+          "label": "Other shopping 1% (first HK$15,000 a month)",
+          "rate": 0.006,
+          "when": {
+            "not": {
+              "minAmount": 300,
+              "any": [
+                {
+                  "category": [
+                    "dining"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "decathlon",
+                    "nike",
+                    "adidas",
+                    "lululemon",
+                    "under armour",
+                    "new balance",
+                    "asics",
+                    "puma",
+                    "skechers",
+                    "columbia",
+                    "marathon sports",
+                    "gigasports",
+                    "royal sporting house",
+                    "pure",
+                    "snap fitness",
+                    "square fitness",
+                    "anytime fitness",
+                    "24/7 fitness",
+                    "fitness",
+                    "gym",
+                    "clinic",
+                    "doctor",
+                    "dentist",
+                    "dental",
+                    "hospital",
+                    "medical",
+                    "診所",
+                    "醫生",
+                    "牙醫",
+                    "醫院",
+                    "健身",
+                    "sportshouse",
+                    "運動家",
+                    "馬拉松",
+                    "马拉松"
+                  ],
+                  "notMerchant": [
+                    "pet",
+                    "pets",
+                    "寵物",
+                    "宠物",
+                    "vet",
+                    "vets",
+                    "veterinary",
+                    "veterinarian",
+                    "獸醫",
+                    "兽医",
+                    "動物醫院",
+                    "动物医院",
+                    "動物診所",
+                    "动物诊所",
+                    "animal hospital",
+                    "animal clinic",
+                    "insurance",
+                    "保險"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "pet scan",
+                    "pet-ct",
+                    "pet ct",
+                    "pet/ct"
+                  ]
+                },
+                {
+                  "merchant": [
+                    "pet shop",
+                    "pet shops",
+                    "petshop",
+                    "pet store",
+                    "pet stores",
+                    "pet supply",
+                    "pet supplies",
+                    "pet food",
+                    "petfood",
+                    "pet treats",
+                    "pet clothes",
+                    "pet toys",
+                    "pet toy",
+                    "pet litter",
+                    "cat litter",
+                    "cat food",
+                    "dog food",
+                    "pet clinic",
+                    "pet hospital",
+                    "pet medical",
+                    "pet doctor",
+                    "pet dentist",
+                    "pet dental",
+                    "vivipet",
+                    "q-pets",
+                    "寵物店",
+                    "宠物店",
+                    "寵物超市",
+                    "宠物超市",
+                    "寵物用品",
+                    "宠物用品",
+                    "寵物糧",
+                    "宠物粮",
+                    "寵物食品",
+                    "宠物食品",
+                    "寵物醫院",
+                    "宠物医院",
+                    "寵物診所",
+                    "宠物诊所",
+                    "寵物醫療",
+                    "宠物医疗",
+                    "貓糧",
+                    "猫粮",
+                    "狗糧",
+                    "狗粮",
+                    "貓砂",
+                    "猫砂",
+                    "vet",
+                    "vets",
+                    "veterinary",
+                    "veterinarian",
+                    "獸醫",
+                    "兽医",
+                    "動物醫院",
+                    "动物医院",
+                    "動物診所",
+                    "动物诊所",
+                    "animal hospital",
+                    "animal clinic"
+                  ],
+                  "notMerchant": [
+                    "insurance",
+                    "groom",
+                    "groomer",
+                    "groomers",
+                    "grooming",
+                    "spa",
+                    "spas",
+                    "salon",
+                    "salons",
+                    "boarding",
+                    "hotel",
+                    "training",
+                    "trainer",
+                    "trainers",
+                    "sitting",
+                    "sitter",
+                    "sitters",
+                    "daycare",
+                    "day care",
+                    "memorial",
+                    "burial",
+                    "cremation",
+                    "crematorium",
+                    "funeral",
+                    "shop boys",
+                    "保險",
+                    "保险",
+                    "美容",
+                    "水療",
+                    "水疗",
+                    "寄養",
+                    "寄养",
+                    "酒店",
+                    "訓練",
+                    "训练",
+                    "日托",
+                    "火化",
+                    "殯",
+                    "殡",
+                    "紀念",
+                    "纪念",
+                    "善終",
+                    "善终",
+                    "善後",
+                    "善后",
+                    "沙龍",
+                    "沙龙"
+                  ]
+                }
+              ]
+            }
+          },
+          "cap": {
+            "spend": 15000,
+            "per": "month",
+            "pool": "dbs-eminent-pt-1",
+            "label": "Other shopping 1%"
+          },
+          "note": "Purchases of HK$300 or more in the 5% categories never earn this 1%: above the 5% cap they drop to the basic 0.4%.",
           "registrationNextDay": true
         }
       ],
@@ -4818,6 +6091,13 @@
           "regionCurrency": "overseas-hkd",
           "rate": 0,
           "label": "HKD charged by a merchant outside Hong Kong earns nothing"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
@@ -4845,6 +6125,26 @@
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
           ]
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "spend": 3000,
+          "per": "month",
+          "pool": "dbs-ewallet-eminent-2027",
+          "valid": {
+            "from": "2027-02-01",
+            "to": "2027-12-31"
+          },
+          "registration": "dbs-eminent-2027",
+          "label": "DBS Eminent e-wallet limit from February 2027",
+          "note": "2027 terms: for registered Eminent cards, e-wallet payments, e-wallet top-ups and Octopus top-ups through Apple, Google or Samsung Pay earn on the first HK$5,000 a month until 31 January 2027 and the first HK$3,000 from 1 February 2027. Octopus auto top-up stays under the DBS$ terms' HK$5,000. The terms don't say whether the limit is per card or per person; the app shares it across Eminent cards, the cautious reading. DBS counts by posting date, the app by purchase date.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf"
+          ],
+          "registrationNextDay": true
         }
       ]
     },
@@ -4877,6 +6177,9 @@
           "when": {
             "currency": [
               "fx"
+            ],
+            "notFxCurrency": [
+              "MOP"
             ]
           },
           "sources": [
@@ -4884,7 +6187,8 @@
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf",
             "https://www.mrmiles.hk/dbs-black-card-world-master/",
             "https://flyformiles.hk/3009/dbs-black-world-mastercard"
-          ]
+          ],
+          "note": "Foreign currencies other than MOP (DBS Black Conversion Rates cl. 1(a) treats HKD and MOP as local spend)."
         },
         {
           "id": "db-fx-extra",
@@ -4928,6 +6232,48 @@
               ]
             }
           }
+        },
+        {
+          "id": "db-fx-extra-2027",
+          "kind": "bonus",
+          "label": "Foreign currency extra 1.2% (HK$2 = 1 mile) once you spend HK$20,000 in the month",
+          "rate": 0.012,
+          "when": {
+            "currency": [
+              "fx"
+            ],
+            "notFxCurrency": [
+              "MOP"
+            ],
+            "minStatementSpend": 20000
+          },
+          "cap": {
+            "spend": 20000,
+            "per": "month",
+            "pool": "db-fx-extra",
+            "label": "Foreign currency extra"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31"
+          },
+          "needsRegistration": true,
+          "registration": "dbs-black-2027",
+          "registerWhere": "DBS Card+ app",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/TNC_Black_MC_Overseas_HKD2_1_Mile_2027_ENG.pdf",
+            "https://www.dbs.com.hk/personal/promotion/black-mc-cvp"
+          ],
+          "note": "Extra capped at DBS$240 a month and DBS$2,880 for 2027.",
+          "goalPer": "month",
+          "registrationNextDay": true,
+          "goalWhen": {
+            "not": {
+              "fxCurrency": [
+                "MOP"
+              ]
+            }
+          }
         }
       ],
       "exclude": [
@@ -4958,6 +6304,13 @@
           "regionCurrency": "overseas-hkd",
           "rate": 0,
           "label": "HKD charged by a merchant outside Hong Kong earns nothing (DBS terms 3.3)"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
@@ -4989,6 +6342,69 @@
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
           ]
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet-black-2026",
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "registration": "dbs-black-2026",
+          "rule": "db-fx-extra",
+          "label": "DBS Black e-wallet limit for the extra miles, 2026",
+          "note": "2026 terms, clause 5(ii): the first HK$5,000 of e-wallet spending a month counts toward the HK$20,000 goal and the extra miles. Octopus auto top-up doesn't use this up.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf"
+          ],
+          "registrationNextDay": true
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet-black-2027",
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-01-31"
+          },
+          "registration": "dbs-black-2027",
+          "rule": "db-fx-extra-2027",
+          "label": "DBS Black e-wallet limit for the extra miles, January 2027",
+          "note": "2027 terms: from 1 February 2027 only the first HK$3,000 of e-wallet spending a month counts toward the HK$20,000 goal and the extra miles (HK$5,000 in January). The DBS$ terms still pay the basic rate on the first HK$5,000.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/TNC_Black_MC_Overseas_HKD2_1_Mile_2027_ENG.pdf"
+          ],
+          "registrationNextDay": true
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "spend": 3000,
+          "per": "month",
+          "pool": "dbs-ewallet-black-2027",
+          "valid": {
+            "from": "2027-02-01",
+            "to": "2027-12-31"
+          },
+          "registration": "dbs-black-2027",
+          "rule": "db-fx-extra-2027",
+          "label": "DBS Black e-wallet limit for the extra miles from February 2027",
+          "note": "2027 terms: from 1 February 2027 only the first HK$3,000 of e-wallet spending a month counts toward the HK$20,000 goal and the extra miles (HK$5,000 in January). The DBS$ terms still pay the basic rate on the first HK$5,000.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/TNC_Black_MC_Overseas_HKD2_1_Mile_2027_ENG.pdf"
+          ],
+          "registrationNextDay": true
         }
       ]
     },
@@ -5044,7 +6460,11 @@
                   "amazon",
                   "netflix",
                   "spotify",
-                  "klook"
+                  "klook",
+                  "pet",
+                  "pets",
+                  "寵物",
+                  "宠物"
                 ]
               },
               {
@@ -5147,6 +6567,13 @@
           ],
           "rate": 0,
           "label": "E-wallet top-ups: treated as no points, because Citi's terms don't say"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Citi fee schedule, 1 Dec 2025).",
@@ -5299,6 +6726,13 @@
           ],
           "rate": 0,
           "label": "E-wallet top-ups (Alipay, Octopus Wallet, FPS) earn no miles"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Standard Chartered key facts statement, 27 Apr 2025).",
@@ -5323,7 +6757,14 @@
           ],
           "text": "Not confirmed: with AlipayHK, WeChat Pay or PayMe you may earn less than this, or nothing."
         }
-      ]
+      ],
+      "crediting": {
+        "basis": "block-carry",
+        "note": "Odd dollars that cannot convert into 1 Asia Mile in a statement month carry forward to the next statement month (Rewards Scheme T&C cl. 2).",
+        "sources": [
+          "https://av.sc.com/hk/content/docs/hk-cx-t0-tnc.pdf"
+        ]
+      }
     },
     {
       "id": "sc-simply",
@@ -5401,6 +6842,13 @@
           ],
           "rate": 0,
           "label": "E-wallet top-ups and transfers earn nothing"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Standard Chartered key facts statement, 27 Apr 2025).",
@@ -5428,7 +6876,14 @@
           ],
           "text": "Not confirmed: with AlipayHK, WeChat Pay or PayMe you may earn less than this, or nothing."
         }
-      ]
+      ],
+      "crediting": {
+        "basis": "floor-cent",
+        "note": "CashBack is calculated by rounding down to the nearest 1 cent per transaction (Simply Cash T&C cl. 5).",
+        "sources": [
+          "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf"
+        ]
+      }
     }
   ],
   "fees": {
