@@ -72,6 +72,10 @@ function make({ dir, edition, src, title }) {
   fs.writeFileSync(path.join(out, "config.js"), config);
   fs.writeFileSync(path.join(out, "sw.js"), read("sw.js").replace("__APP__", dir).replace("__BUILD__", build));
   fs.copyFileSync(path.join(app, src, "manifest.webmanifest"), path.join(out, "manifest.webmanifest"));
+  if (edition === "friends") { // Ines' usage dashboard: no data in the page, answers admins only
+    fs.mkdirSync(path.join(out, "usage"), { recursive: true });
+    fs.copyFileSync(path.join(app, src, "usage.html"), path.join(out, "usage", "index.html"));
+  }
   console.log("Built docs/" + dir + "/ (" + html.length + " bytes, build " + build + ")");
 }
 

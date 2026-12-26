@@ -18,7 +18,7 @@
   const NAME = document.title;
   // Both editions are served from one address, so each keeps its own keys on the device.
   const pre = FRIENDS ? "crf-" : "cr-";
-  const K_CACHE = pre + "cache-v1", K_OUT = pre + "outbox-v1", K_MODE = pre + "mode-v1", K_USER = pre + "user", K_KEEP = pre + "before-sign-in", K_CATS = pre + "merchant-cats";
+  const K_CACHE = pre + "cache-v1", K_OUT = pre + "outbox-v1", K_MODE = pre + "mode-v1", K_USER = pre + "user", K_KEEP = pre + "before-sign-in", K_CATS = pre + "merchant-cats", K_DEV = pre + "device";
   const ls = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} },
@@ -48,6 +48,9 @@
   const notifyAll = () => { docL.forEach((set, p) => set.forEach((cb) => cb(snapDoc(p)))); colL.forEach((set, p) => set.forEach((cb) => cb(snapCol(p)))); };
   const persist = () => { ls.set(K_CACHE, cache); ls.set(K_OUT, outbox); status(); };
 
+  // Usage counts aren't the friend's own changes, so they never show as waiting or as a save problem
+  const waiting = () => outbox.filter((x) => !x.path.startsWith("me/usage/")).length;
+
   // One flush at a time: two at once would each take the first change off the queue and lose one.
   let flushing = null;
   function flush() { return flushing || (flushing = flushAll().finally(() => { flushing = null; })); }
@@ -60,7 +63,7 @@
         : sb.from("ines_docs").delete().eq("app", APP).eq("path", op.path);
       const { error } = await q;
       if (error && error.code === "23514") { warn("One change was too big to save and was left out."); outbox.shift(); persist(); continue; } // it would block everything after it
-      if (error) { warn("Not synced yet. Your changes are safe on this device and will be sent again."); status(); return; }
+      if (error) { if (waiting()) warn("Not synced yet. Your changes are safe on this device and will be sent again."); status(); return; }
       outbox.shift(); persist();
     }
     warn("");
@@ -110,7 +113,7 @@
 
   function status(msg) {
     const el = document.getElementById("saveState");
-    const pending = outbox.length ? " · " + outbox.length + " change" + (outbox.length > 1 ? "s" : "") + " waiting to sync" : "";
+    const pending = waiting() ? " · " + waiting() + " change" + (waiting() > 1 ? "s" : "") + " waiting to sync" : "";
     window.CR_SAVED_TEXT = mode === "cloud" ? "Synced to your account" + (navigator.onLine ? "" : " (offline now)") + "." + pending : "Saved on this device only.";
     if (el) el.textContent = msg || el.textContent.replace(/(Synced to your account|Saved on this device only).*$/, () => window.CR_SAVED_TEXT);
     renderAccount();
@@ -118,14 +121,14 @@
   function renderAccount() {
     const el = document.getElementById("account"); if (!el) return;
     if (el.querySelector("#crPwForm:not([hidden])")) return; // typing a new password: leave it alone
-    if (mode === "cloud") el.innerHTML = "<p>Signed in as <strong>" + esc(user.email) + "</strong>. Your data syncs between your phone and computer." + (outbox.length ? ' <span class="mute">' + outbox.length + (outbox.length > 1 ? " changes" : " change") + " waiting to sync.</span>" : "") + '</p><p class="crAct"><button type="button" id="crSignOut">Sign out</button><button type="button" id="crPwBtn" class="link">Change password</button>' + (FRIENDS ? '<button type="button" id="crDelete" class="link">Delete account</button>' : "") + '</p><form id="crPwForm" hidden><label for="crPw2">New password (8 characters or more)</label><input id="crPw2" type="password" autocomplete="new-password" minlength="8" required><button type="submit" class="primary">Save password</button></form><p class="small mute" id="crAccMsg"></p>' +
-      (FRIENDS ? '<p class="small mute">Other people using this app can’t see your data. Ines runs its database and could open it there.</p>' : "");
+    if (mode === "cloud") el.innerHTML = "<p>Signed in as <strong>" + esc(user.email) + "</strong>. Your data syncs between your phone and computer." + (waiting() ? ' <span class="mute">' + waiting() + (waiting() > 1 ? " changes" : " change") + " waiting to sync.</span>" : "") + '</p><p class="crAct"><button type="button" id="crSignOut">Sign out</button><button type="button" id="crPwBtn" class="link">Change password</button>' + (FRIENDS ? '<button type="button" id="crDelete" class="link">Delete account</button>' : "") + '</p><form id="crPwForm" hidden><label for="crPw2">New password (8 characters or more)</label><input id="crPw2" type="password" autocomplete="new-password" minlength="8" required><button type="submit" class="primary">Save password</button></form><p class="small mute" id="crAccMsg"></p>' +
+      (FRIENDS ? '<p class="small mute">Other people using this app can’t see your data. Ines runs its database and could open it there.</p><p class="small mute">' + COUNTS + "</p>" : "");
     else el.innerHTML = "<p>Saved on this device only.</p>" + (hasCloud ? '<button type="button" id="crSignIn">Sign in to sync</button>' : '<p class="small mute">Sync isn’t set up yet.</p>');
     const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
     const say = (t) => { const m = document.getElementById("crAccMsg"); if (m) m.textContent = t; };
     on("crSignOut", async () => {
       await flush();
-      if (outbox.length && !confirm(outbox.length + " change(s) haven’t synced yet. Signing out now deletes them. Sign out anyway?")) return;
+      if (waiting() && !confirm(waiting() + " change(s) haven’t synced yet. Signing out now deletes them. Sign out anyway?")) return;
       await sb.auth.signOut({ scope: "local" }); wipe(); location.reload();
     });
     on("crSignIn", () => { ls.del(K_MODE); location.reload(); });
@@ -144,7 +147,28 @@
       await sb.auth.signOut({ scope: "local" }).catch(() => {}); wipe(); location.reload();
     });
   }
-  function wipe() { cache = {}; outbox = []; user = null; for (const k of [K_CACHE, K_OUT, K_MODE, K_USER, K_KEEP, K_CATS]) ls.del(k); }
+  const COUNTS = "The app counts how often you open it and which parts you use, so Ines can improve it. The counts leave out amounts, shops and card names.";
+  // Friends' edition: a tally per day and device, such as { open: 2, compare: 3, followed: 1, wallet: 1 }, by Hong Kong day. Nothing about what was bought.
+  // Logs and corrections aren't counted here: the saved purchases already have those times. Read in private.metrics (supabase/friends.sql).
+  let counting = false, away = 0;
+  function countUp(what) {
+    if (!counting || mode !== "cloud") return;
+    let dev = ls.get(K_DEV); if (!dev) { dev = Math.random().toString(36).slice(2, 8); ls.set(K_DEV, dev); }
+    const day = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10), path = "me/usage/" + day + "-" + dev;
+    const was = cache[path] || { day }; db.doc(path).set(Object.assign({}, was, { [what]: (was[what] || 0) + 1 }));
+  }
+  function startCounting() { // after the account's data is in, so today's tally carries on and isn't started again
+    if (!FRIENDS || counting) return;
+    counting = true; window.CR_COUNT = countUp; countUp("open");
+    document.addEventListener("visibilitychange", () => { if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 30 * 60000) { away = 0; countUp("open"); } });
+    // Which parts of the app get used
+    const at = () => { const h = location.hash.slice(1); if (h === "wallet" || h === "offers") countUp(h); };
+    at(); addEventListener("hashchange", at);
+    const taps = { "#offers button, #offers summary, #offers a, #ownBtn": "offers", "[data-exopen][aria-expanded=false]": "month", "details.more:not([open]) > summary, details.other:not([open]) > summary": "how", "#bkExport": "backup" };
+    document.addEventListener("click", (e) => { for (const q in taps) if (e.target.closest(q)) countUp(taps[q]); }, true);
+    document.addEventListener("change", (e) => { if (e.target.id === "stmtFile") countUp("import"); }, true);
+  }
+  function wipe() { cache = {}; outbox = []; user = null; for (const k of [K_CACHE, K_OUT, K_MODE, K_USER, K_KEEP, K_CATS, K_DEV]) ls.del(k); }
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
   async function startCloud(u) {
@@ -156,7 +180,7 @@
       cache = {}; outbox = []; ls.set(K_USER, u.id); persist();
     }
     hideGate(); resolveDb(db); status(); feedback();
-    await flush(); await pull();
+    await flush(); await pull(); startCounting();
     sb.channel("ines_docs").on("postgres_changes", { event: "*", schema: "public", table: "ines_docs" }, pullSoon).subscribe();
     addEventListener("online", pullSoon);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) pullSoon(); });
@@ -179,7 +203,7 @@
       const t = text.value.trim(); if (!t) return;
       const send = form.querySelector(".primary"), path = "me/feedback/" + Date.now().toString(36); send.disabled = true;
       await db.doc(path).set({ text: t, at: new Date().toISOString(), screen: (location.hash.slice(1) || "pay").split("=")[0] });
-      await flush(); send.disabled = false; form.reset();
+      countUp("feedback"); await flush(); send.disabled = false; form.reset();
       const sent = !outbox.some((x) => x.path === path);
       document.getElementById("crFbDone").textContent = sent ? "Sent. Thank you!" : "Saved on this device";
       document.getElementById("crFbNote").textContent = sent ? "Ines can read it now." : "It goes to Ines when the app can connect.";
@@ -197,11 +221,13 @@
         '<label for="crEmail">Email</label><input id="crEmail" type="email" autocomplete="username" required>' +
         '<label for="crPw" id="crPwL">Password</label><input id="crPw" type="password" autocomplete="current-password" minlength="8" required>' +
         (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false"></div><p class="small mute" id="crNote"></p>' : "") +
-        '<button class="primary" type="submit" id="crGo"></button><p id="crMsg" class="small" role="status"></p><button type="button" id="crSwap" class="link"></button>' +
+        '<button class="primary" type="submit" id="crGo"></button><p id="crMsg" class="small" role="status"></p>' +
+        (FRIENDS ? '<button type="button" id="crForgot" class="link" aria-expanded="false" aria-controls="crForgotMsg">Forgot password?</button><p id="crForgotMsg" role="status"></p>' : "") + '<button type="button" id="crSwap" class="link"></button>' +
         (FRIENDS ? "" : '<button type="button" id="crLocal" class="link">Use on this device only</button>') + "</form>";
       document.body.appendChild(g);
       let joining = false;
       const code = (location.hash.match(/invite=([\w-]+)/) || [])[1] || "";
+      const forgot = (open) => { g.querySelector("#crForgot").setAttribute("aria-expanded", open); g.querySelector("#crForgotMsg").textContent = open ? "Ask Ines to reset it. Ines will send you a temporary password, and you can change it once you’ve signed in." : ""; };
       const set = (j) => {
         joining = j;
         g.querySelector("#crLead").textContent = j ? (FRIENDS ? "Create your account with the invite code Ines sent you." : "Create your account to sync your cards and purchases.") : "Sign in to see your cards and purchases on any device.";
@@ -209,10 +235,11 @@
         g.querySelector("#crSwap").textContent = j ? "I already have an account" : "Create an account";
         g.querySelector("#crPw").autocomplete = j ? "new-password" : "current-password";
         g.querySelector("#crPwL").textContent = j ? "Password (8 characters or more)" : "Password";
-        if (FRIENDS) { g.querySelector("#crNote").textContent = j ? "Other friends can’t see your data. Ines runs the database and could open it there." : "Forgot your password? Ask Ines to reset it.";
+        if (FRIENDS) { g.querySelector("#crNote").textContent = j ? "Other friends can’t see your data. Ines runs the database and could open it there. " + COUNTS : ""; g.querySelector("#crForgot").hidden = j; forgot(false);
           g.querySelector("#crInv").hidden = !j; g.querySelector("#crCode").required = j; }
         msgSet("");
       };
+      if (FRIENDS) g.querySelector("#crForgot").addEventListener("click", (e) => forgot(e.target.getAttribute("aria-expanded") !== "true"));
       g.querySelector("#crSwap").addEventListener("click", () => set(!joining));
       g.querySelector("#crForm").addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -249,7 +276,7 @@
     if (!hasCloud || ls.get(K_MODE) === "local") return startLocal();
     const { data } = await sb.auth.getSession();
     if (data.session) return startCloud(data.session.user);
-    if (!navigator.onLine && ls.get(K_MODE) === "cloud" && ls.get(K_USER)) { mode = "cloud"; user = { id: ls.get(K_USER), email: "your account" }; hideGate(); resolveDb(db); feedback();
+    if (!navigator.onLine && ls.get(K_MODE) === "cloud" && ls.get(K_USER)) { mode = "cloud"; user = { id: ls.get(K_USER), email: "your account" }; hideGate(); resolveDb(db); feedback(); startCounting();
       addEventListener("online", async () => { const { data: d } = await sb.auth.getSession(); mode = null; if (d.session) startCloud(d.session.user); else showGate("Please sign in again to sync."); }, { once: true });
       return status();
     }
