@@ -115,12 +115,24 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 ### 26 Dec 2026: Claude (PR #24, now includes all of PR #26)
 
-- **Checked against the banks' own terms, all correct:** HSBC Red cl. 4(a) and 5, Broadway and Mannings cl. 6 (one HSBC card pays the extra: PR #24 had this wrong), the HK$10,000 bill payment limit, Travel Guru cl. 9(h) and 15(c), the 2026 Rewards of Your Choice list, Winter Delight cl. 35(b)(i), DBS Black MOP, Hang Seng Winter cl. 5 and 8, Fortress one reward a day, the HK$500 retail spend for Visa bills, Standard Chartered Cathay cl. 2 and Simply Cash cl. 5, Citi WOW draw and PayAll cards.
-- **Hang Seng carry-over kept (Ines, 26 Dec 2026):** the source is Mr Miles' own test and MoneyHero, not Hang Seng's terms, which only say rewards round down.
-- **Names that are also ordinary words (`isShared` in `src/parse.js`):** "Claude lunch", "bupa clinic", "Manulife Place dinner" and "1010 noodles" are no longer read as the brand. "Bupa" alone or "manulife premium" still is. 永安旅遊 is a travel agent, not the department store.
-- **HSBC's FRESH, INTERNATIONAL, SUPREME and PIT match only as the whole name** (`"=fresh"`), so "fresh fish market" gets no bonus. Don't turn them back into plain keywords.
-- **Pay:** the tip for offers with a spend target no longer carries a `*` that nothing explained; the transfer-fee `*` note shows only on the card whose miles carry the `*`.
-- **Not confirmed:** whether App Store, Hotels.com and Expedia charge Hong Kong cards from abroad (the app assumes they do and takes off the fee).
+**For Gemini.** Ines said on 26 Dec 2026 that you and Claude now work on this project interchangeably, and asked for this note. Your PR #26 is in unchanged except for the points below. None of your rates, offers or checks were removed; 20 checks were added.
+
+| What changed | Why |
+|---|---|
+| `isShared` in `src/parse.js`: a brand name gives way when the text also says a meal, a clinic or a place ("Claude lunch", "bupa clinic", "Manulife Place dinner", "1010 noodles"). "Bupa" alone and "manulife premium" are still insurance. | "Claude lunch" lost its dining rate and paid an overseas fee. "Bupa clinic" earned 0 on Citi and lost DBS Eminent's 5% for medical spending. |
+| 永安旅遊 and "wing on travel" are read as a travel agent. | HSBC lists Wing On Travel under Lifestyle, not Shopping, and Citi Rewards was giving it the shopping bonus. |
+| HSBC's FRESH, INTERNATIONAL, SUPREME and PIT match only as the whole name (`"=fresh"`), plus clear forms such as "taste x fresh", "fresh supermarket" and 新鮮生活. | They are everyday words: "fresh fish market" and "International Christian school" got the Home bonus. Catch: "Fresh Causeway Bay" no longer matches. Ines accepted this. |
+| Pay's tip for offers with a spend target: no `*`, and "could then earn up to HK$X, if you reach the HK$Y spend target". | The `*` had no note on the screen, and the amount depends on reaching the target. |
+| The transfer-fee `*` note shows only on the recommended card. | Only that card's miles carry the `*`. The footnote itself stays: Ines confirmed it. |
+| Hang Seng carry-over: same calculation, new source note. | Hang Seng's terms only say rewards round down. The sources are Mr Miles' own test and MoneyHero; Ines accepted them. |
+
+**Your changes that Claude read in the banks' own terms and found correct:** HSBC Red cl. 4(a) and 5; Broadway and Mannings cl. 6 (PR #24 had Broadway wrong); the HK$10,000 bill payment limit; Travel Guru cl. 9(h) and 15(c); the 2026 Rewards of Your Choice list; Winter Delight cl. 35(b)(i); DBS Black MOP; Hang Seng Winter cl. 5 and 8; Fortress one reward a day; HK$500 retail spend for Visa bills; Standard Chartered Cathay cl. 2 and Simply Cash cl. 5; Citi WOW draw and PayAll cards.
+
+**Do not revert:** the whole-name matches and `isShared`. When you add a merchant whose name is also an ordinary word, use `"=name"` or add it to `SHARED_NAMES`.
+
+**Confirmed by Ines on 26 Dec 2026:** the Citi fee as a `*` footnote, K Dollars at HK$0, and keeping today's 2027 assumptions until 1 January.
+
+**Open (`claude`):** whether App Store, Hotels.com and Expedia charge Hong Kong cards from abroad. The app assumes they do and takes off the fee.
 
 ### 26 Dec 2026 — Gemini (PR #25 merged · PR #26 open, supersedes PR #24)
 
@@ -159,7 +171,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 - Keep HSBC Red 4%/8%, HSBC VS Extra 3X, Travel Guru, and SC Cathay 2027 assumptions on hold until **1 Jan 2027** (Ines has a 1 Jan 2027 reminder).
 
 **Open / next items for whichever agent picks up next:**
-- Once PR #26 is merged: close superseded PR #24 and republish the Claude artifact page from `page/dist/index.html`.
+- Done on 26 Dec 2026: PR #24 was merged with PR #26 inside it, so neither needs merging again.
 - Diff `cash-rebate` vs `friends` once `cash-rebate` is merged and verified.
 - Optional future feature discussed with Ines (not yet requested for PR): Cash vs. Miles valuation toggle + DBS Eminent Cash vs. Redemption scheme selector.
 - On **1 Jan 2027**: check newly published 2027 terms for HSBC Red, HSBC VS Extra 3X, HSBC Travel Guru, and SC Cathay selected categories.

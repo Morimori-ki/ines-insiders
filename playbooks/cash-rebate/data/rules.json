@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26u",
+  "version": "2026-12-26v",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -65,9 +65,7 @@
       "note": "K11's KLUB 11 K Dollars, collected at the mall's service desk and spent at K11 shops. Shown but not counted in card rankings (worth to you not confirmed).",
       "milesBasis": "absent",
       "cashBasis": "absent",
-      "sources": [
-
-      ],
+      "sources": [],
       "checked": "2026-12-25"
     },
     "CPT": {
@@ -163,8 +161,7 @@
           "kind": "base",
           "label": "Basic 0.4%",
           "rate": 0.004,
-          "when": {
-          },
+          "when": {},
           "sources": [
             "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/reward-scheme-terms-and-conditions.pdf",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
@@ -559,8 +556,7 @@
           "kind": "base",
           "label": "Basic 0.4%",
           "rate": 0.004,
-          "when": {
-          },
+          "when": {},
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/"
           ]
@@ -3467,8 +3463,7 @@
           "kind": "base",
           "label": "Basic 0.4%",
           "rate": 0.004,
-          "when": {
-          },
+          "when": {},
           "sources": [
             "https://www.hsbc.com.hk/credit-cards/products/premier-mastercard/",
             "https://www.mrmiles.hk/hsbc-premier/",
@@ -4661,8 +4656,7 @@
           "kind": "base",
           "label": "Basic 0.4%",
           "rate": 0.004,
-          "when": {
-          },
+          "when": {},
           "sources": [
             "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html",
             "https://www.mrmiles.hk/dbs-eminent-card/",
@@ -5415,8 +5409,7 @@
           "kind": "base",
           "label": "Basic 0.4%",
           "rate": 0.004,
-          "when": {
-          },
+          "when": {},
           "sources": [
             "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html",
             "https://www.mrmiles.hk/dbs-eminent-card/",
@@ -6169,8 +6162,7 @@
           "kind": "base",
           "label": "Local 0.8% (HK$6 = 1 mile)",
           "rate": 0.008,
-          "when": {
-          },
+          "when": {},
           "sources": [
             "https://www.dbs.com.hk/personal/support/card-new-dbs-dollar-reward-scheme.html",
             "https://www.mrmiles.hk/dbs-black-card-world-master/",
@@ -6430,8 +6422,7 @@
           "kind": "base",
           "label": "Basic 1 point per HK$1",
           "rate": 1,
-          "when": {
-          },
+          "when": {},
           "sources": [
             "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
             "https://www.mrmiles.hk/citi-rewards/"
@@ -6619,8 +6610,7 @@
           "kind": "base",
           "label": "HK$6 = 1 mile",
           "rate": 0.16666666666666666,
-          "when": {
-          },
+          "when": {},
           "sources": [
             "https://av.sc.com/hk/content/docs/hk-cx-t0-tnc.pdf",
             "https://www.sc.com/hk/credit-cards/asiamiles/",
@@ -6790,8 +6780,7 @@
           "kind": "base",
           "label": "HKD spending 1.5%, no cap",
           "rate": 0.015,
-          "when": {
-          },
+          "when": {},
           "sources": [
             "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf",
             "https://www.sc.com/hk/credit-cards/simplycash/",
@@ -6901,10 +6890,8 @@
     "dccMarkup": 0.03,
     "dccNote": "DCC (letting an overseas merchant charge you in HKD) adds the merchant's conversion markup, typically 1.5%–4% (HKMA), plus the card's 1% cross-border fee. 3% is used unless you change it.",
     "networkSpread": {
-      "Visa": {
-      },
-      "Mastercard": {
-      }
+      "Visa": {},
+      "Mastercard": {}
     },
     "networkNote": "Visa and Mastercard each convert at their own daily rate. Mastercard is usually a little better, but it varies by currency and day. Spreads are the network rate's markup over the mid-market rate, per currency; 0 until measured.",
     "sources": [

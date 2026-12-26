@@ -296,7 +296,7 @@ check("DBS terms ended", "one ended line per rate, for the latest terms", E.reco
   }
   const home = (text, date) => E.recommend(rules, Object.assign(P.quickParse(text), { date }), ["hsbc-vs"], [], { choices: { ryc: "home" } })[0].units;
   for (const text of ["fresh fish market 500", "International Christian school 500", "Marriott International 500"]) check("HSBC Home: " + text, "not the FRESH or INTERNATIONAL supermarket", Math.abs(home(text, "2026-12-26") - 2) < 0.01, "got " + home(text, "2026-12-26"));
-  for (const text of ["Fresh 500", "INTERNATIONAL 500", "Taste x Fresh 500"]) check("HSBC Home: " + text, "on HSBC's supermarket list", Math.abs(home(text, "2026-12-26") - 18) < 0.01, "got " + home(text, "2026-12-26"));
+  for (const text of ["Fresh 500", "INTERNATIONAL 500", "Taste x Fresh 500", "新鮮生活 500"]) check("HSBC Home: " + text, "on HSBC's supermarket list", Math.abs(home(text, "2026-12-26") - 18) < 0.01, "got " + home(text, "2026-12-26"));
   check("bupa clinic", "medical: 5% on DBS Eminent", E.recommend(rules, Object.assign(P.quickParse("bupa clinic 500"), { date: "2026-12-26" }), ["dbs-eminent-vs"], [], { registrations: { "dbs-eminent-2026": "2026-01-01" } })[0].units === 25);
   check("parse 3COINS 500", "HSBC Red 8% = 40 RC", E.recommend(rules, Object.assign(P.quickParse("3COINS 500"), { date: "2026-12-26" }), ["hsbc-red"], [], {})[0].units === 40);
   check("parse Log-On 500", "HSBC VS RYC Shopping = 18 RC", Math.abs(E.recommend(rules, Object.assign(P.quickParse("Log-On 500"), { date: "2026-12-26" }), ["hsbc-vs"], [], { choices: { ryc: "shopping" } })[0].units - 18) < 0.01);
