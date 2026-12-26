@@ -73,6 +73,23 @@
     return d.slice(0, 7); // calendar month
   }
 
+  // The first day of the next period: when a cap starts again. Null for a one-off offer.
+  function nextReset(date, per, statementDay) {
+    let [y, m, day] = DAY(date).split("-").map(Number);
+    if (per === "promo") return null;
+    if (per === "year") return y + 1 + "-01-01";
+    if (per === "april") return (m < 4 ? y : y + 1) + "-04-01";
+    if (per === "half") return m <= 6 ? y + "-07-01" : y + 1 + "-01-01";
+    const byStatement = per === "statement" && statementDay && statementDay < 31;
+    if (byStatement && day <= statementDay) { // the day after this month's statement
+      const next = new Date(Date.UTC(y, m, 0)).getUTCDate() <= statementDay ? [m === 12 ? y + 1 : y, m === 12 ? 1 : m + 1, 1] : [y, m, statementDay + 1];
+      return next[0] + "-" + String(next[1]).padStart(2, "0") + "-" + String(next[2]).padStart(2, "0");
+    }
+    m += 1; if (m === 13) { m = 1; y += 1; }
+    const first = y + "-" + String(m).padStart(2, "0") + "-01";
+    return byStatement ? nextReset(first, per, statementDay) : first;
+  }
+
   // HK$ one unit is worth: its cash value or its miles, whichever is more. mileFee = the bank's charge per mile, when it grows with the miles.
   function unitValue(rules, unit, mileValue) {
     const u = rules.units[unit] || { cash: 1, miles: 0 };
@@ -506,8 +523,10 @@
         const key = r.cap.pool + ":" + periodKey(date, r.cap.per, (settings.statementDay || {})[c.id]);
         if (seen.has(c.id + "|" + key)) continue; // rules sharing one cap (e.g. Red 8% HK + Japan/Korea) show once
         seen.add(c.id + "|" + key);
-        const u = used[key] || 0;
-        out.push({ card: c.id, name: c.name, pool: key, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).published || (r.valid || {}).to || null, assumedTo: (r.valid || {}).published ? r.valid.to : null });
+        const u = used[key] || 0, day = (settings.statementDay || {})[c.id], next = nextReset(date, r.cap.per, day);
+        // It resets only if a rate sharing this cap is known to run then; otherwise it ends with the offer.
+        const resets = next && c.earn.some((x) => x.cap && x.cap.pool === r.cap.pool && isActive(x, next)) ? next : null;
+        out.push({ card: c.id, name: c.name, pool: key, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), resets, ends: resets ? null : (r.valid || {}).to || null });
       }
     }
     return out;
@@ -651,7 +670,7 @@
     return out;
   }
 
-  const api = { unitValue, recommend, targetsFor, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
+  const api = { unitValue, recommend, targetsFor, evaluateCard, buildContext, capStatus, nextReset, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CardEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

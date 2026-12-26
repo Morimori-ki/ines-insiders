@@ -525,7 +525,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 .panel .log .all{width:100%;min-height:48px;text-decoration:underline;text-underline-offset:3px;font-size:15px}
 .exitem.exedit{border:0;padding:12px 0;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.panel .exebtn{flex-wrap:wrap;gap:4px 18px}.panel .exebtn .primary{background:var(--blue);border-radius:14px;padding:0 24px}.exebtn .del{margin-left:auto;color:var(--red)}
 .exfoot{border-top:1px solid var(--line);padding:10px 0 4px}.exfoot p{margin:0 0 4px}.exfoot div{display:flex;justify-content:space-between}
-#exToast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:16px;padding:4px 10px 4px 18px;font-size:15px}#exToast[hidden]{display:none}#exToast button{color:inherit}
+#exToast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);border-radius:16px;padding:4px 10px 4px 18px;font-size:15px}#exToast[hidden]{display:none}#exToast button{color:inherit;min-width:44px}
 .wheel{display:block;margin:2px 0 0}.wheel svg{width:216px;height:216px;margin:0 auto 10px}
 .wheel text{font-family:inherit}.wheel .c1{font-size:14px;font-weight:500;fill:var(--ink)}.wheel .c2{font-size:21px;font-weight:800}.wheel .c2.long{font-size:17px}
 .wheel .s{stroke-width:36;stroke:var(--k)}.wheel .ic{pointer-events:none}.ic>circle{fill:light-dark(#fff,#edf5e6)}
@@ -615,6 +615,23 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
       return y + "-" + String(m).padStart(2, "0") + "@" + statementDay;
     }
     return d.slice(0, 7); // calendar month
+  }
+
+  // The first day of the next period: when a cap starts again. Null for a one-off offer.
+  function nextReset(date, per, statementDay) {
+    let [y, m, day] = DAY(date).split("-").map(Number);
+    if (per === "promo") return null;
+    if (per === "year") return y + 1 + "-01-01";
+    if (per === "april") return (m < 4 ? y : y + 1) + "-04-01";
+    if (per === "half") return m <= 6 ? y + "-07-01" : y + 1 + "-01-01";
+    const byStatement = per === "statement" && statementDay && statementDay < 31;
+    if (byStatement && day <= statementDay) { // the day after this month's statement
+      const next = new Date(Date.UTC(y, m, 0)).getUTCDate() <= statementDay ? [m === 12 ? y + 1 : y, m === 12 ? 1 : m + 1, 1] : [y, m, statementDay + 1];
+      return next[0] + "-" + String(next[1]).padStart(2, "0") + "-" + String(next[2]).padStart(2, "0");
+    }
+    m += 1; if (m === 13) { m = 1; y += 1; }
+    const first = y + "-" + String(m).padStart(2, "0") + "-01";
+    return byStatement ? nextReset(first, per, statementDay) : first;
   }
 
   // HK$ one unit is worth: its cash value or its miles, whichever is more. mileFee = the bank's charge per mile, when it grows with the miles.
@@ -1050,8 +1067,10 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
         const key = r.cap.pool + ":" + periodKey(date, r.cap.per, (settings.statementDay || {})[c.id]);
         if (seen.has(c.id + "|" + key)) continue; // rules sharing one cap (e.g. Red 8% HK + Japan/Korea) show once
         seen.add(c.id + "|" + key);
-        const u = used[key] || 0;
-        out.push({ card: c.id, name: c.name, pool: key, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), validTo: (r.valid || {}).published || (r.valid || {}).to || null, assumedTo: (r.valid || {}).published ? r.valid.to : null });
+        const u = used[key] || 0, day = (settings.statementDay || {})[c.id], next = nextReset(date, r.cap.per, day);
+        // It resets only if a rate sharing this cap is known to run then; otherwise it ends with the offer.
+        const resets = next && c.earn.some((x) => x.cap && x.cap.pool === r.cap.pool && isActive(x, next)) ? next : null;
+        out.push({ card: c.id, name: c.name, pool: key, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), resets, ends: resets ? null : (r.valid || {}).to || null });
       }
     }
     return out;
@@ -1195,7 +1214,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     return out;
   }
 
-  const api = { unitValue, recommend, targetsFor, evaluateCard, buildContext, capStatus, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
+  const api = { unitValue, recommend, targetsFor, evaluateCard, buildContext, capStatus, nextReset, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CardEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -1877,8 +1896,8 @@ function renderCaps() {
   for (const c of E.capStatus(RULES, profile.wallet, cardTx(), effSettings(), d).filter((x) => x.active)) { const same = caps.find((x) => x.pool === c.pool); if (same) same.names.push(c.name); else caps.push(Object.assign({ names: [c.name] }, c)); }
   const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
   const dt = (x) => { const [y, m, dd] = x.split("-").map(Number); return dd + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + " " + y; };
-  const perTxt = { month: "resets every month", year: "resets every year", april: "resets every 1 April", half: "resets every half-year", promo: "for the whole offer", statement: "resets every statement" };
-  $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="meter"><div class="rq"><span><span class="small mute">' + esc(c.names.join(", ").replace(/, ([^,]*)$/, " and $1")) + (c.names.length > 1 ? " (shared)" : "") + "</span><br><strong>" + esc(c.label.replace(/\s*\(.*?\)/g, "")) + '</strong></span><span class="num">' + m0(c.left) + ' left</span></div><div class="pbar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small mute">' + m0(c.used) + " of " + m0(c.cap) + " used · " + (perTxt[c.per] || "") + (c.validTo ? " · bank terms run to " + esc(dt(c.validTo)) + (c.assumedTo ? ", assumed to continue" : "") : "") + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards today.</p>';
+  const when = (c) => c.per === "statement" && !(effSettings().statementDay || {})[c.card] ? "Resets after your next statement" : c.resets ? "Resets " + dt(c.resets) : c.ends ? "Ends " + dt(c.ends) + ", no reset announced yet" : "Doesn’t reset";
+  $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="meter"><div class="rq"><span><span class="small mute">' + esc(c.names.join(", ").replace(/, ([^,]*)$/, " and $1")) + (c.names.length > 1 ? " (shared)" : "") + "</span><br><strong>" + esc(c.label.replace(/\s*\(.*?\)/g, "")) + '</strong></span><span class="num">' + m0(c.left) + ' left</span></div><div class="pbar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small mute">' + m0(c.used) + " of " + m0(c.cap) + " used<br>" + esc(when(c)) + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards today.</p>';
 }
 
 let editingReg = null; // offer id whose registration date is being edited
@@ -2310,12 +2329,14 @@ const exClose = () => { exOpen = false; exPick = exEditing = null; exAll = false
 let exY = null;
 $("#exMonthBox").addEventListener("touchstart", (e) => { exY = exOpen && e.target.closest(".fold.top") ? e.touches[0].clientY : null; }, { passive: true });
 $("#exMonthBox").addEventListener("touchend", (e) => { if (exY != null && e.changedTouches[0].clientY - exY > 40) { e.preventDefault(); exClose(); } exY = null; });
-// Deleting happens at once; the note at the foot of the screen can put it back.
-function exToast(t) {
+// Deleting and editing happen at once. The note at the foot of the screen can undo either, and goes after 5 seconds.
+let exToastT = 0;
+function exToast(did, t, undo) {
   let b = $("#exToast"); if (!b) { b = document.createElement("div"); b.id = "exToast"; b.setAttribute("role", "status"); document.body.append(b); }
-  b.innerHTML = "<span>Deleted " + esc(t.merchant || t.note || "expense") + ", " + money(t.amount || 0) + '</span><button type="button" class="undo">Undo</button>'; b.hidden = false;
-  b.firstElementChild.nextElementSibling.onclick = () => { addTx(t); b.hidden = true; };
-  setTimeout(() => document.addEventListener("click", function off(e) { if (!b.contains(e.target)) b.hidden = true; document.removeEventListener("click", off); }), 0);
+  const hide = () => { clearTimeout(exToastT); b.hidden = true; };
+  b.innerHTML = "<span>" + did + " " + esc(t.merchant || t.note || "expense") + ", " + money(t.amount || 0) + '</span><button type="button" class="undo">Undo</button>'; b.hidden = false;
+  b.querySelector(".undo").onclick = () => { hide(); undo(); };
+  clearTimeout(exToastT); exToastT = setTimeout(hide, 5000);
 }
 $("#exMonthBox").addEventListener("click", (e) => {
   const pk = e.target.closest("[data-pick]"); // tap a slice or its line: that category opens to its log
@@ -2324,7 +2345,7 @@ $("#exMonthBox").addEventListener("click", (e) => {
   if (b.dataset.exopen) { exOpen = !exOpen; exPick = exEditing = null; exAll = false; renderExpenses(); const n = $("[data-exopen]"); n.focus({ preventScroll: true }); scrollTo(0, 0); }
   else if (b.dataset.exall) { exAll = true; const i = document.querySelectorAll(".log .ent").length; renderExpenses(); const n = document.querySelectorAll(".log .ent")[i]; if (n) n.focus({ preventScroll: true }); }
   else if (b.dataset.mo) { exPick = exEditing = null; exAll = false; const [y, m] = exMonth.split("-").map(Number); const d = new Date(y, m - 1 + Number(b.dataset.mo), 1); exMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); renderExpenses(); }
-  else if (b.dataset.exdel) { const t = txs.find((x) => x.id === b.dataset.exdel); exEditing = null; delTx(b.dataset.exdel); if (t) exToast(t); }
+  else if (b.dataset.exdel) { const t = txs.find((x) => x.id === b.dataset.exdel), at = [exMonth, exPick]; exEditing = null; delTx(b.dataset.exdel); if (t) exToast("Deleted", t, () => { [exMonth, exPick] = at; addTx(t); }); }
   else if (b.dataset.exedit) { exEditing = b.dataset.exedit; renderExpenses(); const n = $("#exeN"); if (n) n.focus(); }
   else if (b.dataset.excancel) { exEditing = null; renderExpenses(); }
   else if (b.dataset.exsave) {
@@ -2336,7 +2357,10 @@ $("#exMonthBox").addEventListener("click", (e) => {
     if ($("#exeC").value !== exCatOf(t.category)) u.category = $("#exeC").value;
     if (pay.startsWith("card:")) { u.card = pay.slice(5); if (!t.card) u.payment = "card"; } else { u.card = undefined; u.payment = pay; }
     if (u.amount !== t.amount && u.currency === "fx") { u.fxAmount = undefined; u.approx = undefined; } // the HK$ figure she typed is the real one
-    exEditing = null; exMonth = date.slice(0, 7); addTx(u);
+    const same = ["merchant", "amount", "date", "category", "card", "payment"].every((k) => u[k] === t[k]);
+    exEditing = null; if (same) { renderExpenses(); return; }
+    const at = [exMonth, exPick]; exMonth = date.slice(0, 7); addTx(u);
+    exToast("Changed", u, () => { [exMonth, exPick] = at; addTx(Object.assign({}, t, { edited: new Date().toISOString() })); });
   }
 });
 $("#exMonthBox").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest(".exedit") && e.target.tagName === "INPUT") { e.preventDefault(); const s = $("[data-exsave]"); if (s) s.click(); } else if (e.key === "Escape" && exEditing) { exEditing = null; renderExpenses(); } else if (e.key === "Escape" && exOpen) exClose(); });

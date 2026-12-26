@@ -177,6 +177,13 @@ for (const [text, cur, category] of [
   const q = P.quickParse(text);
   check("whole words: " + text, "currency and category", q.fxCurrency === cur && (cur || q.region === "hk" && q.category === category && q.amount > 0 && !q.payment), "got " + [q.fxCurrency, q.region, q.category, q.amount, q.payment].join(" "));
 }
+// When a cap starts again: the day after the statement, or the first day of the next month, half, year or April
+for (const [d, per, day, want] of [["2026-12-26", "month", 0, "2027-01-01"], ["2026-12-26", "half", 0, "2027-01-01"], ["2026-06-30", "half", 0, "2026-07-01"], ["2026-12-26", "year", 0, "2027-01-01"], ["2026-12-26", "april", 0, "2027-04-01"], ["2027-02-01", "april", 0, "2027-04-01"], ["2026-12-20", "statement", 25, "2026-12-26"], ["2026-12-26", "statement", 25, "2027-01-26"], ["2027-02-10", "statement", 28, "2027-03-01"], ["2027-01-31", "statement", 30, "2027-03-01"], ["2026-12-26", "promo", 0, null]])
+  check("resets: " + [d, per, day].join(" "), "date", E.nextReset(d, per, day) === want, "got " + E.nextReset(d, per, day));
+for (const [card, settings, want] of [["hsbc-red", {}, "2027-01-01"], ["hsbc-vs", { choices: { ryc: "dining" } }, "2027-01-01"], ["dbs-black", { registrations: { [rules.cards.find((c) => c.id === "dbs-black").earn.find((e) => e.registration).registration]: "2026-07-01" } }, null]]) {
+  const c = E.capStatus(rules, [card], [], settings, "2026-12-26")[0];
+  check("cap of " + card, "resets", c.resets === want && (want || c.ends === "2026-12-31"), JSON.stringify(c));
+}
 // 元 is Hong Kong dollars here, and the local money in a named place
 for (const [text, cur] of [["晚飯 500元", undefined], ["惠康 200元", undefined], ["元朗 晚飯 300元", undefined], ["深圳 晚飯 300元", "CNY"], ["淘寶 200元", "CNY"], ["台北 晚飯 800元", "TWD"], ["東京拉麵 1000元", "JPY"], ["晚飯 1000日元", "JPY"], ["晚飯 100美元", "USD"],
   ["日幣3000元 晚飯", "JPY"], ["Korean bbq 30000won", "KRW"], ["台灣餐廳 800 NTD", "TWD"], ["CA$100 dinner", "CAD"], ["澳洲牛扒 AU$50", "AUD"], ["新加坡餐廳 SG$80", "SGD"], ["澳門餐廳 500", "MOP"], ["日本超市 3000", "JPY"], ["參加元朗 晚飯 300", undefined], ["wonton 60", undefined], ["won ton 60", undefined], ["Korean bbq 30k won", "KRW"], ["3萬won 燒肉", "KRW"], ["新元朗中心 晚飯 300", undefined], ["生日蛋糕 2鎊 380", undefined], ["晚飯 80新元", "SGD"], ["晚飯 30英鎊", "GBP"], ["酒店 1000加元", "CAD"], ["日本料理 500元", undefined], ["日本菜 500", undefined], ["Japanese restaurant 500", undefined], ["Korean bbq 300", undefined], ["台灣牛肉麵 90", undefined], ["Tokyo flight 3000", undefined], ["Tokyo dinner 3000", "JPY"], ["日本 晚飯 3000", "JPY"], ["首爾 晚飯 30000", "KRW"]]) {
