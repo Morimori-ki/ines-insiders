@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-25j",
+  "version": "2026-12-26a",
   "verifiedOn": "2026-12-25",
   "market": "HK",
   "notes": [
@@ -45,9 +45,9 @@
       "miles": 1,
       "transferFee": 200,
       "milesBasis": "bank",
-      "cashBasis": "blog",
-      "note": "12 Citi points = 1 Asia Mile. 205 points = HK$1 as cash comes from FlyAsia (Dec 2025); it fits Citi's own page, where 165 points = HK$1 on travel purchases is called 20% off. Citi's terms print no cash rate.",
-      "limits": "Citi moves points in blocks of 18,000 (1,500 miles) and charges HK$200 per transfer, waived for Citigold and Prestige customers. That fee isn't taken off here. The cash rate comes from FlyAsia, not Citi's terms. Points used on flights and hotels go further: 165 = HK$1.",
+      "cashBasis": "app",
+      "note": "12 Citi points = 1 Asia Mile. 205 points = HK$1 as cash, read in the Citi app on 26 Dec 2026 (FlyAsia gave the same rate in Dec 2025). Citi's terms print no cash rate, and Citi can change it.",
+      "limits": "Citi moves points in blocks of 18,000 (1,500 miles) and charges HK$200 per transfer, waived for Citigold and Prestige customers. That fee isn't taken off here. The cash rate was read in the Citi app on 26 Dec 2026, and Citi can change it. Points used on flights and hotels go further: 165 = HK$1.",
       "sources": [
         "https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/",
         "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
@@ -55,7 +55,7 @@
         "https://www.cathaypacific.com/cx/en_HK/our-partners/citibank.html",
         "https://www.flyasia.co/2026/citi-thankyou-points/"
       ],
-      "checked": "2026-12-25"
+      "checked": "2026-12-26"
     },
     "KD": {
       "name": "K Dollars",
