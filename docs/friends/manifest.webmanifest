@@ -1,6 +1,6 @@
 {
-  "name": "Ines finance",
-  "short_name": "Ines finance",
+  "name": "Moolah",
+  "short_name": "Moolah",
   "description": "Which of my cards earns the most for this purchase, after fees, caps and offers.",
   "id": "/ines-insiders/friends/",
   "start_url": "./#pay",

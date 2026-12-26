@@ -9,7 +9,7 @@
  *   node playbooks/cash-rebate/src/cli.js predict  --card hsbc-red --from 2026-11-25 --to 2026-12-24 [--state state.json]
  *   node playbooks/cash-rebate/src/cli.js parse    "PayMe 增值 $2000"
  *
- * state.json = { "profile": <me/profile doc>, "tx": [<me/profile/tx docs>] } read from the Cash Rebate page's database.
+ * state.json = { "profile": <me/profile doc>, "tx": [<me/profile/tx docs>] } read from the Moolah page's database.
  * Without --state, the sample wallet (rules.json defaultWallet, no history) is used.
  */
 const fs = require("fs");

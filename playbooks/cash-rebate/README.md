@@ -1,4 +1,4 @@
-# Ines finance (Cash Rebate)
+# Moolah
 
 Type what you're paying for, e.g. "¥12,000 dinner in Osaka", to see which card earns the most after fees. Add how you paid, e.g. "lunch 68 cash", and it's logged as an expense.
 
@@ -43,4 +43,4 @@ To run your own copy of the app with sync, see [app/README.md](app/README.md).
 
 ## Disclaimer
 
-Cash Rebate gives facts about card rewards, not financial advice. The bank's terms decide what is paid.
+Moolah gives facts about card rewards, not financial advice. The bank's terms decide what is paid.

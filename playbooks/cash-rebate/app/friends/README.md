@@ -1,4 +1,4 @@
-# Ines finance for friends
+# Moolah for friends
 
 The same app for up to 15 friends, with its own database. A friend needs an invite to join and can see only their own data.
 

@@ -114,6 +114,14 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 27 Dec 2026: Claude (the app is called Moolah)
+
+**What:** both apps, the Claude page and the READMEs now say **Moolah** (before: "Ines finance" and "Cash Rebate"). The installed name, browser tab, sign-in screen and backup file name change with it. **Why:** Agnes chose the name; "Ines finance" "seems self centered". Use Moolah in every new screen and text.
+
+**Do not rename:** the web addresses (`cash-rebate/`, `friends/`), both manifest `id`s, the storage keys, `app: "cash-rebate"` inside backups, the Supabase projects or the `playbooks/cash-rebate` folder. Sign-ins, saved purchases, old backups and invite links depend on them. "Ines" stays where it means the person ("Ask Ines to reset it").
+
+**Name check (26 Dec 2026):** other money apps use the name too: [Moolah Personal Finance](https://play.google.com/store/apps/details?id=com.mycompany.moolahproduction&hl=en_US) (Australia, budgeting) and [Moolah: Budget & Money Habits](https://play.google.com/store/apps/details?id=moolah4u.com) (Ireland). Fine for a private app among friends; check again before any public launch or app store listing.
+
 ### 27 Dec 2026: Claude (starting amounts for offers)
 
 **What:** the Edit form on an offer now takes the registration date and what was already spent. Saved in `settings.offerStart` as `{offer id: {on, amounts: {requirement id: HK$, "id:bonus": HK$}, seen}}`. Progress is that amount plus purchases dated after `on`; on the day itself, only purchases not in `seen` (those already logged when it was entered). Offer data 2026-12-27b adds the box names (`startLabel`, `startWithin`); no rate or target changed. **Why:** Agnes asked for friends who registered and spent before using the app to enter where they are and add on top.

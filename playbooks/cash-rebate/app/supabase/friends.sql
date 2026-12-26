@@ -1,4 +1,4 @@
--- Ines finance for friends: the database, in its own Supabase project (never Ines' own).
+-- Moolah for friends: the database, in its own Supabase project (never Ines' own).
 -- Paste this whole file into Supabase → SQL Editor → New query → Run. Safe to run again.
 -- The last result lists 16 invite links: use one yourself, send the other 15 to friends.
 --

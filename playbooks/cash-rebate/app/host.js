@@ -1,5 +1,5 @@
 /*
- * Cash Rebate app runtime. Stands in for the Claude page runtime (window.claude), so the same UI runs as a
+ * Moolah app runtime. Stands in for the Claude page runtime (window.claude), so the same UI runs as a
  * web app and as an app installed on the phone.
  *
  * Storage:
