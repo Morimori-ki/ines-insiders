@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26d",
+  "version": "2026-12-26e",
   "verifiedOn": "2026-12-26",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -683,7 +683,8 @@
           },
           "short": "Tuition HK$10,000 this half → +$200",
           "spend": "HK$10,000 tuition this half-year",
-          "rebate": "2% extra (max $200 +FUN)"
+          "rebate": "2% extra (max $200 +FUN)",
+          "inRates": true
         }
       ],
       "sources": [

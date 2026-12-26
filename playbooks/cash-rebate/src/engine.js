@@ -118,6 +118,8 @@
   function pctTxt(x) { return (Math.round(x * 10000) / 100) + "%"; }
 
   // ctx: { used: {poolKey: spend}, statementSpend, settings }
+  const dayText = (d) => Number(d.slice(8)) + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.slice(5, 7) - 1] + " " + d.slice(0, 4);
+
   function evaluateCard(rules, card, p0, ctx) {
     const settings = ctx.settings || {};
     // DCC is an HKD transaction for earning purposes (overseas, HKD): no foreign-currency bonuses.
@@ -125,7 +127,7 @@
     const mileValue = settings.mileValue ?? 0.1;
     const date = DAY(p.date);
     const lines = [];
-    const warnings = [];
+    const warnings = [], ended = [], assumedLabels = []; // rates that stopped, or are kept past the bank's published terms
     const notes = [];
     const allocations = []; // { poolKey, spend } for cap tracking
     let units = 0;
@@ -147,7 +149,7 @@
       lines.push({ label: ex.label, rate: r, spend: amt, units });
     } else {
       // Rates kept past the bank's published end date (valid.published) are assumed: say so.
-      const assumed = (r) => { if (r.valid && r.valid.published && date > r.valid.published) warnings.push(r.label + ": assumed to continue in " + date.slice(0, 4) + " (the bank has not published new terms)."); };
+      const assumed = (r) => { if (r.valid && r.valid.published && date > r.valid.published) { assumedLabels.push(r.label); warnings.push(r.label + ": assumed to continue in " + date.slice(0, 4) + " (the bank has not published new terms)."); } };
       // Base: the best matching active base rule.
       const bases = card.earn.filter((r) => r.kind === "base" && isActive(r, date) && matches(r.when, p, ctx));
       const base = bases.sort((a, b) => b.rate - a.rate)[0];
@@ -165,7 +167,7 @@
         if (!matches(r.when, p, ctx)) continue;
         if (!isActive(r, date)) {
           if (r.valid && r.valid.to && date > r.valid.to && !card.earn.some((o) => o !== r && o.kind === "bonus" && isActive(o, date) && o.cap && r.cap && o.cap.pool === r.cap.pool))
-            warnings.push(r.label + " ended on " + r.valid.to + ": the next terms are not published yet.");
+            { warnings.push(r.label + " ended on " + dayText(r.valid.to) + ": the next terms are not published yet."); if (!r.registration || (settings.registrations || {})[r.registration]) ended.push({ label: r.label, on: r.valid.to }); }
           continue; // not started yet, or replaced by a newer rule: nothing to say
         }
         if (r.registration) {
@@ -227,6 +229,8 @@
       netRate: p.amount ? net / p.amount : 0,
       lines,
       warnings,
+      ended,
+      assumed: assumedLabels,
       notes,
       allocations,
       credited: cr.credited,
@@ -602,6 +606,7 @@
       for (const r of o.requirements) {
         if (r.done || !r.window || date < r.window.from || date > r.window.to) continue;
         const req = def.requirements.find((x) => x.id === r.id);
+        if (req.inRates) continue; // the card's own rate already pays this: counting it here would double it
         const cards = wallet.filter((c) => reqCounts(req, Object.assign(norm(purchase), { card: c })));
         if (!cards.length) continue;
         const gain = targetGain(req, r, norm(purchase), history, def.requirements.find((x) => x.id === r.id).cards || wallet, rules, mileValue);

@@ -267,7 +267,7 @@
           "citi-pm": 100
         },
         "warning": {
-          "hs-cuhk": "ended on 2026-12-31"
+          "hs-cuhk": "ended on 31 Dec 2026"
         }
       }
     },
@@ -345,7 +345,7 @@
           "hsbc-red": 4
         },
         "warning": {
-          "hsbc-red": "ended on 2027-12-31"
+          "hsbc-red": "ended on 31 Dec 2027"
         }
       }
     },
@@ -2091,7 +2091,7 @@
           "hsbc-red": -15.5
         },
         "warning": {
-          "hsbc-red": "ended on 2027-03-31"
+          "hsbc-red": "ended on 31 Mar 2027"
         }
       },
       "settings": {
@@ -2561,6 +2561,30 @@
       "expect": {
         "net": {
           "hs-cuhk": 0
+        }
+      }
+    },
+    {
+      "id": "jan-2027-assumed-and-ended",
+      "why": "2 Jan 2027 dining: Standard Chartered Cathay kept at HK$4 = 1 mile (250 miles = 25) and marked as assumed; Visa Signature's extra 3X is not counted (basic 0.4% = 4) and says when it ended",
+      "wallet": [
+        "sc-cathay",
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2027-01-02",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "best": "sc-cathay",
+        "net": {
+          "sc-cathay": 25,
+          "hsbc-vs": 4
+        },
+        "warning": {
+          "sc-cathay": "assumed to continue in 2027",
+          "hsbc-vs": "ended on 31 Dec 2026"
         }
       }
     }
@@ -3957,6 +3981,22 @@
             "units": 10
           }
         }
+      }
+    },
+    {
+      "id": "targets-tuition-not-doubled",
+      "why": "Hang Seng's extra 2% on tuition is already in the card's rate, so it must not be added again as a target",
+      "wallet": [
+        "hs-cuhk",
+        "hsbc-red"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 5000,
+        "category": "tuition"
+      },
+      "expect": {
+        "hs-tuition-2026": null
       }
     }
   ]
