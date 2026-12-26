@@ -1566,11 +1566,7 @@
         },
         {
           "who": "claude",
-          "text": "The first tier's cap is $120 in HSBC's table but $100 in the terms text; only selected cardholders qualify."
-        },
-        {
-          "who": "claude",
-          "text": "Checked against blogs only (Mr Miles and others quoting the terms); the bank's own terms couldn't be read."
+          "text": "Checked against Mr Miles only; HSBC's offer page and terms couldn't be read. The $120 first-tier cap is for HSBC credit cards like Red and Visa Signature; $100 is EveryMile's. Whether only selected cardholders qualify isn't confirmed."
         }
       ],
       "checked": {
