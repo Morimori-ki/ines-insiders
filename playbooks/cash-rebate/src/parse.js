@@ -10,7 +10,7 @@
   // currency tokens, checked in order (longer/more specific first)
   const CUR = [
     [/hk\$|hkd|港幣|港元/i, "HKD"], [/nt\$|twd|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/s\$|sgd|新加坡元|新幣/i, "SGD"],
-    [/a\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/rmb|cny|人民幣|￥(?=\s*\d)|元(?!朗)/i, "CNY"], [/jpy|yen|円|日圓|日元/i, "JPY"], [/¥/, "JPY?"],
+    [/a\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/rmb|cny|人民幣|￥(?=\s*\d)/i, "CNY"], [/jpy|yen|円|日圓|日元/i, "JPY"], [/¥/, "JPY?"],
     [/₩|krw|\bwon\b|韓圜|韓元/i, "KRW"], [/฿|thb|baht|泰銖/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|英鎊/i, "GBP"],
   ];
   const PLACES = [
@@ -60,7 +60,7 @@
   // Words that say a name is a place to eat ("中華小館", "XX Kitchen"), used only when nothing else set a category
   const EATERY = /小館|小馆|菜館|菜馆|酒家|酒樓|酒楼|茶樓|茶楼|茶居|茶室|飯店|饭店|食堂|冰室|冰廳|冰厅|燒臘|烧腊|燒味|烧味|麵家|麵館|面馆|面家|粉麵|粉面|粥|點心|点心|甜品|糖水|餐室|餐廳|餐厅|小廚|小厨|私房菜|火鍋|火锅|打邊爐|鍋物|串燒|串烧|燒鳥|烧鸟|烤肉|燒肉|烧肉|野菜|拉麵|拉面|丼|定食|壽司|寿司|鮨|和食|洋食|居酒屋|料理|食府|美食|咖啡|酒吧|bistro|grill|trattoria|osteria|pizzeria|pizza|steak|bbq|barbecue|noodle|dumpling|burger|bakery|patisserie|tea ?house|eatery|diner|canteen|brasserie|tavern|\bpub\b|omakase|yakiniku|yakitori|shabu|hot ?pot|\bthai\b|vietnam|\bpho\b|curry|tapas|taqueria/i;
   // What's left of the text once amounts, currencies, payment and time words are taken out: the name she typed
-  const NOISE = /hk\$|nt\$|us\$|s\$|a\$|hkd|rmb|cny|jpy|usd|eur|gbp|[¥￥$€£₩฿]|\d[\d,.]*\s*(?:萬|k\b)?|\b(?:online|in ?store|apple ?pay|google ?pay|samsung ?pay|card|credit card|octopus|alipay|wechat ?pay|wechat|payme|today|yesterday|paid|for|at|on|in|with|the|hk|hong kong)\b|琴日|昨日|今日|碌卡|信用卡|八達通|支付寶|微信|網購|網上|門市|[,.;:!?()\[\]\/+\-–—_·、，。；：！？「」]/gi;
+  const NOISE = /hk\$|nt\$|us\$|s\$|a\$|hkd|rmb|cny|jpy|usd|eur|gbp|[¥￥$€£₩฿]|\d[\d,.]*\s*(?:萬|k\b)?\s*(?:元|円|蚊)?|\b(?:online|in ?store|apple ?pay|google ?pay|samsung ?pay|card|credit card|octopus|alipay|wechat ?pay|wechat|payme|today|yesterday|paid|for|at|on|in|with|the|hk|hong kong)\b|琴日|昨日|今日|碌卡|信用卡|八達通|支付寶|微信|網購|網上|門市|[,.;:!?()\[\]\/+\-–—_·、，。；：！？「」]/gi;
   const CATS = [
     [/\btax(es)?\b|交稅|稅單|稅款/i, "tax"], [/tuition|學費|exam fee|考試費|course fee|cuhk fee/i, "tuition"],
     [/dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|bar\b|食飯|晚飯|午餐|早餐|餐廳|茶餐廳|ramen|sushi|izakaya|居酒屋|拉麵|壽司|燒肉|火鍋|dim sum|飲茶|meal|dining/i, "dining"],
@@ -82,7 +82,7 @@
   ];
   const EXAM_BODIES = [[/\bcfa\b|特許金融分析師/i, "CFA Institute exam"], [/hkicpa|(hong kong|hk) institute of certified public accountants|(?:香港|(?<![\u4e00-\u9fff]))會計師公會/i, "HKICPA exam"], [/\bhkma\b|(hong kong|hk) management association|管理專業協會/i, "HKMA exam"]];
   // The text with only the school's name left: no amounts, payment words or "交…學費".
-  const nameOnly = (t) => t.replace(/hk\$|hkd|\$|\d[\d,.]*\s*(?:萬|k\b|元|蚊)?|(hang seng )?\b(online|e)[- ]?banking\b|hang seng$|恒生(網上|電子)|網上理財|網上銀行|電子銀行|理財|\bbill payment\b|\b(tuition|fees?|pay|paid|paying|for|to|at|by|via|through|the|my|semester|sem|term|year|instal?lment|deposit|first|second|1st|2nd)\b|學費|學期|上學期|下學期|繳交|繳付|交|繳|付|俾|畀|囡囡|囡|仔仔|仔|女兒|兒子|我|嘅|[,.;:()\-]/gi, " ").replace(/\s+/g, " ").trim();
+  const nameOnly = (t) => t.replace(/hk\$|hkd|\$|\d[\d,.]*\s*(?:萬|k\b|元|蚊)?|(hang seng )?\b(online|e)[- ]?banking\b|hang seng$|恒生(網上|電子)|網上理財|網上銀行|電子銀行|理財|\b(bank )?bill payment\b|\b(school fees?|tuition|fees?|pay|paid|paying|today|yesterday|composition|programme|program|mba|msc|bsc|ma|ba|phd|master'?s?|bachelor'?s?|degree|undergraduate|postgraduate|autumn|spring|summer|fall|with|on|in|using|card|credit card|my|son|daughter|kid|for|to|at|by|via|through|the|my|semester|sem|term|year|instal?lment|deposit|first|second|1st|2nd)\b|'s\b|今日|琴日|昨日|用|碌卡|信用卡|碩士|學士|博士|課程|學費|費用|學期|上學期|下學期|繳交|繳付|交|繳|付|俾|畀|囡囡|囡|仔仔|仔|女兒|兒子|我|嘅|費|[,.;:()\-]/gi, " ").replace(/\s+/g, " ").trim();
   // Names shared with universities elsewhere count only in their Hong Kong form, or alone.
   const zh = (n) => "(?:香港|(?<![\\u4e00-\\u9fff]))" + n;
   const UNIVERSITIES = [
@@ -95,7 +95,7 @@
     if (NOT_LISTED.test(t)) return null;
     const hit = (list) => { const m = list.find(([re]) => re.test(t)); return m ? m[1] : null; };
     // alone: nothing but the name and fee words, so "CUHK fee" is tuition and "CUHK medical centre fee" is not
-    const alone = (list) => !list.reduce((x, [re]) => x.replace(new RegExp(re.source, "gi"), " "), nameOnly(t)).replace(NOISE, " ").replace(/\b(hong kong|hk|of|and|school|course|technology|higher education|university|u|bank|bill|payment|composition|programme|program|mba|msc|bsc|ma|ba|phd|master'?s?|bachelor'?s?|degree|undergraduate|postgraduate|autumn|spring|summer|fall|son|daughter|kid)\b|'s|碩士|學士|博士|課程|費用|費|香港|[&\s]/gi, "");
+    const alone = (list) => !list.reduce((x, [re]) => x.replace(new RegExp(re.source, "gi"), " "), nameOnly(t)).replace(NOISE, " ").replace(/\b(hong kong|hk|of|and|school|course|technology|higher education|university|u|bank|bill|payment)\b|學院|香港|[&\s]/gi, "");
     const college = hit(COLLEGES); if (college) return { name: college, alone: alone([...COLLEGES, ...UNIVERSITIES]) };
     const body = hit(EXAM_BODIES); if (body) return /exam|考試|試費/i.test(t) && !/course|class|prep|review|books?\b|notes?\b|tutor|training|bootcamp|lesson|seminar|mock|workshop|\bpack\b|material|教材|(?<!專業資格)課程|補習|溫習|班|書|筆記|講座/i.test(t) ? { name: body, exam: true } : null;
     t = nameOnly(t);
@@ -149,6 +149,8 @@
     const placeText = t.replace(/cpa australia|澳洲會計師公會|(chinese|city) university of hong kong|珠海(學|書)院/gi, " "); // names, not places
     for (const [re, c] of PLACES) if (re.test(placeText)) { placeCur = c; break; }
     if (cur === "JPY?") cur = placeCur === "CNY" || /taobao|淘寶|天貓|tmall|京東|jd\.com|拼多多/i.test(t) ? "CNY" : placeCur === "TWD" ? "TWD" : "JPY";
+    // Hong Kong people write 元 for dollars: it is yuan only on a mainland shopping site. In a named place it is that place's money.
+    if (!cur && !placeCur && /\d\s*元/.test(t) && /taobao|淘寶|天貓|tmall|京東|jd\.com|拼多多/i.test(t)) cur = "CNY";
     const overseas = !!placeCur;
 
     // merchant
@@ -171,7 +173,7 @@
     if (HOTEL.test(t) && !STAY.test(t) && !overseas && !/flight|機票/i.test(t)) { out.category = "hoteldining"; out.found.push("category"); }
     else for (const [re, c] of CATS) if (re.test(t)) { if (!out.category || c === "tax" || c === "tuition" || (c === "dining" && out.category !== "supermarket")) out.category = c; break; }
     const school = schoolIn(t);
-    if (school && !merch && (out.category === "tuition" || (!out.category && school.exam) || (out.payment === "billpay" && (!out.category || out.category === "bills") && school.alone && /semester|學期|\bfees?\b|費/i.test(t)))) { out.category = "tuition"; out.merchant = school.name; }
+    if (school && !merch && (out.category === "tuition" || (!out.category && school.exam) || ((!out.category || out.category === "bills") && school.alone && /semester|學期|\bfees?\b|費/i.test(t)))) { out.category = "tuition"; out.merchant = school.name; }
     if (out.category === "tuition" && /繳費靈|\bpps\b/i.test(t)) delete out.payment; // PPS isn't Hang Seng e-Banking
     // a name nothing above knows: keep it as the merchant, and call it dining if it reads like a restaurant
     if (!out.merchant) {
@@ -181,7 +183,7 @@
     if (!out.merchant && school && out.payment === "billpay") out.merchant = school.name; // a school's bill that may be tuition: the card's note asks
     // the school's name decides the Hang Seng tuition rate, so keep it
     if (!out.merchant && out.category === "tuition") {
-      const school = t.replace(NOISE, " ").replace(/tuition|學費|考試費|理財|網上銀行|電子銀行|\b(e[- ]?banking|banking|bank bill payment|bill payment|exams?|courses?|fees?|at|for|to|by|via|through|hang seng)\b/gi, " ").replace(/\s+/g, " ").trim();
+      const school = t.replace(NOISE, " ").replace(/tuition|學費|考試費|^\s*(交|繳)(?=\s|$)|理財|網上銀行|電子銀行|\b(e[- ]?banking|banking|bank bill payment|bill payment|exams?|courses?|fees?|at|for|to|by|via|through|hang seng)\b/gi, " ").replace(/\s+/g, " ").trim();
       if (school.length >= 2) { out.merchant = school.slice(0, 90); out.merchantGuess = true; }
     }
     if (!out.category && EATERY.test(t)) { out.category = "dining"; out.categoryGuess = true; out.found.push("category"); }
