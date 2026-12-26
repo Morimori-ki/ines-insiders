@@ -5,7 +5,7 @@ const P = require(path.join(root, 'playbooks/cash-rebate/src/parse.js'));
 const rules = require(path.join(root, 'playbooks/cash-rebate/data/rules.json'));
 const promos = require(path.join(root, 'playbooks/cash-rebate/data/promos.json'));
 const W = ['hsbc-red', 'hsbc-vs', 'citi-pm', 'hs-cuhk'];
-const S = (reg) => ({ mileValue: 0.1, promos, registrations: reg || {}, statementDay: { 'citi-pm': 1 } });
+const S = (reg) => ({ promos, registrations: reg || {}, statementDay: { 'citi-pm': 1 } });
 const show = (title, p, hist, reg, only) => { const r = E.recommend(rules, Object.assign({ date: '2026-12-09' }, p), W, hist || [], S(reg)); console.log('\n## ' + title); for (const x of r) if (!only || only.includes(x.card)) console.log(`  ${x.card.padEnd(9)} units ${x.units} value ${x.value} fee ${x.fee} net ${x.net} credited ${x.credited}${x.credited !== x.units && x.card === 'citi-pm' ? ' (pts ' + x.creditedLines.length + ')' : ''} | ${x.lines.map(l => (l.label || '').slice(0, 40) + '=' + Math.round((l.units || 0) * 100) / 100).join(' + ')}${x.warnings.length ? ' | WARN ' + x.warnings.join('//') : ''}`); };
 show('P1 tax paid by CARD online (IRD should earn nothing on HSBC and Citi)', { amount: 10000, channel: 'online', category: 'tax', merchant: 'IRD', payment: 'card' });
 show('P2 Cosmed (HK pharmacy) vs Red @cosme designated', { amount: 1000, category: 'shopping', merchant: 'Cosmed' }, [], {}, ['hsbc-red']);

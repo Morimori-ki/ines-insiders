@@ -5,7 +5,7 @@
  *                channel:"instore"|"online", category:"dining"|"supermarket"|"tuition"|..., merchant:"Wellcome",
  *                payment:"card"|"applepay"|"ewallet"|"ewallet_topup"|"octopus"|"billpay" }
  * History:     earlier purchases with a `card` field, used to work out how much of each cap is left.
- * Settings:    { mileValue: 0.10, statementDay: { "citi-pm": 25 } }  (statement date; 0 or unset = calendar month)
+ * Settings:    { statementDay: { "citi-pm": 25 } }  (statement date; 0 or unset = calendar month)
  *
  * Every result explains itself: which rules applied, how much of each cap was used and what is unknown.
  * Works in the browser (window.CardEngine) and in Node (module.exports).
@@ -90,11 +90,10 @@
     return byStatement ? nextReset(first, per, statementDay) : first;
   }
 
-  // HK$ one unit is worth: what the bank pays for it in cash (Ines, 26 Dec 2026). Only a reward with no cash rate, such as miles paid
-  // straight to Cathay, falls back to the app's estimate of a mile, less mileFee (the bank's charge per mile, when it grows with the miles).
-  function unitValue(rules, unit, mileValue) {
-    const u = rules.units[unit] || { cash: 1, miles: 0 };
-    return u.cash || (u.miles || 0) * (mileValue - (u.mileFee || 0));
+  // HK$ one unit is worth: what the bank pays for it in cash (Ines, 26 Dec 2026). A reward with no cash rate, such as miles paid
+  // straight to Cathay, is worth HK$0 here and shows as miles: never put an estimate in its place.
+  function unitValue(rules, unit) {
+    return (rules.units[unit] || { cash: 1 }).cash || 0;
   }
 
   // Some bonuses depend on a category the cardholder picked at the bank (rules.choices), e.g. HSBC's extra 5X.
@@ -134,6 +133,9 @@
     } else if (p.region === "overseas") {
       lines.push({ label: "Cross-border HKD fee " + pctTxt(card.hkdOverseasFee || 0), amount: p.amount * (card.hkdOverseasFee || 0) });
     }
+    // what the wallet itself charges to top up from a card, e.g. PayMe's 1.2% on cards that aren't HSBC's
+    const w = p.payment === "ewallet_topup" && (f.walletTopup || {})[p.wallet];
+    if (w && !(w.free || []).includes(card.id)) lines.push({ label: w.label + " " + pctTxt(w.rate), amount: p.amount * w.rate });
     return lines.filter((l) => l.amount);
   }
   function pctTxt(x) { return (Math.round(x * 10000) / 100) + "%"; }
@@ -146,7 +148,6 @@
     const settings = ctx.settings || {};
     // DCC is an HKD transaction for earning purposes (overseas, HKD): no foreign-currency bonuses.
     const p = settled(p0);
-    const mileValue = settings.mileValue ?? 0.1;
     const date = DAY(p.date);
     const lines = [];
     const warnings = [], ended = [], assumedLabels = []; // rates that stopped, or are kept past the bank's published terms
@@ -259,7 +260,7 @@
     const cr = creditFor(card, lines, ctx.acc || {}, date);
 
     const valueUnits = card.crediting && card.crediting.basis === "floor" ? cr.credited : units;
-    const value = valueUnits * unitValue(rules, card.unit, mileValue);
+    const value = valueUnits * unitValue(rules, card.unit);
     const feeLines = feesFor(rules, card, p0, settings);
     const fee = feeLines.reduce((s, l) => s + l.amount, 0);
     const net = value - fee;
@@ -396,8 +397,9 @@
     const results = rules.cards
       .filter((c) => !wallet || wallet.includes(c.id))
       .map((c) => evaluateCard(rules, c, p, { used, acc, goals, settings }));
-    applyMerchantOffers(rules, settings.promos, results, p, history, settings.registrations, settings.mileValue ?? 0.1);
-    results.sort((a, b) => b.net - a.net || b.value - a.value);
+    applyMerchantOffers(rules, settings.promos, results, p, history, settings.registrations);
+    const miles = (r) => r.units * ((rules.units[r.unit] || {}).miles || 0); // the same HK$: the card with more miles first
+    results.sort((a, b) => b.net - a.net || b.value - a.value || miles(b) - miles(a));
     return results;
   }
 
@@ -590,7 +592,7 @@
     return out;
   }
 
-  function applyMerchantOffers(rules, promos, results, p, history, registrations, mileValue) {
+  function applyMerchantOffers(rules, promos, results, p, history, registrations) {
     if (!promos || !promos.merchantOffers) return;
     const cards = Object.fromEntries(rules.cards.map((c) => [c.id, c]));
     for (const r of results) {
@@ -601,7 +603,7 @@
         if (!o) continue;
         r.merchantOffers.push(o);
         if (!o.registered) continue; // shown as "if you register", not counted
-        const v = o.hkd + o.units * (mo.unit === "HKD" ? 1 : unitValue(rules, mo.unit, mileValue));
+        const v = o.hkd + o.units * (mo.unit === "HKD" ? 1 : unitValue(rules, mo.unit));
         if (!v) continue;
         if (o.units) { r.units = round2(r.units + o.units); r.unitsExact += o.units; }
         if (o.hkd && p.amount) { // rewards accrue on the amount paid after the discount
@@ -772,9 +774,9 @@
   //  complete: this purchase reaches the target, unlocking the fixed reward
   //  share:    the purchase's share of a fixed reward (amount / target x reward); paid only if the target is reached
   //  progress: counts toward the target but earns nothing extra by itself
-  function targetGain(req, r, p, history, cardsCounting, rules, mileValue, regSince, registrations) {
+  function targetGain(req, r, p, history, cardsCounting, rules, regSince, registrations) {
     const unit = (req.reward && req.reward.unit) || null;
-    const val = (u) => (rules && unit ? round2(u * unitValue(rules, unit, mileValue || 0.1)) : round2(u));
+    const val = (u) => (rules && unit ? round2(u * unitValue(rules, unit)) : round2(u));
     if (req.bonus) {
       if (!matches(req.bonus.when, p, {})) return { kind: "progress", units: 0, unit, value: 0, note: req.bonus.label || null };
       const since = regSince && regSince > r.window.from ? regSince : r.window.from;
@@ -797,7 +799,7 @@
     return { kind: "share", units: u, unit, value: val(u) };
   }
 
-  function targetsFor(promos, history, wallet, registrations, purchase, rules, mileValue) {
+  function targetsFor(promos, history, wallet, registrations, purchase, rules) {
     registrations = registrations || {};
     const date = DAY(purchase.date);
     const status = promoStatus(promos, history || [], wallet, registrations, date);
@@ -825,7 +827,7 @@
         if (req.firstOnly && r.spent > 0) continue; // first single tax payment already made
         const cards = wallet.filter((c) => reqCounts(req, Object.assign({}, pNorm, { card: c }), registrations));
         if (!cards.length) continue;
-        const gain = targetGain(req, r, pNorm, history, req.cards || wallet, rules, mileValue, regSince, registrations);
+        const gain = targetGain(req, r, pNorm, history, req.cards || wallet, rules, regSince, registrations);
         if (r.done && !gain.units) continue;
         const t = { promo: o.id, title: o.title, req: r.id, track, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards, gain };
         // a second condition (other spending, for the tax offers) that isn't met yet: the reward isn't certain

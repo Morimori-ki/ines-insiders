@@ -1,5 +1,5 @@
 {
-  "about": "Hand-worked purchases for the card rebate agent. Expected values were calculated by hand from the published rules (rules.json, verified 2026-12-09), not by running the engine. Rewards count at the bank’s cash rate (Ines, 26 Dec 2026); only miles with no cash rate (Standard Chartered Cathay) are valued at HK$0.10 unless a case says otherwise. Net = rebate value minus foreign-currency or cross-border fees.",
+  "about": "Hand-worked purchases for the card rebate agent. Expected values were calculated by hand from the published rules (rules.json, verified 2026-12-09), not by running the engine. Rewards count at the bank’s cash rate (Ines, 26 Dec 2026); miles with no cash rate (Standard Chartered Cathay) count as HK$0 and are checked as miles. Net = rebate value minus foreign-currency or cross-border fees.",
   "wallet": [
     "hsbc-red",
     "hsbc-vs",
@@ -219,7 +219,7 @@
     },
     {
       "id": "payme-topup",
-      "why": "No card earns on e-wallet top-ups: HSBC and Hang Seng exclude them; Citi's terms are silent, so treated as nothing",
+      "why": "Citi PremierMiles earns HK$8 = 1 mile on wallet top-ups (Mr Miles and Siu C, Dec 2026; Citi's terms don't exclude them): 125 miles = 1,500 points / 205 = HK$7.32. HSBC and Hang Seng exclude them. No PayMe fee: the wallet isn't named",
       "purchase": {
         "date": "2026-12-09",
         "amount": 1000,
@@ -228,10 +228,53 @@
       },
       "expect": {
         "net": {
-          "citi-pm": 0,
+          "citi-pm": 7.32,
           "hsbc-red": 0,
           "hsbc-vs": 0,
           "hs-cuhk": 0
+        }
+      }
+    },
+    {
+      "id": "payme-topup-fee",
+      "why": "PayMe charges 1.2% (HK$12) on cards that aren't HSBC's: PremierMiles 7.32 - 12 = -4.68; Citi Rewards 1,000 / 270 = 3.70 - 12 = -8.30; HSBC 0; DBS Black 8 - 12 = -4",
+      "wallet": [
+        "citi-pm",
+        "citi-rewards",
+        "hsbc-red",
+        "dbs-black"
+      ],
+      "purchase": {
+        "date": "2026-12-26",
+        "amount": 1000,
+        "payment": "ewallet_topup",
+        "wallet": "payme"
+      },
+      "expect": {
+        "best": "hsbc-red",
+        "net": {
+          "citi-pm": -4.68,
+          "citi-rewards": -8.3,
+          "hsbc-red": 0,
+          "dbs-black": -4
+        }
+      }
+    },
+    {
+      "id": "citi-rewards-topup-apple-pay",
+      "why": "A wallet top-up is not a shop purchase: 1 point per HK$1, no 2.7X. 1,000 / 270 = 3.70",
+      "wallet": [
+        "citi-rewards"
+      ],
+      "purchase": {
+        "date": "2026-12-26",
+        "amount": 1000,
+        "payment": "ewallet_topup",
+        "mobile": true
+      },
+      "expect": {
+        "net": {
+          "citi-rewards": 3.7
         }
       }
     },
@@ -402,9 +445,7 @@
     {
       "id": "mile-value-high",
       "why": "The mile estimate no longer moves cards with a bank cash rate: at HK$0.20 a mile, HSBC still counts $1 = HK$1 and Citi 205 points = HK$1",
-      "settings": {
-        "mileValue": 0.2
-      },
+      "settings": {},
       "purchase": {
         "date": "2026-12-09",
         "amount": 1000,
@@ -1173,8 +1214,7 @@
       "settings": {
         "registrations": {
           "dbs-eminent-2026": "2026-12-01"
-        },
-        "mileValue": 0.05
+        }
       }
     },
     {
@@ -1196,8 +1236,7 @@
       "settings": {
         "registrations": {
           "dbs-eminent-2026": "2026-12-01"
-        },
-        "mileValue": 0.15
+        }
       }
     },
     {
@@ -1211,9 +1250,7 @@
         "amount": 1000,
         "category": "dining"
       },
-      "settings": {
-        "mileValue": 0.05
-      },
+      "settings": {},
       "expect": {
         "net": {
           "citi-pm": 7.32
@@ -1222,7 +1259,7 @@
     },
     {
       "id": "miles-all-cards-6000",
-      "why": "HK$6,000 in a local shop, HK$0.10 a mile. Red 24 RC = 240 miles = 24. Eminent unregistered DBS$24 = 333 miles x 0.08 = 26.67. Black DBS$48 = 1,000 miles = 100. PremierMiles 6000/8 = 750 miles = 75. SC Cathay 6000/6 = 1,000 miles = 100. Citi Rewards 6,000 points / 15 = 400 miles = 40. CUHK 24 +FUN = 24. Simply Cash 1.5% = 90 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
+      "why": "HK$6,000 in a local shop. Red 24 RC = 240 miles = 24. Eminent unregistered DBS$24 = 333 miles x 0.08 = 26.67. Black DBS$48 = 1,000 miles = 100. PremierMiles 6000/8 = 750 miles = 75. SC Cathay 6000/6 = 1,000 miles. Citi Rewards 6,000 points / 15 = 400 miles = 40. CUHK 24 +FUN = 24. Simply Cash 1.5% = 90 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.) (No cash rate, so HK$0 and shown as miles; Ines, 26 Dec 2026.)",
       "wallet": [
         "hsbc-red",
         "dbs-eminent-vs",
@@ -1244,10 +1281,13 @@
           "dbs-eminent-vs": 24.0,
           "dbs-black": 48.0,
           "citi-pm": 43.9,
-          "sc-cathay": 100,
+          "sc-cathay": 0,
           "citi-rewards": 22.22,
           "hs-cuhk": 24,
           "sc-simply": 90
+        },
+        "units": {
+          "sc-cathay": 1000
         }
       }
     },
@@ -1478,7 +1518,7 @@
     },
     {
       "id": "sc-dining",
-      "why": "HK$4 = 1 mile: 250 miles",
+      "why": "HK$4 = 1 mile: 250 miles (No cash rate, so HK$0 and shown as miles; Ines, 26 Dec 2026.)",
       "wallet": [
         "sc-cathay"
       ],
@@ -1489,13 +1529,16 @@
       },
       "expect": {
         "net": {
-          "sc-cathay": 25
+          "sc-cathay": 0
+        },
+        "units": {
+          "sc-cathay": 250
         }
       }
     },
     {
       "id": "sc-local",
-      "why": "HK$6 = 1 mile: 200 miles",
+      "why": "HK$6 = 1 mile: 200 miles (No cash rate, so HK$0 and shown as miles; Ines, 26 Dec 2026.)",
       "wallet": [
         "sc-cathay"
       ],
@@ -1506,13 +1549,16 @@
       },
       "expect": {
         "net": {
-          "sc-cathay": 20
+          "sc-cathay": 0
+        },
+        "units": {
+          "sc-cathay": 200
         }
       }
     },
     {
       "id": "sc-overseas",
-      "why": "250 miles = 25, minus 19.50",
+      "why": "250 miles; HK$19.50 fee (No cash rate, so HK$0 and shown as miles; Ines, 26 Dec 2026.)",
       "wallet": [
         "sc-cathay"
       ],
@@ -1525,13 +1571,16 @@
       },
       "expect": {
         "net": {
-          "sc-cathay": 5.5
+          "sc-cathay": -19.5
+        },
+        "units": {
+          "sc-cathay": 250
         }
       }
     },
     {
       "id": "sc-hotel-restaurant",
-      "why": "Bank terms 6(a): restaurants in hotels aren't Dining, so HK$6 = 1 mile: 200 miles",
+      "why": "Bank terms 6(a): restaurants in hotels aren't Dining, so HK$6 = 1 mile: 200 miles (No cash rate, so HK$0 and shown as miles; Ines, 26 Dec 2026.)",
       "wallet": [
         "sc-cathay"
       ],
@@ -1542,13 +1591,16 @@
       },
       "expect": {
         "net": {
-          "sc-cathay": 20
+          "sc-cathay": 0
+        },
+        "units": {
+          "sc-cathay": 200
         }
       }
     },
     {
       "id": "sc-hotel-direct",
-      "why": "Hotel paid direct in HKD: HK$4 = 1 mile, 300 miles",
+      "why": "Hotel paid direct in HKD: HK$4 = 1 mile, 300 miles (No cash rate, so HK$0 and shown as miles; Ines, 26 Dec 2026.)",
       "wallet": [
         "sc-cathay"
       ],
@@ -1560,13 +1612,16 @@
       },
       "expect": {
         "net": {
-          "sc-cathay": 30
+          "sc-cathay": 0
+        },
+        "units": {
+          "sc-cathay": 300
         }
       }
     },
     {
       "id": "sc-hotel-booking-site",
-      "why": "Bank terms 6(b): booking sites aren't Hotels, so HK$6 = 1 mile",
+      "why": "Bank terms 6(b): booking sites aren't Hotels, so HK$6 = 1 mile (No cash rate, so HK$0 and shown as miles; Ines, 26 Dec 2026.)",
       "wallet": [
         "sc-cathay"
       ],
@@ -1578,13 +1633,16 @@
       },
       "expect": {
         "net": {
-          "sc-cathay": 20
+          "sc-cathay": 0
+        },
+        "units": {
+          "sc-cathay": 200
         }
       }
     },
     {
       "id": "sc-octopus",
-      "why": "Bank terms 5: Octopus auto top-up earns, HK$6 = 1 mile",
+      "why": "Bank terms 5: Octopus auto top-up earns, HK$6 = 1 mile (No cash rate, so HK$0 and shown as miles; Ines, 26 Dec 2026.)",
       "wallet": [
         "sc-cathay"
       ],
@@ -1596,7 +1654,10 @@
       },
       "expect": {
         "net": {
-          "sc-cathay": 20
+          "sc-cathay": 0
+        },
+        "units": {
+          "sc-cathay": 200
         }
       }
     },
@@ -1620,7 +1681,7 @@
     },
     {
       "id": "sc-dining-2027",
-      "why": "The published terms end 31 Dec 2026; HK$4 is kept and marked as assumed",
+      "why": "The published terms end 31 Dec 2026; HK$4 is kept and marked as assumed (No cash rate, so HK$0 and shown as miles; Ines, 26 Dec 2026.)",
       "wallet": [
         "sc-cathay"
       ],
@@ -1631,10 +1692,13 @@
       },
       "expect": {
         "net": {
-          "sc-cathay": 30
+          "sc-cathay": 0
         },
         "warning": {
           "sc-cathay": "assumed to continue in 2027"
+        },
+        "units": {
+          "sc-cathay": 300
         }
       }
     },
@@ -1656,8 +1720,8 @@
       }
     },
     {
-      "id": "sc-beats-black-dining",
-      "why": "Same purchase, both miles cards: 25 beats 16.67 (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
+      "id": "black-beats-sc-dining-cash",
+      "why": "Ranked by cash: DBS$8 = HK$8; Cathay's 250 miles have no cash rate",
       "wallet": [
         "sc-cathay",
         "dbs-black"
@@ -1669,10 +1733,13 @@
       },
       "expect": {
         "net": {
-          "sc-cathay": 25,
+          "sc-cathay": 0,
           "dbs-black": 8.0
         },
-        "best": "sc-cathay"
+        "best": "dbs-black",
+        "units": {
+          "sc-cathay": 250
+        }
       }
     },
     {
@@ -2268,7 +2335,7 @@
     },
     {
       "id": "simply-vs-cathay-local",
-      "why": "Local, other: Cathay's HK$6 = 1 mile is worth 16.67 at HK$0.10 a mile, a little more than 15 in cash",
+      "why": "Ranked by cash: 1.5% = HK$15; Cathay's 166.67 miles have no cash rate",
       "wallet": [
         "sc-simply",
         "sc-cathay"
@@ -2279,10 +2346,13 @@
         "category": "other"
       },
       "expect": {
-        "best": "sc-cathay",
+        "best": "sc-simply",
         "net": {
           "sc-simply": 15,
-          "sc-cathay": 16.67
+          "sc-cathay": 0
+        },
+        "units": {
+          "sc-cathay": 166.67
         }
       }
     },
@@ -2571,7 +2641,7 @@
     },
     {
       "id": "jan-2027-assumed-and-ended",
-      "why": "2 Jan 2027 dining: Standard Chartered Cathay kept at HK$4 = 1 mile (250 miles = 25) and marked as assumed; Visa Signature's extra 3X is not counted (basic 0.4% = 4) and says when it ended",
+      "why": "2 Jan 2027 dining: Standard Chartered Cathay kept at HK$4 = 1 mile (250 miles) and marked as assumed; Visa Signature's extra 3X is not counted (basic 0.4% = 4) and says when it ended (No cash rate, so HK$0 and shown as miles; Ines, 26 Dec 2026.)",
       "wallet": [
         "sc-cathay",
         "hsbc-vs"
@@ -2582,14 +2652,17 @@
         "category": "dining"
       },
       "expect": {
-        "best": "sc-cathay",
+        "best": "hsbc-vs",
         "net": {
-          "sc-cathay": 25,
+          "sc-cathay": 0,
           "hsbc-vs": 4
         },
         "warning": {
           "sc-cathay": "assumed to continue in 2027",
           "hsbc-vs": "ended on 31 Dec 2026"
+        },
+        "units": {
+          "sc-cathay": 250
         }
       }
     },
@@ -3822,8 +3895,8 @@
       }
     },
     {
-      "id": "cash-cathay-estimate",
-      "why": "No cash rate: 1,200 / 6 = 200 miles at the app’s estimate. HK$0.10 a mile = HK$20.00",
+      "id": "cathay-no-cash",
+      "why": "1,200 / 6 = 200 miles. (No cash rate, so HK$0 and shown as miles; Ines, 26 Dec 2026.)",
       "wallet": [
         "sc-cathay"
       ],
@@ -3834,30 +3907,33 @@
       },
       "expect": {
         "net": {
-          "sc-cathay": 20.0
+          "sc-cathay": 0
+        },
+        "units": {
+          "sc-cathay": 200
         }
       }
     },
     {
-      "id": "cash-cathay-estimate-20c",
-      "why": "Only Standard Chartered Cathay follows the mile estimate: 200 miles at HK$0.20 = HK$40.00; DBS Black 1,200 x 0.8% = DBS$9.60 = HK$9.60",
+      "id": "cathay-beats-nothing",
+      "why": "Octopus auto top-up: both HK$0 in cash, but Cathay's 1,200 / 6 = 200 miles beat Simply Cash's nothing",
       "wallet": [
-        "sc-cathay",
-        "dbs-black"
+        "sc-simply",
+        "sc-cathay"
       ],
-      "settings": {
-        "mileValue": 0.2
-      },
       "purchase": {
         "date": "2026-12-20",
         "amount": 1200,
-        "category": "supermarket"
+        "payment": "octopus"
       },
       "expect": {
         "best": "sc-cathay",
         "net": {
-          "sc-cathay": 40.0,
-          "dbs-black": 9.6
+          "sc-simply": 0,
+          "sc-cathay": 0
+        },
+        "units": {
+          "sc-cathay": 200
         }
       }
     }

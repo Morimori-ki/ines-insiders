@@ -11,7 +11,7 @@ const TOL = 0.05, WALLET = ['hsbc-red', 'hsbc-vs', 'citi-pm', 'hs-cuhk'];
 const UNIT = { 'hsbc-red': 1, 'hsbc-vs': 1, 'hs-cuhk': 1, 'citi-pm': 0.1 };
 // My frozen cases name registrations generically; map them to the engine's offer ids (registered before purchase).
 const REG = { M01: { 'hsbc-mannings-2026': '2026-12-01' }, M02: { 'hsbc-mannings-2026': '2026-12-01' }, M03: { 'hs-fortress-2026': '2026-12-01' }, M04: { 'hsbc-broadway-2026': '2026-12-01' }, T01: { 'hs-tuition-2026': '2026-01-05' } };
-const settings0 = (id) => ({ mileValue: 0.1, promos, registrations: REG[id] || {}, statementDay: { 'citi-pm': 1 } });
+const settings0 = (id) => ({ promos, registrations: REG[id] || {}, statementDay: { 'citi-pm': 1 } });
 const rows = [], diffs = [];
 let bestOk = 0, bestTieOk = 0, netOk = 0, netTot = 0, valOk = 0, feeOk = 0;
 for (const c of B.cases) {
