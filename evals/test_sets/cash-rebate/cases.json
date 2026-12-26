@@ -749,7 +749,7 @@
     },
     {
       "id": "hs-tuition-billpay",
-      "why": "Tuition through Hang Seng e-Banking qualifies: base 0.4% + extra 2% capped at $200 per half-year",
+      "why": "Tuition through Hang Seng e-Banking: 2.4% with no basic on top, capped at $200 a phase (tuition clause 4 and 7, +FUN clause 3iv)",
       "purchase": {
         "date": "2026-12-09",
         "amount": 30000,
@@ -759,13 +759,13 @@
       "expect": {
         "best": "hs-cuhk",
         "net": {
-          "hs-cuhk": 320
+          "hs-cuhk": 200
         }
       }
     },
     {
       "id": "hs-tuition-new-phase",
-      "why": "The $200 cap resets each half-year: March spend doesn't use up the Jul–Dec cap",
+      "why": "The $200 cap resets each half-year: March spend doesn't use up the Jul–Dec cap; by e-Banking the 2.4% stops at $200 in all",
       "history": [
         {
           "date": "2026-03-01",
@@ -783,7 +783,7 @@
       },
       "expect": {
         "net": {
-          "hs-cuhk": 240
+          "hs-cuhk": 200
         }
       }
     },
@@ -2563,6 +2563,255 @@
           "hs-cuhk": 0
         }
       }
+    },
+    {
+      "id": "eminent-dining-over-cap",
+      "why": "Clause 5: dining above the HK$8,000 cap earns the basic rate, not the 1%: DBS$4 = 4.44",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 4.44
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-eminent-vs",
+          "date": "2026-12-05",
+          "amount": 8000,
+          "category": "dining"
+        }
+      ]
+    },
+    {
+      "id": "eminent-small-dining",
+      "why": "Dining under HK$300 earns the 1%: DBS$2 on HK$200 = 2.22",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 200,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 2.22
+        }
+      }
+    },
+    {
+      "id": "eminent-registered-today",
+      "why": "Rewards start the day after registering: basic only",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-eminent-2026": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "category": "dining"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 4.44
+        }
+      }
+    },
+    {
+      "id": "eminent-tax-by-ewallet",
+      "why": "Tax earns nothing, so it doesn't use up the HK$5,000: DBS$4 = 4.44",
+      "wallet": [
+        "dbs-eminent-vs"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 1000,
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "dbs-eminent-vs": 4.44
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-eminent-vs",
+          "date": "2026-12-05",
+          "amount": 5000,
+          "category": "tax",
+          "payment": "ewallet"
+        }
+      ]
+    },
+    {
+      "id": "pm-local-crosses-goal",
+      "why": "Local spend counts to HK$20,000: 1,250 miles + 833 lifted on HK$10,000 of yen = 208.33",
+      "wallet": [
+        "citi-pm"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 10000
+      },
+      "expect": {
+        "net": {
+          "citi-pm": 208.33
+        }
+      },
+      "history": [
+        {
+          "card": "citi-pm",
+          "date": "2026-12-05",
+          "amount": 10000,
+          "currency": "fx",
+          "fxCurrency": "JPY",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "pm-cny-not-lifted",
+      "why": "Renminbi isn't in the foreign rate, so nothing is lifted: 1,250 miles",
+      "wallet": [
+        "citi-pm"
+      ],
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 10000
+      },
+      "expect": {
+        "net": {
+          "citi-pm": 125
+        }
+      },
+      "history": [
+        {
+          "card": "citi-pm",
+          "date": "2026-12-05",
+          "amount": 10000,
+          "currency": "fx",
+          "fxCurrency": "CNY",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "black-local-crosses-goal",
+      "why": "DBS$80 basic + DBS$120 extra on HK$10,000 of yen = 416.67",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-11-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 10000
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 416.67
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-12-05",
+          "amount": 10000,
+          "currency": "fx",
+          "fxCurrency": "JPY",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "black-goal-calendar-month",
+      "why": "The goal runs by calendar month, not statement: November's yen isn't lifted, DBS$80 = 166.67",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-11-01"
+        },
+        "statementDay": {
+          "dbs-black": 25
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 10000
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 166.67
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-11-28",
+          "amount": 10000,
+          "currency": "fx",
+          "fxCurrency": "JPY",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "black-ewallet-goal",
+      "why": "Only HK$5,000 of e-wallet counts, so the month stops at HK$19,000: DBS$60 = 125, less 126.75 fee",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-11-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 6500,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas",
+        "payment": "ewallet"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": -1.75
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-12-05",
+          "amount": 14000
+        }
+      ]
     }
   ],
   "promoCases": [

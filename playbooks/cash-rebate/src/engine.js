@@ -39,6 +39,8 @@
   function matches(when, p, ctx) {
     if (!when) return true;
     if (when.any && !when.any.some((w) => matches(w, p, ctx))) return false;
+    if (when.not && matches(when.not, p, ctx)) return false;
+    if (when.notPayment && when.notPayment.includes(p.payment)) return false;
     if (!inList(when.region, p.region)) return false;
     if (!inList(when.currency, p.currency)) return false;
     if (!inList(when.channel, p.channel)) return false;
@@ -50,7 +52,6 @@
     if (when.fxCurrency && !(p.currency === "fx" && when.fxCurrency.includes(p.fxCurrency))) return false;
     if (when.notFxCurrency && p.fxCurrency && when.notFxCurrency.includes(p.fxCurrency)) return false;
     if (when.payment && !when.payment.includes(p.payment)) return false;
-    if (when.minStatementSpend && (ctx.statementSpend || 0) + p.amount < when.minStatementSpend) return false;
     return true;
   }
 
@@ -117,7 +118,7 @@
   }
   function pctTxt(x) { return (Math.round(x * 10000) / 100) + "%"; }
 
-  // ctx: { used: {poolKey: spend}, statementSpend, settings }
+  // ctx: { used: {poolKey: spend}, acc, goals: {goalKey: {spend, lift}}, settings }
   function evaluateCard(rules, card, p0, ctx) {
     const settings = ctx.settings || {};
     // DCC is an HKD transaction for earning purposes (overseas, HKD): no foreign-currency bonuses.
@@ -130,17 +131,17 @@
     const allocations = []; // { poolKey, spend } for cap tracking
     let units = 0;
 
+    const ex = findExclusion(card, p);
     // Some payment types earn on only the first HK$ of a period (DBS: e-wallets, HK$5,000 a month).
     let amt = p.amount;
     const lim = (card.spendLimits || []).find((l) => l.payment.includes(p.payment));
-    if (lim) {
+    if (lim && !(ex && !ex.rate)) { // spending that earns nothing anyway doesn't use the limit up
       const key = lim.pool + ":" + periodKey(date, lim.per, (settings.statementDay || {})[card.id]);
       amt = Math.min(p.amount, Math.max(0, lim.spend - (ctx.used[key] || 0)));
       allocations.push({ poolKey: key, spend: amt });
       if (amt < p.amount) warnings.push("Only HK$" + round2(amt).toLocaleString("en-US") + " of this purchase earns: e-wallets and Octopus top-ups stop earning after HK$" + lim.spend.toLocaleString("en-US") + " a month.");
     }
 
-    const ex = findExclusion(card, p);
     if (ex) {
       const r = ex.rate || 0;
       units = amt * r;
@@ -162,19 +163,26 @@
       const groups = {};
       for (const r of card.earn) {
         if (r.kind !== "bonus" || !chosen(rules, r, settings)) continue;
-        if (!matches(r.when, p, ctx)) continue;
+        const hit = matches(r.when, p, ctx);
+        // A spending goal (minStatementSpend) pays on all matching spend in the period once reached, so the purchase
+        // that crosses it also lifts earlier matching spend, even when it doesn't match itself (HK$ spend counts too).
+        const min = r.when && r.when.minStatementSpend;
+        let lifted = 0;
+        if (min) {
+          const goal = (ctx.goals || {})[goalKey(card, r, date, settings)] || { spend: 0, lift: 0 };
+          if (goal.spend + amt < min) continue;
+          if (goal.spend < min) lifted = goal.lift;
+        }
+        if (!hit && !lifted) continue;
         if (!isActive(r, date)) {
           if (r.valid && r.valid.to && date > r.valid.to && !card.earn.some((o) => o !== r && o.kind === "bonus" && isActive(o, date) && o.cap && r.cap && o.cap.pool === r.cap.pool))
             warnings.push(r.label + " ended on " + r.valid.to + ": the next terms are not published yet.");
           continue; // not started yet, or replaced by a newer rule: nothing to say
         }
         if (r.registration) {
-          const reg = ((settings.registrations || {})[r.registration]);
-          if (!reg || reg > date) { notes.push(r.label + ": not counted — you haven't registered (" + (r.registerWhere || "with the bank") + ")."); continue; }
+          if (!registeredFor(r, date, settings)) { notes.push(r.label + ": not counted — you haven't registered (" + (r.registerWhere || "with the bank") + ")."); continue; }
         }
-        let eligible = amt;
-        // A statement-spend tier pays on all qualifying spend in the cycle once reached: crossing it lifts earlier spend too.
-        if (r.when && r.when.minStatementSpend && (ctx.statementSpend || 0) < r.when.minStatementSpend) eligible = amt + (ctx.statementFx || 0);
+        let eligible = (hit ? amt : 0) + lifted;
         let poolKey = null;
         let capLeft = null;
         const weight = (r.cap && r.cap.weight) || 1; // cap used per HK$1, when bonuses with different rates share one cap
@@ -199,7 +207,7 @@
         lines.push(c);
         if (c.poolKey) allocations.push({ poolKey: c.poolKey, spend: c.spend * c.weight });
         if (c.cap && c.spend < amt && !(card.earn.find((e) => e.id === c.id) || {}).when?.minStatementSpend) {
-          warnings.push(c.label + ": only HK$" + round2(c.spend) + " of this purchase is under the cap; the rest earns the basic rate.");
+          warnings.push(c.label + ": only HK$" + round2(c.spend) + " of this purchase is under the cap; the rest earns " + (base ? "the basic rate." : "nothing."));
         }
       }
     }
@@ -280,25 +288,42 @@
     return Math.round(x * 100) / 100;
   }
 
+  function registeredFor(rule, date, settings) {
+    const reg = (settings.registrations || {})[rule.registration];
+    return !!reg && (rule.registrationNextDay ? reg < date : reg <= date);
+  }
+  // Spending goals run by statement, or by calendar month when the rule says goalPer "month".
+  function goalKey(card, rule, date, settings) {
+    return card.id + ":" + rule.id + ":" + periodKey(date, rule.goalPer || "statement", (settings.statementDay || {})[card.id]);
+  }
+  function addToGoals(goals, card, t, earning, settings) {
+    if (findExclusion(card, t)) return;
+    const date = DAY(t.date);
+    for (const r of card.earn) {
+      if (!(r.when && r.when.minStatementSpend) || (r.registration && !registeredFor(r, date, settings))) continue;
+      const g = goals[goalKey(card, r, date, settings)] || (goals[goalKey(card, r, date, settings)] = { spend: 0, lift: 0 });
+      g.spend += earning;
+      if (matches(r.when, t, {})) g.lift += earning;
+    }
+  }
+
   // Replays the history to work out how much of every cap is already used,
-  // and the statement-cycle spend per card.
+  // and the progress towards each spending goal.
   function buildContext(rules, history, settings, upTo) {
     const used = {};
     const acc = {};
-    const statement = {};
+    const goals = {};
     const cards = Object.fromEntries(rules.cards.map((c) => [c.id, c]));
     const sorted = (history || []).map(norm).filter((t) => t.card && cards[t.card]).sort((a, b) => (a.date < b.date ? -1 : 1));
     for (const t of sorted) {
       if (upTo && DAY(t.date) > upTo) continue;
       const card = cards[t.card];
-      const sKey = card.id + ":" + periodKey(t.date, "statement", (settings.statementDay || {})[card.id]);
-      const r = evaluateCard(rules, card, t, { used, acc, statementSpend: statement[sKey] || 0, statementFx: statement[sKey + ":fx"] || 0, settings });
+      const r = evaluateCard(rules, card, t, { used, acc, goals, settings });
       for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
       applyAcc(acc, r.accUpdates);
-      if (!findExclusion(card, t) || t.payment === "ewallet_topup") statement[sKey] = (statement[sKey] || 0) + r.earning;
-      if (!findExclusion(card, t) && t.currency === "fx") statement[sKey + ":fx"] = (statement[sKey + ":fx"] || 0) + r.earning;
+      addToGoals(goals, card, t, r.earning, settings);
     }
-    return { used, statement, acc };
+    return { used, goals, acc };
   }
 
   const DEFAULTS = { payment: "card", channel: "instore", region: "hk", currency: "hkd", category: "other" };
@@ -307,13 +332,10 @@
   function recommend(rules, purchase, wallet, history, settings) {
     settings = settings || {};
     const p = norm(purchase);
-    const { used, statement, acc } = buildContext(rules, history, settings, DAY(p.date));
+    const { used, goals, acc } = buildContext(rules, history, settings, DAY(p.date));
     const results = rules.cards
       .filter((c) => !wallet || wallet.includes(c.id))
-      .map((c) => {
-        const sKey = c.id + ":" + periodKey(p.date, "statement", (settings.statementDay || {})[c.id]);
-        return evaluateCard(rules, c, p, { used, acc, statementSpend: statement[sKey] || 0, statementFx: statement[sKey + ":fx"] || 0, settings });
-      });
+      .map((c) => evaluateCard(rules, c, p, { used, acc, goals, settings }));
     applyMerchantOffers(rules, settings.promos, results, p, history, settings.registrations, settings.mileValue ?? 0.1);
     results.sort((a, b) => b.net - a.net || b.value - a.value);
     return results;
@@ -431,19 +453,17 @@
   // (e.g. a statement period), replaying all earlier history for caps and carry-over.
   function predictCredited(rules, history, settings, cardId, from, to) {
     settings = settings || {};
-    const used = {}, acc = {}, statement = {};
+    const used = {}, acc = {}, goals = {};
     const cards = Object.fromEntries(rules.cards.map((c) => [c.id, c]));
     const card = cards[cardId];
     const out = { card: cardId, unit: card ? card.unit : null, from, to, exact: 0, credited: 0, basic: 0, points: 0, count: 0, items: [] };
     const sorted = (history || []).map(norm).filter((t) => t.card && cards[t.card] && DAY(t.date) <= to).sort((a, b) => (a.date < b.date ? -1 : 1));
     for (const t of sorted) {
       const c = cards[t.card];
-      const sKey = c.id + ":" + periodKey(t.date, "statement", (settings.statementDay || {})[c.id]);
-      const r = evaluateCard(rules, c, t, { used, acc, statementSpend: statement[sKey] || 0, statementFx: statement[sKey + ":fx"] || 0, settings });
+      const r = evaluateCard(rules, c, t, { used, acc, goals, settings });
       for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
       applyAcc(acc, r.accUpdates);
-      if (!findExclusion(c, t) || t.payment === "ewallet_topup") statement[sKey] = (statement[sKey] || 0) + r.earning;
-      if (!findExclusion(c, t) && t.currency === "fx") statement[sKey + ":fx"] = (statement[sKey + ":fx"] || 0) + r.earning;
+      addToGoals(goals, c, t, r.earning, settings);
       if (t.card === cardId && DAY(t.date) >= from) {
         out.exact += r.unitsExact; out.credited += r.credited; out.count++;
         for (const l of r.creditedLines) { const rule = c.earn.find((e) => e.id === l.id); if (rule && rule.kind === "base") out.basic += l.credited ?? 0; }
