@@ -130,6 +130,12 @@ for (const [id, u] of Object.entries(rules.units)) {
   check("unit " + id, "says where each rate comes from", ["bank", "absent"].includes(u.milesBasis) && ["bank", "app", "example", "blog", "absent"].includes(u.cashBasis) && !!u.checked && (id === "KD" || (u.sources || []).length > 0));
 }
 
+// Standard Chartered's terms are unclear on paying by AlipayHK or WeChat Pay: the answer must say so, and only then.
+for (const id of ["sc-cathay", "sc-simply"]) for (const payment of ["ewallet", "card", "ewallet_topup"]) {
+  const r = E.recommend(rules, { date: "2026-12-26", amount: 500, payment }, [id], [], {})[0];
+  check(id + " " + payment, "unclear-terms warning", (r.unsure.length > 0) === (payment === "ewallet"));
+}
+
 const summary = {
   playbook: "cash-rebate",
   rulesVersion: rules.version,
