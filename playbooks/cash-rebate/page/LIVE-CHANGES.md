@@ -2,6 +2,10 @@
 
 `page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685859-06c2` on 19 Dec 2026, and to `1797742008-d71c` on 20 Dec 2026 for the cha chaan teng restyle and its UX review fixes; `1798032541-19b0` on 23 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
+## 26 Dec 2026: plain words in "How this is worked out"
+
+Short rows (name, how it's counted, result) replace the bullet paragraphs. Words are set in `plain()`, `UNITS` and `how()`. No number changed.
+
 ## 12 Dec 2026
 
 ### New: Expenses tab (agent build #4)

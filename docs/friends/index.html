@@ -489,6 +489,7 @@ html details.more>summary,.offer details summary,details.od summary{color:var(--
 .say input,.say input:focus{font-size:20px;font-weight:700;min-height:50px;background:transparent;border:0}.say input::placeholder{color:var(--mute);font-weight:500;opacity:1}
 .say button,.say button.primary{border-radius:0;min-height:50px;font-size:16px}
 .rank{justify-content:center;gap:0;margin:14px auto 0;width:max-content}.rank{flex-wrap:nowrap}.rank button{border-radius:14px 0 0 14px;padding:0 14px}.rank button+button{border-radius:0 14px 14px 0;border-left:0}.rank+.mlist{margin-top:14px}
+.bd .sub{display:block;font-size:14px;font-weight:400;color:var(--mute)}.bd td{vertical-align:top}.bd td.r{white-space:nowrap}main details ul.notes{list-style:none;padding:0;margin:10px 0 4px}
 #howTo{margin:6px 0 0;font-size:14px}.sumamt{font-size:16px}.sum{margin-top:4px}.sum .sumv{margin:0}
 /* scenery: hills run off both sides, the ground carries on to the foot of the page */
 #v-pay,#v-wallet{position:relative;isolation:isolate;overflow:clip}
@@ -2036,14 +2037,14 @@ const cardName = (id) => (RULES.cards.find((c) => c.id === id) || { name: id }).
 // How each reward is written: in full, short, and as the bank's own app shows it. New units only need a line here.
 const nf = (n) => Math.round(n).toLocaleString("en-HK");
 const UNITS = {
-  RC: { full: (u) => "$" + u.toFixed(2) + " RewardCash", short: (u) => "$" + u.toFixed(2) + " RewardCash", bank: "HSBC", app: (u) => "$" + Math.round(u) + " RewardCash", why: "HSBC pays whole dollars and carries the leftover spending to your next purchase.", toMiles: "$1 = 10 miles", toCash: "$1 = HK$1 off your bill" },
-  FUN: { full: (u) => "$" + u.toFixed(2) + " +FUN Dollars", short: (u) => "$" + u.toFixed(2) + " +FUN", bank: "Hang Seng", app: (u) => "$" + Math.round(u) + " +FUN Dollars", why: "Hang Seng drops fractions under $1.", toCash: "$1 +FUN Dollar = HK$1 off your bill or at +FUN merchants" },
-  MILE: { full: (u) => nf(u) + " Asia Miles", short: (u) => nf(u) + " miles", bank: "Citi", app: (u) => nf(u * 12) + " points", own: (u) => nf(u * 12) + " points", pts: 12, toMiles: "12 points = 1 mile", toCash: "205 points = HK$1" },
-  CPT: { full: (u) => nf(u) + " Citi points", short: (u) => nf(u) + " points", bank: "Citi", app: (u) => nf(u) + " points", why: "The extra points come about 3 months later.", own: (u) => nf(u) + " points", pts: 1, toMiles: "15 points = 1 mile", toCash: "270 points = HK$1" },
-  DBSB: { full: (u) => "DBS$" + u.toFixed(2), short: (u) => "DBS$" + u.toFixed(2), toMiles: "DBS$48 = 1,000 miles", toCash: "DBS$1 = HK$1" },
-  DBSE: { full: (u) => "DBS$" + u.toFixed(2), short: (u) => "DBS$" + u.toFixed(2), toMiles: "DBS$72 = 1,000 miles", toCash: "DBS$1 = HK$1" },
-  SCC: { full: (u) => "$" + u.toFixed(2) + " CashBack", short: (u) => "$" + u.toFixed(2), toCash: "Redeem the CashBack yourself in 360° Rewards, in steps of HK$50" },
-  CXM: { full: (u) => nf(u) + " Asia Miles", short: (u) => nf(u) + " miles" },
+  RC: { full: (u) => "$" + u.toFixed(2) + " RewardCash", short: (u) => "$" + u.toFixed(2) + " RewardCash", bank: "HSBC", app: (u) => "$" + Math.round(u) + " RewardCash", why: "Whole dollars only. The rest carries over.", toMiles: "$1 RewardCash = 10 miles", toCash: "$1 RewardCash = HK$1 off your bill", milesNote: "To move to miles, you need at least $40 RewardCash." },
+  FUN: { full: (u) => "$" + u.toFixed(2) + " +FUN Dollars", short: (u) => "$" + u.toFixed(2) + " +FUN", bank: "Hang Seng", app: (u) => "$" + Math.round(u) + " +FUN Dollars", why: "Whole dollars only.", note: "$1 +FUN Dollar = HK$1 off your bill or in partner shops." },
+  MILE: { full: (u) => nf(u) + " Asia Miles", short: (u) => nf(u) + " miles", bank: "Citi", app: (u) => nf(u * 12) + " points", own: (u) => nf(u * 12) + " points", pts: 12, toMiles: "12 points = 1 mile", toCash: "205 points = HK$1", milesNote: "Moving points to miles costs HK$200, 18,000 points at a time. Free for Citigold and Prestige customers." },
+  CPT: { full: (u) => nf(u) + " Citi points", short: (u) => nf(u) + " points", bank: "Citi", app: (u) => nf(u) + " points", why: "Bonus points come about 3 months later.", own: (u) => nf(u) + " points", pts: 1, toMiles: "15 points = 1 mile", toCash: "270 points = HK$1", milesNote: "Moving points to miles costs HK$200, 18,000 points at a time. Free for Citigold and Prestige customers." },
+  DBSB: { full: (u) => "DBS$" + u.toFixed(2), short: (u) => "DBS$" + u.toFixed(2), toMiles: "DBS$48 = 1,000 miles", toCash: "DBS$1 = HK$1", milesNote: "For miles, choose DBS’s Redemption Scheme. No fee." },
+  DBSE: { full: (u) => "DBS$" + u.toFixed(2), short: (u) => "DBS$" + u.toFixed(2), toMiles: "DBS$72 = 1,000 miles", toCash: "DBS$1 = HK$1", milesNote: "For miles, choose DBS’s Redemption Scheme. It costs HK$100 for every 5,000 miles." },
+  SCC: { full: (u) => "$" + u.toFixed(2) + " CashBack", short: (u) => "$" + u.toFixed(2), note: "Redeem it yourself in 360° Rewards, HK$50 at a time." },
+  CXM: { full: (u) => nf(u) + " Asia Miles", short: (u) => nf(u) + " miles", note: "Miles go straight to your Cathay account. They can’t be turned into cash." },
 };
 const unitTxt = (unit) => UNITS[unit] || { full: (u) => (Math.round(u * 100) / 100) + " " + ((RULES.units[unit] || {}).name || unit), short: (u) => (Math.round(u * 100) / 100) + " " + ((RULES.units[unit] || {}).name || unit) };
 const perMile = (unit) => { const u = RULES.units[unit] || {}; return u.miles || 0; }; // miles per unit, 0 = can't be converted
@@ -2317,60 +2318,86 @@ function renderLedger() {
   const lineName = (l) => l.label.replace(/^(Red Hot )?Rewards of Your Choice( \d{4}:)? /, "").replace(/(\+?\d+X )?\(\+(\d+(?:\.\d+)?)%\)/, (m, x, n) => "+" + Number(n) + "%")
     .replace(/, if registered$/, "").replace(/(extra \+[\d.]+%): .*/, "$1").replace(/\s*\((?![^()]*= 1 mile\))(?:[^()]|\([^()]*\))*\)/g, "").replace(/(\d(?:\.\d)?)X\b/, "$1 points per HK$$1").replace(/, no cap$/, "").replace(/HK\$(\d+) = 1 mile/, "1 mile per HK$$$1").trim();
   const partOf = (spend) => (Math.abs(spend - p.amount) > 0.004 ? "on " + money(spend).replace(/\.00$/, "") : "");
-  // From what the purchase earns down to the big number. Every rate, conversion, fee and offer is one row (Agnes, 26 Dec 2026).
-  // Points, and any reward read as miles, are shown in the bank's own unit first; one row then turns them into HK$ or miles.
+  // "How this is worked out": short rows, each a name, how it's counted, and the result (Agnes, 26 Dec 2026: "plain English … just make it simple").
+  // A bank's own label becomes [name, how it's counted]
+  const plain = (label, U) => {
+    const m = label.match(/\(((?:HK\$300\+|Hong Kong stores|Japan|overseas shops|first|about|capped|extra capped)[^()]*)\)$/);
+    const limit = m ? m[1].replace(/a calendar month/g, "a month").replace("HK$300+ each", "HK$300 or more each").replace("Hong Kong stores", "in Hong Kong shops").replace("Japan / Korea; shares the HK$1,250 monthly cap", "in Japan or Korea, HK$1,250 a month shared with Hong Kong shops")
+      .replace("overseas shops, in person", "in person abroad").replace(/^about /, "first ").replace(/^(extra )?capped at (\$\d+) per half-year/, "up to $2 extra every half year").replace(/;/g, ",") : "";
+    let name = lineName({ label }), how = "";
+    name = name.replace(/\(?1 mile per HK\$(\d+)\)?/, (x, n) => { how = U.pts && U.own ? "HK$" + n + " = 12 points" : "HK$" + n + " = 1 mile"; return ""; })
+      .replace(/([\d.]+) points? per HK\$1/, (x, n) => { how = "HK$1 = " + n + (n === "1" ? " point" : " points"); return ""; }).trim();
+    name = name.replace(/^Local\b/, p.currency === "hkd" ? "Hong Kong spending" : "Local rate").replace(/^(HKD spending)/, "Spending in HK$").replace(/ \+FUN Dollars$/, "").replace(/^Basic\b/, "Basic reward").replace(/^RMB \/ MOP spend$/, "RMB or patacas").replace(/^Statement ≥ (HK\$[\d,]+): foreign currency$/, "Foreign currency, after $1 on a statement")
+      .replace(/^(賞\S+ )?designated merchants/i, "Shops on HSBC’s list").replace(/^Travel Guru \w+/, "Travel Guru").replace(/^Visa Signature extra/, "Visa Signature bonus").replace(/^Apple Pay, Google Pay or Samsung Pay in Hong Kong$/, "Paid by phone in Hong Kong")
+      .replace(/^Cross-border HKD fee/, "Fee for paying in HK$ abroad").replace(/^Extra for paying in HKD abroad/, "Shop’s own exchange rate,").replace(/^HKD charged by a merchant outside Hong Kong earns/, "Paying in HK$ abroad earns").replace(/^Paying in HKD at an overseas merchant/, "Paying in HK$ abroad")
+      .replace(/^Bills treated as earning/, "Bills earn").replace(/: treated as (no \w+), because .*$/, " earn $1. Citi’s terms don’t say.").replace(/: treated as (no \w+)$/, " earns $1").replace(/^Paying in HK\$ abroad earn /, "Paying in HK$ abroad earns ").replace(/^E-wallet and stored-value top-ups/, "E-wallet top-ups")
+      .replace(/^Bills and insurance charged straight to the card: .*$/, "Bills and insurance, basic reward 0.4%").replace(/(earns?) basic 0\.4%( only)?$/, "$1 the basic 0.4%").replace(/: counted at the basic point only$/, () => { how = "HK$1 = 1 point"; return ""; });
+    return [name || "All spending", how, limit];
+  };
   const breakdown = (r, extra) => {
-    const U = unitTxt(r.unit), pm = perMile(r.unit), asMiles = (M && pm > 0) || byMiles(r.unit), own = r.units > 0 ? asMiles || !!U.pts : M && pm > 0 && (extra || []).some((t) => tMiles(t) > 0);
+    const U = unitTxt(r.unit), pm = perMile(r.unit), T = extra || [], cashRate = (RULES.units[r.unit] || {}).cash;
+    const viewMiles = M && pm > 0, own = r.units > 0 ? viewMiles || byMiles(r.unit) || !!U.pts : viewMiles && T.some((t) => tMiles(t) > 0);
     const disc = r.lines.reduce((s, l) => s + (l.hkd || 0), 0), hk = r.units ? (r.value - disc) / r.units : 0, paid = r.lines.filter((l) => !l.merchantOffer && l.units > 0);
-    const rate = (l) => l.units / l.spend, per = /^(RC|FUN|DBSB|DBSE|SCC)$/.test(r.unit) ? 100 : 1, on = (x) => (own ? "on " + money(x).replace(/\.00$/, "") : partOf(x));
-    const name = (l) => (U.pts && pm === 1 ? lineName(l).replace(/1 mile per HK/, U.pts + " points per HK") : lineName(l));
+    const rate = (l) => l.units / l.spend, per = /^(RC|FUN|DBSB|DBSE|SCC)$/.test(r.unit) ? 100 : 1;
     // "Online 4%" already includes the basic 0.4%, so the two make one row; the basic rate keeps only what's above the cap
     const both = (l) => rate(paid[0]) + rate(l), joins = (l) => Math.abs(both(l) * per - pctIn(l.label)) < 0.051 || Math.abs(1 / (both(l) * pm) - Number((l.label.match(/HK\$(\d+) = 1 mile/) || [])[1])) < 0.01;
     const base = paid[0], top = paid.length > 1 && !/extra|\+/i.test(lineName(paid[1])) && joins(paid[1]) ? paid[1] : null, earn = [];
+    const row = (l, spend, units) => { const [n, h, lim] = plain(l.label, U); earn.push([n, [h, Math.abs(spend - Number(((lim.match(/first HK\$([\d,]+)/) || [])[1] || "0").replace(/,/g, ""))) < 5 ? "" : partOf(spend), lim].filter(Boolean).join(", "), units]); };
     if (top) {
-      earn.push([name(top), on(top.spend), top.units + rate(base) * top.spend]);
-      if (base.spend - top.spend > 0.004) earn.push([name(base), on(base.spend - top.spend), rate(base) * (base.spend - top.spend)]);
+      row(top, top.spend, top.units + rate(base) * top.spend);
+      if (base.spend - top.spend > 0.004) row(base, base.spend - top.spend, rate(base) * (base.spend - top.spend));
     }
-    for (const l of paid) if (!top || (l !== base && l !== top)) earn.push([name(l), on(l.spend), l.units]);
-    for (const l of r.lines.filter((l) => l.merchantOffer && l.units)) earn.push([l.label, l.credit ? l.credit.replace(/\.$/, "") : "", l.units]);
-    if (!earn.length && r.lines.length) earn.push([lineName(r.lines[0]), "", 0]);
+    for (const l of paid) if (!top || (l !== base && l !== top)) row(l, l.spend, l.units);
+    const later = r.lines.filter((l) => l.merchantOffer && l.units);
+    for (const l of later) earn.push([l.label.replace(/\s*[（(][^()（）]*[)）]/g, ""), ((l.credit || "").match(/^Credited ((?:by|in) .*?\d{4})/) || [, ""])[1].replace(/^/, l.credit ? "paid " : ""), l.units]);
+    if (!earn.length && r.lines.length) earn.push([plain(r.lines[0].label, U)[0], "", 0]);
     // rounded rows add up to the rounded total; the largest takes the odd one
     const fit = (v, total) => { const o = v.map((x) => Math.round(x)), off = Math.round(total) - o.reduce((a, b) => a + b, 0); if (off && Math.abs(off) <= o.length) o[o.indexOf(Math.max(...o))] += off; return o; };
     const mi = (n) => { const t = n < 100 && Math.abs(n - Math.round(n)) > 0.05 ? n.toFixed(1) : nf(n); return t + (t === "1" ? " mile" : " miles"); };
-    const out = [], cash = [], T = (extra || []), star = (t) => tshort(t) + (T.filter((o) => tshort(o) === tshort(t)).length > 1 ? ", " + whole(t.target) : "") + (tSure(t) ? "" : "*"), note = (t) => (tSure(t) ? "target reached" : ""), n = r.units * pm, any = T.some((t) => !tSure(t)) ? "*" : "";
+    const out = [], cash = [], star = (t) => tshort(t) + (T.filter((o) => tshort(o) === tshort(t)).length > 1 ? ", " + whole(t.target) : "") + (tSure(t) ? "" : "*"), note = (t) => (tSure(t) ? "target reached" : ""), n = r.units * pm, any = T.some((t) => !tSure(t)) ? "*" : "";
+    const later$ = later.reduce((t, l) => t + l.units, 0), appIs = U.app && r.units > 0 ? U.app(r.credited) : "";
     if (own) {
       const q = U.pts || (pm === 1 ? (n < 100 && Math.abs(n - Math.round(n)) > 0.05 ? 10 : 1) : 100), v = fit(earn.map((x) => x[2] * q), r.units * q), show = (u) => (U.pts ? U.own(u) : pm === 1 ? mi(u) : U.short(u));
-      earn.forEach((x, i) => out.push([x[0], x[1], show(v[i] / q)]));
-      if (M && pm > 0) {
-        if (r.units > 0 && (pm !== 1 || U.pts)) out.push([show(r.units), "at " + U.toMiles, mi(n)]);
+      // Citi's own app shows the same points, so a single row carries its name
+      earn.forEach((x, i) => out.push([U.pts && earn.length === 1 && r.units > 0 ? U.bank + " app" : x[0], x[1], show(v[i] / q)]));
+      if (viewMiles) {
+        if (r.units > 0 && (pm !== 1 || U.pts)) out.push(["In miles", U.toMiles, mi(n)]);
         const more = T.filter((t) => tMiles(t) > 0); for (const t of more) out.push([star(t), note(t), mi(tMiles(t))]);
         if (more.length) out.push(["Total" + any, "", mi(milesOf(r, T)), "tot"]);
-      } else cash.push([show(r.units), U.pts ? "at " + U.toCash : "at HK$" + mv.toFixed(2) + " each, the app’s estimate", r.value - disc]);
+      } else cash.push([U.pts ? "In cash" : "Worth about", U.pts ? U.toCash : "1 mile = HK$" + mv.toFixed(2) + ", our estimate", r.value - disc]);
     } else for (const x of earn) cash.push([x[0], x[1], x[2] * hk]);
-    for (const f of r.feeLines) cash.push([f.label.replace("~", "about "), M && pm > 0 ? "paid in cash" : "", -f.amount]);
-    for (const l of r.lines.filter((l) => l.merchantOffer && l.hkd)) cash.push([l.label.replace(/ \(HK\$ off at the till\)/, ""), "discount at the till", l.hkd]);
-    for (const t of T) if (!(M && pm > 0 && tMiles(t) > 0)) cash.push([star(t), note(t), t.gain.value]);
-    const miles = own && M && pm > 0, v = fit(cash.map((x) => x[2] * 100), miles ? cash.reduce((s, x) => s + x[2] * 100, 0) : totalOf(r, T) * 100);
+    for (const f of r.feeLines) cash.push([plain(f.label.replace("~", "about "), U)[0], viewMiles ? "paid in cash" : "", -f.amount]);
+    for (const l of r.lines.filter((l) => l.merchantOffer && l.hkd)) cash.push([l.label.replace(/ \(HK\$ off at the till\)/, ""), "off at the till", l.hkd]);
+    for (const t of T) if (!(viewMiles && tMiles(t) > 0)) cash.push([star(t), note(t), t.gain.value]);
+    const miles = own && viewMiles, v = fit(cash.map((x) => x[2] * 100), miles ? cash.reduce((s, x) => s + x[2] * 100, 0) : totalOf(r, T) * 100);
     cash.forEach((x, i) => out.push([x[0], x[1], money(v[i] / 100)]));
     if (!miles && cash.length > 1) out.push(["Total" + any, "", money(v.reduce((a, b) => a + b, 0) / 100), "tot"]);
-    return '<table class="bd"><tbody>' + out.map(([l, d, x, c]) => "<tr" + (c ? ' class="' + c + '"' : "") + "><td>" + esc(l) + (d ? ' <span class="mute">' + esc(d) + "</span>" : "") + '</td><td class="r num">' + esc(x) + "</td></tr>").join("") + "</tbody></table>";
-  };
-  // What the sum can't show, each fact once: a rate's limit, what the reward is worth, what the bank's app will say, warnings.
-  const how = (r) => {
-    const u = RULES.units[r.unit] || {}, U = unitTxt(r.unit), out = [];
-    for (const l of r.lines) { const c = (l.label.match(/\(((?:HK\$300\+|Hong Kong stores|Japan|overseas shops|first|about|capped|extra capped)[^()]*)\)$/) || [])[1]; if (c) out.push(lineName(l) + ": " + c.replace(/^about/, "up to about") + "."); }
-    if (r.units) {
-      // the other way to take this reward, then the bank's limits on it
-      const pm = perMile(r.unit), swap = M && pm ? (U.toCash ? "As cash: " + U.toCash + "." : "") : pm && U.toMiles ? "As miles: " + U.toMiles + "." : !pm && U.toCash ? U.toCash + "." : "";
-      out.push([swap, pm && u.limits && (!u.transferFee || r.card === w.card) ? (u.transferFee ? "* " : "") + u.limits : ""].filter(Boolean).join(" "));
-      const moU = r.lines.filter((l) => l.merchantOffer).reduce((t, l) => t + (l.units || 0), 0);
-      if (U.app && r.card === w.card) out.push("The " + U.bank + " app should show " + U.app(r.credited) + "." + (U.why && (r.unit === "CPT" || Math.abs(r.credited - (r.units - moU)) > 0.004) ? " " + U.why : "") + (moU ? " The offer’s " + U.short(moU) + " comes later." : ""));
+    // the same reward the other way, matching the line under the big number
+    const conv = T.filter((t) => tMiles(t) > 0), sw = conv.some((t) => !tSure(t)) ? "*" : "";
+    if (r.units > 0 || conv.length) {
+      if (viewMiles && cashRate) out.push(["Or in cash", U.toCash, money(r.units * cashRate + conv.reduce((s, t) => s + t.gain.value, 0)) + sw]);
+      else if (!viewMiles && pm && U.toMiles) out.push(["Or in miles", U.toMiles, mi(milesOf(r, T)) + (sw || (r.card === w.card && hasTfee ? "*" : ""))]);
     }
-    out.push(...[...r.warnings, ...r.notes].filter((x) => !/ is under the cap; /.test(x) && !(r.card === w.card && r.unsure.includes(x))).map((x) => r.lines.reduce((t, l) => t.replace(l.label, lineName(l)), x)));
-    // offers this card moves along without paying more today; the ones that pay are in the sum
-    const also = r.card === w.card ? tg.filter((t) => t.cards.includes(w.card) && t.left > 0 && !tgMine.some((m) => m.title === t.title)).map((t) => tshort(t) + " (" + Math.round(t.spent).toLocaleString("en-HK") + " of HK$" + Math.round(t.target).toLocaleString("en-HK") + " so far)") : [];
-    if (also.length) out.push("It also counts toward " + also.join(", ").replace(/, ([^,]*\([^)]*\))$/, " and $1") + ".");
-    return "<ul>" + out.filter(Boolean).map((x) => "<li>" + esc(x.charAt(0).toUpperCase() + x.slice(1)) + "</li>").join("") + "</ul>";
+    if (appIs && r.card === w.card && !(U.pts && earn.length === 1)) out.push([U.bank + " app", Math.abs(r.credited - (r.units - later$)) > 0.004 ? U.why || "" : later$ ? "The offer’s part comes later." : "", appIs]);
+    return '<table class="bd"><tbody>' + out.map(([l, d, x, c]) => "<tr" + (c ? ' class="' + c + '"' : "") + "><td>" + esc(l) + (d ? '<span class="mute sub">' + esc(d) + "</span>" : "") + '</td><td class="r num">' + esc(x) + "</td></tr>").join("") + "</tbody></table>";
+  };
+  // Below the rows: only what the rows can't say, one short sentence each
+  const how = (r) => {
+    const U = unitTxt(r.unit), out = [], win = r.card === w.card, bonusLater = r.unit === "CPT" && r.lines.filter((l) => l.units > 0).length > 1;
+    if (r.units) out.push(U.note || "", win && U.milesNote ? (hasTfee ? "* " : "") + U.milesNote : "", win && bonusLater ? U.why : "");
+    const named = (x) => r.lines.reduce((t, l) => t.replace(l.label, plain(l.label, U)[0]), x)
+      .replace(/^(.*?)(?: \([^()]*\))?: not counted — you haven't registered \((.*)\)\.$/, (x, a, b) => plain(a, U)[0] + ": register first (" + b + ").")
+      .replace(/^(.*?)(?: \([^()]*\))? needs registration\.$/, (x, a) => plain(a, U)[0] + ": you need to register.")
+      .replace(/: only HK\$([\d,.]+) of this purchase counts, because of the monthly e-wallet limit\.$/, ": only HK$$$1 counts. You’re at the monthly e-wallet limit.")
+      .replace(/: assumed to continue in (\d{4}) \(.*\)\.$/, ": $1 terms aren’t out yet, so we assume no change.")
+      .replace(/: the next terms are not published yet\.$/, ". New terms aren’t out yet.")
+      .replace(/paid only once you spend (HK\$[\d,]+) in person overseas within 3 months in a row; that spending counts too/, "starts once you spend $1 in shops abroad within 3 months");
+    out.push(...[...r.warnings, ...r.notes].filter((x) => !/ is under the cap; /.test(x) && !(win && r.unsure.includes(x))).map(named));
+    // offers this card moves along without paying more today; the ones that pay are in the rows
+    const also = win ? tg.filter((t) => t.cards.includes(w.card) && t.left > 0 && !tgMine.some((m) => m.title === t.title)) : [];
+    for (const t of also) out.push("Also counts toward " + tshort(t) + ": " + whole(t.spent) + " of " + whole(t.target) + " so far.");
+    const li = [...new Set(out.filter(Boolean))];
+    return li.length ? '<ul class="notes">' + li.map((x) => "<li>" + esc(x.charAt(0).toUpperCase() + x.slice(1)) + "</li>").join("") + "</ul>" : "";
   };
   const offers = (r) => {
     const hs = E.promoHints(PROMOS, p, r.card, profile.registrations);
