@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26l",
+  "version": "2026-12-26m",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -48,7 +48,7 @@
       "milesBasis": "bank",
       "cashBasis": "app",
       "note": "12 Citi points = 1 Asia Mile. 205 points = HK$1 as cash, read in the Citi app on 26 Dec 2026 (FlyAsia gave the same rate in Dec 2025). Citi's terms print no cash rate, and Citi can change it.",
-      "limits": "Citi moves points in blocks of 18,000 (1,500 miles) and charges HK$200 per transfer, waived for Citigold and Prestige customers. That fee isn't taken off here. The cash rate was read in the Citi app on 26 Dec 2026, and Citi can change it. Points used on flights and hotels go further: 165 = HK$1.",
+      "limits": "Citi moves points in blocks of 18,000 (1,500 miles). Citigold and Prestige customers don't pay the HK$200 transfer fee. Points used on flights and hotels go further: 165 = HK$1.",
       "sources": [
         "https://www.citibank.com.hk/english/credit-cards/premiermiles-card-tnc/",
         "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
@@ -76,7 +76,7 @@
       "milesBasis": "bank",
       "cashBasis": "example",
       "note": "15 Citi points = 1 Asia Mile. 270 points = HK$1: Citi's FAQ gives 81,000 points = HK$300, and its card page calls 8.1 points per HK$1 a 3% rebate. Citi can change it.",
-      "limits": "Citi moves points in blocks of 18,000 (1,200 miles) and charges HK$200 per transfer, waived for Citigold and Prestige customers. That fee isn't taken off here. Citi's cash rate can change.",
+      "limits": "Citi moves points in blocks of 18,000 (1,200 miles). Citigold and Prestige customers don't pay the HK$200 transfer fee.",
       "sources": [
         "https://www.citibank.com.hk/english/credit-cards/thankyou-rewards/",
         "https://www.citibank.com.hk/english/credit-cards/pdf/thankyou-rewards/points-transfer-redemption-tnc.pdf",
@@ -2701,7 +2701,7 @@
               "都會大學專業"
             ]
           },
-          "text": "University tuition: the Hang Seng CUHK card pays 2.4% only through Hang Seng e-Banking, up to HK$200 per half-year. To see it, choose Edit details, then Paid by: Bank bill payment.",
+          "text": "The Hang Seng CUHK card pays 2.4% on university tuition only through its e-Banking. To compare, tap Edit details, then Paid by: Bank bill payment.",
           "to": "2026-12-31"
         },
         {
@@ -2711,7 +2711,7 @@
             ],
             "noMerchant": true
           },
-          "text": "Hang Seng’s 2.4% on tuition depends on the school. Add its name to see the right rate, for example “CUHK tuition 5000”.",
+          "text": "Add the school’s name, for example “CUHK tuition 5000”. Hang Seng’s 2.4% depends on it.",
           "to": "2026-12-31"
         },
         {
@@ -2850,7 +2850,7 @@
               "都會大學專業"
             ]
           },
-          "text": "Hang Seng’s 2.4% covers exam fees paid to CFA Institute, HKICPA or HKMA, not courses or books. For an exam fee, type the word “exam”, for example “CFA exam 8000”.",
+          "text": "Hang Seng’s 2.4% covers CFA, HKICPA and HKMA exam fees, not courses. For an exam fee, type “exam”, as in “CFA exam 8000”.",
           "to": "2026-12-31"
         },
         {
@@ -3063,7 +3063,7 @@
               "都會大學專業"
             ]
           },
-          "text": "This school isn’t one I recognise from Hang Seng’s 2.4% tuition list, so I left the 2.4% out. If you shortened its name, type it in full, for example “Lingnan University”.",
+          "text": "Hang Seng’s 2.4% isn’t counted, because the app doesn’t find this school on the bank’s list. Try its full name, for example “Lingnan University”.",
           "to": "2026-12-31"
         },
         {
@@ -3255,7 +3255,7 @@
               "都會大學專業"
             ]
           },
-          "text": "If this is tuition, choose Edit details, then Category: Tuition. Hang Seng pays more on tuition than on a school’s other fees.",
+          "text": "Is this tuition? Hang Seng pays more on it. Tap Edit details, then Category: Tuition.",
           "to": "2026-12-31"
         }
       ]
@@ -5321,7 +5321,7 @@
           "payment": [
             "ewallet"
           ],
-          "text": "Standard Chartered’s terms aren’t clear on paying by AlipayHK, WeChat Pay or PayMe. You may earn less than this, or nothing."
+          "text": "Not confirmed: with AlipayHK, WeChat Pay or PayMe you may earn less than this, or nothing."
         }
       ]
     },
@@ -5426,7 +5426,7 @@
           "payment": [
             "ewallet"
           ],
-          "text": "Standard Chartered’s terms aren’t clear on paying by AlipayHK, WeChat Pay or PayMe. You may earn less than this, or nothing."
+          "text": "Not confirmed: with AlipayHK, WeChat Pay or PayMe you may earn less than this, or nothing."
         }
       ]
     }

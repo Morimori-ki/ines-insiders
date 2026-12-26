@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26f",
+  "version": "2026-12-26g",
   "verifiedOn": "2026-12-26",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -75,7 +75,7 @@
       "requirements": [
         {
           "id": "t15k",
-          "label": "HK$15,000 eligible spend → extra 3% on in-store dining and overseas (max $150 RC)",
+          "label": "HK$15,000 eligible spend → extra 3% on in-store dining and overseas (max $150 RewardCash)",
           "target": 15000,
           "per": "period",
           "cards": [
@@ -103,7 +103,7 @@
           },
           "short": "HK$15,000 → +3% dining & overseas",
           "spend": "HK$15,000",
-          "rebate": "3% on HK restaurants & overseas shops, in person (max $150 RC)",
+          "rebate": "3% on HK restaurants & overseas shops, in person (max $150 RewardCash)",
           "bonus": {
             "rate": 0.03,
             "capUnits": 150,
@@ -164,7 +164,7 @@
         },
         {
           "id": "t30k",
-          "label": "HK$30,000 eligible spend → extra 5% on in-store dining and overseas (max $300 RC)",
+          "label": "HK$30,000 eligible spend → extra 5% on in-store dining and overseas (max $300 RewardCash)",
           "target": 30000,
           "per": "period",
           "cards": [
@@ -192,7 +192,7 @@
           },
           "short": "HK$30,000 → +5% dining & overseas",
           "spend": "HK$30,000",
-          "rebate": "5% on HK restaurants & overseas shops, in person (max $300 RC; replaces the 3%)",
+          "rebate": "5% on HK restaurants & overseas shops, in person (max $300 RewardCash; replaces the 3%)",
           "bonus": {
             "rate": 0.05,
             "capUnits": 300,
@@ -253,7 +253,7 @@
         },
         {
           "id": "visa58k",
-          "label": "HK$58,000 on HSBC Visa cards → extra $500 RC",
+          "label": "HK$58,000 on HSBC Visa cards → extra $500 RewardCash",
           "target": 58000,
           "per": "period",
           "cards": [
@@ -279,7 +279,7 @@
           },
           "short": "HK$58,000 on Visa → +$500",
           "spend": "HK$58,000 on Visa",
-          "rebate": "$500 RC",
+          "rebate": "$500 RewardCash",
           "onlyWhen": {
             "any": [
               {
@@ -401,7 +401,7 @@
         },
         {
           "id": "tax30k",
-          "label": "HK$30,000+ tax paid by card through HSBC Online/Mobile Banking → $50 RC (HK$50k $100, HK$75k $150, HK$100k $300, HK$200k $400)",
+          "label": "HK$30,000+ tax paid by card through HSBC Online/Mobile Banking → $50 RewardCash (HK$50k $100, HK$75k $150, HK$100k $300, HK$200k $400)",
           "target": 30000,
           "per": "period",
           "cards": [
@@ -417,7 +417,7 @@
           },
           "short": "HK$30,000+ tax → from +$50",
           "spend": "HK$30,000 tax",
-          "rebate": "$50 RC ($100 at 50k · $150 at 75k · $300 at 100k · $400 at 200k)"
+          "rebate": "$50 RewardCash ($100 at 50k · $150 at 75k · $300 at 100k · $400 at 200k)"
         }
       ],
       "credit": "Extra RC credited by 31 May 2027.",

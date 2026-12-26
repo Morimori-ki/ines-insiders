@@ -107,11 +107,11 @@
       lines.push({ label: "Foreign currency fee " + pctTxt(card.fxFee || 0), amount: p.amount * (card.fxFee || 0) });
       const spreads = Object.assign({}, (f.networkSpread || {})[card.network] || {}, ((settings.networkSpread || {})[card.network]) || {});
       const s = spreads[p.fxCurrency] ?? spreads["*"] ?? 0;
-      if (s) lines.push({ label: card.network + " exchange rate vs market " + pctTxt(s) + (p.fxCurrency ? " (" + p.fxCurrency + ")" : ""), amount: p.amount * s });
+      if (s) lines.push({ label: card.network + " exchange rate, above the market’s " + pctTxt(s) + (p.fxCurrency ? " (" + p.fxCurrency + ")" : ""), amount: p.amount * s });
     } else if (p.currency === "dcc") {
       const m = settings.dccMarkup ?? f.dccMarkup ?? 0.03;
       // The HKD amount charged already includes the merchant's markup: cost vs paying in local currency.
-      lines.push({ label: "DCC conversion markup ~" + pctTxt(m), amount: p.amount - p.amount / (1 + m) });
+      lines.push({ label: "Extra for paying in HKD abroad ~" + pctTxt(m), amount: p.amount - p.amount / (1 + m) });
       lines.push({ label: "Cross-border HKD fee " + pctTxt(card.hkdOverseasFee || 0), amount: p.amount * (card.hkdOverseasFee || 0) });
     } else if (p.region === "overseas") {
       lines.push({ label: "Cross-border HKD fee " + pctTxt(card.hkdOverseasFee || 0), amount: p.amount * (card.hkdOverseasFee || 0) });
