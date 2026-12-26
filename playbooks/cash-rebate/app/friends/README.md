@@ -26,5 +26,5 @@ The same app for up to 15 friends, with its own database. A friend needs an invi
 ## Limits
 
 - A free Supabase project pauses after a week with no use. Restore it from the dashboard.
-- The free plan has no backups. Friends can export their own under Settings and backup.
+- The free plan has no backups. Friends can export their own under Your data and backup.
 - Whoever runs the Supabase project can open friends' data there. The app tells them so.

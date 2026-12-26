@@ -5454,7 +5454,7 @@
   ],
   "choices": {
     "ryc": {
-      "label": "Extra 5X category (最紅自主獎賞)",
+      "label": "Extra 5X on (最紅自主獎賞)",
       "default": "world",
       "options": {
         "dining": "Dining in Hong Kong (賞滋味)",
