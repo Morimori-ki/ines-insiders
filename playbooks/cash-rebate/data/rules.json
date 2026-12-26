@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26m",
+  "version": "2026-12-26n",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -16,7 +16,7 @@
       "milesBasis": "bank",
       "cashBasis": "bank",
       "note": "$1 RewardCash = 10 Asia Miles, or HK$1 off your bill.",
-      "limits": "HSBC turns RewardCash into miles from $40 at a time.",
+      "limits": "Miles need at least $40 at a time.",
       "sources": [
         "https://www.hsbc.com.hk/credit-cards/rewards/mileage-programme/",
         "https://www.hsbc.com.hk/credit-cards/rewards/terms/",
@@ -94,7 +94,7 @@
       "milesBasis": "bank",
       "cashBasis": "bank",
       "note": "DBS$48 = 1,000 Asia Miles, or DBS$1 = HK$1.",
-      "limits": "DBS converts in steps of 1,000 miles, with no fee on this card. Miles need DBS's Redemption Scheme, not its Cash Rebate Scheme.",
+      "limits": "For miles, choose DBS's Redemption Scheme. It converts in steps of 1,000 miles, with no fee on this card.",
       "sources": [
         "https://www.dbs.com.hk/personal/support/card-redeem-asia-miles-with-new-dbs-dollar-conversion-rate.html",
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
@@ -110,7 +110,7 @@
       "milesBasis": "bank",
       "cashBasis": "bank",
       "note": "DBS$72 = 1,000 Asia Miles, or DBS$1 = HK$1.",
-      "limits": "DBS charges HK$100 for every 5,000 miles or part of it, so small transfers cost more than the HK$0.02 a mile taken off here. Miles need DBS's Redemption Scheme, not its Cash Rebate Scheme.",
+      "limits": "For miles, choose DBS's Redemption Scheme. It charges HK$100 for every 5,000 miles or part of it, so small transfers cost more a mile.",
       "sources": [
         "https://www.dbs.com.hk/personal/support/card-redeem-asia-miles-with-new-dbs-dollar-conversion-rate.html",
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
@@ -125,7 +125,7 @@
       "milesBasis": "bank",
       "cashBasis": "absent",
       "note": "The card earns Asia Miles directly, with no fee.",
-      "limits": "Miles can't be turned into cash.",
+      "limits": "Miles go straight to your Cathay account and can't be turned into cash.",
       "sources": [
         "https://av.sc.com/hk/content/docs/hk-cx-t0-tnc.pdf"
       ],
