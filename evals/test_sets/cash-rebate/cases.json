@@ -2282,6 +2282,54 @@
           "hsbc-ryc-2027": "Register"
         }
       }
+    },
+    {
+      "id": "hsbc-tax-retail-hk-only",
+      "why": "HSBC tax offer terms s.26: HKD at an overseas merchant (Agoda in HKD) doesn't count toward HK$15,000; HK HKD and overseas foreign currency do (Ines' app showed the lower figure, 26 Dec 2026)",
+      "date": "2026-12-20",
+      "registrations": {
+        "hsbc-tax-2026": "2026-11-27"
+      },
+      "history": [
+        {
+          "date": "2026-12-02",
+          "card": "hsbc-red",
+          "amount": 2000,
+          "merchant": "HKTVmall",
+          "channel": "online"
+        },
+        {
+          "date": "2026-12-04",
+          "card": "hsbc-vs",
+          "amount": 1129.1,
+          "region": "overseas",
+          "currency": "hkd",
+          "category": "travel",
+          "merchant": "Agoda"
+        },
+        {
+          "date": "2026-12-06",
+          "card": "hsbc-vs",
+          "amount": 1000,
+          "region": "overseas",
+          "currency": "fx",
+          "merchant": "Tokyo shop"
+        },
+        {
+          "date": "2026-12-07",
+          "card": "hsbc-red",
+          "amount": 500,
+          "category": "tax"
+        }
+      ],
+      "expect": {
+        "hsbc-tax-2026": {
+          "retail15k": {
+            "spent": 3000,
+            "left": 12000
+          }
+        }
+      }
     }
   ],
   "creditCases": [

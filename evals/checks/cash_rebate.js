@@ -102,6 +102,17 @@ for (const c of set.targetCases || []) {
   }
 }
 
+// Every spend target must say where spend counts (onlyWhen, or anyRegion: true once the terms are read)
+// and leave out tax, unless it is marked "unchecked" with what isn't confirmed. Added 26 Dec 2026 after the
+// HSBC tax target counted HKD charged by overseas merchants (Agoda) that its terms leave out.
+for (const p of promos.promos) for (const r of p.requirements || []) {
+  if (r.onlyCategory) continue;
+  const where = !!r.onlyWhen || r.anyRegion === true;
+  const tax = (r.excludeCategory || []).includes("tax");
+  check("lint: " + p.id + "." + r.id, "where spend counts and tax excluded, or marked unchecked", (where && tax) || typeof r.unchecked === "string",
+    "onlyWhen/anyRegion " + where + ", tax excluded " + tax);
+}
+
 let fieldsOk = 0, fieldsTotal = 0;
 for (const c of parseSet.cases) {
   const r = P.quickParse(c.text);

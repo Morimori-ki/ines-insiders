@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-25b",
-  "verifiedOn": "2026-12-25",
+  "version": "2026-12-26",
+  "verifiedOn": "2026-12-26",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
     "Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.",
@@ -346,7 +346,7 @@
       "requirements": [
         {
           "id": "retail15k",
-          "label": "HK$15,000 eligible retail spend (needed as well as the tax)",
+          "label": "HK$15,000 eligible retail spend (needed as well as the tax): HKD at Hong Kong merchants, or foreign currency abroad",
           "target": 15000,
           "per": "period",
           "cards": [
@@ -362,7 +362,30 @@
           ],
           "short": "HK$15,000 retail spend",
           "spend": "HK$15,000 retail",
-          "rebate": "Needed to unlock the tax rebate"
+          "rebate": "Needed to unlock the tax rebate",
+          "onlyWhen": {
+            "any": [
+              {
+                "region": [
+                  "hk"
+                ],
+                "currency": [
+                  "hkd"
+                ]
+              },
+              {
+                "region": [
+                  "overseas"
+                ],
+                "currency": [
+                  "fx"
+                ]
+              }
+            ]
+          },
+          "excludeCategory": [
+            "tax"
+          ]
         },
         {
           "id": "tax30k",
@@ -399,6 +422,10 @@
         {
           "who": "tip",
           "text": "Red is eligible. Extra $300 RC if HK$300,000+ tax is paid with an HSBC Visa card."
+        },
+        {
+          "who": "tip",
+          "text": "Counts toward the HK$15,000: HKD spend at Hong Kong merchants and foreign-currency spend abroad. Doesn't count: HKD charged by an overseas merchant (e.g. Agoda, Booking.com), e-wallets, Octopus top-ups, bill payments in the HSBC app, cash advances and the tax itself (terms section 26 as quoted by Mr Miles, checked 26 Dec 2026)."
         }
       ]
     },
@@ -464,7 +491,8 @@
           },
           "short": "HK$6,000 this month → +$100",
           "spend": "HK$6,000 this month",
-          "rebate": "$100 +FUN"
+          "rebate": "$100 +FUN",
+          "unchecked": "Whether HKD charged by an overseas merchant counts isn't recorded from Hang Seng's terms; progress counts it."
         },
         {
           "id": "r1-12k",
@@ -492,7 +520,8 @@
           },
           "short": "HK$12,000 this month → +$400",
           "spend": "HK$12,000 this month",
-          "rebate": "$400 +FUN"
+          "rebate": "$400 +FUN",
+          "unchecked": "Whether HKD charged by an overseas merchant counts isn't recorded from Hang Seng's terms; progress counts it."
         },
         {
           "id": "r2-visa",
@@ -568,7 +597,8 @@
           },
           "short": "HK$60,000 in total → +$800",
           "spend": "HK$60,000 in total",
-          "rebate": "$800 +FUN"
+          "rebate": "$800 +FUN",
+          "unchecked": "Whether HKD charged by an overseas merchant counts isn't recorded from Hang Seng's terms; progress counts it."
         }
       ],
       "credit": "Spend must post by 15 Mar 2027; +FUN Dollars credited by end of May 2027.",
@@ -772,7 +802,8 @@
             "bills"
           ],
           "spend": "HK$5,000 retail",
-          "rebate": "Needed to unlock the tax rebate"
+          "rebate": "Needed to unlock the tax rebate",
+          "unchecked": "Whether HKD charged by an overseas merchant counts isn't confirmed from Hang Seng's terms; progress counts it."
         },
         {
           "id": "tax10k",
@@ -1008,7 +1039,8 @@
           ],
           "short": "HK$300 → HK$8 to HK$88",
           "spend": "HK$300 in one purchase",
-          "rebate": "HK$8, HK$28 or HK$88, by luck, once"
+          "rebate": "HK$8, HK$28 or HK$88, by luck, once",
+          "unchecked": "Region and tax exclusions not confirmed from DBS's terms."
         }
       ],
       "draw": "Each HK$300+ purchase also enters draws for HK$1,500 and HK$28,888.",
