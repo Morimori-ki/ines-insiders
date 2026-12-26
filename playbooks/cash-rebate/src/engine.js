@@ -418,6 +418,7 @@
     const p = settled(p0);
     const date = DAY(p.date);
     if (!merchantHit(p.merchant, mo.merchant)) return null;
+    if (mo.notMerchant && merchantHit(p.merchant, mo.notMerchant)) return null;
     if (!mo.cards.includes(card.id)) return null;
     if (date < mo.period.from || date > mo.period.to) return null;
     if (["ewallet", "ewallet_topup", "octopus", "billpay"].includes(p.payment)) return null;

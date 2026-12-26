@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26j",
+  "version": "2026-12-26k",
   "verifiedOn": "2026-12-26",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -2199,7 +2199,10 @@
         "on": "2026-12-26"
       },
       "perCard": true,
-      "highestCardOnly": true
+      "highestCardOnly": true,
+      "notMerchant": [
+        "broadway cinema"
+      ]
     },
     {
       "id": "hsbc-sogo-2026",

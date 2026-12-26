@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26s",
+  "version": "2026-12-26t",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -503,6 +503,13 @@
           ],
           "rate": 0.004,
           "label": "Octopus auto top-up earns basic 0.4% only"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
@@ -801,6 +808,9 @@
               "international",
               "$mart",
               "supreme"
+            ],
+            "notMerchant": [
+              "broadway cinema"
             ]
           },
           "cap": {
@@ -940,6 +950,9 @@
               "fresh",
               "international",
               "$mart"
+            ],
+            "notMerchant": [
+              "broadway cinema"
             ]
           },
           "cap": {
@@ -1769,6 +1782,9 @@
                   "$mart",
                   "supreme",
                   "go24 fitness"
+                ],
+                "notMerchant": [
+                  "broadway cinema"
                 ]
               }
             ]
@@ -1968,6 +1984,13 @@
           ],
           "rate": 0.004,
           "label": "Octopus auto top-up earns basic 0.4% only"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
@@ -2123,6 +2146,13 @@
           "regionCurrency": "overseas-hkd",
           "rate": 0,
           "label": "Paying in HKD at an overseas merchant: treated as no points, because Citi's terms don't say (and a 1% fee)"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Citi fee schedule, 1 Dec 2025).",
@@ -2631,6 +2661,13 @@
           "sources": [
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
           ]
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Hang Seng CUHK key facts statement).",
@@ -3676,6 +3713,9 @@
               "international",
               "$mart",
               "supreme"
+            ],
+            "notMerchant": [
+              "broadway cinema"
             ]
           },
           "cap": {
@@ -3817,6 +3857,9 @@
               "fresh",
               "international",
               "$mart"
+            ],
+            "notMerchant": [
+              "broadway cinema"
             ]
           },
           "cap": {
@@ -4540,6 +4583,13 @@
           ],
           "rate": 0.004,
           "label": "Octopus auto top-up earns basic 0.4% only"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement, Jun 2025).",
@@ -4660,7 +4710,9 @@
                   "醫院",
                   "健身",
                   "sportshouse",
-                  "運動家"
+                  "運動家",
+                  "馬拉松",
+                  "马拉松"
                 ],
                 "notMerchant": [
                   "pet",
@@ -4763,7 +4815,9 @@
                     "醫院",
                     "健身",
                     "sportshouse",
-                    "運動家"
+                    "運動家",
+                    "馬拉松",
+                    "马拉松"
                   ],
                   "notMerchant": [
                     "pet",
@@ -4865,7 +4919,9 @@
                   "醫院",
                   "健身",
                   "sportshouse",
-                  "運動家"
+                  "運動家",
+                  "馬拉松",
+                  "马拉松"
                 ],
                 "notMerchant": [
                   "pet",
@@ -5079,7 +5135,9 @@
                     "醫院",
                     "健身",
                     "sportshouse",
-                    "運動家"
+                    "運動家",
+                    "馬拉松",
+                    "马拉松"
                   ],
                   "notMerchant": [
                     "pet",
@@ -5267,6 +5325,13 @@
           "regionCurrency": "overseas-hkd",
           "rate": 0,
           "label": "HKD charged by a merchant outside Hong Kong earns nothing"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
@@ -5399,7 +5464,9 @@
                   "醫院",
                   "健身",
                   "sportshouse",
-                  "運動家"
+                  "運動家",
+                  "馬拉松",
+                  "马拉松"
                 ],
                 "notMerchant": [
                   "pet",
@@ -5502,7 +5569,9 @@
                     "醫院",
                     "健身",
                     "sportshouse",
-                    "運動家"
+                    "運動家",
+                    "馬拉松",
+                    "马拉松"
                   ],
                   "notMerchant": [
                     "pet",
@@ -5604,7 +5673,9 @@
                   "醫院",
                   "健身",
                   "sportshouse",
-                  "運動家"
+                  "運動家",
+                  "馬拉松",
+                  "马拉松"
                 ],
                 "notMerchant": [
                   "pet",
@@ -5818,7 +5889,9 @@
                     "醫院",
                     "健身",
                     "sportshouse",
-                    "運動家"
+                    "運動家",
+                    "馬拉松",
+                    "马拉松"
                   ],
                   "notMerchant": [
                     "pet",
@@ -6006,6 +6079,13 @@
           "regionCurrency": "overseas-hkd",
           "rate": 0,
           "label": "HKD charged by a merchant outside Hong Kong earns nothing"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
@@ -6213,6 +6293,13 @@
           "regionCurrency": "overseas-hkd",
           "rate": 0,
           "label": "HKD charged by a merchant outside Hong Kong earns nothing (DBS terms 3.3)"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (DBS key facts statement, 23 Nov 2026).",
@@ -6470,6 +6557,13 @@
           ],
           "rate": 0,
           "label": "E-wallet top-ups: treated as no points, because Citi's terms don't say"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Citi fee schedule, 1 Dec 2025).",
@@ -6623,6 +6717,13 @@
           ],
           "rate": 0,
           "label": "E-wallet top-ups (Alipay, Octopus Wallet, FPS) earn no miles"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Standard Chartered key facts statement, 27 Apr 2025).",
@@ -6733,6 +6834,13 @@
           ],
           "rate": 0,
           "label": "E-wallet top-ups and transfers earn nothing"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Standard Chartered key facts statement, 27 Apr 2025).",

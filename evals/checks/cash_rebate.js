@@ -288,6 +288,27 @@ check("DBS terms ended", "one ended line per rate, for the latest terms", E.reco
   check("parse 1010 bill 200", "amount 200, merchant 1O1O", p1010.amount === 200 && p1010.merchant === "1O1O", JSON.stringify(p1010));
   check("parse K11 MUSEA", "K11 MUSEA preserved", P.quickParse("K11 MUSEA 5000").merchant === "K11 MUSEA");
   check("parse upcoming 12/29", "stays 2026-12-29 on 2026-12-26", P.dateIn("5000 yen Japan l12/29 lunch", "2026-12-26").date === "2026-12-29");
+
+  // 12. Everyday HK parser blind-spot regressions
+  check("parse 3COINS 500", "HSBC Red 8% = 40 RC", E.recommend(rules, Object.assign(P.quickParse("3COINS 500"), { date: "2026-12-26" }), ["hsbc-red"], [], {})[0].units === 40);
+  check("parse Log-On 500", "HSBC VS RYC Shopping = 18 RC", Math.abs(E.recommend(rules, Object.assign(P.quickParse("Log-On 500"), { date: "2026-12-26" }), ["hsbc-vs"], [], { choices: { ryc: "shopping" } })[0].units - 18) < 0.01);
+  check("parse Wing On 500", "HSBC VS RYC Shopping = 18 RC", Math.abs(E.recommend(rules, Object.assign(P.quickParse("Wing On 500"), { date: "2026-12-26" }), ["hsbc-vs"], [], { choices: { ryc: "shopping" } })[0].units - 18) < 0.01);
+  check("parse Go24 Fitness 600", "HSBC VS RYC Lifestyle = 21.6 RC", Math.abs(E.recommend(rules, Object.assign(P.quickParse("Go24 Fitness 600"), { date: "2026-12-26" }), ["hsbc-vs"], [], { choices: { ryc: "lifestyle" } })[0].units - 21.6) < 0.01);
+  check("parse 3HK 250", "HSBC VS RYC Home = 9 RC", Math.abs(E.recommend(rules, Object.assign(P.quickParse("3HK 250"), { date: "2026-12-26" }), ["hsbc-vs"], [], { choices: { ryc: "home" } })[0].units - 9) < 0.01);
+  check("parse Price.com 1500", "HSBC VS RYC Home = 54 RC", Math.abs(E.recommend(rules, Object.assign(P.quickParse("Price.com 1500"), { date: "2026-12-26" }), ["hsbc-vs"], [], { choices: { ryc: "home" } })[0].units - 54) < 0.01);
+  const jhc = P.quickParse("Japan Home Centre 150");
+  check("parse Japan Home Centre 150", "HKD 150 local (not JPY)", jhc.amount === 150 && jhc.currency === "hkd" && jhc.region === "hk", JSON.stringify(jhc));
+  const bc = E.recommend(rules, Object.assign(P.quickParse("Broadway Cinema 240"), { date: "2026-12-26" }), ["hsbc-vs"], [], { promos, choices: { ryc: "home" }, registrations: { "hsbc-broadway-2026": "2026-12-01" } })[0];
+  check("parse Broadway Cinema 240", "not Broadway electronics (basic 0.4% only)", Math.abs(bc.units - 0.96) < 0.01 && !(bc.merchantOffers || []).length, JSON.stringify({ units: bc.units, mo: bc.merchantOffers }));
+  check("parse AIA 5000", "insurance -> Citi PM earns $0", E.recommend(rules, Object.assign(P.quickParse("AIA 5000"), { date: "2026-12-26" }), ["citi-pm"], [], {})[0].net === 0);
+  check("parse Bowtie 1000 online", "insurance -> HSBC Red earns 0.4% ($4)", E.recommend(rules, Object.assign(P.quickParse("Bowtie 1000 online"), { date: "2026-12-26" }), ["hsbc-red"], [], {})[0].units === 4);
+  check("parse Expedia 3000", "online -> HSBC Red earns 4% (120 RC)", E.recommend(rules, Object.assign(P.quickParse("Expedia 3000"), { date: "2026-12-26" }), ["hsbc-red"], [], {})[0].units === 120);
+  check("parse ChatGPT 20 USD", "online USD -> HSBC Red 4%", P.quickParse("ChatGPT 20 USD").channel === "online");
+  check("parse Hotels.com 3000", "merchant Hotels.com + overseas HKD", P.quickParse("Hotels.com 3000").merchant === "Hotels.com" && P.quickParse("Hotels.com 3000").region === "overseas");
+  check("parse 馬拉松 800", "DBS Eminent 5% sportswear = 40", E.recommend(rules, Object.assign(P.quickParse("馬拉松 800"), { date: "2026-12-26" }), ["dbs-eminent-vs"], [], { registrations: { "dbs-eminent-2026": "2026-01-01" } })[0].units === 40);
+  check("parse FPS 500", "0% on all cards", E.recommend(rules, Object.assign(P.quickParse("FPS 500"), { date: "2026-12-26" }), ["sc-simply", "hsbc-red", "citi-pm", "dbs-eminent-vs"], [], {}).every((r) => r.net === 0));
+  check("parse Citi PayAll 50000", "category payall", P.quickParse("Citi PayAll 50000").category === "payall");
+  check("parse 7-11 35", "merchant 7-Eleven, amount 35", P.quickParse("7-11 35").merchant === "7-Eleven" && P.quickParse("7-11 35").amount === 35);
 }
 // 元 is Hong Kong dollars here, and the local money in a named place
 for (const [text, cur] of [["晚飯 500元", undefined], ["惠康 200元", undefined], ["元朗 晚飯 300元", undefined], ["深圳 晚飯 300元", "CNY"], ["淘寶 200元", "CNY"], ["台北 晚飯 800元", "TWD"], ["東京拉麵 1000元", "JPY"], ["晚飯 1000日元", "JPY"], ["晚飯 100美元", "USD"],

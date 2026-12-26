@@ -25,7 +25,7 @@
   ];
   // Food, goods and flights named after a place but bought in Hong Kong: "日本料理", "Korean bbq", "Tokyo flight".
   // A trip names the place on its own ("日本 晚飯", "Tokyo dinner"), or a currency is written.
-  const FROM_THERE = /japanese|korean|taiwanese|日本城|京都念慈|(日本|韓國|台灣|泰國|上海|北京|新加坡|法國|意大利|德國|西班牙|美國|英國|澳洲)(料理|菜|餐|燒肉|烤肉|炸雞|火鍋|放題|拉麵|壽司|刺身|牛|豬|雞|羊|海鮮|生蠔|水果|士多啤梨|米|麵|包|飲品|奶茶|咖啡|甜品|零食|小食|食品|酒莊|紅酒|白酒|清酒|護膚|化妝|家品|用品|貨|填鴨|小籠包)|(shanghai|singapore|taiwan|japan|korea|thailand|beijing) (restaurant|noodles?|cuisine|food|bbq|beef|beer|tea|snacks?|skincare|cosmetics)|(bone|fine) china|paris baguette|[^\s\d]*\s*(機票|航班)\s*[^\s\d]*|([a-z]+ )?(flights?|air ?tickets?)( to)?( [a-z]+)?/gi;
+  const FROM_THERE = /japanese|korean|taiwanese|japan home(?: centre| center)?|日本城|京都念慈|(日本|韓國|台灣|泰國|上海|北京|新加坡|法國|意大利|德國|西班牙|美國|英國|澳洲)(料理|菜|餐|燒肉|烤肉|炸雞|火鍋|放題|拉麵|壽司|刺身|牛|豬|雞|羊|海鮮|生蠔|水果|士多啤梨|米|麵|包|飲品|奶茶|咖啡|甜品|零食|小食|食品|酒莊|紅酒|白酒|清酒|護膚|化妝|家品|用品|貨|填鴨|小籠包)|(shanghai|singapore|taiwan|japan|korea|thailand|beijing) (restaurant|noodles?|cuisine|food|bbq|beef|beer|tea|snacks?|skincare|cosmetics)|(bone|fine) china|paris baguette|[^\s\d]*\s*(機票|航班)\s*[^\s\d]*|([a-z]+ )?(flights?|air ?tickets?)( to)?( [a-z]+)?/gi;
   // Merchants: [pattern, canonical name, category, channel?, overseas-registered (charges HKD from abroad)?]
   const MERCHANTS = [
     [/sushiro|壽司郎/i, "Sushiro", "dining"], [/tam ?jai|譚仔/i, "TamJai", "dining"], [/mcdonald|麥當勞/i, "McDonald's", "dining"], [/starbucks|星巴克/i, "Starbucks", "dining"],
@@ -33,16 +33,27 @@
     [/wellcome|惠康/i, "Wellcome", "supermarket"], [/park ?n ?shop|百佳/i, "ParknShop", "supermarket"], [/\baeon|永旺/i, "AEON", "supermarket"], [/\byata\b|一田/i, "YATA", "supermarket"],
     [/city'?super/i, "city'super", "supermarket"], [/\bfusion\b|\btaste\b/i, "Fusion/Taste", "supermarket"], [/759 ?(store|阿信屋)|阿信屋|(?<![\d.,])759(?![\d.,]).*\d|\d.*\D759(?![\d.,])/i, "759 Store", "supermarket"], [/hktv ?mall/i, "HKTVmall", "shopping", "online"],
     [/uniqlo/i, "Uniqlo", "shopping"], [/\bmuji|無印/i, "MUJI", "shopping"], [/\bikea/i, "IKEA", "shopping"], [/sephora/i, "Sephora", "shopping"], [/decathlon/i, "Decathlon", "shopping"],
-    [/fortress|豐澤/i, "Fortress", "shopping"], [/broadway|百老滙/i, "Broadway", "shopping"], [/mannings|萬寧/i, "Mannings", "shopping"], [/watsons|屈臣氏/i, "Watsons", "shopping"],
+    [/fortress|豐澤/i, "Fortress", "shopping"], [/broadway ?cinema|百老[滙匯]電影/i, "Broadway Cinema", "entertainment"], [/broadway|百老[滙匯]/i, "Broadway", "shopping"], [/mannings|萬寧/i, "Mannings", "shopping"], [/watsons|屈臣氏/i, "Watsons", "shopping"],
+    [/3coins/i, "3COINS", "shopping"], [/log-?on/i, "Log-On", "shopping"], [/wing ?on|永安/i, "Wing On", "shopping"], [/go24 ?fitness|\bgo24\b/i, "Go24 Fitness", "shopping"],
+    [/price\.com(?:\.hk)?/i, "Price.com", "shopping", "online"], [/japan home(?: centre| center)?|\bjhc\b|日本城/i, "Japan Home Centre", "shopping"],
+    [/marathon ?sports|馬拉松|马拉松/i, "Marathon Sports", "shopping"], [/7-?eleven|\b7-?11\b|seven[- ]?eleven/i, "7-Eleven", "other"],
     [/apple store|apple\.com/i, "Apple Store", "shopping"], [/taobao|淘寶/i, "Taobao", "shopping", "online", true], [/amazon/i, "Amazon", "shopping", "online", true],
     [/familymart/i, "FamilyMart", "shopping"], [/olive ?young/i, "OLIVE YOUNG", "shopping"], [/\bsuica\b/i, "Suica", "travel"], [/t-?money/i, "Tmoney", "travel"],
     [/agoda/i, "Agoda", "travel", "online", true], [/booking\.com|\bbooking\b/i, "Booking.com", "travel", "online", true], [/airbnb/i, "Airbnb", "travel", "online", true],
+    [/expedia/i, "Expedia", "travel", "online", true], [/hotels\.com/i, "Hotels.com", "travel", "online", true], [/kkday/i, "KKday", "travel", "online"],
     [/trip\.com|攜程/i, "Trip.com", "travel", "online"], [/klook/i, "Klook", "travel", "online"], [/cathay|國泰/i, "Cathay Pacific", "travel"], [/hk ?express|香港快運/i, "HK Express", "travel"],
     [/\buber/i, "Uber", "travel", "online", true], [/netflix/i, "Netflix", "shopping", "online", true], [/spotify/i, "Spotify", "shopping", "online", true],
+    [/disney\+|disney ?plus/i, "Disney+", "shopping", "online", true], [/youtube ?(premium|music)/i, "YouTube Premium", "shopping", "online", true],
+    [/icloud/i, "iCloud", "shopping", "online", true], [/chatgpt|openai/i, "ChatGPT", "shopping", "online", true], [/\bclaude\b|anthropic/i, "Claude", "shopping", "online", true], [/app ?store/i, "App Store", "shopping", "online", true],
     [/xiaomi|小米/i, "Xiaomi", "shopping"], [/sogo|崇光/i, "SOGO", "shopping"],
     [/k11 ?musea/i, "K11 MUSEA", "shopping"], [/k11 ?art ?mall/i, "K11 Art Mall", "shopping"], [/k11/i, "K11", "shopping"],
     [/sportshouse|運動家|运动家/i, "Sportshouse", "shopping"], [/24\/7 ?fitness/i, "24/7 Fitness", "shopping"],
-    [/\b1[o0]1[o0]\b/i, "1O1O", "bills"],
+    [/\b1[o0]1[o0]\b/i, "1O1O"], [/\b3hk\b|3香港|3supreme/i, "3HK"],
+    [/citi ?payall|\bpayall\b/i, "Citi PayAll", "payall", "online"],
+    [/\baia\b|友邦/i, "AIA", "insurance"], [/prudential|保誠/i, "Prudential", "insurance"], [/manulife|宏利/i, "Manulife", "insurance"],
+    [/\bbupa\b|保柏/i, "Bupa", "insurance"], [/bowtie|保泰/i, "Bowtie", "insurance"], [/hsbc life|[滙匯]豐人壽/i, "HSBC Life", "insurance"],
+    [/\baxa\b|安盛/i, "AXA", "insurance"], [/\bfwd\b|富衛/i, "FWD", "insurance"], [/sun ?life|永明/i, "Sun Life", "insurance"],
+    [/chubb|安達/i, "Chubb", "insurance"], [/zurich|蘇黎世/i, "Zurich", "insurance"], [/blue ?cross|藍十字/i, "Blue Cross", "insurance"], [/cigna|信諾/i, "Cigna", "insurance"],
     // not a pet service (grooming, boarding…): DBS Eminent's 5% covers shops, food, supplies and vets only
     [/^(?!.*(groom|boarding|\bspas?\b|salon|training|sitt|day ?care|hotel|funeral|burial|cremat|memorial|insur|shop boys|美容|水[療疗]|寄[養养]|酒店|[訓训][練练]|日托|火化|殯|殡|[紀纪]念|善[終终後后]|沙[龍龙]|保[險险]|小精靈)).*(\bpets? ?(shop|store|suppl(y|ies)|clothes|toys?)s?\b|[寵宠]物(店|超市|用品))/i, "Pet shop", "shopping"],
     [/^(?!.*(groom|boarding|\bspas?\b|salon|training|sitt|day ?care|hotel|funeral|burial|cremat|memorial|insur|shop boys|美容|水[療疗]|寄[養养]|酒店|[訓训][練练]|日托|火化|殯|殡|[紀纪]念|善[終终後后]|沙[龍龙]|保[險险]|小精靈)).*(\b(pet|dog|cat) ?(food|treats?|litter)\b|[寵宠]物(糧|粮|食品)|[貓猫狗][糧粮砂])/i, "Pet food", "shopping"],
@@ -114,7 +125,7 @@
   }
 
   function amountIn(text) {
-    const clean = text.replace(/\b24\/7\b/g, " ").replace(/\b7-?11\b/gi, " ");
+    const clean = text.replace(/\b24\/7\b|\b7-?11\b|\b3coins\b|\bgo24\b|\b3hk\b|3香港|3supreme/gi, " ");
     // 1.2萬 / 12k / 12,000.50
     let m = clean.match(/(\d+(?:\.\d+)?)\s*萬/);
     if (m) return parseFloat(m[1]) * 10000;
@@ -181,7 +192,8 @@
     // channel / payment
     if (/online|網購|網上|\bapp\b|website|\.com\b|e-?shop/i.test(t)) out.channel = "online";
     if (/in ?store|門市|實體/i.test(t)) out.channel = "instore";
-    if (/top[- ]?up|add[- ]?value|\breload|增值|充值|加錢/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) && (/\bauto(matic(ally)?)?\b|自動/i.test(t) || !/(apple|google|samsung) ?pay/i.test(t)) ? "octopus" : "ewallet_topup"; // topping up Octopus through Apple Pay is e-wallet spending, not auto top-up
+    if (/\bfps\b|轉數快|转数快/i.test(t)) out.payment = "fps";
+    else if (/top[- ]?up|add[- ]?value|\breload|增值|充值|加錢/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) && (/\bauto(matic(ally)?)?\b|自動/i.test(t) || !/(apple|google|samsung) ?pay/i.test(t)) ? "octopus" : "ewallet_topup"; // topping up Octopus through Apple Pay is e-wallet spending, not auto top-up
     else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
     else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
     else if (/(online|e)[- ]?banking|網上理財|網上銀行|電子銀行|bill ?pay|繳費靈|\bpps\b/i.test(t)) out.payment = "billpay";
