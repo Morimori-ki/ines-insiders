@@ -2118,13 +2118,16 @@ function renderOffers() {
 
   const rowsHtml = (rows) => rows.map((r) => '<div class="orow">' + (r.spend ? '<div class="ospend">Spend ' + esc(r.spend) + '<span class="oprog' + (r.progress === "done" ? " done" : "") + '">' + (r.progress === "done" ? "Done" : esc(r.progress)) + "</span></div>" : "") + (r.rebate ? '<div class="oreb">' + (/^Needed/.test(r.rebate) ? "" : "Get ") + esc(r.rebate) + "</div>" : "") + "</div>").join("");
   const meta = (x) => esc(x.bank) + (x.ends ? " · ends " + esc(dt(x.ends)) : "");
-  const foot = (x) => (x.terms && x.terms.startsWith("https://") ? '<a class="oterms" href="' + esc(x.terms) + '" target="_blank" rel="noopener">Terms</a>' : "") + (x.own ? '<button type="button" class="link" data-ownrm="' + esc(x.id) + '">Remove</button>' : "");
+  // An offer known only from card blogs says so, and its link isn't called the bank's terms (FIN-04).
+  const blogs = new Set([...PROMOS.promos, ...(PROMOS.merchantOffers || [])].filter((o) => o.checked && /^blogs/.test(o.checked.source)).map((o) => o.id));
+  const foot = (x) => (blogs.has(x.id) ? '<p class="small mute" style="margin:8px 0 0">From card blogs. We couldn’t read the bank’s own terms, so check them before you rely on this.</p>' : "") +
+    (x.terms && x.terms.startsWith("https://") ? '<a class="oterms" href="' + esc(x.terms) + '" target="_blank" rel="noopener">' + (blogs.has(x.id) ? "Source" : "Terms") + "</a>" : "") + (x.own ? '<button type="button" class="link" data-ownrm="' + esc(x.id) + '">Remove</button>' : "");
 
   // What is left to do on an offer sits with that offer, not in a list of its own (Agnes, 25 Dec 2026).
   const notes = (x) => x.flags.filter((f) => f.who === "you").map((f) => f.text).concat(x.alerts).map((t) => '<p class="onote">' + esc(t) + "</p>").join("");
   let html = "";
   for (const [h, list] of [["Registered", active.filter((x) => x.needsReg)], ["No sign-up needed", active.filter((x) => !x.needsReg)]]) if (list.length) html += '<section class="osec"><h3>' + h + "</h3>" + list.map((x) => '<div class="offer"><header><div><div class="kind">' + meta(x) + "</div><h3>" + esc(x.title) + "</h3></div>" + (x.needsReg ? regCorner(x.id, x.reg, true, dt) : "") + "</header>" + rowsHtml(x.rows) + notes(x) + foot(x) + "</div>").join("") + "</section>";
-  if (open.length) html += '<section class="osec"><h3>Not registered yet</h3><p class="small mute">Only spending after you register counts.</p>' + open.map((x) => '<details class="oopen"' + (editingReg === x.id ? " open" : "") + '><summary><span><strong>' + esc(x.title) + '</strong><br><span class="small mute">' + meta(x) + (x.where ? " · register in " + esc(whereShort(x.where)) : "") + (x.by ? " by " + esc(dt(x.by)) : "") + "</span></span></summary>" +
+  if (open.length) html += '<section class="osec"><h3>Not registered yet</h3><p class="small mute">For most offers, only spending after you register counts.</p>' + open.map((x) => '<details class="oopen"' + (editingReg === x.id ? " open" : "") + '><summary><span><strong>' + esc(x.title) + '</strong><br><span class="small mute">' + meta(x) + (x.where ? " · register in " + esc(whereShort(x.where)) : "") + (x.by ? " by " + esc(dt(x.by)) : "") + "</span></span></summary>" +
     rowsHtml(x.rows.map((r) => Object.assign({}, r, { progress: "" }))) + regCorner(x.id, x.reg, true, dt) + foot(x) + "</details>").join("") + "</section>";
   if (!items.length) html += '<p class="mute">' + (profile.wallet.length ? "No offers for your cards right now." : "Add a card to see its offers.") + "</p>";
   $("#offersNote").textContent = PROMOS.verifiedOn ? "Updated " + dt(PROMOS.verifiedOn) : "";
