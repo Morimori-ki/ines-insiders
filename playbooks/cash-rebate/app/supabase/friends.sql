@@ -188,15 +188,17 @@ create view private.features as
            when 'how' then 'Open the workings or another card' when 'import' then 'Import a statement' when 'feedback' then 'Send feedback' when 'backup' then 'Export a backup' else key end as feature,
          count(distinct id) as friends, count(distinct id) filter (where day > (now() at time zone 'Asia/Hong_Kong')::date - 7) as friends_7d, sum(n) as times, coalesce(sum(n) filter (where day > (now() at time zone 'Asia/Hong_Kong')::date - 7), 0) as times_7d
   from used group by key order by friends_7d desc, times_7d desc;
--- North star: friends who checked a card and logged an expense, both on the same day, on at least 2 days of the week.
--- To change what counts, change the two marked lines.
+-- North star (Agnes, 26 Dec 2026): is it a daily habit? Friends who, on at least 4 days of the week, both checked a card and logged an expense that day.
+-- Next to it: friends who logged on at least 4 days, whether or not they checked a card. To change the bar, change the 4s.
 create view private.north_star_weeks as
-  with goal as (select friend, date_trunc('week', day)::date as week from private.daily_friends
-                where expenses_logged > 0 and card_checks > 0   -- what makes a day count
-                group by 1, 2 having count(*) >= 2)             -- how many days a week
-  select w::date as week_from, (select count(*) from goal where week = w::date) as friends
+  with per_week as (select friend, date_trunc('week', day)::date as week, count(*) filter (where expenses_logged > 0 and card_checks > 0) as both_days, count(*) filter (where expenses_logged > 0) as log_days
+                    from private.daily_friends group by 1, 2)
+  select w::date as week_from, (select count(*) from per_week where week = w::date and both_days >= 4) as friends, (select count(*) from per_week where week = w::date and log_days >= 4) as friends_logging
   from generate_series(date_trunc('week', (now() at time zone 'Asia/Hong_Kong')::date - 49), (now() at time zone 'Asia/Hong_Kong')::date, interval '7 days') w order by 1;
-create view private.north_star as select friends as this_week, (select count(*) from private.friends) as of_friends from private.north_star_weeks order by week_from desc limit 1;
+create view private.north_star as -- the last 7 days, today included
+  with d as (select friend, count(*) filter (where expenses_logged > 0 and card_checks > 0) as both_days, count(*) filter (where expenses_logged > 0) as log_days
+             from private.daily_friends where day > (now() at time zone 'Asia/Hong_Kong')::date - 7 group by 1)
+  select count(*) filter (where both_days >= 4) as friends, count(*) filter (where log_days >= 4) as friends_logging, (select count(*) from private.friends) as of_friends from d;
 
 revoke all on all tables in schema private from public, anon, authenticated;
 
@@ -210,6 +212,7 @@ begin
     'weeks',    (select coalesce(jsonb_agg(to_jsonb(x) order by x.week_from), '[]') from private.north_star_weeks x),
     'metrics',  (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from private.metrics x),
     'daily',    (select coalesce(jsonb_agg(to_jsonb(x) order by x.day), '[]') from private.daily x where x.day > (now() at time zone 'Asia/Hong_Kong')::date - 30),
+    'daily_friends', (select coalesce(jsonb_agg(to_jsonb(x) order by x.day desc, x.friend), '[]') from private.daily_friends x where x.day > (now() at time zone 'Asia/Hong_Kong')::date - 14),
     'features', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from private.features x),
     'friends',  (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from private.usage x),
     'feedback', (select coalesce(jsonb_agg(to_jsonb(x)), '[]') from (select * from private.feedback limit 50) x),

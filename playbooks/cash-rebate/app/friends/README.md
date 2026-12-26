@@ -3,6 +3,7 @@
 The same app for up to 15 friends, with its own database. A friend needs an invite to join and can see only their own data.
 
 - **Address:** https://morimori-ki.github.io/ines-insiders/friends/
+- **Usage dashboard (Ines only):** https://morimori-ki.github.io/ines-insiders/friends/usage/
 - **Separate from Ines' app:** its own Supabase project (`config.js` here). The build stops if it points at Ines'.
 - **Build:** `node playbooks/cash-rebate/app/build.js` makes both apps.
 
