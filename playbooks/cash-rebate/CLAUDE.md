@@ -114,6 +114,12 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 27 Dec 2026: Claude (short notes on the answer, A to Z payment lists)
+
+**What:** Every note between the buttons and "How this is worked out" uses `tip(title, sub, rows)`: one bold line, one quieter line, amounts in rows. `exPayList()` sorts A to Z. "Paid another way" is now "Paid with something else". The Hang Seng tuition tips and the Standard Chartered e-wallet note in `rules.json` were reworded so their first sentence is the bold line; no rate changed (rules 2026-12-27a). **Why:** Ines asked for "crisper and cleaner" and alphabetical order. **Do not revert** to one-sentence reminders. New `tips` or `unsure` texts: put the point in a short first sentence.
+
+**Hotels:** "hotel buffet dinner" was read as ordinary dining and earned the HSBC 5X. It is now a hotel restaurant (`hoteldining`), and the answer names the cards whose dining bonus it misses. HSBC 2026 Rewards of Your Choice terms, clause 5(i): dining excludes 「設於酒店／百貨公司／俱樂部／會所內的飲食專櫃／商戶」, and Visa, Mastercard or UnionPay merchant codes decide. "2026-12-24" in the text is now a date, not the amount.
+
 ### 27 Dec 2026: Claude (friends' app gets its own install ID)
 
 **What:** `app/friends/manifest.webmanifest` `id` is now `/ines-insiders/friends/`. **Why:** a relative `id` resolves against the site's origin, not the folder, so `./` gave both apps the ID `https://morimori-ki.github.io/` and a browser could take one for the other. **Do not revert**, and don't change either `id` again: a changed ID makes installed copies a different app. The Cash Rebate app keeps `./` because Ines has it installed.

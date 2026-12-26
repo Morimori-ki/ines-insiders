@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26y",
+  "version": "2026-12-27a",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -2889,7 +2889,7 @@
               "都會大學專業"
             ]
           },
-          "text": "The Hang Seng CUHK card pays 2.4% on university tuition only through its e-Banking. To compare, tap Edit details, then Paid by: Bank bill payment.",
+          "text": "Hang Seng CUHK pays 2.4% on tuition only through e-Banking. To compare, tap Edit details, then Paid by: Bank bill payment.",
           "to": "2026-12-31"
         },
         {
@@ -2899,7 +2899,7 @@
             ],
             "noMerchant": true
           },
-          "text": "Add the school’s name, for example “CUHK tuition 5000”. Hang Seng’s 2.4% depends on it.",
+          "text": "Add the school’s name. Hang Seng’s 2.4% depends on it. For example, “CUHK tuition 5000”.",
           "to": "2026-12-31"
         },
         {
@@ -3038,7 +3038,7 @@
               "都會大學專業"
             ]
           },
-          "text": "Hang Seng’s 2.4% covers CFA, HKICPA and HKMA exam fees, not courses. For an exam fee, type “exam”, as in “CFA exam 8000”.",
+          "text": "Hang Seng’s 2.4% covers exam fees, not courses. For a CFA, HKICPA or HKMA exam, type “exam”, as in “CFA exam 8000”.",
           "to": "2026-12-31"
         },
         {
@@ -3251,7 +3251,7 @@
               "都會大學專業"
             ]
           },
-          "text": "Hang Seng’s 2.4% isn’t counted, because the app doesn’t find this school on the bank’s list. Try its full name, for example “Lingnan University”.",
+          "text": "Hang Seng’s 2.4% isn’t counted. The app can’t find this school on the bank’s list. Try its full name, for example “Lingnan University”.",
           "to": "2026-12-31"
         },
         {
@@ -6755,7 +6755,7 @@
           "payment": [
             "ewallet"
           ],
-          "text": "Not confirmed: with AlipayHK, WeChat Pay or PayMe you may earn less than this, or nothing."
+          "text": "Rate not confirmed. With AlipayHK, WeChat Pay or PayMe you may earn less than this, or nothing."
         }
       ],
       "crediting": {
@@ -6874,7 +6874,7 @@
           "payment": [
             "ewallet"
           ],
-          "text": "Not confirmed: with AlipayHK, WeChat Pay or PayMe you may earn less than this, or nothing."
+          "text": "Rate not confirmed. With AlipayHK, WeChat Pay or PayMe you may earn less than this, or nothing."
         }
       ],
       "crediting": {
