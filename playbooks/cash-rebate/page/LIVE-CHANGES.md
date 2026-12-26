@@ -111,3 +111,7 @@ Short rows (name, how it's counted, result) replace the bullet paragraphs. Stand
 ## 26 Dec 2026 (Claude · PR #27)
 
 - Wallet: "Last statement date" with a calendar replaces the day-of-month list. "How this is worked out" shows points and miles step by step. HK$ values use each bank's own cash rate, and a "Best for cash / Best for miles" switch changes the ranking. UX review: project files `ux-design/reviews/finance-statement-2026-12-26/`.
+
+## 27 Dec 2026 (Claude: short notes, A to Z payment lists, hotels)
+
+- Notes above "How this is worked out" are one bold line, one quieter line, then rows of amounts. "Paid with something else" replaces "Paid another way". Payment lists run A to Z. A hotel meal shows "Hotel restaurants don't count as dining". UX review: project files `ux-design/reviews/finance-notes-2026-12-27/`.

@@ -215,7 +215,7 @@ for (const [text, want] of [
 // Whole words only. "54.9 Mannings toothbrush" was read as Thai baht ("tooTHBrush"), and "Americano 38" as US dollars (Ines, 26 Dec 2026).
 for (const [text, cur, category] of [
   ["54.9 Mannings toothbrush", undefined, "shopping"], ["Americano 38", undefined, "dining"], ["American Express fee 200", undefined], ["Chromecast 400", undefined], ["Fleur 200", undefined], ["cayenne pepper 20", undefined], ["Paris Baguette 40", undefined],
-  ["mop 80", undefined], ["CNY dinner 3000", undefined, "dining"], ["trainers 800", undefined, "shopping"], ["watermelon 40", undefined, undefined], ["cabbage 12", undefined, undefined], ["dinner tonight St Regis 2000", undefined, "hoteldining"], ["lunch 759", undefined, "dining"],
+  ["mop 80", undefined], ["CNY dinner 3000", undefined, "dining"], ["trainers 800", undefined, "shopping"], ["watermelon 40", undefined, undefined], ["cabbage 12", undefined, undefined], ["dinner tonight St Regis 2000", undefined, "hoteldining"], ["2000 hotel buffet dinner", undefined, "hoteldining"], ["hotel buffet 800", undefined, "hoteldining"], ["buffet 800", undefined, "dining"], ["3000 hotel", undefined, "travel"], ["hotel 2 nights breakfast 1200", undefined, "travel"], ["lunch 759", undefined, "dining"],
   ["500 thb massage", "THB"], ["THB500", "THB"], ["200 baht", "THB"], ["30 euros", "EUR"], ["1200yen", "JPY"], ["USD30", "USD"], ["80 mop", "MOP"], ["MOP 80", "MOP"], ["dinner 800 cny", "CNY"], ["dinner Rome 40", "EUR"],
 ]) {
   const q = P.quickParse(text);
@@ -331,6 +331,7 @@ check("DBS terms ended", "one ended line per rate, for the latest terms", E.reco
   const p1010 = P.quickParse("1010 bill 200");
   check("parse 1010 bill 200", "amount 200, merchant 1O1O", p1010.amount === 200 && p1010.merchant === "1O1O", JSON.stringify(p1010));
   check("parse K11 MUSEA", "K11 MUSEA preserved", P.quickParse("K11 MUSEA 5000").merchant === "K11 MUSEA");
+  check("parse 2026-12-24", "the date is not the amount", P.quickParse("dinner 1000 2026-12-24").amount === 1000 && P.quickParse("dinner 1000 2026-12-24").date === "2026-12-24");
   check("parse upcoming 12/29", "stays 2026-12-29 on 2026-12-26", P.dateIn("5000 yen Japan l12/29 lunch", "2026-12-26").date === "2026-12-29");
 
   // 12. Everyday HK parser blind-spot regressions

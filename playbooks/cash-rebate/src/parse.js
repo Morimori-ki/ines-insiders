@@ -85,7 +85,7 @@
   const NOISE = /hk\$|nt\$|us\$|s\$|a\$|(?<![a-z])(?:hkd|rmb|cny|jpy|yen|krw|won|twd|ntd|thb|baht|sgd|aud|cad|nzd|usd|euros?|eur|gbp)(?=\s*\d)|(?<=\d\s*)(?:hkd|rmb|cny|jpy|yen|krw|won|twd|ntd|thb|baht|mop|sgd|aud|cad|nzd|usd|euros?|eur|gbp)(?![a-z])|[¥￥$€£₩฿]|\d[\d,.]*\s*(?:萬|k\b)?\s*(?:元|円|蚊)?|\b(?:online|in ?store|apple ?pay|google ?pay|samsung ?pay|card|credit card|octopus|alipay|wechat ?pay|wechat|payme|today|yesterday|paid|for|at|on|in|with|the|hk|hong kong)\b|琴日|昨日|今日|碌卡|信用卡|八達通|支付寶|微信|網購|網上|門市|[,.;:!?()\[\]\/+\-–—_·、，。；：！？「」]/gi;
   const CATS = [
     [/\btax(es)?\b|交稅|稅單|稅款/i, "tax"], [/tuition|學費|exam fee|考試費|course fee|cuhk fee/i, "tuition"],
-    [/dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|americano|cappuccino|\blattes?\b|flat white|(?<!(?:chocolate|candy|energy|protein|granola|cereal) )\bbar\b|食飯|晚飯|午餐|早餐|餐廳|茶餐廳|ramen|sushi|izakaya|居酒屋|拉麵|壽司|燒肉|火鍋|dim sum|飲茶|\bmeals?\b|dining/i, "dining"],
+    [/dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|americano|cappuccino|\blattes?\b|flat white|(?<!(?:chocolate|candy|energy|protein|granola|cereal) )\bbar\b|食飯|晚飯|午餐|早餐|餐廳|茶餐廳|ramen|sushi|izakaya|居酒屋|拉麵|壽司|燒肉|火鍋|dim sum|飲茶|\bmeals?\b|dining|\bbuffets?\b|自助餐|(afternoon|high) tea/i, "dining"],
     [/supermarket|grocer|超市|買餸/i, "supermarket"],
     [/hotel|flight|air ?ticket|airline|機票|酒店|\btrains?\b|jr pass|taxi|的士|transport|交通/i, "travel"],
     [/insurance|保險|保費|(policy|life|medical) premium|^[\s\d.,$hk]*premiums?[\s\d.,$hk]*$/i, "insurance"],
@@ -154,7 +154,8 @@
   function dateIn(text, todayStr) {
     const t = String(text || ""), base = todayStr || localToday();
     let m, d, mo, y;
-    if ((m = t.match(/(?<![\d\/.$])(?!24\/7(?![\d\/]))(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d\/])/))) { const a = +m[1], b = +m[2]; if (a > 12) { d = a; mo = b; } else { mo = a; d = b; } y = m[3]; }
+    if ((m = t.match(/(?<![\d\/.$-])(20\d\d)[-\/](\d{1,2})[-\/](\d{1,2})(?![\d\/-])/))) { y = m[1]; mo = +m[2]; d = +m[3]; } // 2026-12-24
+    else if ((m = t.match(/(?<![\d\/.$])(?!24\/7(?![\d\/]))(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d\/])/))) { const a = +m[1], b = +m[2]; if (a > 12) { d = a; mo = b; } else { mo = a; d = b; } y = m[3]; }
     else if ((m = t.match(/(?:(\d{4})年)?(\d{1,2})月(\d{1,2})[日號号]?/))) { y = m[1]; mo = +m[2]; d = +m[3]; }
     else if ((m = t.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s*(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?![a-z])\.?(?:\s+(\d{4}))?(?![a-z])/i))) { d = +m[1]; mo = MON[m[2].slice(0, 3).toLowerCase()]; y = m[3]; }
     else if ((m = t.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?![a-z])\.?\s*(\d{1,2})(?:st|nd|rd|th)?(?!\d)(?:,?\s+(\d{4}))?/i))) { mo = MON[m[1].slice(0, 3).toLowerCase()]; d = +m[2]; y = m[3]; }
@@ -208,7 +209,9 @@
     if (!out.payment && /apple ?pay|google ?pay|samsung ?pay|card|碌卡|信用卡/i.test(t)) out.payment = "card";
 
     // category (merchant wins unless a stronger word appears)
-    if (HOTEL.test(t) && !STAY.test(t) && !overseas && !/flight|機票/i.test(t)) { out.category = "hoteldining"; out.found.push("category"); }
+    const mealAtHotel = /\bhotels?\b/i.test(t) && (EATERY.test(t) || (CATS.find(([, c]) => c === "dining") || [/$^/])[0].test(t)); // "hotel buffet 800": a meal, not a room
+    if ((HOTEL.test(t) || mealAtHotel) && !STAY.test(t) && !overseas && !/flight|機票/i.test(t)) { out.category = "hoteldining"; out.found.push("category"); }
+    else if (/\bhotels?\b|酒店/i.test(t) && STAY.test(t) && (!out.category || out.category === "dining")) out.category = "travel"; // "hotel 2 nights with breakfast": a room
     else for (const [re, c] of CATS) if (re.test(t)) { if (!out.category || c === "tax" || c === "tuition" || (c === "dining" && out.category !== "supermarket")) out.category = c; break; }
     const school = schoolIn(t);
     if (school && !merch && (out.category === "tuition" || (!out.category && school.exam) || ((!out.category || out.category === "bills") && school.alone && /semester|學期|\bfees?\b|費/i.test(t)))) { out.category = "tuition"; out.merchant = school.name; }
