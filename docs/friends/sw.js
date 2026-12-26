@@ -1,6 +1,6 @@
 // Offline support: the app opens without a connection. Pages and config are fetched fresh when online
 // (so offer updates arrive), and served from the cache when offline.
-const PREFIX = "friends-", CACHE = PREFIX + "202612261703"; // each app served from this address cleans up only its own copies
+const PREFIX = "friends-", CACHE = PREFIX + "202612261734"; // each app served from this address cleans up only its own copies
 const SHELL = ["./", "./index.html", "./config.js", "./manifest.webmanifest", "./icons/icon-192-bird.png", "./icons/icon-512-bird.png", "./icons/apple-touch-icon-bird.png", "./vendor/supabase.js"];
 const EXTRA = [];
 // A file that fails to download (e.g. the sync library on a slow connection) must never stop the app installing.

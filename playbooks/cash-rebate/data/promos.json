@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26l",
+  "version": "2026-12-27b",
   "verifiedOn": "2026-12-26",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -77,6 +77,7 @@
       "requirements": [
         {
           "id": "t15k",
+          "startLabel": "Total spent on HSBC cards",
           "label": "HK$15,000 eligible spend → extra 3% on in-store dining and overseas (max $150 RewardCash)",
           "target": 15000,
           "per": "period",
@@ -137,7 +138,8 @@
                 }
               ]
             },
-            "label": "3% extra on HK restaurants and overseas shops (in person, foreign currency)"
+            "label": "3% extra on HK restaurants and overseas shops (in person, foreign currency)",
+            "startLabel": "How much was at Hong Kong restaurants or in shops abroad?"
           },
           "onlyWhen": {
             "any": [
@@ -176,6 +178,7 @@
         },
         {
           "id": "t30k",
+          "startLabel": "Total spent on HSBC cards",
           "label": "HK$30,000 eligible spend → extra 5% on in-store dining and overseas (max $300 RewardCash)",
           "target": 30000,
           "per": "period",
@@ -236,7 +239,8 @@
                 }
               ]
             },
-            "label": "5% extra on HK restaurants and overseas shops (in person, foreign currency)"
+            "label": "5% extra on HK restaurants and overseas shops (in person, foreign currency)",
+            "startLabel": "How much was at Hong Kong restaurants or in shops abroad?"
           },
           "onlyWhen": {
             "any": [
@@ -275,6 +279,8 @@
         },
         {
           "id": "visa58k",
+          "startLabel": "How much was on HSBC Visa cards?",
+          "startWithin": "t15k",
           "label": "HK$58,000 on HSBC Visa cards → extra $500 RewardCash",
           "target": 58000,
           "per": "period",
@@ -391,6 +397,7 @@
       "requirements": [
         {
           "id": "retail15k",
+          "startLabel": "Total spent, without tax",
           "label": "HK$15,000 eligible retail spend (needed as well as the tax): HKD at Hong Kong merchants, or foreign currency abroad",
           "target": 15000,
           "per": "period",
@@ -435,6 +442,7 @@
         },
         {
           "id": "tax30k",
+          "startLabel": "Total tax paid",
           "label": "HK$30,000+ tax paid by card through HSBC Online/Mobile Banking → $50 RewardCash (HK$50k $100, HK$75k $150, HK$100k $300, HK$200k $400)",
           "target": 30000,
           "per": "period",
@@ -517,6 +525,7 @@
       "requirements": [
         {
           "id": "r1-6k",
+          "startLabel": "Total spent in {month}",
           "label": "Reward 1: HK$6,000 in the month → $100 +FUN Dollars (Visa)",
           "target": 6000,
           "per": "phase",
@@ -569,6 +578,7 @@
         },
         {
           "id": "r1-12k",
+          "startLabel": "Total spent in {month}",
           "label": "Reward 1: HK$12,000 in the month → $400 +FUN Dollars (Visa: $200 + $200 extra)",
           "target": 12000,
           "per": "phase",
@@ -621,6 +631,8 @@
         },
         {
           "id": "r2-visa",
+          "startLabel": "How much was at Hong Kong restaurants or online?",
+          "startWithin": "r1-6k",
           "label": "Reward 2 (Visa only): meet Reward 1 and spend HK$6,000 at Hong Kong restaurants (not in hotels) or online in the month → $200 +FUN Dollars",
           "target": 6000,
           "per": "phase",
@@ -692,6 +704,7 @@
         },
         {
           "id": "r3-60k",
+          "startLabel": "Total spent since {from}",
           "label": "Reward 3: HK$60,000 over the whole period → $800 +FUN Dollars (Visa)",
           "target": 60000,
           "per": "period",
@@ -1209,6 +1222,7 @@
       "requirements": [
         {
           "id": "wow15k",
+          "startLabel": "Total spent on your Citi Mastercard",
           "label": "HK$15,000 on Citi Mastercard cards (2 Nov 2026–31 Jan 2027) to enter: then 1 draw chance per HK$3,000, plus 1 more per HK$3,000 in foreign currency",
           "target": 15000,
           "per": "period",
@@ -1272,6 +1286,7 @@
       "requirements": [
         {
           "id": "payall50k",
+          "startLabel": "Total paid through Citi PayAll",
           "label": "HK$50,000 of Citi PayAll payments with the service fee → 0.4% (max HK$350); HK$130,000 → 0.8% (max HK$1,400); HK$300,000 → 1% (max HK$3,500)",
           "target": 50000,
           "per": "period",
@@ -1324,6 +1339,7 @@
       "requirements": [
         {
           "id": "retail5k",
+          "startLabel": "Total spent, without tax",
           "label": "HK$5,000 of retail spend in the period (needed as well as the tax)",
           "short": "HK$5,000 retail spend",
           "target": 5000,
@@ -1349,6 +1365,7 @@
         },
         {
           "id": "tax10k",
+          "startLabel": "Total tax paid",
           "label": "Tax of HK$10,000+ paid with the card through Hang Seng e-Banking or the app → $80 +FUN Dollars on a Visa card ($30 base + $50 Visa extra). HK$50,000 → $150, HK$100,000 → $250, HK$200,000 → $350, HK$300,000 → $700",
           "short": "Tax HK$10,000 → +$80",
           "target": 10000,
@@ -1430,6 +1447,7 @@
       "requirements": [
         {
           "id": "retail500",
+          "startLabel": "Total spent in shops in {month}",
           "track": "retail",
           "label": "HK$500 eligible retail spend in the month (or period for insurance) to unlock the bills/insurance reward",
           "short": "HK$500 retail spend → unlocks bills/insurance reward",
@@ -1455,6 +1473,7 @@
         },
         {
           "id": "ins10k",
+          "startLabel": "Total insurance paid since {from}",
           "label": "Insurance premiums HK$10,000 (1 Nov 2026–31 Jan 2027) → $50 +FUN Dollars; HK$30,000 → $100; HK$100,000 → $500; HK$250,000 → $1,000",
           "short": "Insurance HK$10,000 → +$50",
           "target": 10000,
@@ -1475,6 +1494,7 @@
         },
         {
           "id": "bills1500",
+          "startLabel": "Total bills paid in {month}",
           "label": "Bills of HK$1,500+ in the month through Hang Seng e-Banking bill payment → 0.4% (2% if you do it in November, December and January), max $50 a month",
           "short": "Bills HK$1,500 this month → up to +$50",
           "target": 1500,

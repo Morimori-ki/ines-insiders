@@ -704,8 +704,43 @@
     return { from: promo.period.from, to: promo.period.to };
   }
 
-  // registrations: { promoId: "YYYY-MM-DD" registered on }. wallet: card ids.
-  function promoStatus(promos, history, wallet, registrations, date) {
+  // A starting amount: what someone had already spent on an offer when they told the app (Agnes, 26 Dec 2026).
+  // starts: { offerId: { on: "YYYY-MM-DD", amounts: { reqId: HK$, "reqId:bonus": HK$ }, seen: [purchase ids] } }
+  // It covers everything up to and including `on`. Purchases after that day are added on top, and so are purchases
+  // dated that same day but logged later (`seen` lists the ones already logged when the amount was entered).
+  // It holds only inside the window it was entered in, so a monthly requirement starts again by itself.
+  function startOf(starts, offerId, key, from, to, regDate) {
+    const s = (starts || {})[offerId], amount = s && s.amounts ? s.amounts[key] : undefined;
+    if (!s || !s.on || typeof amount !== "number" || !(amount >= 0)) return null;
+    if (s.on < from || (to && s.on > to) || (regDate && s.on < regDate)) return null;
+    return { amount, on: s.on, after: (t) => DAY(t.date) > s.on || (DAY(t.date) === s.on && Array.isArray(s.seen) && !s.seen.includes(t.id)) };
+  }
+
+  // The amounts worth asking for on one offer. Requirements that count the same purchases over the same days share one box.
+  function startFields(promo, wallet, date) {
+    const out = [];
+    for (const req of promo.requirements || []) {
+      // paid by the card's own rate, or reached by one single purchase: nothing to carry over
+      if (req.inRates || req.firstOnly || (req.minTxn && req.minTxn >= req.target)) continue;
+      const w = windowFor(promo, req, date), cards = (req.cards || promo.cards).filter((c) => !wallet || wallet.includes(c));
+      if (!cards.length) continue;
+      const same = JSON.stringify([w.from, cards, req.excludePayment, req.excludeCategory, req.onlyCategory, req.excludeMerchant, req.excludeMerchantWindow, req.onlyWhen, req.minTxn]);
+      const f = out.find((x) => x.same === same);
+      if (f) f.keys.push(req.id);
+      else out.push({ same, keys: [req.id], label: req.startLabel || req.spend || req.label, within: req.startWithin || null, from: w.from, minTxn: req.minTxn || 0 });
+      if (req.bonus) {
+        const b = out.find((x) => x.same === same + JSON.stringify(req.bonus.when));
+        if (b) b.keys.push(req.id + ":bonus");
+        else out.push({ same: same + JSON.stringify(req.bonus.when), keys: [req.id + ":bonus"], label: req.bonus.startLabel || req.bonus.label, within: req.id, bonus: true, from: w.from, minTxn: 0 });
+      }
+    }
+    // each part ("How much was …?") sits right after the box it belongs to; a part whose box isn't there stands alone
+    const whole = out.filter((f) => !f.within || !out.some((x) => x.keys.includes(f.within) && x !== f));
+    return whole.flatMap((f) => [f, ...out.filter((x) => x !== f && !whole.includes(x) && f.keys.includes(x.within))]).map(({ same, ...f }) => (f.keys.includes(f.within) ? Object.assign(f, { within: null }) : f));
+  }
+
+  // registrations: { promoId: "YYYY-MM-DD" registered on }. wallet: card ids. starts: see startOf.
+  function promoStatus(promos, history, wallet, registrations, date, starts) {
     registrations = registrations || {};
     const out = [];
     for (const promo of promos.promos) {
@@ -722,12 +757,14 @@
       const sortedHist = (history || []).map(norm).sort((a, b) => (DAY(a.date) < DAY(b.date) ? -1 : 1));
       const reqs = (promo.requirements || []).map((req) => {
         const w = windowFor(promo, req, date);
-        let spent = 0, missed = 0, tookFirst = false;
+        const start = reg.required && !regDate ? null : startOf(starts, promo.id, req.id, w.from, w.to, reg.beforeSpend ? regDate : null);
+        let spent = start ? start.amount : 0, missed = 0, tookFirst = false;
         for (const t of sortedHist) {
           const d = DAY(t.date);
           if (d < w.from || d > w.to) continue;
           if (!reqCounts(req, t, registrations)) continue;
           if (reg.required && reg.beforeSpend && (!regDate || d < regDate)) { missed += t.amount; continue; }
+          if (start && !start.after(t)) continue; // already in the starting amount
           if (req.firstOnly) {
             if (tookFirst) continue;
             tookFirst = true;
@@ -737,7 +774,7 @@
         const left = Math.max(0, req.target - spent);
         const daysLeft = Math.max(0, daysBetween(date, w.to) + 1);
         const weeks = Math.max(1, daysLeft / 7);
-        const r = { id: req.id, label: req.label, short: req.short, spend: req.spend, rebate: req.rebate, target: req.target, spent: round2(spent), left: round2(left), done: left === 0, window: w, daysLeft, perWeek: left ? Math.ceil(left / weeks) : 0, missed: round2(missed), reward: req.reward || null };
+        const r = { id: req.id, label: req.label, short: req.short, spend: req.spend, rebate: req.rebate, target: req.target, spent: round2(spent), left: round2(left), done: left === 0, window: w, daysLeft, perWeek: left ? Math.ceil(left / weeks) : 0, missed: round2(missed), reward: req.reward || null, start: start ? { amount: start.amount, on: start.on } : null };
         if (active && !r.done && !req.inRates && daysLeft <= 14 && left > 0) alerts.push({ level: "urgent", text: req.label + ": HK$" + r.left + " to go with " + daysLeft + " days left." });
         if (missed > 0) alerts.push({ level: "info", text: "HK$" + r.missed + " was spent before you registered, so it does not count for " + req.id + "." });
         return r;
@@ -775,13 +812,13 @@
   //  complete: this purchase reaches the target, unlocking the fixed reward
   //  share:    the purchase's share of a fixed reward (amount / target x reward); paid only if the target is reached
   //  progress: counts toward the target but earns nothing extra by itself
-  function targetGain(req, r, p, history, cardsCounting, rules, regSince, registrations) {
+  function targetGain(req, r, p, history, cardsCounting, rules, regSince, registrations, bonusStart) {
     const unit = (req.reward && req.reward.unit) || null;
     const val = (u) => (rules && unit ? round2(u * unitValue(rules, unit)) : round2(u));
     if (req.bonus) {
       if (!matches(req.bonus.when, p, {})) return { kind: "progress", units: 0, unit, value: 0, note: req.bonus.label || null };
       const since = regSince && regSince > r.window.from ? regSince : r.window.from;
-      const prior = (history || []).map(norm).filter((t) => cardsCounting.includes(t.card) && DAY(t.date) >= since && DAY(t.date) <= r.window.to && DAY(t.date) <= DAY(p.date) && t !== p && reqCounts(req, t, registrations) && matches(req.bonus.when, t, {}))
+      const prior = (bonusStart ? bonusStart.amount : 0) + (history || []).map(norm).filter((t) => (!bonusStart || bonusStart.after(t)) && cardsCounting.includes(t.card) && DAY(t.date) >= since && DAY(t.date) <= r.window.to && DAY(t.date) <= DAY(p.date) && t !== p && reqCounts(req, t, registrations) && matches(req.bonus.when, t, {}))
         .reduce((a, t) => a + t.amount, 0);
       const cap = req.bonus.capUnits || (req.reward && req.reward.units) || Infinity;
       const left = Math.max(0, cap - Math.min(cap, prior * req.bonus.rate));
@@ -800,10 +837,10 @@
     return { kind: "share", units: u, unit, value: val(u) };
   }
 
-  function targetsFor(promos, history, wallet, registrations, purchase, rules) {
+  function targetsFor(promos, history, wallet, registrations, purchase, rules, starts) {
     registrations = registrations || {};
     const date = DAY(purchase.date);
-    const status = promoStatus(promos, history || [], wallet, registrations, date);
+    const status = promoStatus(promos, history || [], wallet, registrations, date, starts);
     const out = [];
     const pNorm = norm(purchase);
     for (const o of status) {
@@ -826,9 +863,11 @@
         if (stoppedTracks.has(track)) continue;
         if (req.requiresReq && reqById[req.requiresReq] && !reqById[req.requiresReq].done) continue;
         if (req.firstOnly && r.spent > 0) continue; // first single tax payment already made
+        const since = reg.beforeSpend ? regDate : null, start = startOf(starts, o.id, r.id, r.window.from, r.window.to, since);
+        if (start && !start.after(pNorm)) continue; // dated before the starting amount, so it is in there already
         const cards = wallet.filter((c) => reqCounts(req, Object.assign({}, pNorm, { card: c }), registrations));
         if (!cards.length) continue;
-        const gain = targetGain(req, r, pNorm, history, req.cards || wallet, rules, regSince, registrations);
+        const gain = targetGain(req, r, pNorm, history, req.cards || wallet, rules, regSince, registrations, startOf(starts, o.id, r.id + ":bonus", r.window.from, r.window.to, since));
         if (r.done && !gain.units) continue;
         const t = { promo: o.id, title: o.title, req: r.id, track, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards, gain };
         // a second condition (other spending, for the tax offers) that isn't met yet: the reward isn't certain
@@ -841,7 +880,7 @@
     return out;
   }
 
-  const api = { unitValue, recommend, targetsFor, evaluateCard, buildContext, capStatus, nextReset, periodKey, matches, promoStatus, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
+  const api = { unitValue, recommend, targetsFor, evaluateCard, buildContext, capStatus, nextReset, periodKey, matches, promoStatus, startOf, startFields, promoHints, settlementChoice, feesFor, predictCredited, creditFor, merchantOfferFor };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CardEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -106,6 +106,43 @@ for (const c of set.promoCases) {
   }
 }
 
+// Starting amounts: spending from before the log began (Agnes, 26 Dec 2026). Every number is worked out by hand.
+{
+  const W = "hsbc-winter-2026", H = "hs-winter-2026", regs = { [W]: "2026-12-01", [H]: "2026-12-02" }, all = ["hsbc-red", "hsbc-vs", "hs-cuhk"];
+  const h = (id, date, amount, card, more) => Object.assign({ id, date, amount, card, category: "shopping" }, more);
+  const at = (hist, starts, date, regs1) => (pid, rid) => E.promoStatus(promos, hist, all, regs1 || regs, date || "2026-12-26", starts).find((p) => p.id === pid).requirements.find((r) => r.id === rid);
+  const is = (label, got, want) => check("starting amount", label, got === want, "want " + want + " got " + got);
+  const st = { [W]: { on: "2026-12-20", amounts: { t15k: 8000, t30k: 8000, "t15k:bonus": 4000, "t30k:bonus": 4000 } } };
+  const hist = [h("a", "2026-12-10", 1000, "hsbc-red"), h("b", "2026-12-20", 300, "hsbc-red"), h("c", "2026-12-21", 500, "hsbc-vs")];
+  is("no starting amount: every purchase counts", at(hist)(W, "t15k").spent, 1800);
+  is("earlier and same-day purchases are inside it, later ones on top", at(hist, st)(W, "t15k").spent, 8500);
+  is("a requirement with no amount still counts the log", at(hist, st)(W, "visa58k").spent, 500);
+  const today = { [W]: { on: "2026-12-26", amounts: { t15k: 8000 }, seen: ["d"] } }, same = [h("d", "2026-12-26", 200, "hsbc-red"), h("e", "2026-12-26", 70, "hsbc-red")];
+  is("same day: logged before is inside, logged after is added", at(same, today)(W, "t15k").spent, 8070);
+  is("zero is an amount too", at(hist, { [W]: { on: "2026-12-20", amounts: { t15k: 0 } } })(W, "t15k").spent, 500);
+  is("not registered: ignored", at(hist, st, null, {})(W, "t15k").spent, 0);
+  is("entered for a day before registration: ignored", at(hist, st, null, { [W]: "2026-12-21" })(W, "t15k").spent, 500);
+  // Hang Seng counts Reward 1 by month and Reward 3 over the whole offer
+  const hs = { [H]: { on: "2026-12-26", amounts: { "r1-6k": 7000, "r1-12k": 7000, "r3-60k": 7000 } } }, jan = [h("j", "2027-01-03", 900, "hs-cuhk")];
+  is("this month's reward is reached", at([], hs)(H, "r1-6k").done, true);
+  is("a new month starts again", at(jan, hs, "2027-01-05")(H, "r1-6k").spent, 900);
+  is("the whole-offer total carries on", at(jan, hs, "2027-01-05")(H, "r3-60k").spent, 7900);
+  // Choosing a card: HK$14,500 so far, dining HK$1,000 reaches HK$15,000; 3% is $30, but HK$4,000 of dining leaves only $150 - $120 = $30
+  const T = (starts, amount, date) => E.targetsFor(promos, [], ["hsbc-red"], { [W]: "2026-12-01" }, { date: date || "2026-12-26", amount, category: "dining" }, rules, starts);
+  const s2 = (dine) => ({ [W]: { on: "2026-12-20", amounts: { t15k: 14500, t30k: 14500, "t15k:bonus": dine, "t30k:bonus": dine } } });
+  const t1 = T(s2(4000), 1000).find((t) => t.req === "t15k");
+  check("starting amount", "the purchase that reaches the target", t1 && t1.left === 500 && t1.gain.reached && t1.gain.units === 30, JSON.stringify(t1));
+  is("part of the 3% limit is already used", T(s2(4500), 1000).find((t) => t.req === "t15k").gain.units, 15);
+  is("an old purchase is in the amount already", T(s2(4000), 1000, "2026-12-15").length, 0);
+  // The form asks once for requirements that count the same purchases
+  const F = (pid, date, wallet) => E.startFields(promos.promos.find((p) => p.id === pid), wallet || all, date).map((f) => f.keys.join("+")).join(" | ");
+  is("HSBC boxes", F(W, "2026-12-26"), "t15k+t30k | t15k:bonus+t30k:bonus | visa58k");
+  is("HSBC boxes with only a Visa", F(W, "2026-12-26", ["hsbc-vs"]), "t15k+t30k+visa58k | t15k:bonus+t30k:bonus");
+  is("Hang Seng boxes in December", F(H, "2026-12-26"), "r1-6k+r1-12k+r3-60k | r2-visa");
+  is("Hang Seng boxes in January", F(H, "2027-01-05"), "r1-6k+r1-12k | r2-visa | r3-60k");
+  is("one single purchase: nothing to ask", F("dbs-winter-2026", "2026-12-26", ["dbs-black"]), "");
+}
+
 let moBest = 0, moBestTotal = 0;
 for (const c of set.merchantCases || []) {
   const settings = { promos, registrations: c.registrations || {} };
