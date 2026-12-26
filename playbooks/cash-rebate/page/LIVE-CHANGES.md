@@ -4,7 +4,7 @@
 
 ## 27 Dec 2026: starting amounts for offers
 
-Edit on a registered offer, "I've registered" on a new one, and Edit on your own offer open one form: registration date and what was already spent. One amount box at first; its parts and the "Counted up to" date appear once an amount is typed. A line under the offer says what was entered. Offers that don't add up spending keep the plain date picker. Not yet on the Claude page: publish after the pull request merges.
+Edit on a registered offer, "I've registered" on a new one, and Edit on your own offer open one form: registration date and what was already spent. One amount box at first; its parts and the "Total as of" date appear once an amount is typed. A line under the offer says what was entered. Offers that don't add up spending keep the plain date picker. Not yet on the Claude page: publish after the pull request merges.
 
 ## 26 Dec 2026: plain words in "How this is worked out"
 

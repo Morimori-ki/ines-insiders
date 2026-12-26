@@ -116,11 +116,13 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 ### 27 Dec 2026: Claude (starting amounts for offers)
 
-**What:** the Edit form on an offer now takes the registration date and what was already spent. Saved in `settings.offerStart` as `{offer id: {on, amounts: {requirement id: HK$, "id:bonus": HK$}, seen}}`. Progress is that amount plus purchases dated after `on`; on the day itself, only purchases not in `seen` (those already logged when it was entered). Offer data 2026-12-27a adds the box names (`startLabel`, `startWithin`); no rate or target changed. **Why:** Agnes asked for friends who registered and spent before using the app to enter where they are and add on top.
+**What:** the Edit form on an offer now takes the registration date and what was already spent. Saved in `settings.offerStart` as `{offer id: {on, amounts: {requirement id: HK$, "id:bonus": HK$}, seen}}`. Progress is that amount plus purchases dated after `on`; on the day itself, only purchases not in `seen` (those already logged when it was entered). Offer data 2026-12-27b adds the box names (`startLabel`, `startWithin`); no rate or target changed. **Why:** Agnes asked for friends who registered and spent before using the app to enter where they are and add on top.
 
 **Do not revert:** the amount replaces earlier log entries, never adds to them, or spending counts twice. It holds only inside its own month or offer period, so monthly targets restart. Requirements that count the same purchases share one box (`startFields`). It moves offer targets only, never the spending log.
 
 **Give a new spend-target requirement a `startLabel`**; `{month}` and `{from}` are filled in. Without one the box shows `spend`.
+
+**Words (Agnes, 27 Dec 2026: "make the words more straightforward"):** say what to type ("Enter your total so far"), not what an empty box does.
 
 **Not covered:** spending caps already partly used (Travel Guru, Citi Rewards: asked Agnes), single-shop offers such as Mannings and Broadway (log the purchase instead), one-payment offers (DBS tax, DBS winter), and Hang Seng tuition, whose limit is a cap.
 

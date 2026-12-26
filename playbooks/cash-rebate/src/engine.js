@@ -734,7 +734,7 @@
         else out.push({ same: same + JSON.stringify(req.bonus.when), keys: [req.id + ":bonus"], label: req.bonus.startLabel || req.bonus.label, within: req.id, bonus: true, from: w.from, minTxn: 0 });
       }
     }
-    // each part ("Of that, …") sits right after the box it belongs to; a part whose box isn't there stands alone
+    // each part ("How much was …?") sits right after the box it belongs to; a part whose box isn't there stands alone
     const whole = out.filter((f) => !f.within || !out.some((x) => x.keys.includes(f.within) && x !== f));
     return whole.flatMap((f) => [f, ...out.filter((x) => x !== f && !whole.includes(x) && f.keys.includes(x.within))]).map(({ same, ...f }) => (f.keys.includes(f.within) ? Object.assign(f, { within: null }) : f));
   }
