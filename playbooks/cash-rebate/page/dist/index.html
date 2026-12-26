@@ -504,7 +504,7 @@ html details.more>summary,.offer details summary,details.od summary{color:var(--
 .ans details.more{margin-top:4px}html .ans details.more>summary{display:flex;justify-content:center}
 .ans details.more[open]{background:var(--card);border-radius:18px;padding:4px 16px 12px;margin-top:10px;--mute:light-dark(#44624f,#b3c9b6);--line:light-dark(#c3d6b6,#365443);--amber:light-dark(#8a4400,#f3be78)}
 .bd td{font-size:15px;border-bottom-color:var(--line)}.bd tr.sub td,.bd tr.tot td{border-color:var(--line);font-weight:700}
-details.more ul,details.more li,details.other ul,details.other li{font-size:14px;color:var(--mute)}details.other ul{margin:8px 0;padding-left:18px}details.other li{margin:4px 0}main details.more a{color:var(--ink)}
+details.more ul,details.more li,details.other ul,details.other li{font-size:14px;color:var(--mute)}details.other ul{margin:8px 0;padding-left:18px}details.other li{margin:4px 0}main details.more a,main details.other a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
 .others{margin-top:20px}.others>p{color:var(--ink);font-size:16px;margin:0}
 details.other{border-color:var(--line)}details.other>summary{min-height:52px}html details.other>summary::after{border-color:currentColor}.val{line-height:1.25}
 .offer header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center}.offer header>div:first-child{display:contents}.offer header .kind{grid-area:1/1}.offer header h3{grid-area:2/1/3/3}.offer header .reg{grid-area:1/2}.osec>h3{padding-bottom:8px}.onote{margin:8px 0 0;font-size:15px;font-weight:700}.oprog{flex:none}
@@ -1779,7 +1779,7 @@ function renderLedger() {
     const by = {}; for (const h of hs) (by[h.promo] = by[h.promo] || { title: (PROMOS.promos.find((x) => x.id === h.promo) || {}).title || h.promo, reg: h.registered, reqs: [] }).reqs.push(h.label);
     return Object.values(by).map((o) => "<li><strong>" + esc(o.title) + "</strong>" + (o.reg ? "" : ' <span class="warn">— not registered yet</span>') + "<ul>" + o.reqs.map((q) => "<li>" + esc(q) + "</li>").join("") + "</ul></li>").join("");
   };
-  const checked = (r) => { const us = ((RULES.units[r.unit] || {}).sources || [])[0], c = RULES.cards.find((x) => x.id === r.card), src = c && c.earn.map((e) => (e.sources || [])[0]).find((u) => /^https:/.test(u || "")); return '<p class="small mute">Checked ' + esc(exNiceDate(RULES.verifiedOn).replace(/^\w+, /, "")) + (src ? ' · <a href="' + esc(src) + '" target="_blank" rel="noopener">Bank’s page</a>' : "") + (us ? ' · <a href="' + esc(us) + '" target="_blank" rel="noopener">Reward terms</a>' : "") + "</p>"; };
+  const checked = (r) => { const us = ((RULES.units[r.unit] || {}).sources || [])[0], c = RULES.cards.find((x) => x.id === r.card), src = c && c.earn.map((e) => (e.sources || [])[0]).find((u) => /^https:/.test(u || "")); return '<p class="small mute">Checked ' + esc(exNiceDate(RULES.verifiedOn).replace(/^\w+, /, "")) + (src ? ' · <a href="' + esc(src) + '" target="_blank" rel="noopener">Rates</a>' : "") + (us ? ' · <a href="' + esc(us) + '" target="_blank" rel="noopener">Reward terms</a>' : "") + "</p>"; };
   const more = (body) => '<details class="more"><summary>How this is worked out</summary>' + body + "</details>";
 
   // The big number: what you get after fees, plus any spend-target bonus this purchase earns with this card.
