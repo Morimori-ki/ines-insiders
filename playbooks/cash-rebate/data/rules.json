@@ -1,11 +1,12 @@
 {
-  "version": "2026-12-26a",
-  "verifiedOn": "2026-12-25",
+  "version": "2026-12-26b",
+  "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
     "Caps are on spend (HK$), counted per pool and period. Pools can be shared across cards.",
-    "Rules in the same group do not stack: only the most valuable one applies to a purchase."
+    "Rules in the same group do not stack: only the most valuable one applies to a purchase.",
+    "spendLimits: a card earns on only the first HK$ of some payment types per period (DBS e-wallets). cap.weight: how much of a shared cap HK$1 uses, when bonuses with different rates share one cap."
   ],
   "units": {
     "RC": {
@@ -324,7 +325,7 @@
             ]
           },
           "cap": {
-            "spend": 30000.0,
+            "spend": 30000,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -525,6 +526,7 @@
           "needsRegistration": true,
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/rewards/2027-red-hot-rewards-of-your-choice-terms-and-conditions.pdf",
             "https://www.flyasia.co/2026/hsbc-%E6%9C%80%E7%B4%85%E8%87%AA%E4%B8%BB%E7%8D%8E%E8%B3%9E/"
           ],
           "note": "2027 needs a new registration: 2026 registrants had to re-register 23 Nov–6 Dec 2026 in Reward+; otherwise register from 1 Jan 2027 (by 31 Oct 2027), effective within 3 working days. Earns nothing extra until registered.",
@@ -1734,7 +1736,7 @@
             ]
           },
           "cap": {
-            "spend": 30000.0,
+            "spend": 30000,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -1956,7 +1958,7 @@
             "ewallet_topup"
           ],
           "rate": 0,
-          "label": "E-wallet top-ups: not confirmed in Citi's terms, treated as no miles"
+          "label": "E-wallet top-ups: treated as no miles, because Citi's terms don't say"
         },
         {
           "payment": [
@@ -1970,7 +1972,7 @@
             "octopus"
           ],
           "rate": 0,
-          "label": "Octopus top-up: treated as no points (not confirmed in Citi's terms)"
+          "label": "Octopus auto top-up: treated as no miles, because Citi's terms don't say"
         },
         {
           "regionCurrency": "overseas-hkd",
@@ -2013,6 +2015,7 @@
           "rate": 0.004,
           "when": {},
           "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf",
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
           ]
@@ -2041,28 +2044,11 @@
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
           ],
-          "note": "2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). One-time registration at hangseng.com/aupromo. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
+          "note": "2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
           "roundDown": true
         }
       ],
       "exclude": [
-        {
-          "category": [
-            "tax",
-            "bills",
-            "insurance"
-          ],
-          "rate": 0,
-          "label": "Tax, bills and insurance earn no +FUN Dollars"
-        },
-        {
-          "payment": [
-            "ewallet_topup",
-            "octopus"
-          ],
-          "rate": 0,
-          "label": "E-wallet and Octopus top-ups earn no +FUN Dollars"
-        },
         {
           "payment": [
             "billpay"
@@ -2071,6 +2057,51 @@
           "label": "Bills paid through Hang Seng e-Banking earn nothing",
           "exceptCategory": [
             "tuition"
+          ],
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
+          ]
+        },
+        {
+          "category": [
+            "tax"
+          ],
+          "rate": 0,
+          "label": "Tax paid through Hang Seng e-Banking earns nothing",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf",
+            "https://flyformiles.hk/89360/%E6%81%92%E7%94%9F%E4%BF%A1%E7%94%A8%E5%8D%A1%E4%BA%A4%E7%A8%85%E5%84%AA%E6%83%A02025-2026"
+          ]
+        },
+        {
+          "payment": [
+            "ewallet_topup"
+          ],
+          "rate": 0,
+          "label": "E-wallet and stored-value top-ups earn nothing",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
+          ]
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 0.004,
+          "label": "Octopus auto top-up earns basic 0.4%",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
+          ]
+        },
+        {
+          "category": [
+            "bills",
+            "insurance"
+          ],
+          "rate": 0.004,
+          "label": "Bills and insurance charged straight to the card earn basic 0.4% (nothing through e-Banking)",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf"
           ]
         }
       ],
@@ -3099,7 +3130,7 @@
             ]
           },
           "cap": {
-            "spend": 30000.0,
+            "spend": 30000,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -3362,12 +3393,14 @@
         },
         {
           "payment": [
-            "ewallet",
-            "ewallet_topup",
             "octopus"
           ],
           "rate": 0.004,
-          "label": "E-wallets and Octopus top-ups: counted at the basic 0.4%, on DBS's first HK$5,000 a month"
+          "label": "Octopus auto top-up earns basic 0.4% only",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+          ]
         },
         {
           "regionCurrency": "overseas-hkd",
@@ -3384,6 +3417,23 @@
         "DBS Eminent Visa Signature",
         "DBS Eminent Signature",
         "Eminent Signature"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet",
+          "label": "DBS e-wallet and Octopus limit",
+          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Apple Pay, Google Pay and Samsung Pay don't count as e-wallets. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder. Eminent's 5% and 1% pay on e-wallets within that HK$5,000, but not on Octopus auto top-up (2026 terms, clauses 5 to 7).",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
+          ]
+        }
       ]
     },
     {
@@ -3524,12 +3574,14 @@
         },
         {
           "payment": [
-            "ewallet",
-            "ewallet_topup",
             "octopus"
           ],
           "rate": 0.004,
-          "label": "E-wallets and Octopus top-ups: counted at the basic 0.4%, on DBS's first HK$5,000 a month"
+          "label": "Octopus auto top-up earns basic 0.4% only",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf",
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
+          ]
         },
         {
           "regionCurrency": "overseas-hkd",
@@ -3546,6 +3598,23 @@
         "DBS Eminent Visa Platinum",
         "DBS Eminent Platinum",
         "Eminent Platinum"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet",
+          "label": "DBS e-wallet and Octopus limit",
+          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Apple Pay, Google Pay and Samsung Pay don't count as e-wallets. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder. Eminent's 5% and 1% pay on e-wallets within that HK$5,000, but not on Octopus auto top-up (2026 terms, clauses 5 to 7).",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
+          ]
+        }
       ]
     },
     {
@@ -3664,6 +3733,23 @@
         "DBS Black card",
         "DBS Black",
         "Black World"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet",
+          "label": "DBS e-wallet and Octopus limit",
+          "note": "DBS terms 3.4: e-wallet payments, e-wallet top-ups and Octopus auto top-up earn DBS$ on the first HK$5,000 in a calendar month, and nothing above it. Apple Pay, Google Pay and Samsung Pay don't count as e-wallets. The app shares the HK$5,000 across DBS cards, because the terms set it per cardholder.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
+          ]
+        }
       ]
     },
     {
@@ -3753,7 +3839,7 @@
             "spend": 15972,
             "per": "statement",
             "pool": "citi-rw",
-            "label": "Shopping and entertainment 8.1X"
+            "label": "Extra points, counted as 8.1X shopping"
           },
           "sources": [
             "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
@@ -3778,15 +3864,17 @@
             ]
           },
           "cap": {
-            "spend": 66705,
+            "spend": 15972,
             "per": "statement",
-            "pool": "citi-rw-mobile",
-            "label": "Mobile payment 2.7X"
+            "pool": "citi-rw",
+            "weight": 0.23943661971830987,
+            "label": "Extra points, counted as 8.1X shopping"
           },
           "sources": [
             "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
             "https://www.mrmiles.hk/citi-rewards/"
-          ]
+          ],
+          "note": "Extra points stop at 113,400 a statement, shared with the shopping and entertainment bonus. On mobile payments alone that is about HK$66,700."
         }
       ],
       "exclude": [
@@ -3801,12 +3889,24 @@
         },
         {
           "payment": [
-            "billpay",
-            "octopus",
+            "billpay"
+          ],
+          "rate": 0,
+          "label": "Online bill payments earn no points"
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 1,
+          "label": "Octopus auto top-up earns the basic point only"
+        },
+        {
+          "payment": [
             "ewallet_topup"
           ],
           "rate": 0,
-          "label": "Bill payments and top-ups earn no points"
+          "label": "E-wallet top-ups: treated as no points, because Citi's terms don't say"
         }
       ],
       "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Citi fee schedule, 1 Dec 2025).",
@@ -3850,7 +3950,8 @@
             "https://www.moneysmart.hk/zh-hk/credit-cards/what-is-the-standard-chartered-cathay-mastercard-miles-rate-ms",
             "https://www.mrmiles.hk/scb/",
             "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
-          ]
+          ],
+          "note": "Octopus auto top-up earns this rate too: the bank's terms count it as eligible spending."
         },
         {
           "id": "sc-dining",
@@ -3933,11 +4034,17 @@
         {
           "category": [
             "tax",
-            "bills",
             "insurance"
           ],
           "rate": 0,
-          "label": "Tax, bill payments and insurance earn no miles"
+          "label": "Tax and insurance earn no miles"
+        },
+        {
+          "category": [
+            "bills"
+          ],
+          "rate": 0,
+          "label": "Bills treated as earning no miles (bills paid through the bank are excluded; one the company charges to the card directly may earn HK$6 a mile)"
         },
         {
           "payment": [

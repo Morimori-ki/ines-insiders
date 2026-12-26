@@ -130,11 +130,21 @@
     const allocations = []; // { poolKey, spend } for cap tracking
     let units = 0;
 
+    // Some payment types earn on only the first HK$ of a period (DBS: e-wallets, HK$5,000 a month).
+    let amt = p.amount;
+    const lim = (card.spendLimits || []).find((l) => l.payment.includes(p.payment));
+    if (lim) {
+      const key = lim.pool + ":" + periodKey(date, lim.per, (settings.statementDay || {})[card.id]);
+      amt = Math.min(p.amount, Math.max(0, lim.spend - (ctx.used[key] || 0)));
+      allocations.push({ poolKey: key, spend: amt });
+      if (amt < p.amount) warnings.push("Only HK$" + round2(amt).toLocaleString("en-US") + " of this purchase earns: e-wallets and Octopus top-ups stop earning after HK$" + lim.spend.toLocaleString("en-US") + " a month.");
+    }
+
     const ex = findExclusion(card, p);
     if (ex) {
       const r = ex.rate || 0;
-      units = p.amount * r;
-      lines.push({ label: ex.label, rate: r, spend: p.amount, units });
+      units = amt * r;
+      lines.push({ label: ex.label, rate: r, spend: amt, units });
     } else {
       // Rates kept past the bank's published end date (valid.published) are assumed: say so.
       const assumed = (r) => { if (r.valid && r.valid.published && date > r.valid.published) warnings.push(r.label + ": assumed to continue in " + date.slice(0, 4) + " (the bank has not published new terms)."); };
@@ -143,9 +153,9 @@
       const base = bases.sort((a, b) => b.rate - a.rate)[0];
       if (base) {
         assumed(base);
-        const u = p.amount * base.rate;
+        const u = amt * base.rate;
         units += u;
-        lines.push({ id: base.id, label: base.label, rate: base.rate, spend: p.amount, units: u });
+        lines.push({ id: base.id, label: base.label, rate: base.rate, spend: amt, units: u });
       }
 
       // Bonuses, with caps and non-stacking groups.
@@ -162,20 +172,21 @@
           const reg = ((settings.registrations || {})[r.registration]);
           if (!reg || reg > date) { notes.push(r.label + ": not counted — you haven't registered (" + (r.registerWhere || "with the bank") + ")."); continue; }
         }
-        let eligible = p.amount;
+        let eligible = amt;
         // A statement-spend tier pays on all qualifying spend in the cycle once reached: crossing it lifts earlier spend too.
-        if (r.when && r.when.minStatementSpend && (ctx.statementSpend || 0) < r.when.minStatementSpend) eligible = p.amount + (ctx.statementFx || 0);
+        if (r.when && r.when.minStatementSpend && (ctx.statementSpend || 0) < r.when.minStatementSpend) eligible = amt + (ctx.statementFx || 0);
         let poolKey = null;
         let capLeft = null;
+        const weight = (r.cap && r.cap.weight) || 1; // cap used per HK$1, when bonuses with different rates share one cap
         if (r.cap) {
           poolKey = r.cap.pool + ":" + periodKey(date, r.cap.per, (settings.statementDay || {})[card.id]);
           const used = ctx.used[poolKey] || 0;
-          capLeft = Math.max(0, r.cap.spend - used);
+          capLeft = Math.max(0, r.cap.spend - used) / weight;
           eligible = Math.min(eligible, capLeft);
         }
         // Some banks credit bonuses per transaction in whole units, dropping the fraction.
         const u = r.roundDown ? Math.floor(eligible * r.rate) : eligible * r.rate;
-        const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolKey, capLeft, cap: r.cap };
+        const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolKey, weight, capLeft, cap: r.cap };
         assumed(r);
         if (r.capUnknown) warnings.push(r.label + ": HSBC does not publish a cap. Check your statement.");
         if (r.condition) notes.push(r.label + ": " + r.condition + ".");
@@ -186,8 +197,8 @@
       for (const c of Object.values(groups)) {
         units += c.units;
         lines.push(c);
-        if (c.poolKey) allocations.push({ poolKey: c.poolKey, spend: c.spend });
-        if (c.cap && c.spend < p.amount && !(card.earn.find((e) => e.id === c.id) || {}).when?.minStatementSpend) {
+        if (c.poolKey) allocations.push({ poolKey: c.poolKey, spend: c.spend * c.weight });
+        if (c.cap && c.spend < amt && !(card.earn.find((e) => e.id === c.id) || {}).when?.minStatementSpend) {
           warnings.push(c.label + ": only HK$" + round2(c.spend) + " of this purchase is under the cap; the rest earns the basic rate.");
         }
       }
@@ -207,6 +218,7 @@
       network: card.network,
       feeLines: feeLines.map((l) => ({ label: l.label, amount: round2(l.amount) })),
       unit: card.unit,
+      earning: amt,
       units: round2(units),
       unitsExact: units,
       value: round2(value),
@@ -283,8 +295,8 @@
       const r = evaluateCard(rules, card, t, { used, acc, statementSpend: statement[sKey] || 0, statementFx: statement[sKey + ":fx"] || 0, settings });
       for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
       applyAcc(acc, r.accUpdates);
-      if (!findExclusion(card, t) || t.payment === "ewallet_topup") statement[sKey] = (statement[sKey] || 0) + t.amount;
-      if (!findExclusion(card, t) && t.currency === "fx") statement[sKey + ":fx"] = (statement[sKey + ":fx"] || 0) + t.amount;
+      if (!findExclusion(card, t) || t.payment === "ewallet_topup") statement[sKey] = (statement[sKey] || 0) + r.earning;
+      if (!findExclusion(card, t) && t.currency === "fx") statement[sKey + ":fx"] = (statement[sKey + ":fx"] || 0) + r.earning;
     }
     return { used, statement, acc };
   }
@@ -430,8 +442,8 @@
       const r = evaluateCard(rules, c, t, { used, acc, statementSpend: statement[sKey] || 0, statementFx: statement[sKey + ":fx"] || 0, settings });
       for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
       applyAcc(acc, r.accUpdates);
-      if (!findExclusion(c, t) || t.payment === "ewallet_topup") statement[sKey] = (statement[sKey] || 0) + t.amount;
-      if (!findExclusion(c, t) && t.currency === "fx") statement[sKey + ":fx"] = (statement[sKey + ":fx"] || 0) + t.amount;
+      if (!findExclusion(c, t) || t.payment === "ewallet_topup") statement[sKey] = (statement[sKey] || 0) + r.earning;
+      if (!findExclusion(c, t) && t.currency === "fx") statement[sKey + ":fx"] = (statement[sKey + ":fx"] || 0) + r.earning;
       if (t.card === cardId && DAY(t.date) >= from) {
         out.exact += r.unitsExact; out.credited += r.credited; out.count++;
         for (const l of r.creditedLines) { const rule = c.earn.find((e) => e.id === l.id); if (rule && rule.kind === "base") out.basic += l.credited ?? 0; }

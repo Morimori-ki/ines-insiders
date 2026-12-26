@@ -346,5 +346,9 @@
  "A01|(best)": {
   "class": "AMBIGUOUS TERMS",
   "why": "Blind answer assumed 2027 5X without registration and the 3X past its published end (31 Dec 2026); engine counts neither"
+ },
+ "E04|hs-cuhk": {
+  "class": "MY ERROR",
+  "why": "My error: Hang Seng's +FUN Dollars terms, clause 3(v), let Octopus auto top-up earn the basic 0.4% (read 26 Dec 2026)."
  }
 }
