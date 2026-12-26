@@ -56,6 +56,8 @@ Cards Ines adds in Wallet → **+ Add a card** that aren't in `data/rules.json` 
 
 Answer per offer: registered or not (and where to register, by when), then spend so far / target and the rebate.
 
+The figure is Claude's count from logged purchases, not the bank's. Before saying a target is reached, check that requirement's rules against the terms' definition of eligible spend. If it's marked `unchecked`, call the figure an estimate and ask Ines to compare it with the bank app.
+
 ### "I registered for X on <date>"
 Update `me/profile.registrations[<offer id>]` (offer ids are in `data/promos.json`). Only write a date Ines gave.
 
@@ -66,6 +68,7 @@ Update `me/profile.registrations[<offer id>]` (offer ids are in `data/promos.jso
 ### Offers changed / "Is there an offer at …?"
 Check the bank's own offer page first, then Mr Miles and Siu C flymiles, then a third source if they differ.
 - Update `data/promos.json` (seasonal offers: `promos`; single shop: `merchantOffers`) or `data/rules.json`, with `sources` and a `flags` entry `{who, text}` for anything unconfirmed.
+- Every spend target (a requirement without `onlyCategory`) states where spend counts: `onlyWhen`, or `anyRegion: true` once the terms are read. It also leaves out tax (`excludeCategory`). If the terms couldn't be read, set `unchecked` to what isn't confirmed. The eval lint fails otherwise. HSBC's standard wording counts HKD at Hong Kong merchants and foreign currency abroad, but not HKD charged by an overseas merchant.
 - Then follow "Changing code" below.
 
 ## The page
