@@ -73,25 +73,27 @@
 
   // Schools and exam bodies in Hang Seng's tuition offer (clause 6). The name decides the rate, so it is read from the whole text.
   // First match wins: places the offer leaves out, then its colleges, its exam bodies (exam fees only), then its universities.
-  const NOT_LISTED = /hku ?space|\bspace\b|\bscope\b|\bspeed\b|\bacca\b|cpa australia|shenzhen|macau|macao|affiliated|kindergarten|primary school|secondary school|特許公認|澳洲|深圳|澳門|附屬|同學會|校友會|中學|小學|幼稚園|(香港大學|港大|城大|城市大學)(專業)?進修|(理大|理工大學)專業/i;
+  const NOT_LISTED = /hku ?space|\bspace\b|\bscope\b|\bspeed\b|\bacca\b|cpa australia|shenzhen|macau|macao|affiliated|kindergarten|primary school|secondary|clinic|hospital|診所|醫院|特許公認|澳洲|深圳|澳門|附屬|同學會|校友會|中學|小學|幼稚園|(香港大學|港大|城大|城市大學)(專業)?進修|(理大|理工大學)專業|lipace|李嘉誠|guangzhou|beijing|shanghai|manchester|london|北京|上海|廣州|武漢|南京|西安|大連|天津|華中|華南|華東|台中|台北|中國科|首都大|京都大|成都大|lingnan (college|school)/i;
   const COLLEGES = [
     [/cuscs|cuhk ?scs|school of continuing (and |& )?(professional )?studies|(中大|中文大學)(專業)?進修/i, "CUHK School of Continuing and Professional Studies"],
     [/\bcie\b|college of international education|浸(會大學|大)國際學院/i, "HKBU CIE"], [/hkbu ?sce|school of continuing education|浸(會大學|大)持續教育/i, "HKBU SCE"],
     [/lingnan institute of further|lingnan.*\blife\b|\blife\b.*lingnan|嶺(南大學|大)持續進修/i, "Lingnan Institute of Further Education"],
     [/hkcc|(hong kong|hk) community college|香港專上學院/i, "HKCC"],
   ];
-  const EXAM_BODIES = [[/\bcfa\b/i, "CFA Institute exam"], [/hkicpa|institute of certified public accountants|會計師公會/i, "HKICPA exam"], [/\bhkma\b|(hong kong|hk) management association|管理專業協會/i, "HKMA exam"]];
+  const EXAM_BODIES = [[/\bcfa\b/i, "CFA Institute exam"], [/hkicpa|(hong kong|hk) institute of certified public accountants|(?:香港|(?<![\u4e00-\u9fff]))會計師公會/i, "HKICPA exam"], [/\bhkma\b|(hong kong|hk) management association|管理專業協會/i, "HKMA exam"]];
+  // Names shared with universities elsewhere count only in their Hong Kong form, or with nothing in front.
+  const zh = (n) => "(?:香港|(?<![\\u4e00-\\u9fff]))" + n;
   const UNIVERSITIES = [
-    [/cityu|city u(niversity)? of (hong kong|hk)|城市大學|城大/i, "CityU"], [/cuhk|chinese u(niversity)?\b|中文大學|中大/i, "CUHK"], [/hkbu|baptist u(niversity)?\b|浸會大學|浸大/i, "HKBU"],
-    [/hsuhk|hang seng university|恒生大學|恒大/i, "HSUHK"], [/hkust|university of science|科技大學|科大/i, "HKUST"], [/polyu|(hong kong|hk) polytechnic|理工大學|理大/i, "PolyU"],
-    [/hkmu|metropolitan university|都會大學|都大/i, "HKMU"], [/eduhk|education university|教育大學|教大/i, "EdUHK"], [/lingnan u(niversity)?\b|嶺南大學|嶺大/i, "Lingnan University"],
-    [/\bhku\b|university of (hong kong|hk)|香港大學|港大/i, "HKU"], [/\bvtc\b|vocational training council|職業訓練局/i, "VTC"], [/chu hai college|珠海學院/i, "Chu Hai College"],
+    [/cityu(?![a-z])|city u(niversity)? of (hong kong|hk)|城市大學|城大/i, "CityU"], [/cuhk|chinese u(niversity)?\b(?! of (?!hong kong|hk))|中文大學|中大/i, "CUHK"], [/hkbu|(^|hong kong |hk )baptist u(niversity)?\b|浸會大學|浸大/i, "HKBU"],
+    [/hsuhk|hang seng university|恒生大學|恒大/i, "HSUHK"], [new RegExp("hkust|(hong kong|hk) university of science|" + zh("科技大學") + "|科大", "i"), "HKUST"], [/polyu|(hong kong|hk) polytechnic|理大/i, "PolyU"], [new RegExp(zh("理工大學")), "PolyU"],
+    [new RegExp("hkmu|(^|hong kong |hk )metropolitan university|" + zh("都會大學") + "|都大", "i"), "HKMU"], [new RegExp("eduhk|(^|hong kong |hk )education university|education university of (hong kong|hk)|" + zh("教育大學") + "|教大", "i"), "EdUHK"], [/lingnan|嶺南大學|嶺大/i, "Lingnan University"],
+    [/\bhku\b|university of (hong kong|hk)|香港大學|港大/i, "HKU"], [/\bvtc\b|vocational training council|職業訓練局/i, "VTC"], [/chu hai|珠海學院/i, "Chu Hai College"],
   ];
   function schoolIn(t) {
     if (NOT_LISTED.test(t)) return null;
     const hit = (list) => { const m = list.find(([re]) => re.test(t)); return m ? m[1] : null; };
     const college = hit(COLLEGES); if (college) return { name: college };
-    const body = hit(EXAM_BODIES); if (body) return /exam|考試|試費/i.test(t) && !/course|class|prep|review|課程|補習/i.test(t) ? { name: body, exam: true } : null;
+    const body = hit(EXAM_BODIES); if (body) return /exam|考試|試費/i.test(t) && !/course|class|prep|review|books?\b|notes?\b|tutor|training|bootcamp|lesson|seminar|mock|workshop|課程|補習|溫習|班|書|筆記|講座/i.test(t) ? { name: body, exam: true } : null;
     const uni = hit(UNIVERSITIES); return uni ? { name: uni } : null;
   }
 
@@ -164,7 +166,7 @@
     if (HOTEL.test(t) && !STAY.test(t) && !overseas && !/flight|機票/i.test(t)) { out.category = "hoteldining"; out.found.push("category"); }
     else for (const [re, c] of CATS) if (re.test(t)) { if (!out.category || c === "tax" || c === "tuition" || (c === "dining" && out.category !== "supermarket")) out.category = c; break; }
     const school = schoolIn(t);
-    if (school && !merch && (out.category === "tuition" || school.exam || /\bcourse\b|課程|semester|學期/i.test(t))) { out.category = "tuition"; out.merchant = school.name; }
+    if (school && !merch && (out.category === "tuition" || (!out.category && school.exam))) { out.category = "tuition"; out.merchant = school.name; }
     if (out.category === "tuition" && /繳費靈|\bpps\b/i.test(t)) delete out.payment; // PPS isn't Hang Seng e-Banking
     // a name nothing above knows: keep it as the merchant, and call it dining if it reads like a restaurant
     if (!out.merchant) {
