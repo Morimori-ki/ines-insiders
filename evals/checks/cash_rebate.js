@@ -21,7 +21,7 @@ function check(caseId, label, ok, detail) {
 }
 
 for (const c of set.cases) {
-  const settings = Object.assign({ mileValue: 0.1 }, c.settings || {});
+  const settings = Object.assign({}, c.settings || {});
   const res = E.recommend(rules, c.purchase, c.wallet || set.wallet, c.history || [], settings);
   const by = Object.fromEntries(res.map((r) => [r.card, r]));
   const x = c.expect;
@@ -36,6 +36,7 @@ for (const c of set.cases) {
   for (const [card, v] of Object.entries(x.net || {})) {
     check(c.id, "net " + card, by[card] && Math.abs(by[card].net - v) <= TOL, "want " + v + " got " + (by[card] && by[card].net));
   }
+  for (const [card, v] of Object.entries(x.units || {})) check(c.id, "units " + card, by[card] && Math.abs(by[card].units - v) <= TOL, "want " + v + " got " + (by[card] && by[card].units));
   for (const [card, text] of Object.entries(x.warning || {})) {
     check(c.id, "warning " + card, by[card] && by[card].warnings.some((w) => w.includes(text)), JSON.stringify(by[card] && by[card].warnings));
   }
@@ -45,6 +46,49 @@ for (const c of set.cases) {
     check(c.id, "settlement better", sc && sc.better === x.settlement.better, JSON.stringify(sc));
     check(c.id, "settlement saving", sc && Math.abs(sc.saving - x.settlement.saving) <= TOL, JSON.stringify(sc));
   }
+}
+
+// Each card keeps its own bank's rates (Ines, 26 Dec 2026: "do not mix it up"). Typed here from the bank and Cathay pages, never read from rules.json:
+// card: [reward unit, units that make HK$1 in cash (0 = no cash rate), units that make 1,000 miles (0 = can't be converted)]
+const RATES = {
+  "hsbc-red": ["RC", 1, 100], "hsbc-vs": ["RC", 1, 100], "hsbc-premier": ["RC", 1, 100], // $1 = 10 miles
+  "hs-cuhk": ["FUN", 1, 0],
+  "citi-pm": ["MILE", 205 / 12, 1000], // counted in miles: 12 points = 1 mile, 205 points = HK$1
+  "citi-rewards": ["CPT", 270, 15000], // 15 points = 1 mile, 270 points = HK$1
+  "dbs-black": ["DBSB", 1, 48], "dbs-eminent-vs": ["DBSE", 1, 72], "dbs-eminent-pt": ["DBSE", 1, 72],
+  "sc-cathay": ["CXM", 0, 1000], "sc-simply": ["SCC", 1, 0],
+};
+for (const c of rules.cards) {
+  const want = RATES[c.id], u = rules.units[c.unit] || {};
+  if (!check("rates", c.id + " is pinned", !!want)) continue;
+  check("rates", c.id + " reward", c.unit === want[0], c.unit);
+  check("rates", c.id + " cash", want[1] ? Math.abs(1 / u.cash - want[1]) < 0.001 : !u.cash, String(u.cash));
+  check("rates", c.id + " miles", want[2] ? Math.abs(1000 / u.miles - want[2]) < 0.001 : !u.miles, String(u.miles));
+  check("rates", c.id + " HK$ value", Math.abs(E.unitValue(rules, c.unit) - (want[1] ? 1 / want[1] : 0)) < 1e-6);
+}
+
+// Tax offers pay by tier and need other spending too; a reached rate keeps paying (found by the independent review, 26 Dec 2026)
+{
+  const T = (card, regs, hist, p) => E.targetsFor(promos, hist, [card], regs, Object.assign({ date: "2026-12-26" }, p), rules);
+  const h = (amount, category) => ({ date: "2026-12-05", card: "hsbc-red", amount, category }), hs = { "hs-visa-tax-2026": "2026-11-25" }, hk = { "hsbc-tax-2026": "2026-11-25" };
+  for (const [amount, want] of [[10000, 80], [50000, 150], [100000, 250], [200000, 350], [300000, 700]]) {
+    const g = T("hs-cuhk", hs, [], { amount, category: "tax" })[0].gain;
+    check("tax-tiers", "Hang Seng " + amount, g.units === want && g.needs.left === 5000 && g.kind === "share", JSON.stringify(g));
+  }
+  for (const [amount, want] of [[30000, 50], [50000, 100], [75000, 150], [100000, 300], [200000, 400]]) {
+    const g = T("hsbc-red", hk, [h(15000, "shopping")], { amount, category: "tax" })[0].gain;
+    check("tax-tiers", "HSBC " + amount + ", other spending met", g.units === want && !g.needs && g.kind === "complete", JSON.stringify(g));
+  }
+  // 50,000 paid earlier ($100) + 50,000 now = the 100,000 tier ($300): this payment adds $200
+  const add = T("hsbc-red", hk, [h(15000, "shopping"), h(50000, "tax")], { amount: 50000, category: "tax" }).find((t) => t.req === "tax30k");
+  check("tax-tiers", "second payment adds the difference", add && add.gain.units === 200, JSON.stringify(add && add.gain));
+  // HK$16,000 logged: the 3% is certain (1,000 x 3% = 30), the 5% still depends on HK$30,000
+  const w = T("hsbc-red", { "hsbc-winter-2026": "2026-12-01" }, [h(16000, "shopping")], { amount: 1000, category: "dining" });
+  const g3 = w.find((t) => t.req === "t15k"), g5 = w.find((t) => t.req === "t30k");
+  check("reached-rate", "3% certain", g3 && g3.gain.units === 30 && g3.gain.reached, JSON.stringify(g3));
+  check("reached-rate", "5% still open", g5 && g5.gain.units === 50 && !g5.gain.reached, JSON.stringify(g5));
+  const n = E.recommend(rules, { date: "2026-12-26", amount: 500, category: "dining" }, ["dbs-eminent-vs"], [], { registrations: { "dbs-eminent-2026": "2026-12-01" } })[0];
+  check("registered", "no 'needs registration' note once registered", !n.notes.some((x) => /needs registration/.test(x)), n.notes.join(" "));
 }
 
 for (const c of set.promoCases) {
@@ -64,7 +108,7 @@ for (const c of set.promoCases) {
 
 let moBest = 0, moBestTotal = 0;
 for (const c of set.merchantCases || []) {
-  const settings = { mileValue: 0.1, promos, registrations: c.registrations || {} };
+  const settings = { promos, registrations: c.registrations || {} };
   const res = E.recommend(rules, c.purchase, set.wallet, c.history || [], settings);
   const by = Object.fromEntries(res.map((r) => [r.card, r]));
   const x = c.expect;
@@ -77,7 +121,7 @@ for (const c of set.merchantCases || []) {
 
 let credOk = 0, credTotal = 0;
 for (const c of set.creditCases || []) {
-  const r = E.predictCredited(rules, c.history, { mileValue: 0.1 }, c.card, c.from, c.to);
+  const r = E.predictCredited(rules, c.history, {}, c.card, c.from, c.to);
   for (const [k, v] of Object.entries(c.expect)) {
     credTotal++;
     const got = k === "items" ? JSON.stringify(r.items.map((i) => i.credited)) : r[k];
@@ -264,7 +308,7 @@ check("DBS terms ended", "one ended line per rate, for the latest terms", E.reco
 
   // 8. Hang Seng CUHK block-carry: 5 x HK$50 TamJai = $1 credited
   const tamjai5 = Array.from({ length: 5 }, (_, i) => ({ date: "2026-12-0" + (i + 1), card: "hs-cuhk", amount: 50, merchant: "TamJai", category: "dining" }));
-  const cuhk5 = E.predictCredited(rules, tamjai5, { mileValue: 0.1 }, "hs-cuhk", "2026-12-01", "2026-12-31");
+  const cuhk5 = E.predictCredited(rules, tamjai5, {}, "hs-cuhk", "2026-12-01", "2026-12-31");
   check("Hang Seng CUHK block-carry", "5 x HK$50 TamJai credits $1", cuhk5.credited === 1 && cuhk5.exact === 1, JSON.stringify(cuhk5));
 
   // 9. HSBC RYC 2026 missing merchants + 2027 GOURMET split
@@ -274,9 +318,9 @@ check("DBS terms ended", "one ended line per rate, for the latest terms", E.reco
   check("RYC 2026 Home FRESH", "36 RC", Math.abs(rycFresh.units - 36) < 0.01, "got " + rycFresh.units);
 
   // 10. SC Cathay block-carry & SC Simply Cash floor-cent
-  const sc2 = E.predictCredited(rules, [{ date: "2026-12-01", card: "sc-cathay", amount: 3 }, { date: "2026-12-02", card: "sc-cathay", amount: 3 }], { mileValue: 0.1 }, "sc-cathay", "2026-12-01", "2026-12-31");
+  const sc2 = E.predictCredited(rules, [{ date: "2026-12-01", card: "sc-cathay", amount: 3 }, { date: "2026-12-02", card: "sc-cathay", amount: 3 }], {}, "sc-cathay", "2026-12-01", "2026-12-31");
   check("SC Cathay block-carry", "two HK$3 txns credit 1 mile", sc2.credited === 1, JSON.stringify(sc2));
-  const scSimple = E.predictCredited(rules, [{ date: "2026-12-01", card: "sc-simply", amount: 1 }], { mileValue: 0.1 }, "sc-simply", "2026-12-01", "2026-12-31");
+  const scSimple = E.predictCredited(rules, [{ date: "2026-12-01", card: "sc-simply", amount: 1 }], {}, "sc-simply", "2026-12-01", "2026-12-31");
   check("SC Simply Cash floor-cent", "HK$1 x 1.5% rounds down to $0.01", Math.abs(scSimple.credited - 0.01) < 0.001, JSON.stringify(scSimple));
 
   // 11. Parser fixes: On Yasai, Sportshouse (運動家), 24/7 Fitness, 1010 bill, K11 MUSEA, upcoming 12/29

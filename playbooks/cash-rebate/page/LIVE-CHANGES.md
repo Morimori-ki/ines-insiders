@@ -2,6 +2,10 @@
 
 `page/dist/index.html` is a copy of the live Ines finance page (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685859-06c2` on 19 Dec 2026, and to `1797742008-d71c` on 20 Dec 2026 for the cha chaan teng restyle and its UX review fixes; `1798032541-19b0` on 23 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
+## 26 Dec 2026: plain words in "How this is worked out"
+
+Short rows (name, how it's counted, result) replace the bullet paragraphs. Standard Chartered Cathay shows miles only. Transfer terms come last under every calculation. PayMe's top-up fee has its own row. FX fees sit under the miles line. Offer rows say which reward they are and what the amount is a share of. Wallet shows Travel Guru and Citi Rewards limits in RewardCash and points, as the banks state them. Words are set in `plain()`, `UNITS` and `how()`. Numbers changed only for Citi e-wallet top-ups, PayMe's fee and Cathay's HK$ estimate (removed).
+
 ## 12 Dec 2026
 
 ### New: Expenses tab (agent build #4)
@@ -103,3 +107,7 @@
 ## 26 Dec 2026 (Claude · PR #24 with PR #26 inside)
 
 - "Claude lunch", "bupa clinic" and "fresh fish market" are read as what they are. The tip for offers with a spend target says "could then earn up to HK$X, if you reach the HK$Y spend target". UX review: project files `ux-design/reviews/finance-gemini-2026-12-26/`.
+
+## 26 Dec 2026 (Claude · PR #27)
+
+- Wallet: "Last statement date" with a calendar replaces the day-of-month list. "How this is worked out" shows points and miles step by step. HK$ values use each bank's own cash rate, and a "Best for cash / Best for miles" switch changes the ranking. UX review: project files `ux-design/reviews/finance-statement-2026-12-26/`.

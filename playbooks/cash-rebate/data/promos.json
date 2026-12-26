@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26k",
+  "version": "2026-12-26l",
   "verifiedOn": "2026-12-26",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -446,6 +446,8 @@
           "onlyCategory": [
             "tax"
           ],
+          "needs": "retail15k",
+          "tiers": [[30000, 50], [50000, 100], [75000, 150], [100000, 300], [200000, 400]],
           "reward": {
             "units": 50,
             "unit": "RC"
@@ -1357,6 +1359,8 @@
           "onlyCategory": [
             "tax"
           ],
+          "needs": "retail5k",
+          "tiers": [[10000, 80], [50000, 150], [100000, 250], [200000, 350], [300000, 700]],
           "reward": {
             "units": 80,
             "unit": "FUN"

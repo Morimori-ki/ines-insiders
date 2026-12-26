@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26v",
+  "version": "2026-12-26y",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -347,6 +347,7 @@
           },
           "cap": {
             "spend": 16666.67,
+            "reward": 500,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +3%"
@@ -392,6 +393,7 @@
           },
           "cap": {
             "spend": 30000,
+            "reward": 1200,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -436,6 +438,7 @@
           },
           "cap": {
             "spend": 36666.67,
+            "reward": 2200,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +6%"
@@ -1838,6 +1841,7 @@
           },
           "cap": {
             "spend": 16666.67,
+            "reward": 500,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +3%"
@@ -1883,6 +1887,7 @@
           },
           "cap": {
             "spend": 30000,
+            "reward": 1200,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -1927,6 +1932,7 @@
           },
           "cap": {
             "spend": 36666.67,
+            "reward": 2200,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +6%"
@@ -2127,13 +2133,6 @@
           ],
           "rate": 0,
           "label": "Tax (IRD), bills, utilities and insurance earn no miles"
-        },
-        {
-          "payment": [
-            "ewallet_topup"
-          ],
-          "rate": 0,
-          "label": "E-wallet top-ups: treated as no miles, because Citi's terms don't say"
         },
         {
           "payment": [
@@ -4444,6 +4443,7 @@
           },
           "cap": {
             "spend": 16666.67,
+            "reward": 500,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +3%"
@@ -4489,6 +4489,7 @@
           },
           "cap": {
             "spend": 30000,
+            "reward": 1200,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -4533,6 +4534,7 @@
           },
           "cap": {
             "spend": 36666.67,
+            "reward": 2200,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +6%"
@@ -6497,9 +6499,10 @@
           },
           "cap": {
             "spend": 15971.83,
+            "reward": 113400,
             "per": "statement",
             "pool": "citi-rw",
-            "label": "Extra points, counted as 8.1X shopping"
+            "label": "Extra shopping and mobile points"
           },
           "sources": [
             "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
@@ -6515,6 +6518,9 @@
           "label": "Apple Pay, Google Pay or Samsung Pay in Hong Kong 2.7X",
           "rate": 1.7,
           "when": {
+            "notPayment": [
+              "ewallet_topup"
+            ],
             "mobile": true,
             "region": [
               "hk"
@@ -6525,10 +6531,11 @@
           },
           "cap": {
             "spend": 15971.83,
+            "reward": 113400,
             "per": "statement",
             "pool": "citi-rw",
             "weight": 0.23943661971830987,
-            "label": "Extra points, counted as 8.1X shopping"
+            "label": "Extra shopping and mobile points"
           },
           "sources": [
             "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
@@ -6560,13 +6567,6 @@
           ],
           "rate": 1,
           "label": "Octopus auto top-up: counted at the basic point only (Citi's terms exclude it from extra points)"
-        },
-        {
-          "payment": [
-            "ewallet_topup"
-          ],
-          "rate": 0,
-          "label": "E-wallet top-ups: treated as no points, because Citi's terms don't say"
         },
         {
           "payment": [
@@ -6889,6 +6889,21 @@
   "fees": {
     "dccMarkup": 0.03,
     "dccNote": "DCC (letting an overseas merchant charge you in HKD) adds the merchant's conversion markup, typically 1.5%–4% (HKMA), plus the card's 1% cross-border fee. 3% is used unless you change it.",
+    "walletTopup": {
+      "payme": {
+        "label": "PayMe top-up fee",
+        "rate": 0.012,
+        "free": [
+          "hsbc-red",
+          "hsbc-vs",
+          "hsbc-premier"
+        ],
+        "note": "PayMe charges 1.2% to top up, or to pay a friend, from a card that isn't HSBC's. Paying a shop is free.",
+        "sources": [
+          "https://payme.hsbc.com.hk/files/PayMe-Fee-Schedule-TC.pdf"
+        ]
+      }
+    },
     "networkSpread": {
       "Visa": {},
       "Mastercard": {}
@@ -6929,14 +6944,5 @@
         "guru": "GURU: 6% extra overseas"
       }
     }
-  },
-  "mileValue": {
-    "default": 0.1,
-    "basis": "assumption",
-    "note": "We found no bank that says what a mile is worth when you spend it. HK$0.10 is this app's estimate, and it equals HSBC's own choice of HK$1 or 10 miles. Change it to what your flights are worth.",
-    "sources": [
-      "https://av.sc.com/hk/content/docs/hk-amtd-tnc.pdf"
-    ],
-    "sourceNote": "Standard Chartered charges HK$0.1 for each mile taken back on its Asia Miles time deposit (clause 5, from 1 Dec 2026). A penalty, not a value when spent."
   }
 }

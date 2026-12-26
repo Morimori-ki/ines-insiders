@@ -32,7 +32,7 @@
     [/\bmaxim('?s)?\b|美心/i, "Maxim's", "dining"], [/foodpanda/i, "foodpanda", "dining", "online"], [/\bkeeta/i, "Keeta", "dining", "online"], [/deliveroo/i, "Deliveroo", "dining", "online"],
     [/wellcome|惠康/i, "Wellcome", "supermarket"], [/park ?n ?shop|百佳/i, "ParknShop", "supermarket"], [/\baeon|永旺/i, "AEON", "supermarket"], [/\byata\b|一田/i, "YATA", "supermarket"],
     [/city'?super/i, "city'super", "supermarket"], [/\bfusion\b|\btaste\b/i, "Fusion/Taste", "supermarket"], [/759 ?(store|阿信屋)|阿信屋|(?<![\d.,])759(?![\d.,]).*\d|\d.*\D759(?![\d.,])/i, "759 Store", "supermarket"], [/hktv ?mall/i, "HKTVmall", "shopping", "online"],
-    [/uniqlo/i, "Uniqlo", "shopping"], [/\bmuji|無印/i, "MUJI", "shopping"], [/\bikea/i, "IKEA", "shopping"], [/sephora/i, "Sephora", "shopping"], [/decathlon/i, "Decathlon", "shopping"],
+    [/uniqlo/i, "Uniqlo", "shopping"], [/\bzara\b/i, "Zara", "shopping"], [/\bh\s?&\s?m\b/i, "H&M", "shopping"], [/harvey nichols/i, "Harvey Nichols", "shopping"], [/massimo dutti/i, "Massimo Dutti", "shopping"], [/\bmuji|無印/i, "MUJI", "shopping"], [/\bikea/i, "IKEA", "shopping"], [/sephora/i, "Sephora", "shopping"], [/decathlon/i, "Decathlon", "shopping"],
     [/fortress|豐澤/i, "Fortress", "shopping"], [/broadway ?cinema|百老[滙匯]電影/i, "Broadway Cinema", "entertainment"], [/broadway|百老[滙匯]/i, "Broadway", "shopping"], [/mannings|萬寧/i, "Mannings", "shopping"], [/watsons|屈臣氏/i, "Watsons", "shopping"],
     [/3coins/i, "3COINS", "shopping"], [/log-?on/i, "Log-On", "shopping"], [/wing ?on travel|永安旅[遊游]/i, "Wing On Travel", "travel"], [/wing ?on|永安/i, "Wing On", "shopping"], [/go24 ?fitness|\bgo24\b/i, "Go24 Fitness", "shopping"],
     [/price\.com(?:\.hk)?/i, "Price.com", "shopping", "online"], [/japan home(?: centre| center)?|\bjhc\b|日本城/i, "Japan Home Centre", "shopping"],
@@ -203,6 +203,7 @@
     else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
     else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
     else if (/(online|e)[- ]?banking|網上理財|網上銀行|電子銀行|bill ?pay|繳費靈|\bpps\b/i.test(t)) out.payment = "billpay";
+    if (out.payment === "ewallet_topup" && /\bpayme\b/i.test(t)) out.wallet = "payme";
     if (/apple ?pay|google ?pay|samsung ?pay/i.test(t)) out.mobile = true;
     if (!out.payment && /apple ?pay|google ?pay|samsung ?pay|card|碌卡|信用卡/i.test(t)) out.payment = "card";
 

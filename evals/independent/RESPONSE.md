@@ -65,3 +65,7 @@ The reviewer sorted the disagreements. 18 rows were the reviewer's own errors, f
 ## After the fixes
 - Own evals: **242/242 checks**, 43 cases, best card 27/27.
 - Blind set: every remaining disagreement is either reviewer error or an unpublished term, listed above.
+
+## 26 Dec 2026: rewards count at the bank's cash rate
+
+The blind set values miles at HK$0.10. Since 26 Dec 2026 Ines wants each bank's own cash rate, so its Citi figures now differ by 12/205 ÷ 0.10 = 0.585. Example: M05 expects HK$37.50; 375 miles = 4,500 points ÷ 205 = HK$21.95. The set is kept unchanged as evidence.

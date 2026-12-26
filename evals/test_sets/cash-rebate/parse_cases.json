@@ -403,6 +403,22 @@
         "payment": "octopus",
         "amount": 500
       }
+    },
+    {
+      "text": "zara 1000",
+      "expect": {
+        "merchant": "Zara",
+        "category": "shopping",
+        "amount": 1000
+      }
+    },
+    {
+      "text": "H&M 299",
+      "expect": {
+        "merchant": "H&M",
+        "category": "shopping",
+        "amount": 299
+      }
     }
   ]
 }
