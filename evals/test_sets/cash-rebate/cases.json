@@ -160,7 +160,7 @@
           "hsbc-vs": 9.6,
           "citi-pm": 7.5,
           "hsbc-red": 2.4,
-          "hs-cuhk": 2
+          "hs-cuhk": 2.4
         }
       }
     },
@@ -213,7 +213,7 @@
           "citi-pm": 10,
           "hsbc-red": 3.2,
           "hsbc-vs": 3.2,
-          "hs-cuhk": 3
+          "hs-cuhk": 3.2
         }
       }
     },
@@ -645,7 +645,7 @@
       },
       "expect": {
         "net": {
-          "hs-cuhk": 28
+          "hs-cuhk": 28.92
         }
       }
     },
@@ -3031,7 +3031,7 @@
     },
     {
       "id": "black-mop-crossing",
-      "why": "A pataca purchase can't reach the goal, so nothing is lifted: DBS$60 = 125, less 97.50",
+      "why": "DBS Black Conversion Rates cl. 1(a): MOP earns local 2X (DBS$40 = HK$83.33), less 1.95% FX fee (HK$97.50) = -14.17",
       "wallet": [
         "dbs-black"
       ],
@@ -3049,7 +3049,7 @@
       },
       "expect": {
         "net": {
-          "dbs-black": 27.5
+          "dbs-black": -14.17
         }
       },
       "history": [
@@ -3882,7 +3882,8 @@
       "id": "hsbc-winter-unregistered",
       "why": "Not registered: alert to register and count nothing",
       "date": "2026-12-09",
-      "registrations": {},
+      "registrations": {
+      },
       "history": [
         {
           "date": "2026-12-03",
@@ -3973,8 +3974,11 @@
       "id": "ryc-2027-reminder",
       "why": "RYC 2027 needs a new registration",
       "date": "2026-12-09",
-      "registrations": {},
-      "history": [],
+      "registrations": {
+      },
+      "history": [
+
+      ],
       "expect": {
         "alert": {
           "hsbc-ryc-2027": "Register"
@@ -4213,7 +4217,8 @@
     {
       "id": "hs-fortress-not-registered",
       "why": "Not registered: the +$200 is shown as 'if you register' but not counted (Fortress/豐澤 is an RYC appliance merchant, so VS earns 1.6%)",
-      "registrations": {},
+      "registrations": {
+      },
       "purchase": {
         "date": "2026-12-09",
         "merchant": "Fortress 豐澤",
@@ -4373,7 +4378,8 @@
     {
       "id": "xiaomi-ended",
       "why": "HSBC × Xiaomi instant discount ended 13 Dec 2026: HK$7,500 at Xiaomi on 14 Dec gets no discount; VS/Red 0.4% = HK$30, Citi HK$8/mile = 937.5 miles = HK$93.75",
-      "registrations": {},
+      "registrations": {
+      },
       "purchase": {
         "date": "2026-12-14",
         "amount": 7500,
@@ -4430,7 +4436,8 @@
     {
       "id": "k11-musea-16k",
       "why": "HK$16,000 at K11 MUSEA on Visa Signature earns 100 + 600 = 700 K Dollars (tiers add up). K Dollars are shown, not ranked: VS still nets 0.4% = HK$64; Citi's HK$8/mile (2,000 miles = HK$200) wins",
-      "registrations": {},
+      "registrations": {
+      },
       "purchase": {
         "date": "2026-12-10",
         "merchant": "K11 MUSEA",
@@ -4451,7 +4458,8 @@
     {
       "id": "k11-musea-same-day",
       "why": "HK$3,500 earlier the same day on VS already paid the HK$3,000 tier (100); another HK$12,000 takes the day to HK$15,500 and adds only the HK$15,000 tier: 600",
-      "registrations": {},
+      "registrations": {
+      },
       "history": [
         {
           "date": "2026-12-10",
@@ -4476,7 +4484,8 @@
     {
       "id": "k11-musea-next-day",
       "why": "Yesterday's HK$3,500 doesn't count today: HK$3,000 today earns the HK$3,000 tier again (100)",
-      "registrations": {},
+      "registrations": {
+      },
       "history": [
         {
           "date": "2026-12-09",
@@ -4501,7 +4510,8 @@
     {
       "id": "k11-artmall-2k",
       "why": "HK$2,000 at K11 Art Mall reaches only the HK$1,800 tier: 50 K Dollars; Red is Mastercard so gets none",
-      "registrations": {},
+      "registrations": {
+      },
       "purchase": {
         "date": "2026-12-10",
         "merchant": "K11 Art Mall",
@@ -4978,7 +4988,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 7000,
@@ -4998,7 +5010,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 3000,
@@ -5017,7 +5031,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 1040,
@@ -5043,7 +5059,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 200,
@@ -5068,7 +5086,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 800,
@@ -5093,7 +5113,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 150,
@@ -5119,7 +5141,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 20000,
@@ -5139,7 +5163,9 @@
       "registrations": {
         "hsbc-winter-2026": "2026-11-27"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 7000,
@@ -5165,7 +5191,9 @@
       "registrations": {
         "hs-winter-2026": "2026-12-09"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 8000,
@@ -5184,7 +5212,9 @@
       "registrations": {
         "hs-winter-2026": "2026-12-09"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 200,
@@ -5203,7 +5233,9 @@
       "registrations": {
         "hs-winter-2026": "2026-12-09"
       },
-      "history": [],
+      "history": [
+
+      ],
       "purchase": {
         "date": "2026-12-19",
         "amount": 600,

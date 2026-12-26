@@ -169,7 +169,11 @@
       if (x.l.rule) ruleAmt[x.l.rule] = n;
       allocations.push({ poolKey: x.key, spend: n });
     }
-    if (tightest) warnings.push("Only HK$" + round2(amt).toLocaleString("en-US") + " of this purchase earns" + (Object.keys(ruleAmt).length ? " the basic rate" : "") + ": " + (tightest.payment.includes("octopus") ? "e-wallets and Octopus top-ups" : "e-wallets") + " stop earning after HK$" + tightest.spend.toLocaleString("en-US") + " a month.");
+    if (tightest) {
+      const what = tightest.payment.includes("billpay") ? "online bill payments" : tightest.payment.includes("octopus") ? "e-wallets and Octopus top-ups" : "e-wallets";
+      const period = tightest.per === "statement" ? " a statement cycle" : " a month";
+      warnings.push("Only HK$" + round2(amt).toLocaleString("en-US") + " of this purchase earns" + (Object.keys(ruleAmt).length ? " the basic rate" : "") + ": " + what + " stop earning after HK$" + tightest.spend.toLocaleString("en-US") + period + ".");
+    }
 
     if (ex) {
       const r = ex.rate || 0;
@@ -225,13 +229,14 @@
         }
         // Some banks credit bonuses per transaction in whole units, dropping the fraction.
         const u = r.roundDown ? Math.floor(eligible * r.rate) : eligible * r.rate;
-        const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolUse: (r.roundDown ? u / r.rate : eligible) * weight, poolKey, capLeft, cap: r.cap };
+        const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolUse: (r.roundDown ? u / r.rate : eligible) * weight, poolKey, capLeft, cap: r.cap, priority: r.priority || 0, roundNearest: !!r.roundNearest };
         assumed(r);
         if (r.capUnknown) warnings.push(r.label + ": HSBC does not publish a cap. Check your statement.");
         if (r.condition) notes.push(r.label + ": " + r.condition + ".");
         if (r.needsRegistration) notes.push(r.label + " needs registration.");
         const g = r.group || r.id;
-        if (!groups[g] || cand.units > groups[g].units) groups[g] = cand;
+        const prev = groups[g];
+        if (!prev || cand.priority > prev.priority || (cand.priority === prev.priority && cand.units > prev.units)) groups[g] = cand;
       }
       for (const c of Object.values(groups)) {
         units += c.units;
@@ -250,7 +255,7 @@
     const tips = (card.tips || []).filter((t) => matches(t.when, p, ctx) && !(t.to && date > t.to)).map((t) => t.text);
 
     // What the bank actually credits for this purchase (whole units, carry-over, rounding).
-    const cr = creditFor(card, lines, ctx.acc || {});
+    const cr = creditFor(card, lines, ctx.acc || {}, date);
 
     const valueUnits = card.crediting && card.crediting.basis === "floor" ? cr.credited : units;
     const value = valueUnits * unitValue(rules, card.unit, mileValue);
@@ -288,10 +293,11 @@
   // Crediting rules (rules.json card.crediting):
   //  "block-carry": whole units per line; the leftover fraction carries to the next purchase
   //                 (HSBC: $1 RC per full HK$250, remainder carried; each multiplier line separately)
-  //  "floor":       whole units per line, fractions dropped (Hang Seng)
+  //  "floor":       whole units per line, fractions dropped
+  //  "floor-cent":  rounded down to the nearest 1 cent per line (SC Simply Cash)
   //  "round-points": total rounded to the nearest whole point, where points = units x pointsPerUnit (Citi: 12 per mile)
   //  none:          exact
-  function creditFor(card, lines, acc) {
+  function creditFor(card, lines, acc, date) {
     const c = card.crediting || {};
     const out = { credited: 0, lines: [], updates: [] };
     if (c.basis === "round-points") {
@@ -306,13 +312,20 @@
       const id = l.id || "excl";
       const exact = l.units || 0;
       let got = exact;
-      if (c.basis === "block-carry") {
+      if (l.roundNearest) {
+        const key = card.id + ":" + id + ":" + (date ? DAY(date).slice(0, 7) : "m");
+        const a = acc[key] || { exact: 0, credited: 0 };
+        got = Math.round(a.exact + exact) - a.credited;
+        out.updates.push({ key, exact, credited: got });
+      } else if (c.basis === "block-carry") {
         const key = card.id + ":" + id;
         const a = acc[key] || { exact: 0, credited: 0 };
         got = Math.floor(a.exact + exact + 1e-9) - a.credited;
         out.updates.push({ key, exact, credited: got });
       } else if (c.basis === "floor") {
         got = Math.floor(exact + 1e-9);
+      } else if (c.basis === "floor-cent") {
+        got = Math.floor(exact * 100 + 1e-9) / 100;
       }
       out.lines.push({ id, label: l.label, exact, credited: got });
       out.credited += got;
@@ -401,33 +414,106 @@
   // Returns the extra this purchase earns from one merchant offer on one card, given earlier purchases.
   // Types: perTxnTier (one-off amount per single purchase tier), pctThreshold (% once total spend passes
   // a threshold, optional weekend extra), tieredCumulative (% by total-spend tier, capped), instantDiscount (HK$ off).
-  function merchantOfferFor(mo, card, p, history, regDate, rules0) {
+  function merchantOfferFor(mo, card, p0, history, regDate, rules0) {
+    const p = settled(p0);
     const date = DAY(p.date);
     if (!merchantHit(p.merchant, mo.merchant)) return null;
+    if (mo.notMerchant && merchantHit(p.merchant, mo.notMerchant)) return null;
     if (!mo.cards.includes(card.id)) return null;
     if (date < mo.period.from || date > mo.period.to) return null;
     if (["ewallet", "ewallet_topup", "octopus", "billpay"].includes(p.payment)) return null;
+    if (!mo.anyRegion && (p.region !== "hk" || p.currency !== "hkd")) return null;
     if (mo.channel && p.channel !== mo.channel) return null;
     const reg = mo.register || {};
     const registered = !reg.required || !!regDate;
-    const since = reg.required && reg.beforeSpend ? (regDate || date) : mo.period.from;
-    const prior = (history || []).map(norm).filter((t) => mo.cards.includes(t.card) && DAY(t.date) >= mo.period.from && DAY(t.date) >= since && DAY(t.date) <= date && t !== p &&
-      merchantHit(t.merchant, mo.merchant) && !["ewallet", "ewallet_topup", "octopus", "billpay"].includes(t.payment) && (!mo.minTxn || t.amount >= mo.minTxn) &&
-      (!mo.perCard || t.card === card.id));
     const out = { id: mo.id, title: mo.title, unit: mo.unit, units: 0, hkd: 0, registered, hint: null, credit: mo.credit || null };
+    if (reg.required && reg.beforeSpend && regDate && date < regDate) {
+      out.hint = "Spend before your registration date (" + regDate + ") doesn't count for " + mo.title + ".";
+      return out;
+    }
+    const since = reg.required && reg.beforeSpend ? (regDate || date) : mo.period.from;
+    const cardsById = rules0 && rules0.cards ? Object.fromEntries(rules0.cards.map((c) => [c.id, c])) : {};
+    const netOf = (cId) => (cardsById[cId] && cardsById[cId].network) || card.network;
+    const allPrior = (history || []).map((t) => settled(norm(t))).filter((t) => mo.cards.includes(t.card) && DAY(t.date) >= mo.period.from && DAY(t.date) >= since && DAY(t.date) <= date && t !== p0 &&
+      merchantHit(t.merchant, mo.merchant) && !["ewallet", "ewallet_topup", "octopus", "billpay"].includes(t.payment) &&
+      (mo.anyRegion || (t.region === "hk" && t.currency === "hkd")) && (!mo.channel || t.channel === mo.channel) && (!mo.minTxn || t.amount >= mo.minTxn));
+    const prior = mo.perCard ? allPrior.filter((t) => t.card === card.id) : allPrior;
     if (mo.minTxn && p.amount < mo.minTxn) { out.hint = "Purchases under HK$" + mo.minTxn + " don't count for " + mo.title + "."; return out; }
 
+    // Helper: total reward earned by a list of transactions under pctThreshold or tieredCumulative.
+    const totalForList = (txns) => {
+      const cum = txns.reduce((a, t) => a + t.amount, 0);
+      if (mo.type === "pctThreshold") {
+        if (cum < mo.threshold) return 0;
+        let u = Math.min(mo.capUnits, cum * mo.rate);
+        if (mo.weekend) {
+          const wk = txns.filter((t) => mo.weekend.days.includes(new Date(DAY(t.date) + "T00:00:00Z").getUTCDay())).reduce((a, t) => a + t.amount, 0);
+          u += Math.min(mo.weekend.capUnits, wk * mo.weekend.rate);
+        }
+        return u;
+      }
+      if (mo.type === "tieredCumulative") {
+        let v = 0; for (const tr of mo.tiers) if (cum >= tr.min) v = Math.min(tr.rate * cum, tr.capUnits); return v;
+      }
+      return 0;
+    };
+
     if (mo.type === "perTxnTier" || mo.type === "instantDiscount") {
+      const tierReward = (amt, net, usedSet) => {
+        let u = 0, h = 0; const hit = [];
+        for (const tr of mo.tiers) {
+          if (amt < tr.min || (tr.max && amt > tr.max)) continue;
+          if (tr.network && tr.network !== net) continue;
+          if (mo.eachTierOnce && usedSet.has(tr.id)) continue;
+          hit.push(tr.id);
+          if (tr.hkd) h += tr.hkd; else u += tr.units;
+        }
+        return { u, h, hit };
+      };
       const used = new Set();
       let paid = 0;
-      for (const t of prior) for (const tr of mo.tiers) if (t.amount >= tr.min && (!tr.max || t.amount <= tr.max) && (!tr.network || tr.network === card.network) && !(mo.eachTierOnce && used.has(tr.id))) { used.add(tr.id); paid += tr.units || 0; }
-      for (const tr of mo.tiers) {
-        if (p.amount < tr.min || (tr.max && p.amount > tr.max)) continue;
-        if (tr.network && tr.network !== card.network) continue;
-        if (mo.eachTierOnce && used.has(tr.id)) continue;
-        if (tr.hkd) out.hkd += tr.hkd; else out.units += tr.units;
+      if (mo.maxPerDay === 1) {
+        // Group prior txns by day; each day keeps only its single highest-reward transaction.
+        const byDay = {};
+        for (const t of prior) (byDay[DAY(t.date)] = byDay[DAY(t.date)] || []).push(t);
+        const days = Object.keys(byDay).sort();
+        let todayBest = 0;
+        for (const dy of days) {
+          if (dy === date) continue;
+          let best = { u: 0, h: 0, hit: [] };
+          for (const t of byDay[dy]) { const r = tierReward(t.amount, netOf(t.card), used); if (r.u + r.h > best.u + best.h) best = r; }
+          for (const id of best.hit) used.add(id);
+          paid += best.u;
+        }
+        if (byDay[date]) {
+          for (const t of byDay[date]) { const r = tierReward(t.amount, netOf(t.card), used); if (r.u > todayBest) todayBest = r.u; }
+        }
+        const cand = tierReward(p.amount, card.network, used);
+        if (todayBest > 0) {
+          if (cand.u <= todayBest) {
+            out.hint = mo.title + " rewards only 1 highest-reward purchase per day (today's earlier purchase already earns +" + todayBest + ").";
+            return out;
+          }
+          out.units = cand.u - todayBest;
+          out.hkd = cand.h;
+          if (mo.capUnits) out.units = Math.max(0, Math.min(out.units, Math.max(0, mo.capUnits - paid - todayBest)));
+          return out;
+        }
+        out.units = cand.u; out.hkd = cand.h;
+        if (mo.capUnits) out.units = Math.max(0, Math.min(out.units, mo.capUnits - paid));
+      } else {
+        for (const t of prior) {
+          const tn = netOf(t.card);
+          for (const tr of mo.tiers) if (t.amount >= tr.min && (!tr.max || t.amount <= tr.max) && (!tr.network || tr.network === tn) && !(mo.eachTierOnce && used.has(tr.id))) { used.add(tr.id); paid += tr.units || 0; }
+        }
+        for (const tr of mo.tiers) {
+          if (p.amount < tr.min || (tr.max && p.amount > tr.max)) continue;
+          if (tr.network && tr.network !== card.network) continue;
+          if (mo.eachTierOnce && used.has(tr.id)) continue;
+          if (tr.hkd) out.hkd += tr.hkd; else out.units += tr.units;
+        }
+        if (mo.capUnits) out.units = Math.max(0, Math.min(out.units, mo.capUnits - paid));
       }
-      if (mo.capUnits) out.units = Math.max(0, Math.min(out.units, mo.capUnits - paid));
       if (!out.units && !out.hkd) {
         const next = mo.tiers.filter((tr) => !tr.network || tr.network === card.network).find((tr) => p.amount < tr.min && !(mo.eachTierOnce && used.has(tr.id)));
         if (next) out.hint = "Spend HK$" + next.min.toLocaleString() + " in one purchase to get " + (next.hkd ? "HK$" + next.hkd + " off" : "+" + next.units + " " + (mo.unit === "FUN" ? "+FUN Dollars" : mo.unit)) + " from " + mo.title + ".";
@@ -444,6 +530,39 @@
       else { const next = mo.tiers.find((tr) => day + p.amount < tr.min); if (next) out.hint = "HK$" + (next.min - day - p.amount).toLocaleString() + " more here today unlocks " + next.units.toLocaleString() + " " + uname + " from " + mo.title + "."; }
       return out;
     }
+
+    // Single highest-spend card across all eligible cards (HSBC Mannings & Broadway Cl. 6).
+    if (mo.perCard && mo.highestCardOnly && (mo.type === "pctThreshold" || mo.type === "tieredCumulative")) {
+      const byCard = {};
+      for (const t of allPrior) (byCard[t.card] = byCard[t.card] || []).push(t);
+      let bestOtherCard = null, bestOtherSpend = 0;
+      for (const [cid, list] of Object.entries(byCard)) {
+        if (cid === card.id) continue;
+        const s = list.reduce((a, t) => a + t.amount, 0);
+        if (s > bestOtherSpend) { bestOtherSpend = s; bestOtherCard = cid; }
+      }
+      const myPriorSpend = prior.reduce((a, t) => a + t.amount, 0);
+      const myAfterSpend = myPriorSpend + p.amount;
+      if (bestOtherSpend > 0 && myAfterSpend < bestOtherSpend) {
+        const otherName = (cardsById[bestOtherCard] && cardsById[bestOtherCard].name) || bestOtherCard;
+        out.hint = mo.title + " only pays on your single highest-spend card (" + otherName + " already has HK$" + bestOtherSpend.toLocaleString() + " here).";
+        return out;
+      }
+      const myAfterReward = totalForList([...prior, Object.assign({}, p, { card: card.id })]);
+      const prevLeaderReward = bestOtherSpend > myPriorSpend ? totalForList(byCard[bestOtherCard] || []) : totalForList(prior);
+      out.units = Math.max(0, myAfterReward - prevLeaderReward);
+      if (!out.units && mo.type === "pctThreshold" && myAfterSpend < mo.threshold) {
+        out.hint = "HK$" + (mo.threshold - myAfterSpend).toLocaleString() + " more at this merchant unlocks " + Math.round(mo.rate * 100) + "% extra from " + mo.title + ".";
+      } else if (!out.units && mo.type === "tieredCumulative") {
+        const next = mo.tiers.find((tr) => myAfterSpend < tr.min);
+        if (next) out.hint = "HK$" + (next.min - myAfterSpend).toLocaleString() + " more at this merchant (in total) unlocks " + Math.round(next.rate * 100) + "% from " + mo.title + ".";
+      } else if (mo.type === "pctThreshold" && mo.weekend) {
+        const wd = new Date(date + "T00:00:00Z").getUTCDay();
+        if (!mo.weekend.days.includes(wd)) out.hint = "Friday to Sunday adds another " + Math.round(mo.weekend.rate * 100) + "% at this merchant.";
+      }
+      return out;
+    }
+
     const cum = prior.reduce((a, t) => a + t.amount, 0);
     if (mo.type === "pctThreshold") {
       const after = cum + p.amount;
@@ -551,7 +670,7 @@
     return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
   }
 
-  function reqCounts(req, t) {
+  function reqCounts(req, t, registrations) {
     if (req.cards && !req.cards.includes(t.card)) return false;
     const pay = t.payment || "card";
     if (req.excludePayment && req.excludePayment.includes(pay)) return false;
@@ -560,6 +679,13 @@
     if (req.excludeMerchant) {
       const m = (t.merchant || "").toLowerCase();
       if (req.excludeMerchant.some((k) => m.includes(k.toLowerCase()))) return false;
+    }
+    if (req.excludeMerchantWindow && t.date) {
+      const d = DAY(t.date);
+      for (const exw of req.excludeMerchantWindow) {
+        if (exw.ifRegistered && !(registrations || {})[exw.ifRegistered]) continue;
+        if (d >= exw.from && d <= exw.to && merchantHit(t.merchant, exw.merchant)) return false;
+      }
     }
     if (req.onlyWhen && !matches(req.onlyWhen, t, {})) return false;
     if (req.minTxn && t.amount < req.minTxn) return false;
@@ -589,15 +715,19 @@
         const left = daysBetween(date, reg.by || promo.period.to);
         alerts.push({ level: left <= 14 ? "urgent" : "todo", text: "Register: " + (reg.where || "with the bank") + (reg.by ? " (by " + reg.by + ")" : "") + (reg.beforeSpend ? ". Spend before registering does not count." : "") });
       }
+      const sortedHist = (history || []).map(norm).sort((a, b) => (DAY(a.date) < DAY(b.date) ? -1 : 1));
       const reqs = (promo.requirements || []).map((req) => {
         const w = windowFor(promo, req, date);
-        let spent = 0, missed = 0;
-        for (const t0 of history || []) {
-          const t = norm(t0);
+        let spent = 0, missed = 0, tookFirst = false;
+        for (const t of sortedHist) {
           const d = DAY(t.date);
           if (d < w.from || d > w.to) continue;
-          if (!reqCounts(req, t)) continue;
+          if (!reqCounts(req, t, registrations)) continue;
           if (reg.required && reg.beforeSpend && (!regDate || d < regDate)) { missed += t.amount; continue; }
+          if (req.firstOnly) {
+            if (tookFirst) continue;
+            tookFirst = true;
+          }
           spent += t.amount;
         }
         const left = Math.max(0, req.target - spent);
@@ -626,7 +756,7 @@
     for (const promo of promos.promos) {
       if (date < promo.period.from || date > promo.period.to) continue;
       for (const req of promo.requirements || []) {
-        if (!reqCounts(req, t)) continue;
+        if (!reqCounts(req, t, registrations)) continue;
         const reg = registrations[promo.id];
         hints.push({ promo: promo.id, req: req.id, label: req.label, registered: !!reg || !(promo.register || {}).required });
       }
@@ -641,12 +771,13 @@
   //  complete: this purchase reaches the target, unlocking the fixed reward
   //  share:    the purchase's share of a fixed reward (amount / target x reward); paid only if the target is reached
   //  progress: counts toward the target but earns nothing extra by itself
-  function targetGain(req, r, p, history, cardsCounting, rules, mileValue) {
+  function targetGain(req, r, p, history, cardsCounting, rules, mileValue, regSince, registrations) {
     const unit = (req.reward && req.reward.unit) || null;
     const val = (u) => (rules && unit ? round2(u * unitValue(rules, unit, mileValue || 0.1)) : round2(u));
     if (req.bonus) {
       if (!matches(req.bonus.when, p, {})) return { kind: "progress", units: 0, unit, value: 0, note: req.bonus.label || null };
-      const prior = (history || []).map(norm).filter((t) => cardsCounting.includes(t.card) && DAY(t.date) >= r.window.from && DAY(t.date) <= r.window.to && DAY(t.date) < DAY(p.date) && reqCounts(req, t) && matches(req.bonus.when, t, {}))
+      const since = regSince && regSince > r.window.from ? regSince : r.window.from;
+      const prior = (history || []).map(norm).filter((t) => cardsCounting.includes(t.card) && DAY(t.date) >= since && DAY(t.date) <= r.window.to && DAY(t.date) <= DAY(p.date) && t !== p && reqCounts(req, t, registrations) && matches(req.bonus.when, t, {}))
         .reduce((a, t) => a + t.amount, 0);
       const cap = req.bonus.capUnits || (req.reward && req.reward.units) || Infinity;
       const left = Math.max(0, cap - Math.min(cap, prior * req.bonus.rate));
@@ -664,20 +795,30 @@
     const date = DAY(purchase.date);
     const status = promoStatus(promos, history || [], wallet, registrations, date);
     const out = [];
+    const pNorm = norm(purchase);
     for (const o of status) {
       if (o.watch || !o.period || date < o.period.from || date > o.period.to) continue;
       const def = promos.promos.find((x) => x.id === o.id); if (!def) continue;
-      const regd = !(def.register || {}).required || (registrations[o.id] && registrations[o.id] <= date);
+      const reg = def.register || {};
+      const regDate = registrations[o.id] || null;
+      const regd = !reg.required || (regDate && regDate <= date);
       if (!regd) continue;
+      const regSince = reg.required && reg.beforeSpend ? regDate : o.period.from;
+      const reqById = Object.fromEntries(o.requirements.map((x) => [x.id, x]));
+      const stoppedTracks = new Set();
       for (const r of o.requirements) {
         if (r.done || !r.window || date < r.window.from || date > r.window.to) continue;
         const req = def.requirements.find((x) => x.id === r.id);
         if (req.inRates) continue; // the card's own rate already pays this: counting it here would double it
-        const cards = wallet.filter((c) => reqCounts(req, Object.assign(norm(purchase), { card: c })));
+        const track = req.track || o.id;
+        if (stoppedTracks.has(track)) continue;
+        if (req.requiresReq && reqById[req.requiresReq] && !reqById[req.requiresReq].done) continue;
+        if (req.firstOnly && r.spent > 0) continue; // first single tax payment already made
+        const cards = wallet.filter((c) => reqCounts(req, Object.assign({}, pNorm, { card: c }), registrations));
         if (!cards.length) continue;
-        const gain = targetGain(req, r, norm(purchase), history, def.requirements.find((x) => x.id === r.id).cards || wallet, rules, mileValue);
-        out.push({ promo: o.id, title: o.title, req: r.id, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards, gain });
-        break; // the next unmet target per offer is enough
+        const gain = targetGain(req, r, pNorm, history, req.cards || wallet, rules, mileValue, regSince, registrations);
+        out.push({ promo: o.id, title: o.title, req: r.id, track, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards, gain });
+        if (pNorm.amount < r.left) stoppedTracks.add(track); // keep checking higher tier in same track if this purchase crosses this tier
       }
     }
     return out;

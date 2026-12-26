@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26i",
+  "version": "2026-12-26k",
   "verifiedOn": "2026-12-26",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -26,7 +26,9 @@
         "beforeSpend": true,
         "url": "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/"
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Extra 5X applies from 3 working days after registration, on the first HK$100,000 of 2027 spend in the chosen category.",
       "sources": [
         "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
@@ -90,7 +92,6 @@
             "billpay"
           ],
           "excludeMerchant": [
-            "sogo",
             "broadway",
             "百老滙",
             "mannings",
@@ -160,7 +161,18 @@
           },
           "excludeCategory": [
             "tax"
-          ]
+          ],
+          "excludeMerchantWindow": [
+            {
+              "from": "2026-11-20",
+              "to": "2027-01-03",
+              "merchant": [
+                "sogo",
+                "崇光"
+              ]
+            }
+          ],
+          "track": "winter"
         },
         {
           "id": "t30k",
@@ -179,7 +191,6 @@
             "billpay"
           ],
           "excludeMerchant": [
-            "sogo",
             "broadway",
             "百老滙",
             "mannings",
@@ -249,7 +260,18 @@
           },
           "excludeCategory": [
             "tax"
-          ]
+          ],
+          "excludeMerchantWindow": [
+            {
+              "from": "2026-11-20",
+              "to": "2027-01-03",
+              "merchant": [
+                "sogo",
+                "崇光"
+              ]
+            }
+          ],
+          "track": "winter"
         },
         {
           "id": "visa58k",
@@ -266,7 +288,6 @@
             "billpay"
           ],
           "excludeMerchant": [
-            "sogo",
             "broadway",
             "百老滙",
             "mannings",
@@ -302,7 +323,18 @@
           },
           "excludeCategory": [
             "tax"
-          ]
+          ],
+          "excludeMerchantWindow": [
+            {
+              "from": "2026-11-20",
+              "to": "2027-01-03",
+              "merchant": [
+                "sogo",
+                "崇光"
+              ]
+            }
+          ],
+          "track": "winter"
         }
       ],
       "draw": "One lucky-draw entry for each eligible spend of HK$250 or more.",
@@ -508,7 +540,30 @@
           "short": "HK$6,000 this month → +$100",
           "spend": "HK$6,000 this month",
           "rebate": "$100 +FUN",
-          "anyRegion": true
+          "anyRegion": true,
+          "track": "r1",
+          "excludeMerchant": [
+            "commercial press",
+            "商務印書館",
+            "joint publishing",
+            "三聯書店",
+            "chung hwa",
+            "中華書局",
+            "eslite",
+            "誠品",
+            "academic and professional book centre"
+          ],
+          "excludeMerchantWindow": [
+            {
+              "from": "2026-12-01",
+              "to": "2026-12-31",
+              "merchant": [
+                "fortress",
+                "豐澤"
+              ],
+              "ifRegistered": "hs-fortress-2026"
+            }
+          ]
         },
         {
           "id": "r1-12k",
@@ -537,7 +592,30 @@
           "short": "HK$12,000 this month → +$400",
           "spend": "HK$12,000 this month",
           "rebate": "$400 +FUN",
-          "anyRegion": true
+          "anyRegion": true,
+          "track": "r1",
+          "excludeMerchant": [
+            "commercial press",
+            "商務印書館",
+            "joint publishing",
+            "三聯書店",
+            "chung hwa",
+            "中華書局",
+            "eslite",
+            "誠品",
+            "academic and professional book centre"
+          ],
+          "excludeMerchantWindow": [
+            {
+              "from": "2026-12-01",
+              "to": "2026-12-31",
+              "merchant": [
+                "fortress",
+                "豐澤"
+              ],
+              "ifRegistered": "hs-fortress-2026"
+            }
+          ]
         },
         {
           "id": "r2-visa",
@@ -585,7 +663,30 @@
             ]
           },
           "spend": "HK$6,000 dining / online this month",
-          "rebate": "$200 +FUN (if Reward 1 met)"
+          "rebate": "$200 +FUN (if Reward 1 met)",
+          "track": "r2",
+          "excludeMerchant": [
+            "commercial press",
+            "商務印書館",
+            "joint publishing",
+            "三聯書店",
+            "chung hwa",
+            "中華書局",
+            "eslite",
+            "誠品",
+            "academic and professional book centre"
+          ],
+          "excludeMerchantWindow": [
+            {
+              "from": "2026-12-01",
+              "to": "2026-12-31",
+              "merchant": [
+                "fortress",
+                "豐澤"
+              ],
+              "ifRegistered": "hs-fortress-2026"
+            }
+          ]
         },
         {
           "id": "r3-60k",
@@ -614,7 +715,30 @@
           "short": "HK$60,000 in total → +$800",
           "spend": "HK$60,000 in total",
           "rebate": "$800 +FUN",
-          "anyRegion": true
+          "anyRegion": true,
+          "track": "r1",
+          "excludeMerchant": [
+            "commercial press",
+            "商務印書館",
+            "joint publishing",
+            "三聯書店",
+            "chung hwa",
+            "中華書局",
+            "eslite",
+            "誠品",
+            "academic and professional book centre"
+          ],
+          "excludeMerchantWindow": [
+            {
+              "from": "2026-12-01",
+              "to": "2026-12-31",
+              "merchant": [
+                "fortress",
+                "豐澤"
+              ],
+              "ifRegistered": "hs-fortress-2026"
+            }
+          ]
         }
       ],
       "credit": "Spend must post by 15 Mar 2027; +FUN Dollars credited by end of May 2027.",
@@ -1041,7 +1165,9 @@
         "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
         "https://www.mrmiles.hk/hang-seng-student/"
       ],
-      "flags": [],
+      "flags": [
+
+      ],
       "phases": [
         {
           "id": "h1",
@@ -1064,7 +1190,8 @@
       "bank": "Citi",
       "title": "Citi 簽出驚喜大抽獎 WOW (Mastercard lucky draw)",
       "cards": [
-        "citi-pm"
+        "citi-pm",
+        "citi-rewards"
       ],
       "period": {
         "from": "2026-11-02",
@@ -1084,7 +1211,8 @@
           "target": 15000,
           "per": "period",
           "cards": [
-            "citi-pm"
+            "citi-pm",
+            "citi-rewards"
           ],
           "anyRegion": true,
           "excludeCategory": [
@@ -1124,7 +1252,8 @@
       "bank": "Citi",
       "title": "Citi PayAll tax and bills bonus",
       "cards": [
-        "citi-pm"
+        "citi-pm",
+        "citi-rewards"
       ],
       "period": {
         "from": "2026-11-15",
@@ -1145,7 +1274,8 @@
           "target": 50000,
           "per": "period",
           "cards": [
-            "citi-pm"
+            "citi-pm",
+            "citi-rewards"
           ],
           "onlyCategory": [
             "payall"
@@ -1295,6 +1425,31 @@
       },
       "requirements": [
         {
+          "id": "retail500",
+          "track": "retail",
+          "label": "HK$500 eligible retail spend in the month (or period for insurance) to unlock the bills/insurance reward",
+          "short": "HK$500 retail spend → unlocks bills/insurance reward",
+          "target": 500,
+          "per": "phase",
+          "cards": [
+            "hs-cuhk"
+          ],
+          "anyRegion": true,
+          "excludeCategory": [
+            "tax",
+            "bills",
+            "insurance"
+          ],
+          "excludePayment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus",
+            "billpay"
+          ],
+          "spend": "HK$500 retail spend",
+          "rebate": "Unlocks bills & insurance rewards"
+        },
+        {
           "id": "ins10k",
           "label": "Insurance premiums HK$10,000 (1 Nov 2026–31 Jan 2027) → $50 +FUN Dollars; HK$30,000 → $100; HK$100,000 → $500; HK$250,000 → $1,000",
           "short": "Insurance HK$10,000 → +$50",
@@ -1311,7 +1466,8 @@
             "unit": "FUN"
           },
           "spend": "HK$10,000 insurance",
-          "rebate": "$50 +FUN ($100 at 30k · $500 at 100k · $1,000 at 250k)"
+          "rebate": "$50 +FUN ($100 at 30k · $500 at 100k · $1,000 at 250k)",
+          "track": "ins"
         },
         {
           "id": "bills1500",
@@ -1335,7 +1491,8 @@
             "unit": "FUN"
           },
           "spend": "HK$1,500 bills this month",
-          "rebate": "0.4%, or 2% if you do it every month from Nov to Jan (max $50 +FUN)"
+          "rebate": "0.4%, or 2% if you do it every month from Nov to Jan (max $50 +FUN)",
+          "track": "bills"
         }
       ],
       "credit": "Also needs HK$500 of eligible retail spending: once from 1 Nov 2026 to 31 Jan 2027 for the insurance reward, and in the same month for the bill reward. Insurers, tax, brokers and bank or card payments are not bills. Credited in April 2027.",
@@ -1377,7 +1534,9 @@
         "url": "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate",
         "nextDay": true
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Extra DBS$ posts after the purchase posts.",
       "sources": [
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
@@ -1417,7 +1576,9 @@
         },
         "nextDay": true
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Extra DBS$ posts after the purchase posts.",
       "sources": [
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf",
@@ -1458,7 +1619,9 @@
         "url": "https://www.dbs.com.hk/personal/promotion/black-mc-cvp",
         "nextDay": true
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Needs HK$20,000 of spending in the calendar month. Extra capped at DBS$240 a month.",
       "sources": [
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf"
@@ -1497,7 +1660,9 @@
         },
         "nextDay": true
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Needs HK$20,000 of spending in the calendar month. Extra capped at DBS$240 a month.",
       "sources": [
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/TNC_Black_MC_Overseas_HKD2_1_Mile_2027_ENG.pdf",
@@ -1534,7 +1699,7 @@
       },
       "register": {
         "required": true,
-        "where": "DBS Card+ app → Rewards → Promotions (one card each)",
+        "where": "DBS Card+ app → Rewards → Promotions (1 card total per cardholder)",
         "by": "2027-02-28",
         "beforeSpend": true,
         "url": "https://www.dbs.com.hk/personal-zh/promotion/winter_reward"
@@ -1612,7 +1777,8 @@
           "minTxn": 10000,
           "short": "HK$10,000 tax → HK$50 or more",
           "spend": "HK$10,000+ tax in one payment",
-          "rebate": "HK$50 (HK$150 at 50k · HK$200 at 75k · HK$250 at 100k · HK$400 at 200k). Claim it in DBS Card+"
+          "rebate": "HK$50 (HK$150 at 50k · HK$200 at 75k · HK$250 at 100k · HK$400 at 200k). Claim it in DBS Card+",
+          "firstOnly": true
         }
       ],
       "sources": [
@@ -1647,7 +1813,9 @@
         "required": false,
         "note": "Cathay's page doesn't mention registration."
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Spend HK$8,000 with Cathay and HK Express by 31 Dec 2026: 4,000 miles in all, so HK$2 = 1 mile. Once in the period.",
       "sources": [
         "https://av.sc.com/hk/content/docs/hk-cxuo-bonus-miles-tnc.pdf",
@@ -1681,7 +1849,9 @@
         "required": false,
         "note": "Prepay in HKD through zh.hotels.com/sccxmiles."
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "sources": [
         "https://av.sc.com/hk/content/docs/hk-cc-hotel-cx-tnc-2604.pdf",
         "https://www.sc.com/hk/credit-cards/cathay/social-coupon/"
@@ -1712,7 +1882,9 @@
         "required": false,
         "note": "Prepay in HKD through expedia.com.hk/sccxmiles."
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "sources": [
         "https://av.sc.com/hk/content/docs/hk-cc-expedia-cx-tnc-2607.pdf",
         "https://www.sc.com/hk/credit-cards/cathay/social-coupon/"
@@ -1831,7 +2003,8 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
-      }
+      },
+      "maxPerDay": 1
     },
     {
       "id": "hsbc-fortress",
@@ -1954,7 +2127,8 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
-      }
+      },
+      "highestCardOnly": true
     },
     {
       "id": "hsbc-broadway-2026",
@@ -2024,7 +2198,11 @@
         "source": "bank terms",
         "on": "2026-12-26"
       },
-      "perCard": true
+      "perCard": true,
+      "highestCardOnly": true,
+      "notMerchant": [
+        "broadway cinema"
+      ]
     },
     {
       "id": "hsbc-sogo-2026",

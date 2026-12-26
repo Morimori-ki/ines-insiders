@@ -108,3 +108,49 @@ A new card also needs a line in the page's `UNITS` table if its reward is a new 
 ## Guardrails
 
 Facts, not advice. Bank terms decide what is paid. Never register, pay or log in at a bank for her.
+
+## Agent Handoff Log (Claude ↔ Gemini)
+
+> **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
+
+### 26 Dec 2026 — Gemini (PR #25 merged · PR #26 open, supersedes PR #24)
+
+**Context:** Ines asked Gemini to independently verify every card rule, registered offer, and calculation against **raw official bank T&C PDFs** across HSBC, Hang Seng, Citibank, DBS, and Standard Chartered, update the PWA app icon, and fix all confirmed bugs. PR #26 is based on `main` (which includes PR #25's icons) and incorporates PR #24's verified DBS 2027 & bank-term updates so everything merges cleanly without conflict. **865/865 checks pass** in `evals/checks/cash_rebate.js` (`rules.json` `2026-12-26t`, `promos.json` `2026-12-26k`).
+
+**What changed & why (with verbatim T&C / user basis):**
+- **App icon (PR #25, merged):** Replaced icons in `app/icons/`, `docs/cash-rebate/icons/`, and `docs/friends/icons/` with Forest Bird & Pines ("Option 3", selected by Ines) in all 4 sizes (`180`, `192`, `512`, `maskable-512`).
+- **HSBC Red 8% vs 4% overlap (`engine.js`, `rules.json`):** Added `priority: 1` on `red-merchants` / `red-merchants-overseas`. Per HSBC Red T&C eff. 15 Jul 2026 Cl. 5 & Footnote `+`, Designated Merchant 8% strictly overrides Online 4%; spend above HK$1,250 earns 0.4% (not 4%). Fixes +HK$85 overstatement on HK$5,000 online at Decathlon HK / Sephora HK.
+- **HSBC Mannings & Broadway single highest-spend card (`engine.js`, `promos.json`):** Added `highestCardOnly: true` on `hsbc-mannings-2026` and `hsbc-broadway-2026`. Per Cl. 6 of both official PDFs (`Y26-U8-CAMH0521`, `Y26-U8-CAMH0520`), HSBC calculates per card and pays extra RC **only on the single highest-spend HSBC card** (stops recommending a 2nd HSBC card when Red already leads).
+- **HSBC Online Bill Payment cap (`engine.js`, `rules.json`, `page/dist/index.html`):** Added `spendLimits` (`billpay`, HK$10,000 per `statement` cycle, per card) on `hsbc-red`, `hsbc-vs`, `hsbc-premier` per HSBC RewardCash Programme T&C Cl. 7(d), and extended `byStatement` in the page so Wallet exposes Statement Date for HSBC cards too.
+- **HSBC Red Overseas 8% & Travel Guru (`rules.json`, `engine.js`):** Restricted `red-merchants-overseas` per Red T&C Cl. 4(a) to Japan physical FamilyMart (`JPY`) and South Korea physical OLIVE YOUNG (`KRW`) plus Suica/Tmoney (blocks Taiwan 全家 & online Olive Young Global). Excluded Suica/Tmoney from Travel Guru (`notMerchant`) per Travel Guru T&C (`20260401_clean_v2.pdf`) Cl. 15(c) and added monthly nearest-integer rounding (`roundNearest: true`, Cl. 9(h)).
+- **HSBC RYC 2026 & 2027 merchant lists (`rules.json`):** Cross-checked against `2026-red-hot-rewards-of-your-choice-list.pdf` & live 2027 list: added `UNIQLO` & `DAISO Japan` (2026 Shopping), `Go24 Fitness` (2026) & `PIT` (2026/2027 Lifestyle), `FRESH`, `INTERNATIONAL`, `$mart`, `SUPREME` (2026 Home); moved `GOURMET` & `MO+` to 2027 only. Synced `vs-extra-3x` accordingly.
+- **Hang Seng CUHK basic 0.4% carry-over (`rules.json`):** Switched `hs-cuhk` `crediting.basis` from `"floor"` to `"block-carry"` (confirmed by Mr Miles & MoneyHero and explicitly approved by Ines so sub-HK$250 spend like HK$50 TamJai accumulates instead of showing $0). Kept `roundDown: true` per transaction on 2.4% tuition (`Tuition_Fee_Rebate_Offer.pdf` Cl. 9). Confirmed `network: "Visa"`.
+- **DBS Black MOP & Standard Chartered crediting (`rules.json`, `engine.js`):** Added `"notFxCurrency": ["MOP"]` to DBS Black base `db-fx` (`DBS-Black-Card-Conversion-Rates.pdf` Cl. 1(a) treats MOP as local HK$6/mile). Added `block-carry` to `sc-cathay` (`hk-cx-t0-tnc.pdf` Cl. 2) and `floor-cent` to `sc-simply` (`hk-promo-simply-cash-tnc-noc.pdf` Cl. 5).
+- **Merchant & seasonal promo engine/data fixes (`engine.js`, `promos.json`):**
+  - `merchantOfferFor`: enforced HK/HKD (`!mo.anyRegion`), `regDate <= date` when `beforeSpend`, `mo.channel` on prior history, prior card's own `network` in `perTxnTier`, `mo.notMerchant` (so Broadway Cinema never triggers Broadway electronics), and `maxPerDay: 1` for `hs-fortress-2026` (`p69` Gen Cl. 7: single highest-reward txn/day).
+  - `targetGain` & `targetsFor`: ignored pre-registration spend in cap tracking, included same-day prior spend (`<=` + `t !== p`), added `track` grouping (keeps `r2-visa` independent of `r1-6k`/`r1-12k`; keeps `visa58k` progressive after `t30k` and `r3-60k` progressive after `r1-12k`), and allowed crossing multiple tiers in one purchase.
+  - `hsbc-winter-2026`: replaced permanent SOGO exclusion with `excludeMerchantWindow` (`2026-11-20` to `2027-01-03`, Cl. 35(b)(i)).
+  - `hs-winter-2026`: excluded CUHK bookstores (Cl. 5) and Dec 2026 Fortress spend when registered for `hs-fortress-2026` (Cl. 8).
+  - `hs-visa-bills-2026`: added `retail500` requirement (`p08` Cl. 4–5).
+  - `citi-wow-draw` & `citi-payall-2026`: added `citi-rewards` (Cl. 2 on both PDFs).
+  - `dbs-winter-2026`: updated copy to "1 card total per cardholder" (Cl. 3). `dbs-tax-2026`: added `firstOnly: true` (Cl. 3: first single tax payment only).
+- **Parser (`parse.js`, `rules.json`):** Fixed `320 On Yasai` (`on[- ]?yasai`), upcoming `MM/DD` dates (`12/29` on `12/26` stays `2026-12-29` using ±180-day nearest-year window), `運動家`/`Sportshouse` & `馬拉松`/`Marathon Sports` (added to DBS Eminent sportswear), `24/7 Fitness`, `1010`/`3HK`, `K11 MUSEA`/`K11 Art Mall`, `3COINS`, `Log-On`, `Wing On`, `Go24 Fitness`, `Price.com`, `Japan Home Centre` (added to `FROM_THERE` so it doesn't become JPY!), `Broadway Cinema` (separated from Broadway electronics), `7-Eleven`, HK insurance brands (AIA, Prudential, Manulife, Bupa, Bowtie, HSBC Life, AXA, FWD, Sun Life, Chubb, Zurich, Blue Cross, Cigna → `insurance`), online platforms/subscriptions (`Expedia`, `Hotels.com`, `KKday`, `Disney+`, `YouTube Premium`, `iCloud`, `ChatGPT`, `Claude`, `App Store` → `online`), `Citi PayAll` → `payall`, and `FPS`/`轉數快` → `payment: "fps"` (0% on all cards).
+- **Page UI (`page/dist/index.html`, rebuilt into `docs/cash-rebate/` & `docs/friends/`):**
+  - Fixed `sumRows()` double-counting instant discounts (`(r.value - disc) / r.units`).
+  - Included `tgBonus` in "Your other cards" so runner-ups compare apples-to-apples with the winner.
+  - Replaced `"less HK$200 per transfer"` with a subtle `*` footnote (`or 250 Asia Miles*`, per Ines' request — one-time transfer fee shouldn't clutter the headline) and `"less the HK$X fee"` with `· HK$X FX fee`.
+  - Extended `openOffers` registration nudge to seasonal offers with clear conditional wording (`"could earn up to HK$X* once you hit the HK$Y spend target"`) without changing core registered-offer ranking.
+  - Fixed `#paidHow` ("Paid another way") Chrome styling bug (`field-sizing: fixed`, `line-height: 45px`, `::picker-icon { display: none }`) that pushed the label to the top and rendered two arrows.
+
+**Do-not-revert constraints (confirmed by raw PDFs & Ines):**
+- Do **not** exclude direct-card insurance or AlipayHK/WeChat retail from Hang Seng CUHK basic 0.4% (`FunMerchants_TnC_EN_0419_accessible.pdf` Cl. 3 doesn't exclude them; Octopus AAVS is included).
+- Do **not** change DBS Clause 3.1 to floor DBS$ to whole integers — it floors the HK$ spend amount (dropping cents), not DBS$.
+- Do **not** let unregistered offers alter the winning card or headline HK$ figure (Ines explicitly confirmed ranking must reflect registered offers + `*` explanation).
+- Keep K11 K Dollars at HK$0 (Ines confirmed not important).
+- Keep HSBC Red 4%/8%, HSBC VS Extra 3X, Travel Guru, and SC Cathay 2027 assumptions on hold until **1 Jan 2027** (Ines has a 1 Jan 2027 reminder).
+
+**Open / next items for whichever agent picks up next:**
+- Once PR #26 is merged: close superseded PR #24 and republish the Claude artifact page from `page/dist/index.html`.
+- Diff `cash-rebate` vs `friends` once `cash-rebate` is merged and verified.
+- Optional future feature discussed with Ines (not yet requested for PR): Cash vs. Miles valuation toggle + DBS Eminent Cash vs. Redemption scheme selector.
+- On **1 Jan 2027**: check newly published 2027 terms for HSBC Red, HSBC VS Extra 3X, HSBC Travel Guru, and SC Cathay selected categories.
