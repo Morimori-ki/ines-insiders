@@ -28,6 +28,9 @@ function forFriends(html) {
   for (const p of [...promos.promos, ...promos.merchantOffers]) p.flags = (p.flags || []).filter((f) => f.who !== "you" && !/\bInes\b/.test(f.text || f));
   html = setJson(setJson(html, "rulesData", rules), "promosData", promos);
   html = swap(html, ', uk_chase: "UK Chase"', "");
+  // Ines adds the cards friends ask for by hand (private.card_requests), so say that.
+  html = swap(html, "It’s set up from the bank’s terms first, then switches on here by itself.", "Ines sees which card you asked for, checks the bank’s terms and adds it. Then it switches on here.");
+  html = swap(html, "Its terms, fees and offers are being checked. It switches on here by itself.", "Ines is asked to add it. It switches on here once that’s done.");
   html = html.replace(/^  \["uk_chase",.*\n/m, "").replace(/<meta name="claude:search"[^>]*>\n?/, "");
   return html.split("cr-merchant-cats").join("crf-merchant-cats"); // both apps share one web address
 }

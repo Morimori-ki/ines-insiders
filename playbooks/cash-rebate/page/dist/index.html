@@ -212,7 +212,7 @@ h2.sp{margin-top:48px}
       <div class="addhead"><h3 id="addCardH">Add a card</h3><button type="button" id="addCardCancel" class="link">Done</button></div>
       <div id="cardPick" role="group" aria-labelledby="addCardH"></div>
       <label for="addCardName">Not on this list?</label>
-      <div class="say"><input id="addCardName" placeholder="Bank and card name"><button type="submit" class="primary">Add</button></div>
+      <div class="say"><input id="addCardName" placeholder="Card name"><button type="submit" class="primary">Add</button></div>
       <p class="small mute" id="addCardMsg">It’s set up from the bank’s terms first, then switches on here by itself.</p>
     </form>
   </div>
@@ -526,7 +526,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 .sheet #exMonthBox .scene{flex:0 0 130px;margin-top:4px}.sheet #exMonthBox .scene.up{flex-basis:78px}.sheet .scene svg{top:0;bottom:auto;height:385px}
 .sheet .panel{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -22px;padding:0 22px calc(16px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0}
 .sheet .fold.top{position:sticky;top:0;z-index:2;background:var(--card);margin:0 -4px;padding:0 4px;width:calc(100% + 8px);touch-action:none}
-.sheet .wheel svg{width:196px;height:196px}@media(max-width:359px){.fold.top{font-size:14px;gap:6px;white-space:nowrap}.fold.top .num{font-size:16px}.sheet .wheel svg{width:170px;height:170px}}
+.sheet .wheel svg{width:196px;height:196px}@media(max-width:359px){.fold.top{font-size:14px;gap:6px;white-space:nowrap}.fold.top .num{font-size:16px}.fold.top>span:first-child{min-width:max-content}.fold.top>.mute{white-space:normal;text-align:right;line-height:1.3}.sheet .wheel svg{width:170px;height:170px}}
 .panel.rise{animation:rise .28s ease-out}@keyframes rise{from{transform:translateY(55%)}}
 .panel button{border:0;background:none;border-radius:6px}.fold{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:0;font-weight:500}.panel .fold:hover{background:none}
 .fold>span:first-of-type{flex:1}.fold .num{font-weight:700}.fold::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 5px 2px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}.fold[aria-expanded=true]::after{transform:rotate(-135deg);margin-bottom:-5px}
@@ -2287,7 +2287,7 @@ async function delTx(id) {
   try { db = await claude.use("db"); } catch (e) { db = null; }
   if (!db) { exReady = true; render(); clearTimeout(timer); $("#saveState").textContent = "Saving is unavailable here."; saveErr("Nothing you log here is saved: you may be signed out."); return; }
   let gotProfile = false, gotTx = false;
-  const done = () => { if (gotProfile && gotTx) { clearTimeout(timer); saveErr(""); $("#saveState").textContent = txs.length + " purchases logged. " + (window.CR_SAVED_TEXT || "Saved privately to this page."); } };
+  const done = () => { if (gotProfile && gotTx) { clearTimeout(timer); saveErr(""); $("#saveState").textContent = txs.length + (txs.length === 1 ? " purchase" : " purchases") + " logged. " + (window.CR_SAVED_TEXT || "Saved privately to this page."); } };
   db.doc("me/profile").onSnapshot((s) => { if (s.exists) { profile = toProfile(s.data()); } gotProfile = true; renderWallet(); render(); done(); }, (e) => { saveErr("Could not load your settings: " + (e.message || e)); });
   db.doc("me/merchants").onSnapshot((s) => { if (s.exists && s.data().cats) mcat = Object.assign({}, s.data().cats, mcat); }, () => {});
   db.collection("me/profile/recon").onSnapshot((s) => { recons = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); renderRecons(); }, () => {});
