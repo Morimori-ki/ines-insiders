@@ -118,11 +118,13 @@
   }
   function pctTxt(x) { return (Math.round(x * 10000) / 100) + "%"; }
 
+  function settled(p) { return p.currency === "dcc" ? Object.assign({}, p, { currency: "hkd", region: "overseas" }) : p; }
+
   // ctx: { used: {poolKey: spend}, acc, goals: {goalKey: {spend, lift}}, settings }
   function evaluateCard(rules, card, p0, ctx) {
     const settings = ctx.settings || {};
     // DCC is an HKD transaction for earning purposes (overseas, HKD): no foreign-currency bonuses.
-    const p = p0.currency === "dcc" ? Object.assign({}, p0, { currency: "hkd", region: "overseas" }) : p0;
+    const p = settled(p0);
     const mileValue = settings.mileValue ?? 0.1;
     const date = DAY(p.date);
     const lines = [];
@@ -194,7 +196,7 @@
         }
         // Some banks credit bonuses per transaction in whole units, dropping the fraction.
         const u = r.roundDown ? Math.floor(eligible * r.rate) : eligible * r.rate;
-        const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolKey, weight, capLeft, cap: r.cap };
+        const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolUse: (r.roundDown ? u / r.rate : eligible) * weight, poolKey, capLeft, cap: r.cap };
         assumed(r);
         if (r.capUnknown) warnings.push(r.label + ": HSBC does not publish a cap. Check your statement.");
         if (r.condition) notes.push(r.label + ": " + r.condition + ".");
@@ -205,7 +207,7 @@
       for (const c of Object.values(groups)) {
         units += c.units;
         lines.push(c);
-        if (c.poolKey) allocations.push({ poolKey: c.poolKey, spend: c.spend * c.weight });
+        if (c.poolKey) allocations.push({ poolKey: c.poolKey, spend: c.poolUse });
         if (c.cap && c.spend < amt && !(card.earn.find((e) => e.id === c.id) || {}).when?.minStatementSpend) {
           warnings.push(c.label + ": only HK$" + round2(c.spend) + " of this purchase is under the cap; the rest earns " + (base ? "the basic rate." : "nothing."));
         }
@@ -215,6 +217,8 @@
     // Payment types the bank's terms leave unclear (card.unsure): the full rate is shown, with this warning.
     const unsure = units ? (card.unsure || []).filter((u) => u.payment.includes(p.payment)).map((u) => u.text) : [];
     warnings.push(...unsure);
+    // A better way to pay on this card (card.tips), shown whichever card comes first.
+    const tips = (card.tips || []).filter((t) => matches(t.when, p, ctx) && !(t.to && date > t.to)).map((t) => t.text);
 
     // What the bank actually credits for this purchase (whole units, carry-over, rounding).
     const cr = creditFor(card, lines, ctx.acc || {});
@@ -240,6 +244,7 @@
       lines,
       warnings,
       unsure,
+      tips,
       notes,
       allocations,
       credited: cr.credited,
@@ -301,7 +306,8 @@
   function goalKey(card, rule, date, settings) {
     return card.id + ":" + rule.id + ":" + periodKey(date, rule.goalPer || "statement", (settings.statementDay || {})[card.id]);
   }
-  function addToGoals(goals, card, t, earning, settings) {
+  function addToGoals(goals, card, t0, earning, settings) {
+    const t = settled(t0);
     if (findExclusion(card, t)) return;
     const date = DAY(t.date);
     for (const r of card.earn) {
@@ -489,7 +495,7 @@
       if (wallet && !wallet.includes(c.id)) continue;
       for (const r of c.earn) {
         if (!r.cap || !isActive(r, date) || !chosen(rules, r, settings)) continue;
-        if (r.registration && !((settings.registrations || {})[r.registration] <= date)) continue; // not registered: nothing to use up yet
+        if (r.registration && !registeredFor(r, date, settings)) continue; // not registered: nothing to use up yet
         const key = r.cap.pool + ":" + periodKey(date, r.cap.per, (settings.statementDay || {})[c.id]);
         if (seen.has(c.id + "|" + key)) continue; // rules sharing one cap (e.g. Red 8% HK + Japan/Korea) show once
         seen.add(c.id + "|" + key);

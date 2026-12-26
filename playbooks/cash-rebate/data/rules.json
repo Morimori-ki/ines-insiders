@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26d",
+  "version": "2026-12-26e",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -2027,14 +2027,65 @@
         {
           "id": "cuhk-tuition",
           "kind": "bonus",
-          "label": "Tuition / exam fees / bookstores 2.4% (extra capped at $200 per half-year)",
+          "label": "Listed colleges, exam bodies and bookstores 2.4% (extra capped at $200 per half-year)",
           "rate": 0.02,
           "when": {
-            "category": [
-              "tuition"
-            ],
             "notPayment": [
               "billpay"
+            ],
+            "any": [
+              {
+                "category": [
+                  "tuition"
+                ],
+                "merchant": [
+                  "cuscs",
+                  "cuhk scs",
+                  "中大專業進修",
+                  "中大進修",
+                  "中文大學進修",
+                  "中文大學專業進修",
+                  "hkbu cie",
+                  "浸大國際學院",
+                  "浸會大學國際學院",
+                  "hkbu sce",
+                  "浸大持續教育",
+                  "浸會大學持續教育",
+                  "lingnan institute of further education",
+                  "嶺大持續進修",
+                  "嶺南大學持續進修",
+                  "hkcc",
+                  "hong kong community college",
+                  "香港專上學院",
+                  "cfa",
+                  "cfa institute",
+                  "hkicpa",
+                  "會計師公會",
+                  "hkma",
+                  "hong kong management association",
+                  "管理專業協會",
+                  "school of continuing and professional studies",
+                  "school of continuing studies",
+                  "school of continuing education"
+                ]
+              },
+              {
+                "channel": [
+                  "instore"
+                ],
+                "merchant": [
+                  "commercial press",
+                  "商務印書館",
+                  "joint publishing",
+                  "三聯書店",
+                  "chung hwa",
+                  "中華書局",
+                  "eslite",
+                  "誠品",
+                  "academic & professional book",
+                  "學術專業圖書"
+                ]
+              }
             ]
           },
           "cap": {
@@ -2051,13 +2102,13 @@
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
           ],
-          "note": "2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
+          "note": "By card, the 2.4% pays only at the places in clause 6 of the terms: CUHK's School of Continuing and Professional Studies, HKBU's CIE and SCE, Lingnan's LIFE, HKCC, CFA Institute, HKICPA, HKMA exams, and five bookstores' Hong Kong shops. University tuition, CUHK's included, needs Hang Seng e-Banking (clause 4(i)(a)). 2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
           "roundDown": true
         },
         {
           "id": "cuhk-tuition-ebanking",
           "kind": "bonus",
-          "label": "Tuition through Hang Seng e-Banking 2.4% (capped at $200 per half-year)",
+          "label": "University tuition through Hang Seng e-Banking 2.4% (capped at $200 per half-year)",
           "rate": 0.024,
           "when": {
             "category": [
@@ -2083,7 +2134,7 @@
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
           ],
-          "note": "Through e-Banking the 2.4% doesn't include the basic 0.4% (tuition offer, clause 4), and bills paid through e-Banking earn no basic +FUN Dollars (+FUN terms, clause 3). So it stops at $200 a phase. 2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
+          "note": "For the 12 institutions in clause 6(i)(a), CUHK among them. Through e-Banking the 2.4% doesn't include the basic 0.4% (tuition offer, clause 4), and bills paid through e-Banking earn no basic +FUN Dollars (+FUN terms, clause 3). So it stops at $200 a phase. 2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
           "roundDown": true
         }
       ],
@@ -2164,6 +2215,52 @@
         "CUHK card",
         "中大信用卡",
         "中大卡"
+      ],
+      "tips": [
+        {
+          "when": {
+            "category": [
+              "tuition"
+            ],
+            "notPayment": [
+              "billpay"
+            ],
+            "not": {
+              "merchant": [
+                "cuscs",
+                "cuhk scs",
+                "中大專業進修",
+                "中大進修",
+                "中文大學進修",
+                "中文大學專業進修",
+                "hkbu cie",
+                "浸大國際學院",
+                "浸會大學國際學院",
+                "hkbu sce",
+                "浸大持續教育",
+                "浸會大學持續教育",
+                "lingnan institute of further education",
+                "嶺大持續進修",
+                "嶺南大學持續進修",
+                "hkcc",
+                "hong kong community college",
+                "香港專上學院",
+                "cfa",
+                "cfa institute",
+                "hkicpa",
+                "會計師公會",
+                "hkma",
+                "hong kong management association",
+                "管理專業協會",
+                "school of continuing and professional studies",
+                "school of continuing studies",
+                "school of continuing education"
+              ]
+            }
+          },
+          "text": "University tuition: the Hang Seng CUHK card pays 2.4% only through Hang Seng e-Banking, up to $200 per half-year. To see it, choose Edit details, then Paid by: Bank bill payment.",
+          "to": "2026-12-31"
+        }
       ]
     },
     {

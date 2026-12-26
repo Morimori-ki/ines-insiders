@@ -125,6 +125,12 @@ for (const id of ["sc-cathay", "sc-simply"]) for (const payment of ["ewallet", "
   check(id + " " + payment, "unclear-terms warning", (r.unsure.length > 0) === (payment === "ewallet"));
 }
 
+// CUHK tuition by card: point to e-Banking, whichever card wins; no tip once it is paid that way, at a listed college, or after the offer ends.
+for (const [label, p, want] of [["by card", {}, 1], ["by e-Banking", { payment: "billpay" }, 0], ["listed college", { merchant: "HKCC" }, 0], ["2027", { date: "2027-01-05" }, 0]]) {
+  const r = E.recommend(rules, Object.assign({ date: "2026-12-26", amount: 5000, category: "tuition" }, p), ["hs-cuhk", "citi-pm"], [], {});
+  check("tuition tip " + label, "tips", r.flatMap((x) => x.tips).length === want);
+}
+
 const summary = {
   playbook: "cash-rebate",
   rulesVersion: rules.version,
