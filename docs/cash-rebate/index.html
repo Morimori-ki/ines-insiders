@@ -1998,6 +1998,16 @@ function citiClose() {
 }
 // The day a card's statement closes, picked under the card in Wallet; 0 = not set, so the calendar month is used
 const closeOf = (id) => ((profile.settings || {}).statementDates || {})[id] ?? (id === "citi-pm" ? citiClose() : 0);
+// The last statement date as picked. Older profiles hold only the day, so the latest such day stands in ("about").
+const isoAdd = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+function lastStmt(id) {
+  const day = closeOf(id), kept = ((profile.settings || {}).lastStatements || {})[id];
+  if (!day) return null;
+  if (kept && Number(kept.slice(8)) === day) return { date: kept, about: false };
+  let d = today(); while (Number(d.slice(8)) !== day) d = isoAdd(d, -1);
+  return { date: d, about: true };
+}
+const dayMon = (d) => { const [, m, dd] = d.split("-").map(Number); return dd + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1]; };
 const byStatement = (c) => c.earn.some((e) => (e.cap || {}).per === "statement" || ((e.when || {}).minStatementSpend && (e.goalPer || "statement") === "statement")) || (c.spendLimits || []).some((l) => l.per === "statement");
 // What a mile is worth and what exchange rates cost come from the app's own data, never from the person: nobody can know them (Agnes, 26 Dec 2026)
 function effSettings() {
@@ -2011,7 +2021,7 @@ const cardName = (id) => (RULES.cards.find((c) => c.id === id) || { name: id }).
 // How each reward is written: in full, short, and as the bank's own app shows it. New units only need a line here.
 const nf = (n) => Math.round(n).toLocaleString("en-HK");
 const UNITS = {
-  RC: { full: (u) => "$" + u.toFixed(2) + " RewardCash", short: (u) => "$" + u.toFixed(2) + " RewardCash", bank: "HSBC", app: (u) => "$" + Math.round(u) + " RewardCash", why: "HSBC pays whole dollars and carries the leftover spending to your next purchase.", worth: () => "$1 RewardCash = HK$1 off your bill, or 10 miles" },
+  RC: { full: (u) => "$" + u.toFixed(2) + " RewardCash", short: (u) => "$" + u.toFixed(2) + " RewardCash", bank: "HSBC", app: (u) => "$" + Math.round(u) + " RewardCash", why: "HSBC pays whole dollars and carries the leftover spending to your next purchase.", worth: (u) => "$" + u.toFixed(2) + " RewardCash = " + money(u) + " off your bill, or " + nf(u * 10) + " miles ($1 = 10 miles)" },
   FUN: { full: (u) => "$" + u.toFixed(2) + " +FUN Dollars", short: (u) => "$" + u.toFixed(2) + " +FUN", bank: "Hang Seng", app: (u) => "$" + Math.round(u) + " +FUN Dollars", why: "Hang Seng drops fractions under $1.", worth: () => "$1 +FUN Dollar = HK$1 off your bill or at +FUN merchants" },
   MILE: { full: (u) => nf(u) + " Asia Miles", short: (u) => nf(u) + " miles", bank: "Citi", app: (u) => nf(u * 12) + " points", worth: () => "12 Citi points = 1 mile, or 205 points = HK$1 cash" },
   CPT: { full: (u) => nf(u) + " Citi points", short: (u) => nf(u) + " points", bank: "Citi", app: (u) => nf(u) + " points", why: "The extra points come about 3 months later.", worth: () => "15 points = 1 mile, or 270 points = HK$1 cash" },
@@ -2282,21 +2292,32 @@ function renderLedger() {
   const pctIn = (t) => Number((t.match(/(\d+(?:\.\d+)?)(?:%|X)/) || [])[1]);
   // "Red Hot Rewards of Your Choice 2026: 賞購物 designated merchants +5X (+2.0%)" reads "賞購物 designated merchants +2%"
   const lineName = (l) => l.label.replace(/^(Red Hot )?Rewards of Your Choice( \d{4}:)? /, "").replace(/(\+?\d+X )?\(\+(\d+(?:\.\d+)?)%\)/, (m, x, n) => "+" + Number(n) + "%")
-    .replace(/, if registered$/, "").replace(/(extra \+[\d.]+%): .*/, "$1").replace(/\s*\((?![^()]*= 1 mile\))(?:[^()]|\([^()]*\))*\)/g, "").replace(/(\d(?:\.\d)?)X\b/, "$1 points per HK$$1").replace(/, no cap$/, "").trim();
+    .replace(/, if registered$/, "").replace(/(extra \+[\d.]+%): .*/, "$1").replace(/\s*\((?![^()]*= 1 mile\))(?:[^()]|\([^()]*\))*\)/g, "").replace(/(\d(?:\.\d)?)X\b/, "$1 points per HK$$1").replace(/, no cap$/, "").replace(/HK\$(\d+) = 1 mile/, "1 mile per HK$$$1").trim();
   const partOf = (spend) => (Math.abs(spend - p.amount) > 0.004 ? "on " + money(spend).replace(/\.00$/, "") : "");
   // One sum in HK$, from what the purchase earns down to the big number. Every rate, fee and offer is one row (Agnes, 26 Dec 2026).
   const sumRows = (r, extra) => {
     const disc = r.lines.reduce((s, l) => s + (l.hkd || 0), 0);
     const hk = r.units ? (r.value - disc) / r.units : 0, rows = [], paid = r.lines.filter((l) => !l.merchantOffer && l.units > 0);
     const rate = (l) => l.units / l.spend, per = /^(RC|FUN|DBSB|DBSE|SCC)$/.test(r.unit) ? 100 : 1;
+    // A reward that counts as miles is shown in its own unit first, then turned into HK$ on one row
+    const inMiles = byMiles(r.unit) && r.units > 0, own = (x) => (inMiles ? x : x * hk), on = (x) => (inMiles ? "on " + money(x).replace(/\.00$/, "") : partOf(x));
     // "Online 4%" already includes the basic 0.4%, so the two make one row; the basic rate keeps only what's above the cap
-    const base = paid[0], top = paid.length > 1 && !/extra|\+/i.test(lineName(paid[1])) && Math.abs((rate(base) + rate(paid[1])) * per - pctIn(paid[1].label)) < 0.051 ? paid[1] : null;
+    const base = paid[0], top = paid.length > 1 && !/extra|\+/i.test(lineName(paid[1])) && (Math.abs((rate(base) + rate(paid[1])) * per - pctIn(paid[1].label)) < 0.051 || Math.abs(1 / ((rate(base) + rate(paid[1])) * perMile(r.unit)) - Number((paid[1].label.match(/HK\$(\d+) = 1 mile/) || [])[1])) < 0.01) ? paid[1] : null;
     if (top) {
-      rows.push([lineName(top), partOf(top.spend), (top.units + rate(base) * top.spend) * hk]);
-      if (base.spend - top.spend > 0.004) rows.push([lineName(base), partOf(base.spend - top.spend), rate(base) * (base.spend - top.spend) * hk]);
+      rows.push([lineName(top), on(top.spend), own(top.units + rate(base) * top.spend)]);
+      if (base.spend - top.spend > 0.004) rows.push([lineName(base), on(base.spend - top.spend), own(rate(base) * (base.spend - top.spend))]);
     }
-    for (const l of paid) if (!top || (l !== base && l !== top)) rows.push([lineName(l), partOf(l.spend), l.units * hk]);
-    for (const l of r.lines.filter((l) => l.merchantOffer && l.units)) rows.push([l.label, l.credit ? l.credit.replace(/\.$/, "") : "", l.units * hk]);
+    for (const l of paid) if (!top || (l !== base && l !== top)) rows.push([lineName(l), on(l.spend), own(l.units)]);
+    for (const l of r.lines.filter((l) => l.merchantOffer && l.units)) rows.push([l.label, l.credit ? l.credit.replace(/\.$/, "") : "", own(l.units)]);
+    let earn = [];
+    if (inMiles) {
+      const each = r.value - disc, one = mv - ((RULES.units[r.unit] || {}).mileFee || 0), n = each / one, q = perMile(r.unit) !== 1 ? (r.unit === "CPT" ? 1 : 100) : n < 100 && Math.abs(n - Math.round(n)) > 0.05 ? 10 : 1, v = rows.map((x) => Math.round(x[2] * q)), off = Math.round(r.units * q) - v.reduce((a, b) => a + b, 0);
+      if (off && Math.abs(off) <= v.length) v[v.indexOf(Math.max(...v))] += off;
+      const mi = (n < 100 && Math.abs(n - Math.round(n)) > 0.05 ? n.toFixed(1) : nf(n)) + (nf(n) === "1" ? " mile" : " miles"), show = (x) => (perMile(r.unit) === 1 ? (q === 10 ? (x / q).toFixed(1) : nf(x)) + " miles" : unitTxt(r.unit).short(x / q));
+      earn = rows.map((x, i) => [x[0], x[1], show(v[i])]);
+      rows.length = 0;
+      rows.push([(perMile(r.unit) === 1 ? "" : unitTxt(r.unit).short(r.units) + " = ") + mi, "at HK$" + one.toFixed(2) + " each", each]);
+    }
     if (!rows.length && r.lines.length) rows.push([lineName(r.lines[0]), "", 0]);
     for (const f of r.feeLines) rows.push([f.label.replace("~", "about "), "", -f.amount]);
     for (const l of r.lines.filter((l) => l.merchantOffer && l.hkd)) rows.push([l.label.replace(/ \(HK\$ off at the till\)/, ""), "discount at the till", l.hkd]);
@@ -2305,11 +2326,11 @@ function renderLedger() {
     // rows are rounded to cents; the largest takes the odd cent, so they add up to the total
     const v = rows.map((x) => cents(x[2])), off = cents(total) - v.reduce((a, b) => a + b, 0), big = v.indexOf(Math.max(...v));
     if (off && Math.abs(off) <= rows.length) v[big] += off;
-    return { rows: rows.map((x, i) => [x[0], x[1], v[i] / 100]), total: cents(total) / 100 };
+    return { earn, rows: rows.map((x, i) => [x[0], x[1], v[i] / 100]), total: cents(total) / 100 };
   };
   const breakdown = (r, extra) => {
-    const { rows, total } = sumRows(r, extra), amt = (v) => (v < 0 ? "−" : "") + money(Math.abs(v));
-    return '<table class="bd"><tbody>' + rows.map(([l, d, v]) => "<tr><td>" + esc(l) + (d ? ' <span class="mute">' + esc(d) + "</span>" : "") + '</td><td class="r num">' + amt(v) + "</td></tr>").join("") +
+    const { earn, rows, total } = sumRows(r, extra), amt = (v) => (v < 0 ? "−" : "") + money(Math.abs(v));
+    return '<table class="bd"><tbody>' + [...earn, ...rows].map(([l, d, v]) => "<tr><td>" + esc(l) + (d ? ' <span class="mute">' + esc(d) + "</span>" : "") + '</td><td class="r num">' + (typeof v === "string" ? esc(v) : amt(v)) + "</td></tr>").join("") +
       (rows.length > 1 ? '<tr class="tot"><td>Total' + ((extra || []).some((t) => !tSure(t)) ? "*" : "") + '</td><td class="r num">' + amt(total) + "</td></tr>" : "") + "</tbody></table>";
   };
   // What the sum can't show, each fact once: a rate's limit, what the reward is worth, what the bank's app will say, warnings.
@@ -2317,8 +2338,8 @@ function renderLedger() {
     const u = RULES.units[r.unit] || {}, U = unitTxt(r.unit), out = [];
     for (const l of r.lines) { const c = (l.label.match(/\(((?:HK\$300\+|Hong Kong stores|Japan|overseas shops|first|about|capped|extra capped)[^()]*)\)$/) || [])[1]; if (c) out.push(lineName(l) + ": " + c.replace(/^about/, "up to about") + "."); }
     if (r.units) {
-      out.push([byMiles(r.unit) && !/^(MILE|CXM)$/.test(r.unit) && !(U.app && r.card === w.card) ? "You earn " + U.full(r.units) + "." : "", U.worth() ? U.worth() + "." : "", perMile(r.unit) && u.limits ? (u.transferFee && r.card === w.card ? "* " : "") + u.limits : ""].filter(Boolean).join(" "));
-      if (byMiles(r.unit)) out.push("Each mile is counted as HK$" + mv.toFixed(2) + ", this app’s estimate" + (u.mileFee ? ", less the bank’s HK$" + u.mileFee.toFixed(2) + " fee" : "") + "." + (u.cash ? " Taken as cash, you get " + money(r.units * u.cash - r.fee) + (r.fee ? " after fees." : ".") : ""));
+      out.push([U.worth(r.units) ? U.worth(r.units) + "." : "", perMile(r.unit) && u.limits && (!u.transferFee || r.card === w.card) ? (u.transferFee ? "* " : "") + u.limits : ""].filter(Boolean).join(" "));
+      if (byMiles(r.unit)) out.push("HK$" + mv.toFixed(2) + " a mile is this app’s estimate" + (u.mileFee ? ", less the bank’s HK$" + u.mileFee.toFixed(2) + " fee" : "") + "." + (u.cash ? " Taken as cash, you get " + money(r.units * u.cash - r.fee) + (r.fee ? " after fees." : ".") : ""));
       const moU = r.lines.filter((l) => l.merchantOffer).reduce((t, l) => t + (l.units || 0), 0);
       if (U.app && r.card === w.card) out.push("The " + U.bank + " app should show " + U.app(r.credited) + "." + (U.why && (r.unit === "CPT" || Math.abs(r.credited - (r.units - moU)) > 0.004) ? " " + U.why : "") + (moU ? " The offer’s " + U.short(moU) + " comes later." : ""));
     }
@@ -2444,7 +2465,7 @@ function renderCaps() {
   for (const c of E.capStatus(RULES, profile.wallet, cardTx(), effSettings(), d).filter((x) => x.active)) { const same = caps.find((x) => x.pool === c.pool); if (same) same.names.push(c.name); else caps.push(Object.assign({ names: [c.name] }, c)); }
   const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
   const dt = (x) => { const [y, m, dd] = x.split("-").map(Number); return dd + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1] + " " + y; };
-  const when = (c) => c.per === "statement" && !(effSettings().statementDay || {})[c.card] ? "Resets after your next statement" : c.resets ? (c.renew ? "Starts again " + dt(c.resets) + " if you register again" : "Resets " + dt(c.resets)) : c.ends ? "Ends " + dt(c.ends) + ", no reset announced yet" : "Doesn’t reset";
+  const when = (c) => c.per === "statement" && !(effSettings().statementDay || {})[c.card] ? "Counted by calendar month until you add the last statement date" : c.resets ? (c.renew ? "Starts again " + dt(c.resets) + " if you register again" : (c.per === "statement" ? "Resets about " : "Resets ") + dt(c.resets)) : c.ends ? "Ends " + dt(c.ends) + ", no reset announced yet" : "Doesn’t reset";
   $("#caps").innerHTML = caps.length ? caps.map((c) => { const f = Math.min(100, (c.used / c.cap) * 100); return '<div class="meter"><div class="rq"><span><span class="small mute">' + esc(c.names.join(", ").replace(/, ([^,]*)$/, " and $1")) + (c.names.length > 1 ? " (shared)" : "") + "</span><br><strong>" + esc(c.label.replace(/\s*\(.*?\)/g, "")) + '</strong></span><span class="num">' + m0(c.left) + ' left</span></div><div class="pbar"><i class="' + (f >= 100 ? "full" : "") + '" style="width:' + f.toFixed(1) + '%"></i></div><div class="small mute">' + m0(c.used) + " of " + m0(c.cap) + " used<br>" + esc(when(c)) + "</div></div>"; }).join("") : '<p class="mute">No capped offers are active for your cards today.</p>';
 }
 
@@ -2553,6 +2574,19 @@ function promoteRequests() {
   if (!add.length) return false;
   profile.wallet = [...new Set([...profile.wallet, ...add])]; profile.cardRequests = left; saveProfile(); return true;
 }
+// What the statement date moves on this card: its caps, a spending goal, or only HSBC's limit on online bill payments
+function stmtWhat(id) {
+  const c = RULES.cards.find((x) => x.id === id), goal = c.earn.find((e) => (e.when || {}).minStatementSpend && (e.goalPer || "statement") === "statement");
+  if (c.earn.some((e) => (e.cap || {}).per === "statement")) return ["Your caps reset", ""];
+  if (goal) return ["Your count toward the HK$" + goal.when.minStatementSpend.toLocaleString("en-HK") + " goal starts again", ""];
+  return ["Your limit on online bill payments resets", " This card’s other caps don’t follow the statement."];
+}
+// A month on from the last statement, so always "about"
+function stmtHint(id) {
+  const l = lastStmt(id), [what, rest] = stmtWhat(id); if (!l) return "It’s on your latest statement. Until you add it, " + what.charAt(0).toLowerCase() + what.slice(1) + " at the end of each month." + rest;
+  const due = E.nextReset(isoAdd(l.date, 1), "statement", closeOf(id));
+  return what + " about " + dayMon(E.nextReset(today(), "statement", closeOf(id))) + ", the day after your next statement." + rest + (due <= today() ? " A newer statement should be out. Pick its date." : "");
+}
 let editCard = null; // the card whose options are open in Wallet
 function renderWallet() {
   if (promoteRequests()) render();
@@ -2563,8 +2597,8 @@ function renderWallet() {
   const banks = [...new Set(mine.map((c) => c.issuer))], rows = banks.flatMap((k) => mine.filter((c) => c.issuer === k)), sub = {};
   for (const [k, c] of Object.entries(RULES.choices || {})) { const on = rows.filter((x) => x.earn.some((e) => e.choice && e.choice.key === k)); for (const x of on) (sub[x.id] = sub[x.id] || []).push([k, c, on]); }
   const brief = (t) => t.replace(/\s*\(.*\)/, "").split(":")[0];
-  const picked = (c) => [...(sub[c.id] || []).map(([k, d]) => brief(d.label) + ": " + brief(d.options[(profile.settings.choices || {})[k] ?? d.default] || "")), ...(byStatement(c) ? ["Statement date: " + (closeOf(c.id) ? "day " + closeOf(c.id) : "not set")] : [])];
-  const stmt = (c) => { const v = closeOf(c.id); return '<div class="choice"><label for="st-' + esc(c.id) + '">Statement date</label><select id="st-' + esc(c.id) + '" data-stmt="' + esc(c.id) + '"><option value="0">Not set (month end)</option>' + Array.from({ length: 30 }, (_, i) => '<option value="' + (i + 1) + '"' + (i + 1 === v ? " selected" : "") + ">Day " + (i + 1) + " of the month</option>").join("") + "</select></div>"; };
+  const picked = (c) => [...(sub[c.id] || []).map(([k, d]) => brief(d.label) + ": " + brief(d.options[(profile.settings.choices || {})[k] ?? d.default] || "")), ...(byStatement(c) ? ["Last statement: " + (lastStmt(c.id) ? (lastStmt(c.id).about ? "about " : "") + dayMon(lastStmt(c.id).date) : "not set")] : [])];
+  const stmt = (c) => { const l = lastStmt(c.id), id = esc(c.id); return '<div class="choice"><label for="st-' + id + '">Last statement date</label><input type="date" id="st-' + id + '" data-stmt="' + id + '" aria-describedby="sth-' + id + '" min="' + isoAdd(today(), -62) + '" max="' + today() + '" value="' + (l ? l.date : "") + '"><p class="small mute" id="sth-' + id + '" role="status">' + esc(stmtHint(c.id)) + "</p></div>"; };
   const choice = ([k, c, on]) => { const v = (profile.settings.choices || {})[k] ?? c.default; return '<div class="choice"><label for="ch-' + esc(k) + '">' + esc(c.label) + (on.length > 1 ? on.length === rows.filter((x) => x.issuer === on[0].issuer).length ? " (all " + esc(on[0].issuer) + " cards)" : " (" + esc(on.map((x) => x.name).join(", ").replace(/, ([^,]*)$/, " and $1")) + ")" : "") + '</label><select id="ch-' + esc(k) + '" data-choice="' + esc(k) + '">' + Object.entries(c.options).map(([o, t]) => '<option value="' + esc(o) + '"' + (o === v ? " selected" : "") + ">" + esc(t) + "</option>").join("") + "</select></div>"; };
   $("#walletList").innerHTML = rows.map((c) => { const opts = picked(c), open = opts.length && editCard === c.id;
     return '<div class="cardrow' + (open ? " has" : "") + '"><span>' + esc(c.name) + netTag(c) + (open ? "" : opts.map((t) => '<span class="small mute picked">' + esc(t) + "</span>").join("")) + '</span>' + (opts.length ? '<button type="button" class="link" data-editcard="' + esc(c.id) + '" aria-expanded="' + !!open + '" aria-label="' + (open ? "Done with " : "Edit ") + esc(c.name) + '">' + (open ? "Done" : "Edit") + "</button>" : "") + '<button type="button" class="link" data-rmcard="' + esc(c.id) + '" aria-label="Remove ' + esc(c.name) + '">Remove</button></div>' + (open ? '<div class="cardsub">' + (sub[c.id] || []).map(choice).join("") + (byStatement(c) ? stmt(c) : "") + "</div>" : ""); }).join("") +
@@ -2582,7 +2616,13 @@ $("#walletList").addEventListener("click", (e) => {
   saveProfile(); renderWallet(); render();
 });
 $("#walletList").addEventListener("change", (e) => {
-  const st = e.target.dataset.stmt; if (st) { profile.settings = Object.assign({}, profile.settings, { statementDates: Object.assign({}, profile.settings.statementDates, { [st]: Number(e.target.value) }) }); saveProfile(); render(); return; }
+  const st = e.target.dataset.stmt;
+  if (st) {
+    const v = e.target.value; if (v ? v < e.target.min || v > e.target.max : e.target.validity.badInput) return; // half-typed
+    const put = (k, x) => Object.assign({}, profile.settings[k], { [st]: x });
+    profile.settings = Object.assign({}, profile.settings, { statementDates: put("statementDates", v ? Number(v.slice(8)) : 0), lastStatements: put("lastStatements", v) });
+    saveProfile(); $("#sth-" + st).textContent = stmtHint(st); render(); return;
+  }
   const k = e.target.dataset.choice; if (!k) return; profile.settings = Object.assign({}, profile.settings, { choices: Object.assign({}, profile.settings.choices, { [k]: e.target.value }) }); saveProfile(); render(); });
 $("#cardPick").addEventListener("click", (e) => { const b = e.target.closest("[data-addcard]"); if (!b) return; profile.wallet = [...new Set([...profile.wallet, b.dataset.addcard])]; count("card"); const i = [...document.querySelectorAll("#cardPick button")].indexOf(b); saveProfile(); renderWallet(); render(); const n = document.querySelectorAll("#cardPick button"); (n[Math.min(i, n.length - 1)] || $("#addCardCancel")).focus({ preventScroll: true }); }); // stays open: most people add several
 $("#addCardBtn").addEventListener("click", () => { $("#addCardBtn").hidden = true; $("#addCardForm").hidden = false; $("#addCardCancel").focus({ preventScroll: true }); $("#addCardForm").scrollIntoView({ block: "nearest" }); });

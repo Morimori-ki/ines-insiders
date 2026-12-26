@@ -103,3 +103,7 @@
 ## 26 Dec 2026 (Claude · PR #24 with PR #26 inside)
 
 - "Claude lunch", "bupa clinic" and "fresh fish market" are read as what they are. The tip for offers with a spend target says "could then earn up to HK$X, if you reach the HK$Y spend target". UX review: project files `ux-design/reviews/finance-gemini-2026-12-26/`.
+
+## 26 Dec 2026 (Claude · PR #27)
+
+- Wallet: "Last statement date" with a calendar replaces the day-of-month list. "How this is worked out" shows points and miles step by step. UX review: project files `ux-design/reviews/finance-statement-2026-12-26/`.

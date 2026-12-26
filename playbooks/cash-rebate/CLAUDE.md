@@ -17,7 +17,7 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
 - **Where Ines logs (their choice, 25 Dec 2026):** the installable app, on phone and Mac, saved in their own Supabase. The Claude page's log is the copy up to the move. When asked in chat to log a purchase, point to the app; don't add it to the Claude page, or the two logs drift apart. For questions about spending after the move, ask for a backup export.
 - **Two front ends, same screens:** the Claude page (below) and the installable app (`app/`, synced through Ines' own Supabase project, see `app/README.md`). Chat can't read the app's Supabase data yet; if she uses the app, ask her for a backup export (Wallet → Export backup).
 - **Her data** in the Claude page lives in the page's database. The slug is `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`; read and write it with the artifact database tools.
-  - `me/profile`: `wallet`, `settings` (`statementDates` ({card id: day}, set under each Citi card in Wallet; `citiStatementDate` is the older form); `mileValue`, `dccMarkup` and `networkSpread` may exist in old profiles and are ignored: the app uses `mileValue.default` and `fees` in `rules.json`; `choices.tg`; `choices.ryc`: `dining`, `home`, `shopping`, `lifestyle` or `world`; HSBC also allows a split such as 3X + 2X, which the app can't hold yet), `registrations` ({offer id: "YYYY-MM-DD"}) and `customOffers` (offers she added herself: tracked, never counted in the ranking).
+  - `me/profile`: `wallet`, `settings` (`statementDates` ({card id: day}) and `lastStatements` ({card id: "YYYY-MM-DD"}, the date picked under the card in Wallet; the day drives the engine, and a day with no date shows as "about"; `citiStatementDate` is the older form); `mileValue`, `dccMarkup` and `networkSpread` may exist in old profiles and are ignored: the app uses `mileValue.default` and `fees` in `rules.json`; `choices.tg`; `choices.ryc`: `dining`, `home`, `shopping`, `lifestyle` or `world`; HSBC also allows a split such as 3X + 2X, which the app can't hold yet), `registrations` ({offer id: "YYYY-MM-DD"}) and `customOffers` (offers she added herself: tracked, never counted in the ranking).
   - `me/profile/tx/<id>`: one purchase, `{date, card, amount (HKD), currency: hkd|fx|dcc, fxCurrency, fxAmount, region: hk|overseas, channel: instore|online, category, merchant, payment: card|ewallet|ewallet_topup|octopus|billpay, mobile: true for Apple/Google/Samsung Pay, source}`. No `card` = paid another way (`cash`, `octopus_spend`, `ewallet`, `uk_chase`).
   - `me/profile/recon/<id>`: statement checks (predicted vs credited).
   - `config/rules`, `config/promos`, `config/fxrates`: the shared rule data. (`config/flags` is no longer shown: open source questions live in the [Card source tracker](https://claude.ai/artifact/386vggq6Lwz9XUT1jVefU7).) The page uses whichever is newer, this repo's copy or the database's.
@@ -115,12 +115,14 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 ### 26 Dec 2026: Claude (PR #27: friends' app connected to its database, icon files renamed)
 
-**For Gemini.** No rates, offers, engine or page code changed.
+**For Gemini.** No rates, offers or engine code changed. UX review: project files `ux-design/reviews/finance-statement-2026-12-26/`.
 
 | What changed | Why |
 |---|---|
 | The friends' Project URL and publishable key are in `app/friends/config.js`. | Ines created the friends' Supabase project and sent both. They are public by design; the invite code and Row Level Security are the locks. Never add the secret key. |
 | Icon files are now `*-bird.png` (`icon-192-bird.png` and so on) in the manifests, `sw.js`, `build.js` and `usage.html`. The pictures are yours, unchanged. | Ines' phone kept the old icon: Chrome looks for a new icon only when the manifest's `icons` entry changes ([source](https://developer.chrome.com/blog/improvements-to-web-app-updates)). **Give icon files a new name every time the picture changes.** |
+| Wallet asks for the **last statement date** with a calendar, says what it moves on that card, and calls the next reset "about". | Ines: "people won't know their exact statement date right? until the statement is out". |
+| "How this is worked out" shows miles cards in steps: 1 mile per HK$8 on HK$200 → 25 miles, then 25 miles at HK$0.10 each → HK$2.50. Transfer terms show only on the suggested card. | "HK$8 = 1 mile" (spend) next to HK$8 = 80 miles (reward) read as a contradiction to Ines. No amounts or ranking changed. |
 
 **Do not revert:** keep the friends' project separate from Ines' own (the build stops if they match), and keep "Confirm email" off in the friends' project, or sign-up fails.
 
