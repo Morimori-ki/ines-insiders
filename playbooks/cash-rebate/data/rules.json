@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26h",
+  "version": "2026-12-26i",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -2154,7 +2154,16 @@
                   "醫院",
                   "浙江",
                   "合肥",
-                  "湖南"
+                  "湖南",
+                  "school of professional",
+                  "school of continuing and professional education",
+                  "school of continuing & professional education",
+                  "紐約",
+                  "倫敦",
+                  "曼徹斯特",
+                  "東莞",
+                  "dongguan",
+                  "附中"
                 ]
               },
               {
@@ -2375,7 +2384,16 @@
               "hong kong community college",
               "hk community college",
               "香港專上學院",
-              "cie"
+              "cie",
+              "school of professional",
+              "school of continuing and professional education",
+              "school of continuing & professional education",
+              "紐約",
+              "倫敦",
+              "曼徹斯特",
+              "東莞",
+              "dongguan",
+              "附中"
             ]
           },
           "cap": {
@@ -2648,7 +2666,16 @@
               "hong kong community college",
               "hk community college",
               "香港專上學院",
-              "cie"
+              "cie",
+              "school of professional",
+              "school of continuing and professional education",
+              "school of continuing & professional education",
+              "紐約",
+              "倫敦",
+              "曼徹斯特",
+              "東莞",
+              "dongguan",
+              "附中"
             ]
           },
           "text": "University tuition: the Hang Seng CUHK card pays 2.4% only through Hang Seng e-Banking, up to $200 per half-year. To see it, choose Edit details, then Paid by: Bank bill payment.",
@@ -2781,7 +2808,16 @@
               "cfa level i exam",
               "cfa level ii exam",
               "cfa level iii exam",
-              "hkicpa qp exam"
+              "hkicpa qp exam",
+              "school of professional",
+              "school of continuing and professional education",
+              "school of continuing & professional education",
+              "紐約",
+              "倫敦",
+              "曼徹斯特",
+              "東莞",
+              "dongguan",
+              "附中"
             ]
           },
           "text": "Hang Seng’s 2.4% covers exam fees paid to CFA Institute, HKICPA or HKMA, not courses or books. For an exam fee, type the word “exam”, for example “CFA exam 8000”.",
@@ -2978,10 +3014,19 @@
               "cfa level i exam",
               "cfa level ii exam",
               "cfa level iii exam",
-              "hkicpa qp exam"
+              "hkicpa qp exam",
+              "school of professional",
+              "school of continuing and professional education",
+              "school of continuing & professional education",
+              "紐約",
+              "倫敦",
+              "曼徹斯特",
+              "東莞",
+              "dongguan",
+              "附中"
             ]
           },
-          "text": "This school isn’t one I recognise from Hang Seng’s 2.4% tuition list, so I used the basic rate. If you shortened its name, type it in full, for example “Lingnan University”.",
+          "text": "This school isn’t one I recognise from Hang Seng’s 2.4% tuition list, so I left the 2.4% out. If you shortened its name, type it in full, for example “Lingnan University”.",
           "to": "2026-12-31"
         }
       ]
