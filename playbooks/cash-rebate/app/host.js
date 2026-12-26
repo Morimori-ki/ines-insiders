@@ -221,7 +221,7 @@
         (FRIENDS ? '<p class="mute" id="crSafe">You pick your cards by name. Moolah never asks for card numbers or bank logins.</p>' : "") +
         '<label for="crEmail">Email</label><input id="crEmail" type="email" autocomplete="username" required>' +
         '<label for="crPw" id="crPwL">Password</label><input id="crPw" type="password" autocomplete="current-password" minlength="8" required>' +
-        (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="crCodeHint"><p class="small mute" id="crCodeHint">' + (code ? "Filled in from your invite link." : "You need an invite to join. The code is in the invite you were sent.") + '</p></div><p class="small mute" id="crNote"></p>' : "") +
+        (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="crCodeHint"><p class="small mute" id="crCodeHint">' + (code ? "Filled in from your invite link." : "You need an invite to join. The code is in the invite you were sent.") + '</p></div>' : "") +
         '<button class="primary" type="submit" id="crGo"></button><p id="crMsg" class="small" role="status"></p>' +
         (FRIENDS ? '<button type="button" id="crForgot" class="link" aria-expanded="false" aria-controls="crForgotMsg">Forgot password?</button><p id="crForgotMsg" role="status"></p>' : "") + '<button type="button" id="crSwap" class="link"></button>' +
         (FRIENDS ? "" : '<button type="button" id="crLocal" class="link">Use on this device only</button>') + "</form>";
@@ -235,7 +235,7 @@
         g.querySelector("#crSwap").textContent = j ? "I already have an account" : "Create an account";
         g.querySelector("#crPw").autocomplete = j ? "new-password" : "current-password";
         g.querySelector("#crPwL").textContent = j ? "Password (8 characters or more)" : "Password";
-        if (FRIENDS) { g.querySelector("#crNote").textContent = j ? "Other users can’t see what you add. The person who runs Moolah can, and also sees how often you use each feature." : ""; g.querySelector("#crSafe").hidden = !j; g.querySelector("#crForgot").hidden = j; forgot(false);
+        if (FRIENDS) { g.querySelector("#crSafe").hidden = !j; g.querySelector("#crForgot").hidden = j; forgot(false);
           g.querySelector("#crInv").hidden = !j; g.querySelector("#crCode").required = j; }
         msgSet("");
       };

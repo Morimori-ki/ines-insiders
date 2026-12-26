@@ -118,7 +118,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **What:** the friends' sign-up says what Moolah does, that it never asks for card numbers or bank logins, and where the invite code comes from. Its settings screen is now "Account and backup" (`app/friends/account.html`, put in by `build.js`): account, backup, who can see your data, sign out, delete account, each in its own section. **Why:** Agnes: "think about whether a real app will say other friends", "treating the person who open this know nothing", "make clear separation".
 
-**Do not revert:** no "Ines" or "other friends" in the friends' app; the build stops if either appears. Say "the person who runs Moolah" or "the person who invited you". This replaces the "Ines stays" note in the entry below, for the friends' app only. Keep both facts on sign-up and the account page: whoever runs the app can open the data, and use is counted. Delete account stays last.
+**Do not revert:** no "Ines" or "other friends" in the friends' app; the build stops if either appears. Say "the person who runs Moolah" or "the person who invited you". This replaces the "Ines stays" note in the entry below, for the friends' app only. The account page says who can see the data and that use is counted; keep both facts there. Sign-up doesn't mention it (Agnes, 27 Dec 2026: "remove sentence at all - feels weird"). Delete account stays last.
 
 **Ines' own app:** same words and layout as before. Its Import button is now as tall as Export.
 
