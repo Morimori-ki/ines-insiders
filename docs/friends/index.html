@@ -2337,7 +2337,9 @@ function renderLedger() {
       .replace(/^Bills and insurance charged straight to the card: .*$/, "Bills and insurance, basic reward 0.4%").replace(/(earns?) basic 0\.4%( only)?$/, "$1 the basic 0.4%").replace(/: counted at the basic point only$/, () => { how = "HK$1 = 1 point"; return ""; });
     return [name || "All spending", how, limit];
   };
-  const goal = (t) => (t.spend || whole(t.target)).replace(/ (this month|in total)$/, "").replace(" / ", " or "); // "HK$6,000 dining or online": two goals of one offer read apart
+  const goal = (t) => (t.spend || whole(t.target)).replace(/ (this month|in total)$/, "").replace(/ (dining|online)/, " on $1").replace(" / ", " or "); // "HK$6,000 dining or online": two goals of one offer read apart
+  const promoReq = (t) => ((PROMOS.promos.find((x) => x.id === t.promo) || {}).requirements || []).find((x) => x.id === t.req) || {};
+  const rewardNo = (t) => ((promoReq(t).label || "").match(/^Reward \d/) || [""])[0], fixed = (t) => { const w = promoReq(t).reward; return w.unit === "HKD" ? whole(w.units) : unitTxt(w.unit).short(w.units).replace(".00", ""); };
   const breakdown = (r, extra) => {
     const U = unitTxt(r.unit), pm = perMile(r.unit), T = extra || [], cashRate = (RULES.units[r.unit] || {}).cash;
     const viewMiles = asMiles(r), own = r.units > 0 ? viewMiles || !!U.pts : viewMiles && T.some((t) => tMiles(t) > 0);
@@ -2358,7 +2360,7 @@ function renderLedger() {
     // rounded rows add up to the rounded total; the largest takes the odd one
     const fit = (v, total) => { const o = v.map((x) => Math.round(x)), off = Math.round(total) - o.reduce((a, b) => a + b, 0); if (off && Math.abs(off) <= o.length) o[o.indexOf(Math.max(...o))] += off; return o; };
     const mi = (n) => { const t = n < 100 && Math.abs(n - Math.round(n)) > 0.05 ? n.toFixed(1) : nf(n); return t + (t === "1" ? " mile" : " miles"); };
-    const out = [], cash = [], star = (t) => tshort(t) + (T.filter((o) => tshort(o) === tshort(t)).length > 1 ? ", " + goal(t) : "") + (tSure(t) ? "" : "*"), note = (t) => (tSure(t) ? "target reached" : ""), n = r.units * pm, any = T.some((t) => !tSure(t)) ? "*" : "";
+    const out = [], cash = [], star = (t) => tshort(t) + (T.filter((o) => tshort(o) === tshort(t)).length > 1 ? ", " + (rewardNo(t) || goal(t)) : "") + (tSure(t) ? "" : "*"), note = (t) => (tSure(t) ? "target reached" : t.gain.kind === "share" ? "share of " + fixed(t) + " for spending " + goal(t) : ""), n = r.units * pm, any = T.some((t) => !tSure(t)) ? "*" : "";
     const tf = r.units > 0 && (RULES.units[r.unit] || {}).transferFee ? "*" : "", later$ = later.reduce((t, l) => t + l.units, 0), appIs = U.app && r.units > 0 ? U.app(r.credited) : "";
     if (own) {
       const q = U.pts || (pm === 1 ? (n < 100 && Math.abs(n - Math.round(n)) > 0.05 ? 10 : 1) : 100), v = fit(earn.map((x) => x[2] * q), r.units * q), show = (u) => (U.pts ? U.own(u) : pm === 1 ? mi(u) : U.short(u));
@@ -2428,8 +2430,11 @@ function renderLedger() {
   const tshort = (t) => tname(t).split(":")[0].trim();
   // Reminder sits below the buttons, Appendix below it (Ines, 20 Dec 2026; UX review CORE-03)
   const whole = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
-  const remind = (tgIf.length ? (() => { const alt = res.reduce((a, r) => (score(r, sureFor(r)) > score(a, sureFor(a)) ? r : a), res[0]), altS = score(alt, sureFor(alt)); return '<p class="tip">* Reminder: you only get this if you reach ' + tgIf.map((t) => {
-    const by = t.until ? " by " + esc(new Date(t.until + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: t.until.slice(0, 4) === new Date().toISOString().slice(0, 4) ? undefined : "numeric" })) : "", n = t.gain.needs;
+  const dayMonth = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: d.slice(0, 4) === new Date().toISOString().slice(0, 4) ? undefined : "numeric" });
+  const remind = (tgIf.length ? (() => { const alt = res.reduce((a, r) => (score(r, sureFor(r)) > score(a, sureFor(a)) ? r : a), res[0]), altS = score(alt, sureFor(alt)); return '<p class="tip">* Reminder: you only get this if you reach ' + tgIf.filter((t) => tgIf.find((o) => o.promo === t.promo && o.until === t.until) === t || t.gain.needs).map((t) => {
+    const both = t.gain.needs ? [t] : tgIf.filter((o) => o.promo === t.promo && o.until === t.until && !o.gain.needs);
+    const by = t.until ? " by " + esc(dayMonth(t.until)) : "", n = t.gain.needs;
+    if (both.length > 1) return both.map((o) => goal(o) + (/ /.test(goal(o)) ? "" : " in total")).join(", and ") + " for " + esc(tshort(t)) + (t.until ? " by " + esc(dayMonth(t.until)) : "") + " (" + (both.every((o) => o.left === t.left) ? whole(Math.max(0, t.left - p.amount)) + " to go on each" : both.map((o) => whole(Math.max(0, o.left - p.amount))).join(" and ") + " to go") + " after this)";
     const own = goal(t) + " for " + esc(tshort(t)) + by + " (" + whole(Math.max(0, t.left - p.amount)) + " to go after this)", other = n ? whole(n.target) + " of other spending" : "";
     return !n ? own : p.amount >= t.left ? other + " for " + esc(tshort(t)) + by + " (" + whole(n.left) + " to go)" : own + " plus " + other + " (" + whole(n.left) + " to go)";
   }).join(" and ") + ". Otherwise you get <strong>" + (MW ? nf(milesOf(w, sureFor(w))) + " miles" : say(sureS)) + "</strong>" + (alt.card !== w.card && altS > sureS ? ", and " + esc(alt.name) + " would be better at <strong>" + say(altS) + "</strong>" : "") + ".</p>"; })() : "");
