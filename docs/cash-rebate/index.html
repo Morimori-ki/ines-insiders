@@ -589,7 +589,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   const NAME = document.title;
   // Both editions are served from one address, so each keeps its own keys on the device.
   const pre = FRIENDS ? "crf-" : "cr-";
-  const K_CACHE = pre + "cache-v1", K_OUT = pre + "outbox-v1", K_MODE = pre + "mode-v1", K_USER = pre + "user", K_KEEP = pre + "before-sign-in", K_CATS = pre + "merchant-cats";
+  const K_CACHE = pre + "cache-v1", K_OUT = pre + "outbox-v1", K_MODE = pre + "mode-v1", K_USER = pre + "user", K_KEEP = pre + "before-sign-in", K_CATS = pre + "merchant-cats", K_DEV = pre + "device";
   const ls = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} },
@@ -619,6 +619,9 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   const notifyAll = () => { docL.forEach((set, p) => set.forEach((cb) => cb(snapDoc(p)))); colL.forEach((set, p) => set.forEach((cb) => cb(snapCol(p)))); };
   const persist = () => { ls.set(K_CACHE, cache); ls.set(K_OUT, outbox); status(); };
 
+  // Usage counts aren't the friend's own changes, so they never show as waiting or as a save problem
+  const waiting = () => outbox.filter((x) => !x.path.startsWith("me/usage/")).length;
+
   // One flush at a time: two at once would each take the first change off the queue and lose one.
   let flushing = null;
   function flush() { return flushing || (flushing = flushAll().finally(() => { flushing = null; })); }
@@ -631,7 +634,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
         : sb.from("ines_docs").delete().eq("app", APP).eq("path", op.path);
       const { error } = await q;
       if (error && error.code === "23514") { warn("One change was too big to save and was left out."); outbox.shift(); persist(); continue; } // it would block everything after it
-      if (error) { warn("Not synced yet. Your changes are safe on this device and will be sent again."); status(); return; }
+      if (error) { if (waiting()) warn("Not synced yet. Your changes are safe on this device and will be sent again."); status(); return; }
       outbox.shift(); persist();
     }
     warn("");
@@ -681,7 +684,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 
   function status(msg) {
     const el = document.getElementById("saveState");
-    const pending = outbox.length ? " · " + outbox.length + " change" + (outbox.length > 1 ? "s" : "") + " waiting to sync" : "";
+    const pending = waiting() ? " · " + waiting() + " change" + (waiting() > 1 ? "s" : "") + " waiting to sync" : "";
     window.CR_SAVED_TEXT = mode === "cloud" ? "Synced to your account" + (navigator.onLine ? "" : " (offline now)") + "." + pending : "Saved on this device only.";
     if (el) el.textContent = msg || el.textContent.replace(/(Synced to your account|Saved on this device only).*$/, () => window.CR_SAVED_TEXT);
     renderAccount();
@@ -689,14 +692,14 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   function renderAccount() {
     const el = document.getElementById("account"); if (!el) return;
     if (el.querySelector("#crPwForm:not([hidden])")) return; // typing a new password: leave it alone
-    if (mode === "cloud") el.innerHTML = "<p>Signed in as <strong>" + esc(user.email) + "</strong>. Your data syncs between your phone and computer." + (outbox.length ? ' <span class="mute">' + outbox.length + (outbox.length > 1 ? " changes" : " change") + " waiting to sync.</span>" : "") + '</p><p class="crAct"><button type="button" id="crSignOut">Sign out</button><button type="button" id="crPwBtn" class="link">Change password</button>' + (FRIENDS ? '<button type="button" id="crDelete" class="link">Delete account</button>' : "") + '</p><form id="crPwForm" hidden><label for="crPw2">New password (8 characters or more)</label><input id="crPw2" type="password" autocomplete="new-password" minlength="8" required><button type="submit" class="primary">Save password</button></form><p class="small mute" id="crAccMsg"></p>' +
-      (FRIENDS ? '<p class="small mute">Other people using this app can’t see your data. Ines runs its database and could open it there.</p>' : "");
+    if (mode === "cloud") el.innerHTML = "<p>Signed in as <strong>" + esc(user.email) + "</strong>. Your data syncs between your phone and computer." + (waiting() ? ' <span class="mute">' + waiting() + (waiting() > 1 ? " changes" : " change") + " waiting to sync.</span>" : "") + '</p><p class="crAct"><button type="button" id="crSignOut">Sign out</button><button type="button" id="crPwBtn" class="link">Change password</button>' + (FRIENDS ? '<button type="button" id="crDelete" class="link">Delete account</button>' : "") + '</p><form id="crPwForm" hidden><label for="crPw2">New password (8 characters or more)</label><input id="crPw2" type="password" autocomplete="new-password" minlength="8" required><button type="submit" class="primary">Save password</button></form><p class="small mute" id="crAccMsg"></p>' +
+      (FRIENDS ? '<p class="small mute">Other people using this app can’t see your data. Ines runs its database and could open it there.</p><p class="small mute">' + COUNTS + "</p>" : "");
     else el.innerHTML = "<p>Saved on this device only.</p>" + (hasCloud ? '<button type="button" id="crSignIn">Sign in to sync</button>' : '<p class="small mute">Sync isn’t set up yet.</p>');
     const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f; };
     const say = (t) => { const m = document.getElementById("crAccMsg"); if (m) m.textContent = t; };
     on("crSignOut", async () => {
       await flush();
-      if (outbox.length && !confirm(outbox.length + " change(s) haven’t synced yet. Signing out now deletes them. Sign out anyway?")) return;
+      if (waiting() && !confirm(waiting() + " change(s) haven’t synced yet. Signing out now deletes them. Sign out anyway?")) return;
       await sb.auth.signOut({ scope: "local" }); wipe(); location.reload();
     });
     on("crSignIn", () => { ls.del(K_MODE); location.reload(); });
@@ -715,7 +718,28 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
       await sb.auth.signOut({ scope: "local" }).catch(() => {}); wipe(); location.reload();
     });
   }
-  function wipe() { cache = {}; outbox = []; user = null; for (const k of [K_CACHE, K_OUT, K_MODE, K_USER, K_KEEP, K_CATS]) ls.del(k); }
+  const COUNTS = "The app counts how often you open it and which parts you use, so Ines can improve it. The counts leave out amounts, shops and card names.";
+  // Friends' edition: a tally per day and device, such as { open: 2, compare: 3, followed: 1, wallet: 1 }, by Hong Kong day. Nothing about what was bought.
+  // Logs and corrections aren't counted here: the saved purchases already have those times. Read in private.metrics (supabase/friends.sql).
+  let counting = false, away = 0;
+  function countUp(what) {
+    if (!counting || mode !== "cloud") return;
+    let dev = ls.get(K_DEV); if (!dev) { dev = Math.random().toString(36).slice(2, 8); ls.set(K_DEV, dev); }
+    const day = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10), path = "me/usage/" + day + "-" + dev;
+    const was = cache[path] || { day }; db.doc(path).set(Object.assign({}, was, { [what]: (was[what] || 0) + 1 }));
+  }
+  function startCounting() { // after the account's data is in, so today's tally carries on and isn't started again
+    if (!FRIENDS || counting) return;
+    counting = true; window.CR_COUNT = countUp; countUp("open");
+    document.addEventListener("visibilitychange", () => { if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 30 * 60000) { away = 0; countUp("open"); } });
+    // Which parts of the app get used
+    const at = () => { const h = location.hash.slice(1); if (h === "wallet" || h === "offers") countUp(h); };
+    at(); addEventListener("hashchange", at);
+    const taps = { "#offers button, #offers summary, #offers a, #ownBtn": "offers", "[data-exopen][aria-expanded=false]": "month", "details.more:not([open]) > summary, details.other:not([open]) > summary": "how", "#bkExport": "backup" };
+    document.addEventListener("click", (e) => { for (const q in taps) if (e.target.closest(q)) countUp(taps[q]); }, true);
+    document.addEventListener("change", (e) => { if (e.target.id === "stmtFile") countUp("import"); }, true);
+  }
+  function wipe() { cache = {}; outbox = []; user = null; for (const k of [K_CACHE, K_OUT, K_MODE, K_USER, K_KEEP, K_CATS, K_DEV]) ls.del(k); }
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
   async function startCloud(u) {
@@ -727,7 +751,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
       cache = {}; outbox = []; ls.set(K_USER, u.id); persist();
     }
     hideGate(); resolveDb(db); status(); feedback();
-    await flush(); await pull();
+    await flush(); await pull(); startCounting();
     sb.channel("ines_docs").on("postgres_changes", { event: "*", schema: "public", table: "ines_docs" }, pullSoon).subscribe();
     addEventListener("online", pullSoon);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) pullSoon(); });
@@ -750,7 +774,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
       const t = text.value.trim(); if (!t) return;
       const send = form.querySelector(".primary"), path = "me/feedback/" + Date.now().toString(36); send.disabled = true;
       await db.doc(path).set({ text: t, at: new Date().toISOString(), screen: (location.hash.slice(1) || "pay").split("=")[0] });
-      await flush(); send.disabled = false; form.reset();
+      countUp("feedback"); await flush(); send.disabled = false; form.reset();
       const sent = !outbox.some((x) => x.path === path);
       document.getElementById("crFbDone").textContent = sent ? "Sent. Thank you!" : "Saved on this device";
       document.getElementById("crFbNote").textContent = sent ? "Ines can read it now." : "It goes to Ines when the app can connect.";
@@ -780,7 +804,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
         g.querySelector("#crSwap").textContent = j ? "I already have an account" : "Create an account";
         g.querySelector("#crPw").autocomplete = j ? "new-password" : "current-password";
         g.querySelector("#crPwL").textContent = j ? "Password (8 characters or more)" : "Password";
-        if (FRIENDS) { g.querySelector("#crNote").textContent = j ? "Other friends can’t see your data. Ines runs the database and could open it there." : "Forgot your password? Ask Ines to reset it.";
+        if (FRIENDS) { g.querySelector("#crNote").textContent = j ? "Other friends can’t see your data. Ines runs the database and could open it there. " + COUNTS : "Forgot your password? Ask Ines to reset it.";
           g.querySelector("#crInv").hidden = !j; g.querySelector("#crCode").required = j; }
         msgSet("");
       };
@@ -820,7 +844,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     if (!hasCloud || ls.get(K_MODE) === "local") return startLocal();
     const { data } = await sb.auth.getSession();
     if (data.session) return startCloud(data.session.user);
-    if (!navigator.onLine && ls.get(K_MODE) === "cloud" && ls.get(K_USER)) { mode = "cloud"; user = { id: ls.get(K_USER), email: "your account" }; hideGate(); resolveDb(db); feedback();
+    if (!navigator.onLine && ls.get(K_MODE) === "cloud" && ls.get(K_USER)) { mode = "cloud"; user = { id: ls.get(K_USER), email: "your account" }; hideGate(); resolveDb(db); feedback(); startCounting();
       addEventListener("online", async () => { const { data: d } = await sb.auth.getSession(); mode = null; if (d.session) startCloud(d.session.user); else showGate("Please sign in again to sync."); }, { once: true });
       return status();
     }
@@ -2013,16 +2037,23 @@ function sceneSvg(front) {
 }
 
 $("#walletScene").innerHTML = sceneSvg("wallet");
+// The friends' app counts how often it is used (window.CR_COUNT in app/host.js); this page and Ines' own app count nothing.
+// One comparison = one purchase whose answer stayed on screen for a second, or was logged from it.
+const count = (k) => { if (window.CR_COUNT) window.CR_COUNT(k); };
+let suggested = null, cmpT = 0, compared = false;
+const comparing = () => { clearTimeout(cmpT); if (!compared) cmpT = setTimeout(comparedNow, 1200); };
+const comparedNow = () => { clearTimeout(cmpT); if (!compared) { compared = true; count("compare"); } };
 function renderLedger() {
   const p = purchase();
   const L = $("#ledger");
   if ($("#v-pay").classList.contains("sheet") !== (exOpen && mode === "idle")) renderExpenses();
   $("#exMonthBox").hidden = mode === "compare" && !!p.amount; // one thing at a time: the comparison, or the month
-  if (mode !== "compare") { L.innerHTML = ""; $("#sum").innerHTML = ""; $("#det").hidden = true; return; }
+  suggested = null; clearTimeout(cmpT);
+  if (mode !== "compare") { compared = false; L.innerHTML = ""; $("#sum").innerHTML = ""; $("#det").hidden = true; return; }
   $("#parseBtn").style.display = "none"; // Check now sits beside the amount line
   renderSum();
   if (!p.amount) { L.innerHTML = ""; return; }
-  if (isList()) { $("#sum").innerHTML = ""; $("#det").hidden = true; renderList(L); return; }
+  if (isList()) { $("#sum").innerHTML = ""; $("#det").hidden = true; renderList(L); if (profile.wallet.length) comparing(); return; }
   if (!profile.wallet.length) { L.innerHTML = '<p class="empty">Add the cards you hold in <a href="#wallet">Wallet</a> to compare them.</p><div class="logrow">' + paidSelect("", "Already paid with…") + "</div>" + sceneSvg("strip"); return; }
   $("#fxRow").hidden = state.currency !== "fx";
   const S = effSettings();
@@ -2137,7 +2168,10 @@ function renderLedger() {
   if (res.length > 1) html += '<div class="others"><p>Your other cards' + (res.some((r) => r.fee) ? ", after fees" : "") + '</p>' + res.slice(1).sort((a, b) => Math.round(b.net * 100) - Math.round(a.net * 100) || b.units * perMile(b.unit) - a.units * perMile(a.unit)).map((r) => // in the order of the amounts shown (Agnes, 25 Dec 2026)
     '<details class="other"><summary><span>' + esc(r.name) + (r.unsure.length ? '<br><span class="small mute">Rate not confirmed</span>' : r.assumed.length ? '<br><span class="small mute">' + esc(p.date.slice(0, 4)) + " rate not confirmed</span>" : "") + '</span><span class="num val"><b class="' + (r.net < 0 ? "neg" : "") + '">' + money(r.net) + '</b><span class="small mute">' + milesTxt(r.unit, r.units) + "</span></span></summary>" + breakdown(r) + how(r) + checked(r) + "</details>").join("") + "</div>";
   L.innerHTML = html + "</div></div>";
+  suggested = w.card; comparing();
 }
+// Paid after seeing the answer: with the suggested card, or another way?
+function paidAfter(how) { if (suggested) { comparedNow(); count(how === "card:" + suggested ? "followed" : "other"); } }
 // Every way to pay, as a menu; picking one logs what's typed.
 function paidSelect(skipCard, title, first) {
   const o = exPayList().filter(([k]) => k !== "card:" + skipCard), opt = ([k, v]) => '<option value="' + esc(k) + '">' + esc(v) + "</option>";
@@ -2161,7 +2195,7 @@ function renderList(L) {
 function logWith(card) {
   const p = purchase(); if (!p.amount || !card) return;
   const t = Object.assign(p, { card, source: "manual", note: $("#fText").value.trim().slice(0, 120), logged: new Date().toISOString() });
-  addTx(t);
+  paidAfter("card:" + card); addTx(t);
   resetText(); exMonth = t.date.slice(0, 7); renderExpenses();
   sayLogged("Logged " + money(t.amount) + (t.merchant ? " at " + t.merchant : "") + " on " + cardName(card) + ".");
   $("#fText").focus();
@@ -2173,7 +2207,7 @@ $("#ledger").addEventListener("change", (e) => {
   if (!isList() && v.startsWith("card:")) return logWith(v.slice(5));
   if (!isList()) { // cash, Octopus or a wallet: log it with the amount and date on screen
     const p = purchase(), x = exItems.find((i) => i.amount != null) || { desc: p.merchant || "Expense", category: exCatOf(p.category), src: $("#fText").value.trim() };
-    exLog([Object.assign({}, x, { amount: p.amount, date: p.date, payment: v, fx: p.currency === "fx" && p.fxCurrency && fxInfo.amount ? { cur: p.fxCurrency, amt: fxInfo.amount } : null })]); return;
+    paidAfter(v); exLog([Object.assign({}, x, { amount: p.amount, date: p.date, payment: v, fx: p.currency === "fx" && p.fxCurrency && fxInfo.amount ? { cur: p.fxCurrency, amt: fxInfo.amount } : null })]); return;
   }
   exLog(exItems.filter((x) => x.amount != null).map((x) => Object.assign({}, x, { payment: v === "best" ? "card:" + x.best : v })));
 });
@@ -2324,14 +2358,14 @@ $("#walletList").addEventListener("click", (e) => {
 $("#walletList").addEventListener("change", (e) => {
   const st = e.target.dataset.stmt; if (st) { profile.settings = Object.assign({}, profile.settings, { statementDates: Object.assign({}, profile.settings.statementDates, { [st]: Number(e.target.value) }) }); saveProfile(); render(); return; }
   const k = e.target.dataset.choice; if (!k) return; profile.settings = Object.assign({}, profile.settings, { choices: Object.assign({}, profile.settings.choices, { [k]: e.target.value }) }); saveProfile(); render(); });
-$("#cardPick").addEventListener("click", (e) => { const b = e.target.closest("[data-addcard]"); if (!b) return; profile.wallet = [...new Set([...profile.wallet, b.dataset.addcard])]; const i = [...document.querySelectorAll("#cardPick button")].indexOf(b); saveProfile(); renderWallet(); render(); const n = document.querySelectorAll("#cardPick button"); (n[Math.min(i, n.length - 1)] || $("#addCardCancel")).focus({ preventScroll: true }); }); // stays open: most people add several
+$("#cardPick").addEventListener("click", (e) => { const b = e.target.closest("[data-addcard]"); if (!b) return; profile.wallet = [...new Set([...profile.wallet, b.dataset.addcard])]; count("card"); const i = [...document.querySelectorAll("#cardPick button")].indexOf(b); saveProfile(); renderWallet(); render(); const n = document.querySelectorAll("#cardPick button"); (n[Math.min(i, n.length - 1)] || $("#addCardCancel")).focus({ preventScroll: true }); }); // stays open: most people add several
 $("#addCardBtn").addEventListener("click", () => { $("#addCardBtn").hidden = true; $("#addCardForm").hidden = false; $("#addCardCancel").focus({ preventScroll: true }); $("#addCardForm").scrollIntoView({ block: "nearest" }); });
 $("#addCardCancel").addEventListener("click", () => { $("#addCardForm").hidden = true; $("#addCardBtn").hidden = false; $("#addCardName").value = ""; $("#addCardBtn").focus({ preventScroll: true }); });
 $("#addCardForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = $("#addCardName").value.trim().slice(0, 80); if (!name) return;
   const c = catalogMatch(name);
-  if (c) profile.wallet = [...new Set([...profile.wallet, c.id])];
+  if (c) { profile.wallet = [...new Set([...profile.wallet, c.id])]; count("card"); }
   else if (!(profile.cardRequests || []).some((r) => normName(r.name) === normName(name))) profile.cardRequests = [...(profile.cardRequests || []), { name, requested: today() }];
   saveProfile(); $("#addCardName").value = ""; $("#addCardForm").hidden = true; $("#addCardBtn").hidden = false; renderWallet(); render();
 });

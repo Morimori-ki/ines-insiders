@@ -1696,16 +1696,23 @@ function sceneSvg(front) {
 }
 
 $("#walletScene").innerHTML = sceneSvg("wallet");
+// The friends' app counts how often it is used (window.CR_COUNT in app/host.js); this page and Ines' own app count nothing.
+// One comparison = one purchase whose answer stayed on screen for a second, or was logged from it.
+const count = (k) => { if (window.CR_COUNT) window.CR_COUNT(k); };
+let suggested = null, cmpT = 0, compared = false;
+const comparing = () => { clearTimeout(cmpT); if (!compared) cmpT = setTimeout(comparedNow, 1200); };
+const comparedNow = () => { clearTimeout(cmpT); if (!compared) { compared = true; count("compare"); } };
 function renderLedger() {
   const p = purchase();
   const L = $("#ledger");
   if ($("#v-pay").classList.contains("sheet") !== (exOpen && mode === "idle")) renderExpenses();
   $("#exMonthBox").hidden = mode === "compare" && !!p.amount; // one thing at a time: the comparison, or the month
-  if (mode !== "compare") { L.innerHTML = ""; $("#sum").innerHTML = ""; $("#det").hidden = true; return; }
+  suggested = null; clearTimeout(cmpT);
+  if (mode !== "compare") { compared = false; L.innerHTML = ""; $("#sum").innerHTML = ""; $("#det").hidden = true; return; }
   $("#parseBtn").style.display = "none"; // Check now sits beside the amount line
   renderSum();
   if (!p.amount) { L.innerHTML = ""; return; }
-  if (isList()) { $("#sum").innerHTML = ""; $("#det").hidden = true; renderList(L); return; }
+  if (isList()) { $("#sum").innerHTML = ""; $("#det").hidden = true; renderList(L); if (profile.wallet.length) comparing(); return; }
   if (!profile.wallet.length) { L.innerHTML = '<p class="empty">Add the cards you hold in <a href="#wallet">Wallet</a> to compare them.</p><div class="logrow">' + paidSelect("", "Already paid with…") + "</div>" + sceneSvg("strip"); return; }
   $("#fxRow").hidden = state.currency !== "fx";
   const S = effSettings();
@@ -1820,7 +1827,10 @@ function renderLedger() {
   if (res.length > 1) html += '<div class="others"><p>Your other cards' + (res.some((r) => r.fee) ? ", after fees" : "") + '</p>' + res.slice(1).sort((a, b) => Math.round(b.net * 100) - Math.round(a.net * 100) || b.units * perMile(b.unit) - a.units * perMile(a.unit)).map((r) => // in the order of the amounts shown (Agnes, 25 Dec 2026)
     '<details class="other"><summary><span>' + esc(r.name) + (r.unsure.length ? '<br><span class="small mute">Rate not confirmed</span>' : r.assumed.length ? '<br><span class="small mute">' + esc(p.date.slice(0, 4)) + " rate not confirmed</span>" : "") + '</span><span class="num val"><b class="' + (r.net < 0 ? "neg" : "") + '">' + money(r.net) + '</b><span class="small mute">' + milesTxt(r.unit, r.units) + "</span></span></summary>" + breakdown(r) + how(r) + checked(r) + "</details>").join("") + "</div>";
   L.innerHTML = html + "</div></div>";
+  suggested = w.card; comparing();
 }
+// Paid after seeing the answer: with the suggested card, or another way?
+function paidAfter(how) { if (suggested) { comparedNow(); count(how === "card:" + suggested ? "followed" : "other"); } }
 // Every way to pay, as a menu; picking one logs what's typed.
 function paidSelect(skipCard, title, first) {
   const o = exPayList().filter(([k]) => k !== "card:" + skipCard), opt = ([k, v]) => '<option value="' + esc(k) + '">' + esc(v) + "</option>";
@@ -1844,7 +1854,7 @@ function renderList(L) {
 function logWith(card) {
   const p = purchase(); if (!p.amount || !card) return;
   const t = Object.assign(p, { card, source: "manual", note: $("#fText").value.trim().slice(0, 120), logged: new Date().toISOString() });
-  addTx(t);
+  paidAfter("card:" + card); addTx(t);
   resetText(); exMonth = t.date.slice(0, 7); renderExpenses();
   sayLogged("Logged " + money(t.amount) + (t.merchant ? " at " + t.merchant : "") + " on " + cardName(card) + ".");
   $("#fText").focus();
@@ -1856,7 +1866,7 @@ $("#ledger").addEventListener("change", (e) => {
   if (!isList() && v.startsWith("card:")) return logWith(v.slice(5));
   if (!isList()) { // cash, Octopus or a wallet: log it with the amount and date on screen
     const p = purchase(), x = exItems.find((i) => i.amount != null) || { desc: p.merchant || "Expense", category: exCatOf(p.category), src: $("#fText").value.trim() };
-    exLog([Object.assign({}, x, { amount: p.amount, date: p.date, payment: v, fx: p.currency === "fx" && p.fxCurrency && fxInfo.amount ? { cur: p.fxCurrency, amt: fxInfo.amount } : null })]); return;
+    paidAfter(v); exLog([Object.assign({}, x, { amount: p.amount, date: p.date, payment: v, fx: p.currency === "fx" && p.fxCurrency && fxInfo.amount ? { cur: p.fxCurrency, amt: fxInfo.amount } : null })]); return;
   }
   exLog(exItems.filter((x) => x.amount != null).map((x) => Object.assign({}, x, { payment: v === "best" ? "card:" + x.best : v })));
 });
@@ -2007,14 +2017,14 @@ $("#walletList").addEventListener("click", (e) => {
 $("#walletList").addEventListener("change", (e) => {
   const st = e.target.dataset.stmt; if (st) { profile.settings = Object.assign({}, profile.settings, { statementDates: Object.assign({}, profile.settings.statementDates, { [st]: Number(e.target.value) }) }); saveProfile(); render(); return; }
   const k = e.target.dataset.choice; if (!k) return; profile.settings = Object.assign({}, profile.settings, { choices: Object.assign({}, profile.settings.choices, { [k]: e.target.value }) }); saveProfile(); render(); });
-$("#cardPick").addEventListener("click", (e) => { const b = e.target.closest("[data-addcard]"); if (!b) return; profile.wallet = [...new Set([...profile.wallet, b.dataset.addcard])]; const i = [...document.querySelectorAll("#cardPick button")].indexOf(b); saveProfile(); renderWallet(); render(); const n = document.querySelectorAll("#cardPick button"); (n[Math.min(i, n.length - 1)] || $("#addCardCancel")).focus({ preventScroll: true }); }); // stays open: most people add several
+$("#cardPick").addEventListener("click", (e) => { const b = e.target.closest("[data-addcard]"); if (!b) return; profile.wallet = [...new Set([...profile.wallet, b.dataset.addcard])]; count("card"); const i = [...document.querySelectorAll("#cardPick button")].indexOf(b); saveProfile(); renderWallet(); render(); const n = document.querySelectorAll("#cardPick button"); (n[Math.min(i, n.length - 1)] || $("#addCardCancel")).focus({ preventScroll: true }); }); // stays open: most people add several
 $("#addCardBtn").addEventListener("click", () => { $("#addCardBtn").hidden = true; $("#addCardForm").hidden = false; $("#addCardCancel").focus({ preventScroll: true }); $("#addCardForm").scrollIntoView({ block: "nearest" }); });
 $("#addCardCancel").addEventListener("click", () => { $("#addCardForm").hidden = true; $("#addCardBtn").hidden = false; $("#addCardName").value = ""; $("#addCardBtn").focus({ preventScroll: true }); });
 $("#addCardForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = $("#addCardName").value.trim().slice(0, 80); if (!name) return;
   const c = catalogMatch(name);
-  if (c) profile.wallet = [...new Set([...profile.wallet, c.id])];
+  if (c) { profile.wallet = [...new Set([...profile.wallet, c.id])]; count("card"); }
   else if (!(profile.cardRequests || []).some((r) => normName(r.name) === normName(name))) profile.cardRequests = [...(profile.cardRequests || []), { name, requested: today() }];
   saveProfile(); $("#addCardName").value = ""; $("#addCardForm").hidden = true; $("#addCardBtn").hidden = false; renderWallet(); render();
 });
