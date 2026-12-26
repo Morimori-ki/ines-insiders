@@ -169,7 +169,8 @@ for (const [text, want] of [
   check("typed: " + text, "HK$", Math.abs(r.net - want) < 0.01, "want " + want + " got " + r.net + " (" + [q.merchant, q.category, q.payment, q.currency].join(", ") + ")");
 }
 // 元 is Hong Kong dollars here, and the local money in a named place
-for (const [text, cur] of [["晚飯 500元", undefined], ["惠康 200元", undefined], ["元朗 晚飯 300元", undefined], ["深圳 晚飯 300元", "CNY"], ["淘寶 200元", "CNY"], ["台北 晚飯 800元", "TWD"], ["東京拉麵 1000元", "JPY"], ["晚飯 1000日元", "JPY"], ["晚飯 100美元", "USD"]]) {
+for (const [text, cur] of [["晚飯 500元", undefined], ["惠康 200元", undefined], ["元朗 晚飯 300元", undefined], ["深圳 晚飯 300元", "CNY"], ["淘寶 200元", "CNY"], ["台北 晚飯 800元", "TWD"], ["東京拉麵 1000元", "JPY"], ["晚飯 1000日元", "JPY"], ["晚飯 100美元", "USD"],
+  ["日幣3000元 晚飯", "JPY"], ["酒店 1000加元", "CAD"], ["日本料理 500元", undefined], ["日本菜 500", undefined], ["Japanese restaurant 500", undefined], ["Korean bbq 300", undefined], ["台灣牛肉麵 90", undefined], ["Tokyo flight 3000", undefined], ["Tokyo dinner 3000", "JPY"], ["日本 晚飯 3000", "JPY"], ["首爾 晚飯 30000", "KRW"]]) {
   const q = P.quickParse(text);
   check("元: " + text, "currency", q.fxCurrency === cur && (cur || q.region === "hk"), "got " + q.fxCurrency + " " + q.region);
 }

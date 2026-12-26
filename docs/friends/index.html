@@ -138,7 +138,7 @@ details.other{border-bottom:1px solid var(--line)}details.other>summary{cursor:p
         <div><label for="fDate">Date</label><input id="fDate" type="date"></div>
       </div>
       <div><label>Charged in</label><div class="seg" data-k="currency"><button type="button" data-v="hkd">HKD</button><button type="button" data-v="fx">Foreign currency</button><button type="button" data-v="dcc" title="An overseas till or site offers to charge you in HKD (dynamic currency conversion)">HKD abroad (DCC)</button></div></div>
-      <div id="fxRow" hidden><label for="fFx">Currency</label><select id="fFx"><option value="JPY">JPY Japanese yen</option><option value="CNY">CNY Renminbi</option><option value="KRW">KRW Korean won</option><option value="TWD">TWD Taiwan dollar</option><option value="THB">THB Thai baht</option><option value="MOP">MOP Macau pataca</option><option value="SGD">SGD Singapore dollar</option><option value="USD">USD US dollar</option><option value="EUR">EUR Euro</option><option value="GBP">GBP Pound</option><option value="AUD">AUD Australian dollar</option><option value="">Other</option></select></div>
+      <div id="fxRow" hidden><label for="fFx">Currency</label><select id="fFx"><option value="JPY">JPY Japanese yen</option><option value="CNY">CNY Renminbi</option><option value="KRW">KRW Korean won</option><option value="TWD">TWD Taiwan dollar</option><option value="THB">THB Thai baht</option><option value="MOP">MOP Macau pataca</option><option value="SGD">SGD Singapore dollar</option><option value="USD">USD US dollar</option><option value="EUR">EUR Euro</option><option value="GBP">GBP Pound</option><option value="AUD">AUD Australian dollar</option><option value="CAD">CAD Canadian dollar</option><option value="NZD">NZD New Zealand dollar</option><option value="">Other</option></select></div>
       <div><label>Merchant is</label><div class="seg" data-k="region"><button type="button" data-v="hk">In Hong Kong</button><button type="button" data-v="overseas">Overseas / China / Macau</button></div></div>
       <div><label>Channel</label><div class="seg" data-k="channel"><button type="button" data-v="instore">In store</button><button type="button" data-v="online">Online</button></div></div>
       <div><label>Category</label><div class="chips" data-k="category">
@@ -1507,13 +1507,13 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
  * Foreign amounts are converted with APPROX rates (HKD per unit) — rough, labelled as such.
  */
 (function (root) {
-  const APPROX = { date: "2026-12", JPY: 0.052, CNY: 1.08, KRW: 0.0056, TWD: 0.24, THB: 0.22, MOP: 0.97, SGD: 5.8, USD: 7.78, EUR: 8.4, GBP: 9.9, AUD: 5.1 };
+  const APPROX = { date: "2026-12", JPY: 0.052, CNY: 1.08, KRW: 0.0056, TWD: 0.24, THB: 0.22, MOP: 0.97, SGD: 5.8, USD: 7.78, EUR: 8.4, GBP: 9.9, AUD: 5.1, CAD: 5.5, NZD: 4.4 };
 
   // currency tokens, checked in order (longer/more specific first)
   const CUR = [
-    [/hk\$|hkd|港幣|港元/i, "HKD"], [/nt\$|twd|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/s\$|sgd|新加坡元|新幣/i, "SGD"],
-    [/a\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/rmb|cny|人民幣|￥(?=\s*\d)/i, "CNY"], [/jpy|yen|円|日圓|日元/i, "JPY"], [/¥/, "JPY?"],
-    [/₩|krw|\bwon\b|韓圜|韓元/i, "KRW"], [/฿|thb|baht|泰銖/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|英鎊/i, "GBP"],
+    [/hk\$|hkd|港幣|港元/i, "HKD"], [/(?<![a-z])nt\$|twd|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/(?<![a-z])s\$|sgd|新加坡元|新幣|坡元|坡幣|坡紙/i, "SGD"],
+    [/(?<![a-z])a\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/(?<![a-z])c\$|(?<![a-z])cad(?![a-z])|加元|加幣/i, "CAD"], [/nz\$|nzd|紐元|紐幣/i, "NZD"], [/rmb|cny|人民幣|￥(?=\s*\d)/i, "CNY"], [/jpy|yen|円|日圓|日元|日幣/i, "JPY"], [/¥/, "JPY?"],
+    [/₩|krw|\bwon\b|韓圜|韓元|韓幣/i, "KRW"], [/฿|thb|baht|泰銖|泰幣/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|英鎊/i, "GBP"],
   ];
   const PLACES = [
     [/japan|tokyo|osaka|kyoto|fukuoka|sapporo|okinawa|日本|東京|大阪|京都|福岡|北海道|沖繩/i, "JPY"],
@@ -1523,6 +1523,9 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     [/\busa?\b|america|new york|los angeles|san francisco|美國|紐約/i, "USD"], [/\buk\b|london|britain|英國|倫敦/i, "GBP"],
     [/paris|france|italy|rome|germany|spain|europe|法國|巴黎|意大利|德國|西班牙|歐洲/i, "EUR"], [/australia|sydney|melbourne|澳洲|悉尼/i, "AUD"],
   ];
+  // Food, goods and flights named after a place but bought in Hong Kong: "日本料理", "Korean bbq", "Tokyo flight".
+  // A trip names the place on its own ("日本 晚飯", "Tokyo dinner"), or a currency is written.
+  const FROM_THERE = /japanese|korean|taiwanese|日本城|京都念慈|(日本|韓國|台灣|泰國|上海|北京|澳門|新加坡|法國|意大利|德國|西班牙|美國|英國|澳洲)(料理|菜|餐|茶餐廳|燒肉|烤肉|炸雞|火鍋|放題|拉麵|壽司|刺身|牛|豬|雞|羊|海鮮|生蠔|水果|士多啤梨|米|麵|包|飲品|奶茶|咖啡|甜品|零食|小食|食品|酒莊|紅酒|白酒|清酒|護膚|化妝|藥妝|家品|用品|超市|雜貨|貨|填鴨|小籠包)|(shanghai|macau|singapore|taiwan|japan|korea|thailand|beijing) (restaurant|noodles?|cuisine|food|bbq|beef|snacks?|skincare|cosmetics|groceries)|[^\s\d]*\s*(機票|航班)\s*[^\s\d]*|([a-z]+ )?(flights?|air ?tickets?)( to)?( [a-z]+)?/gi;
   // Merchants: [pattern, canonical name, category, channel?, overseas-registered (charges HKD from abroad)?]
   const MERCHANTS = [
     [/sushiro|壽司郎/i, "Sushiro", "dining"], [/tam ?jai|譚仔/i, "TamJai", "dining"], [/mcdonald|麥當勞/i, "McDonald's", "dining"], [/starbucks|星巴克/i, "Starbucks", "dining"],
@@ -1584,7 +1587,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   ];
   const EXAM_BODIES = [[/\bcfa\b|特許金融分析師/i, "CFA Institute exam"], [/hkicpa|(hong kong|hk) institute of certified public accountants|(?:香港|(?<![\u4e00-\u9fff]))會計師公會/i, "HKICPA exam"], [/\bhkma\b|(hong kong|hk) management association|管理專業協會/i, "HKMA exam"]];
   // The text with only the school's name left: no amounts, payment words or "交…學費".
-  const nameOnly = (t) => t.replace(/hk\$|hkd|\$|\d[\d,.]*\s*(?:萬|k\b|元|蚊)?|(hang seng )?\b(online|e)[- ]?banking\b|hang seng$|恒生(網上|電子)|網上理財|網上銀行|電子銀行|理財|\b(bank )?bill payment\b|\b(school fees?|tuition|fees?|pay|paid|paying|today|yesterday|composition|programme|program|mba|msc|bsc|ma|ba|phd|master'?s?|bachelor'?s?|degree|undergraduate|postgraduate|autumn|spring|summer|fall|with|on|in|using|card|credit card|my|son|daughter|kid|for|to|at|by|via|through|the|my|semester|sem|term|year|instal?lment|deposit|first|second|1st|2nd)\b|'s\b|今日|琴日|昨日|用|碌卡|信用卡|碩士|學士|博士|課程|學費|費用|學期|上學期|下學期|繳交|繳付|交|繳|付|俾|畀|囡囡|囡|仔仔|仔|女兒|兒子|我|嘅|費|[,.;:()\-]/gi, " ").replace(/\s+/g, " ").trim();
+  const nameOnly = (t) => t.replace(/hk\$|hkd|\$|\d[\d,.]*\s*(?:萬|k\b|元|蚊)?|(hang seng )?\b(online|e)[- ]?banking\b|hang seng$|恒生(網上|電子)|網上理財|網上銀行|電子銀行|理財|\b(bank )?bill payment\b|\b(school fees?|tuition|fees?|pay|paid|paying|today|yesterday|(apple|google|samsung) ?pay|enrol?lment|composition|programme|program|mba|msc|bsc|ma|ba|phd|master'?s?|bachelor'?s?|degree|undergraduate|postgraduate|autumn|spring|summer|fall|with|on|in|using|card|credit card|my|son|daughter|kid|for|to|at|by|via|through|the|my|semester|sem|term|year|instal?lment|deposit|first|second|1st|2nd)\b|'s\b|第[一二三四]|今日|琴日|昨日|用|碌卡|信用卡|碩士|學士|博士|課程|學費|費用|學期|上學期|下學期|繳交|繳付|交|繳|付|俾|畀|囡囡|囡|仔仔|仔|女兒|兒子|我|嘅|費|[,.;:()\-]/gi, " ").replace(/\s+/g, " ").trim();
   // Names shared with universities elsewhere count only in their Hong Kong form, or alone.
   const zh = (n) => "(?:香港|(?<![\\u4e00-\\u9fff]))" + n;
   const UNIVERSITIES = [
@@ -1648,11 +1651,12 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     let cur = null;
     for (const [re, c] of CUR) if (re.test(t)) { cur = c; break; }
     let placeCur = null;
-    const placeText = t.replace(/cpa australia|澳洲會計師公會|(chinese|city) university of hong kong|珠海(學|書)院/gi, " "); // names, not places
+    const placeText = t.replace(/cpa australia|澳洲會計師公會|(chinese|city) university of hong kong|珠海(學|書)院/gi, " ") // names, not places
+      .replace(FROM_THERE, " ");
     for (const [re, c] of PLACES) if (re.test(placeText)) { placeCur = c; break; }
     if (cur === "JPY?") cur = placeCur === "CNY" || /taobao|淘寶|天貓|tmall|京東|jd\.com|拼多多/i.test(t) ? "CNY" : placeCur === "TWD" ? "TWD" : "JPY";
     // Hong Kong people write 元 for dollars: it is yuan only on a mainland shopping site. In a named place it is that place's money.
-    if (!cur && !placeCur && /\d\s*元/.test(t) && /taobao|淘寶|天貓|tmall|京東|jd\.com|拼多多/i.test(t)) cur = "CNY";
+    if (!cur && !placeCur && /\d\s*元/.test(t) && /taobao|淘寶|天貓|tmall|京東|\bjd\b|jd\.com|唯品會|拼多多/i.test(t)) cur = "CNY";
     const overseas = !!placeCur;
 
     // merchant
@@ -2821,7 +2825,7 @@ function readStatement(text) {
     if (!date || !desc || !(Math.abs(amount) > 0)) continue;
     if (/payment.{0,12}(received|thank)|autopay|thank you|繳款|多謝|finance charge|interest|late charge|annual fee|\bfees?\b|previous balance|statement balance|total|credit limit|minimum|結欠|年費|利息|手續費|rebate|rewardcash/i.test(desc) || m[12] || amount < 0) continue;
     const q = window.QuickParse.quickParse(desc.replace(/\d[\d.,]*/g, " ")), cc = (desc.match(/\s([A-Z]{2})$/) || [])[1];
-    const fx = desc.match(/\b(JPY|CNY|KRW|TWD|THB|MOP|SGD|USD|EUR|GBP|AUD)\b/), away = fx || cc && cc !== "HK" && /^(JP|CN|KR|TW|TH|MO|SG|US|GB|FR|DE|IT|ES|AU|IE|LU|NL)$/.test(cc);
+    const fx = desc.match(/\b(JPY|CNY|KRW|TWD|THB|MOP|SGD|USD|EUR|GBP|AUD|CAD|NZD)\b/), away = fx || cc && cc !== "HK" && /^(JP|CN|KR|TW|TH|MO|SG|US|GB|FR|DE|IT|ES|AU|CA|NZ|IE|LU|NL)$/.test(cc);
     items.push({ date, amount, currency: fx ? "fx" : "hkd", fxCurrency: fx ? fx[1] : undefined, region: away || q.region === "overseas" && !/\bHK\b|hong kong/i.test(desc) ? "overseas" : "hk", channel: q.channel || "instore", category: q.category || "other", merchant: q.merchant && !q.merchantGuess ? q.merchant : desc.slice(0, 60), payment: q.payment || "card" });
   }
   return { card: null, period: null, rewards: null, items };
