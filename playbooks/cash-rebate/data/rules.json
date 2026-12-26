@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26c",
+  "version": "2026-12-26d",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -4214,6 +4214,14 @@
         "Cathay card",
         "Asia Miles card",
         "渣打國泰"
+      ],
+      "unsure": [
+        {
+          "payment": [
+            "ewallet"
+          ],
+          "text": "Standard Chartered’s terms aren’t clear on paying by AlipayHK, WeChat Pay or PayMe. You may earn less than this, or nothing."
+        }
       ]
     },
     {
@@ -4311,6 +4319,14 @@
         "SimplyCash",
         "渣打Simply Cash",
         "渣打 Simply Cash"
+      ],
+      "unsure": [
+        {
+          "payment": [
+            "ewallet"
+          ],
+          "text": "Standard Chartered’s terms aren’t clear on paying by AlipayHK, WeChat Pay or PayMe. You may earn less than this, or nothing."
+        }
       ]
     }
   ],

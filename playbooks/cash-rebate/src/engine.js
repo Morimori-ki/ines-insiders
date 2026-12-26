@@ -212,6 +212,10 @@
       }
     }
 
+    // Payment types the bank's terms leave unclear (card.unsure): the full rate is shown, with this warning.
+    const unsure = units ? (card.unsure || []).filter((u) => u.payment.includes(p.payment)).map((u) => u.text) : [];
+    warnings.push(...unsure);
+
     // What the bank actually credits for this purchase (whole units, carry-over, rounding).
     const cr = creditFor(card, lines, ctx.acc || {});
 
@@ -235,6 +239,7 @@
       netRate: p.amount ? net / p.amount : 0,
       lines,
       warnings,
+      unsure,
       notes,
       allocations,
       credited: cr.credited,
