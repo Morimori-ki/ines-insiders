@@ -159,7 +159,8 @@
     let amt = p.amount;
     const ruleAmt = {}; // { ruleId: HK$ of this purchase that counts for it }
     const limits = ex && !ex.rate ? [] // spending that earns nothing anyway doesn't use the limit up
-      : (card.spendLimits || []).filter((l) => l.payment.includes(p.payment) && isActive(l, date) && (!l.registration || registeredFor(l, date, settings)))
+      : (card.spendLimits || []).filter((l) => l.payment.includes(p.payment) && isActive(l, date) && (!l.registration || registeredFor(l, date, settings)) &&
+        (!l.rule || countsToGoal(card.earn.find((r) => r.id === l.rule), p)))
         .map((l) => { const key = l.pool + ":" + periodKey(date, l.per, (settings.statementDay || {})[card.id]); return { l, key, left: Math.max(0, l.spend - (ctx.used[key] || 0)) }; });
     let tightest = null;
     for (const x of limits) if (!x.l.rule && x.left < amt) { amt = x.left; tightest = x.l; }
@@ -168,7 +169,7 @@
       if (x.l.rule) ruleAmt[x.l.rule] = n;
       allocations.push({ poolKey: x.key, spend: n });
     }
-    if (tightest) warnings.push("Only HK$" + round2(amt).toLocaleString("en-US") + " of this purchase earns: " + (tightest.payment.includes("octopus") ? "e-wallets and Octopus top-ups" : "e-wallets") + " stop earning after HK$" + tightest.spend.toLocaleString("en-US") + " a month.");
+    if (tightest) warnings.push("Only HK$" + round2(amt).toLocaleString("en-US") + " of this purchase earns" + (Object.keys(ruleAmt).length ? " the basic rate" : "") + ": " + (tightest.payment.includes("octopus") ? "e-wallets and Octopus top-ups" : "e-wallets") + " stop earning after HK$" + tightest.spend.toLocaleString("en-US") + " a month.");
 
     if (ex) {
       const r = ex.rate || 0;
@@ -203,7 +204,6 @@
           if (goal.spend < min) lifted = goal.lift;
         }
         if (!hit && !lifted) continue;
-        if (hit && amtR < p.amount) warnings.push(r.label + ": only HK$" + round2(amtR).toLocaleString("en-US") + " of this purchase counts, because of the monthly e-wallet limit.");
         if (!isActive(r, date)) {
           if (r.valid && r.valid.to && date > r.valid.to && !card.earn.some((o) => o !== r && o.kind === "bonus" && isActive(o, date) && o.cap && r.cap && o.cap.pool === r.cap.pool))
             { warnings.push(r.label + " ended on " + dayText(r.valid.to) + ": the next terms are not published yet."); if (!r.registration || (settings.registrations || {})[r.registration]) ended.push({ label: r.label, on: r.valid.to }); }
@@ -212,6 +212,7 @@
         if (r.registration) {
           if (!registeredFor(r, date, settings)) { notes.push(r.label + ": not counted — you haven't registered (" + (r.registerWhere || "with the bank") + ")."); continue; }
         }
+        if (hit && r.id in ruleAmt && amtR < p.amount) warnings.push(r.label + ": only HK$" + round2(amtR).toLocaleString("en-US") + " of this purchase counts, because of the monthly e-wallet limit.");
         let eligible = (hit ? amtR : 0) + lifted;
         let poolKey = null;
         let capLeft = null;

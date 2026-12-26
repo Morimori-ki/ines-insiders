@@ -184,6 +184,22 @@ for (const [card, settings, want, renew] of [["hsbc-red", {}, "2027-01-01"], ["h
   const c = E.capStatus(rules, [card], [], settings, "2026-12-26")[0];
   check("cap of " + card, "resets", c.resets === want && (want || c.ends === "2026-12-31") && (renew === undefined || c.renew === renew), JSON.stringify(c));
 }
+// DBS Eminent's 5% in 2027 covers pet shops, food, supplies and vets, not pet services; none of them in 2026.
+for (const [text, five] of [["pet shop 500", 1], ["pet supplies shop 500", 1], ["pet clothes 500", 1], ["cat litter 500", 1], ["veterinarian 500", 1], ["寵物超市 500", 1], ["宠物店 500", 1], ["兽医 500", 1], ["animal hospital 500", 1], ["dentist 500", 1], ["Clinic and Spa 500", 1],
+  ["pet groomer 500", 0], ["Pet shop grooming 500", 0], ["寵物店美容 500", 0], ["pet food boarding 500", 0], ["pet care spa 500", 0], ["pet cremation 500", 0], ["pet training 500", 0], ["寵物火化 500", 0], ["寵物SPA 500", 0], ["pet insurance 500", null], ["Pet Shop Boys 500", 0], ["寵物小精靈 500", 0]]) {
+  const r = E.recommend(rules, Object.assign(P.quickParse(text), { date: "2027-01-10" }), ["dbs-eminent-vs"], [], { registrations: { "dbs-eminent-2027": "2026-12-20" } })[0];
+  check("pets 2027: " + text, "5% or 1%", r.units === (five === null ? 0 : five ? 25 : 5), "got " + r.units);
+}
+for (const [text, units] of [["vet 500", 5], ["pet hospital 500", 5], ["PET scan hospital 500", 25], ["獸醫診所 500", 5], ["牙醫診所 500", 25]]) {
+  const r = E.recommend(rules, Object.assign(P.quickParse(text), { date: "2026-12-20" }), ["dbs-eminent-vs"], [], { registrations: { "dbs-eminent-2026": "2026-12-01" } })[0];
+  check("pets 2026: " + text, "vets stay out of the 5%", r.units === units, "got " + r.units);
+}
+// One clear line for each e-wallet limit, and none from last year's rule.
+{
+  const h = [{ card: "dbs-black", date: "2027-02-03", amount: 5000, payment: "octopus" }, { card: "dbs-black", date: "2027-02-04", amount: 20000 }];
+  const w = E.recommend(rules, { date: "2027-02-20", amount: 5000, currency: "fx", fxCurrency: "JPY", region: "overseas", payment: "ewallet" }, ["dbs-black"], h, { registrations: { "dbs-black-2026": "2026-07-01", "dbs-black-2027": "2026-12-20" } })[0].warnings;
+  check("Black e-wallet warnings", "basic and extra told apart", w.length === 2 && /HK\$0 of this purchase earns the basic rate/.test(w[0]) && /only HK\$3,000 of this purchase counts/.test(w[1]), JSON.stringify(w));
+}
 // HSBC pays Broadway's extra on one card's spend only, and Premier qualifies (terms Y26-U8-CAMH0520, read 26 Dec 2026).
 {
   const buy = (history) => E.recommend(rules, { date: "2026-12-26", amount: 4000, merchant: "Broadway", category: "shopping" }, ["hsbc-premier"], history, { promos, registrations: { "hsbc-broadway-2026": "2026-12-01" } })[0].net;

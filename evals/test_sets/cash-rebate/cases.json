@@ -3707,6 +3707,85 @@
           "dbs-eminent-vs": 5.56
         }
       }
+    },
+    {
+      "id": "black-2026-goal-after-octopus",
+      "why": "2026 terms 5(ii): e-wallet has its own HK$5,000, so 5,000 + 15,000 yen reaches 20,000: DBS$360 = 7,500 miles = 750, less 292.50",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-12-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "amount": 15000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 457.5
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-12-03",
+          "amount": 4000,
+          "payment": "octopus"
+        },
+        {
+          "card": "dbs-black",
+          "date": "2026-12-05",
+          "amount": 5000,
+          "payment": "ewallet"
+        }
+      ]
+    },
+    {
+      "id": "black-2027-mop-ewallet",
+      "why": "Patacas don't count (5(i)), so they leave the HK$3,000 alone: 3,000 + 17,000 yen reaches 20,000: DBS$408 = 850, less 331.50",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2027": "2026-12-20"
+        }
+      },
+      "purchase": {
+        "date": "2027-02-20",
+        "amount": 17000,
+        "currency": "fx",
+        "fxCurrency": "JPY",
+        "region": "overseas"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 518.5
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2027-02-03",
+          "amount": 3000,
+          "currency": "fx",
+          "fxCurrency": "MOP",
+          "region": "overseas",
+          "payment": "ewallet"
+        },
+        {
+          "card": "dbs-black",
+          "date": "2027-02-05",
+          "amount": 3000,
+          "payment": "ewallet"
+        }
+      ]
     }
   ],
   "promoCases": [

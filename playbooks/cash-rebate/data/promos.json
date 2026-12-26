@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26h",
+  "version": "2026-12-26i",
   "verifiedOn": "2026-12-26",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -1429,8 +1429,9 @@
           "text": "Register again even if you registered for 2026. Registering from 17 to 31 December 2026 counts from 1 January 2027; during 2027 it counts from the next day. Register each card."
         },
         {
-          "who": "you",
-          "text": "New in 2027: pet shops and vets count for the 5%. From 1 Feb, e-wallets earn on the first HK$3,000 a month, not HK$5,000."
+          "who": "tip",
+          "text": "New in 2027: pet shops and vets count for the 5%. From 1 Feb, e-wallets earn on the first HK$3,000 a month, not HK$5,000.",
+          "show": true
         }
       ],
       "checked": {
@@ -1452,7 +1453,7 @@
       "register": {
         "required": true,
         "where": "DBS Card+ app",
-        "by": "2026-12-30",
+        "by": "2026-12-29",
         "beforeSpend": true,
         "url": "https://www.dbs.com.hk/personal/promotion/black-mc-cvp",
         "nextDay": true
@@ -1508,8 +1509,9 @@
           "text": "Register again even if you registered for 2026. Registering from 17 to 31 December 2026 counts from 1 January 2027; during 2027 it counts from the next day. Registration is closed on 30 December 2026."
         },
         {
-          "who": "you",
-          "text": "From 1 Feb, only the first HK$3,000 of e-wallet spending a month counts toward the HK$20,000 and the extra miles, not HK$5,000."
+          "who": "tip",
+          "text": "From 1 Feb, only the first HK$3,000 of e-wallet spending a month counts toward the HK$20,000 and the extra miles, not HK$5,000.",
+          "show": true
         }
       ],
       "checked": {

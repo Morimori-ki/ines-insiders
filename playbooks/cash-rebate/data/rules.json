@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26p",
+  "version": "2026-12-26q",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -4470,21 +4470,22 @@
                   "健身"
                 ],
                 "notMerchant": [
-                  "pet",
+                  "pet hospital",
+                  "pet clinic",
+                  "pet medical",
                   "pets",
-                  "petshop",
-                  "pet shop",
                   "vet",
                   "vets",
                   "veterinary",
-                  "vivipet",
-                  "q-pets",
-                  "寵物",
-                  "獸醫",
-                  "動物醫院",
-                  "動物診所",
+                  "veterinarian",
                   "animal hospital",
-                  "animal clinic"
+                  "animal clinic",
+                  "寵物",
+                  "宠物",
+                  "獸醫",
+                  "兽医",
+                  "動物醫院",
+                  "動物診所"
                 ]
               }
             ]
@@ -4560,21 +4561,22 @@
                     "健身"
                   ],
                   "notMerchant": [
-                    "pet",
+                    "pet hospital",
+                    "pet clinic",
+                    "pet medical",
                     "pets",
-                    "petshop",
-                    "pet shop",
                     "vet",
                     "vets",
                     "veterinary",
-                    "vivipet",
-                    "q-pets",
-                    "寵物",
-                    "獸醫",
-                    "動物醫院",
-                    "動物診所",
+                    "veterinarian",
                     "animal hospital",
-                    "animal clinic"
+                    "animal clinic",
+                    "寵物",
+                    "宠物",
+                    "獸醫",
+                    "兽医",
+                    "動物醫院",
+                    "動物診所"
                   ]
                 }
               ]
@@ -4646,34 +4648,69 @@
                   "醫生",
                   "牙醫",
                   "醫院",
-                  "健身",
+                  "健身"
+                ],
+                "notMerchant": [
+                  "insurance",
+                  "保險"
+                ]
+              },
+              {
+                "merchant": [
                   "pet",
                   "pets",
                   "petshop",
-                  "pet shop",
+                  "petfood",
                   "vet",
                   "vets",
                   "veterinary",
+                  "veterinarian",
                   "vivipet",
                   "q-pets",
+                  "cat litter",
+                  "cat food",
+                  "dog food",
                   "寵物",
+                  "宠物",
                   "獸醫",
+                  "兽医",
                   "動物醫院",
                   "動物診所"
                 ],
                 "notMerchant": [
                   "insurance",
                   "保險",
+                  "groom",
+                  "groomer",
                   "grooming",
+                  "spa",
+                  "salon",
                   "boarding",
-                  "pet hotel",
-                  "寵物美容",
-                  "寵物酒店",
-                  "pet spa",
-                  "pet salon",
+                  "hotel",
+                  "memorial",
+                  "cremation",
+                  "crematorium",
+                  "funeral",
+                  "training",
+                  "trainer",
+                  "sitting",
+                  "sitter",
+                  "daycare",
+                  "day care",
+                  "boys",
+                  "bottle",
+                  "scan",
+                  "美容",
+                  "水療",
                   "寄養",
+                  "酒店",
+                  "訓練",
+                  "火化",
+                  "殯",
                   "善終",
-                  "寵物沙龍"
+                  "善後",
+                  "沙龍",
+                  "小精靈"
                 ]
               }
             ]
@@ -4745,34 +4782,69 @@
                     "醫生",
                     "牙醫",
                     "醫院",
-                    "健身",
+                    "健身"
+                  ],
+                  "notMerchant": [
+                    "insurance",
+                    "保險"
+                  ]
+                },
+                {
+                  "merchant": [
                     "pet",
                     "pets",
                     "petshop",
-                    "pet shop",
+                    "petfood",
                     "vet",
                     "vets",
                     "veterinary",
+                    "veterinarian",
                     "vivipet",
                     "q-pets",
+                    "cat litter",
+                    "cat food",
+                    "dog food",
                     "寵物",
+                    "宠物",
                     "獸醫",
+                    "兽医",
                     "動物醫院",
                     "動物診所"
                   ],
                   "notMerchant": [
                     "insurance",
                     "保險",
+                    "groom",
+                    "groomer",
                     "grooming",
+                    "spa",
+                    "salon",
                     "boarding",
-                    "pet hotel",
-                    "寵物美容",
-                    "寵物酒店",
-                    "pet spa",
-                    "pet salon",
+                    "hotel",
+                    "memorial",
+                    "cremation",
+                    "crematorium",
+                    "funeral",
+                    "training",
+                    "trainer",
+                    "sitting",
+                    "sitter",
+                    "daycare",
+                    "day care",
+                    "boys",
+                    "bottle",
+                    "scan",
+                    "美容",
+                    "水療",
                     "寄養",
+                    "酒店",
+                    "訓練",
+                    "火化",
+                    "殯",
                     "善終",
-                    "寵物沙龍"
+                    "善後",
+                    "沙龍",
+                    "小精靈"
                   ]
                 }
               ]
@@ -4952,21 +5024,22 @@
                   "健身"
                 ],
                 "notMerchant": [
-                  "pet",
+                  "pet hospital",
+                  "pet clinic",
+                  "pet medical",
                   "pets",
-                  "petshop",
-                  "pet shop",
                   "vet",
                   "vets",
                   "veterinary",
-                  "vivipet",
-                  "q-pets",
-                  "寵物",
-                  "獸醫",
-                  "動物醫院",
-                  "動物診所",
+                  "veterinarian",
                   "animal hospital",
-                  "animal clinic"
+                  "animal clinic",
+                  "寵物",
+                  "宠物",
+                  "獸醫",
+                  "兽医",
+                  "動物醫院",
+                  "動物診所"
                 ]
               }
             ]
@@ -5042,21 +5115,22 @@
                     "健身"
                   ],
                   "notMerchant": [
-                    "pet",
+                    "pet hospital",
+                    "pet clinic",
+                    "pet medical",
                     "pets",
-                    "petshop",
-                    "pet shop",
                     "vet",
                     "vets",
                     "veterinary",
-                    "vivipet",
-                    "q-pets",
-                    "寵物",
-                    "獸醫",
-                    "動物醫院",
-                    "動物診所",
+                    "veterinarian",
                     "animal hospital",
-                    "animal clinic"
+                    "animal clinic",
+                    "寵物",
+                    "宠物",
+                    "獸醫",
+                    "兽医",
+                    "動物醫院",
+                    "動物診所"
                   ]
                 }
               ]
@@ -5128,34 +5202,69 @@
                   "醫生",
                   "牙醫",
                   "醫院",
-                  "健身",
+                  "健身"
+                ],
+                "notMerchant": [
+                  "insurance",
+                  "保險"
+                ]
+              },
+              {
+                "merchant": [
                   "pet",
                   "pets",
                   "petshop",
-                  "pet shop",
+                  "petfood",
                   "vet",
                   "vets",
                   "veterinary",
+                  "veterinarian",
                   "vivipet",
                   "q-pets",
+                  "cat litter",
+                  "cat food",
+                  "dog food",
                   "寵物",
+                  "宠物",
                   "獸醫",
+                  "兽医",
                   "動物醫院",
                   "動物診所"
                 ],
                 "notMerchant": [
                   "insurance",
                   "保險",
+                  "groom",
+                  "groomer",
                   "grooming",
+                  "spa",
+                  "salon",
                   "boarding",
-                  "pet hotel",
-                  "寵物美容",
-                  "寵物酒店",
-                  "pet spa",
-                  "pet salon",
+                  "hotel",
+                  "memorial",
+                  "cremation",
+                  "crematorium",
+                  "funeral",
+                  "training",
+                  "trainer",
+                  "sitting",
+                  "sitter",
+                  "daycare",
+                  "day care",
+                  "boys",
+                  "bottle",
+                  "scan",
+                  "美容",
+                  "水療",
                   "寄養",
+                  "酒店",
+                  "訓練",
+                  "火化",
+                  "殯",
                   "善終",
-                  "寵物沙龍"
+                  "善後",
+                  "沙龍",
+                  "小精靈"
                 ]
               }
             ]
@@ -5227,34 +5336,69 @@
                     "醫生",
                     "牙醫",
                     "醫院",
-                    "健身",
+                    "健身"
+                  ],
+                  "notMerchant": [
+                    "insurance",
+                    "保險"
+                  ]
+                },
+                {
+                  "merchant": [
                     "pet",
                     "pets",
                     "petshop",
-                    "pet shop",
+                    "petfood",
                     "vet",
                     "vets",
                     "veterinary",
+                    "veterinarian",
                     "vivipet",
                     "q-pets",
+                    "cat litter",
+                    "cat food",
+                    "dog food",
                     "寵物",
+                    "宠物",
                     "獸醫",
+                    "兽医",
                     "動物醫院",
                     "動物診所"
                   ],
                   "notMerchant": [
                     "insurance",
                     "保險",
+                    "groom",
+                    "groomer",
                     "grooming",
+                    "spa",
+                    "salon",
                     "boarding",
-                    "pet hotel",
-                    "寵物美容",
-                    "寵物酒店",
-                    "pet spa",
-                    "pet salon",
+                    "hotel",
+                    "memorial",
+                    "cremation",
+                    "crematorium",
+                    "funeral",
+                    "training",
+                    "trainer",
+                    "sitting",
+                    "sitter",
+                    "daycare",
+                    "day care",
+                    "boys",
+                    "bottle",
+                    "scan",
+                    "美容",
+                    "水療",
                     "寄養",
+                    "酒店",
+                    "訓練",
+                    "火化",
+                    "殯",
                     "善終",
-                    "寵物沙龍"
+                    "善後",
+                    "沙龍",
+                    "小精靈"
                   ]
                 }
               ]
@@ -5535,6 +5679,27 @@
           "sources": [
             "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/DBS-rewards-master-tnc-201709.pdf"
           ]
+        },
+        {
+          "payment": [
+            "ewallet",
+            "ewallet_topup"
+          ],
+          "spend": 5000,
+          "per": "month",
+          "pool": "dbs-ewallet-black-2026",
+          "valid": {
+            "from": "2026-01-01",
+            "to": "2026-12-31"
+          },
+          "registration": "dbs-black-2026",
+          "rule": "db-fx-extra",
+          "label": "DBS Black e-wallet limit for the extra miles, 2026",
+          "note": "2026 terms, clause 5(ii): the first HK$5,000 of e-wallet spending a month counts toward the HK$20,000 goal and the extra miles. Octopus auto top-up doesn't use this up.",
+          "sources": [
+            "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf"
+          ],
+          "registrationNextDay": true
         },
         {
           "payment": [

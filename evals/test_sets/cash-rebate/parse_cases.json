@@ -382,6 +382,27 @@
         "payment": "octopus",
         "amount": 500
       }
+    },
+    {
+      "text": "Octopus top-up 500 Apple Pay",
+      "expect": {
+        "payment": "ewallet_topup",
+        "amount": 500
+      }
+    },
+    {
+      "text": "八達通加錢 500 Apple Pay",
+      "expect": {
+        "payment": "ewallet_topup",
+        "amount": 500
+      }
+    },
+    {
+      "text": "Octopus auto add value 500",
+      "expect": {
+        "payment": "octopus",
+        "amount": 500
+      }
     }
   ]
 }
