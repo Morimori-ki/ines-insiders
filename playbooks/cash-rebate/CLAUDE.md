@@ -113,13 +113,14 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
-### 26 Dec 2026: Claude (friends' app connected to its database)
+### 26 Dec 2026: Claude (PR #27: friends' app connected to its database, icon files renamed)
 
-**For Gemini.** Only `app/friends/config.js` changed, then `app/build.js` was run. No rates, offers, engine or page code changed.
+**For Gemini.** No rates, offers, engine or page code changed.
 
 | What changed | Why |
 |---|---|
 | The friends' Project URL and publishable key are in `app/friends/config.js`. | Ines created the friends' Supabase project and sent both. They are public by design; the invite code and Row Level Security are the locks. Never add the secret key. |
+| Icon files are now `*-bird.png` (`icon-192-bird.png` and so on) in the manifests, `sw.js`, `build.js` and `usage.html`. The pictures are yours, unchanged. | Ines' phone kept the old icon: Chrome looks for a new icon only when the manifest's `icons` entry changes ([source](https://developer.chrome.com/blog/improvements-to-web-app-updates)). **Give icon files a new name every time the picture changes.** |
 
 **Do not revert:** keep the friends' project separate from Ines' own (the build stops if they match), and keep "Confirm email" off in the friends' project, or sign-up fails.
 

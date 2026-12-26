@@ -46,8 +46,8 @@ function make({ dir, edition, src, title }) {
     '<meta name="mobile-web-app-capable" content="yes">',
     '<meta name="apple-mobile-web-app-title" content="' + title + '">',
     '<meta name="apple-mobile-web-app-status-bar-style" content="default">',
-    '<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">',
-    '<link rel="icon" href="icons/icon-192.png">',
+    '<link rel="apple-touch-icon" href="icons/apple-touch-icon-bird.png">',
+    '<link rel="icon" href="icons/icon-192-bird.png">',
     ...(edition === "friends" ? ['<meta name="robots" content="noindex">'] : []),
     "<style>" + read("gate.css") + "</style>",
   ].join("\n");
