@@ -114,6 +114,10 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 27 Dec 2026: Claude (Ines' own app is "Moolah - Me")
+
+**What:** Ines' own app (`docs/cash-rebate/`) is named **Moolah - Me** when installed, in the browser tab and on its sign-in screen. The friends' app stays **Moolah**. **Why:** Agnes asked for a way to tell the one she uses from the test one; both had the same name and icon. Set in `app/manifest.webmanifest` and the `make()` titles in `build.js`. Don't change either manifest `id`.
+
 ### 27 Dec 2026: Claude (friends' app: words for someone new, account page in sections)
 
 **What:** the friends' sign-up says what Moolah does, that it never asks for card numbers or bank logins, and where the invite code comes from. Its settings screen is now "Account and backup" (`app/friends/account.html`, put in by `build.js`): account, backup, sign out, delete account, each in its own section. **Why:** Agnes: "think about whether a real app will say other friends", "treating the person who open this know nothing", "make clear separation".

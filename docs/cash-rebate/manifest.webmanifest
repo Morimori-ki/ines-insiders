@@ -1,6 +1,6 @@
 {
-  "name": "Moolah",
-  "short_name": "Moolah",
+  "name": "Moolah - Me",
+  "short_name": "Moolah - Me",
   "description": "Which of my cards earns the most for this purchase, after fees, caps and offers.",
   "id": "./",
   "start_url": "./#pay",

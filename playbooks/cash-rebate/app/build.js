@@ -61,6 +61,7 @@ function make({ dir, edition, src, title }) {
   ].join("\n");
   html = html.replace("</head>", () => head + "\n</head>");
   html = html.replace(/<meta name="viewport"[^>]*>/, '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">');
+  html = swap(html, "<title>Moolah</title>", "<title>" + title + "</title>"); // the sign-in screen shows it too
   const runtime = '<script src="vendor/supabase.js"></script>\n<script src="config.js"></script>\n<script>' + read("host.js").replace(/<\/script/gi, "<\\/script") + "</script>\n";
   html = swap(html, '<script type="application/json" id="rulesData">', runtime + '<script type="application/json" id="rulesData">');
 
@@ -90,6 +91,6 @@ function make({ dir, edition, src, title }) {
   console.log("Built docs/" + dir + "/ (" + html.length + " bytes, build " + build + ")");
 }
 
-make({ dir: "cash-rebate", edition: "ines", src: ".", title: "Moolah" });
+make({ dir: "cash-rebate", edition: "ines", src: ".", title: "Moolah - Me" });
 make({ dir: "friends", edition: "friends", src: "friends", title: "Moolah" });
 fs.writeFileSync(path.join(root, "docs", ".nojekyll"), "");
