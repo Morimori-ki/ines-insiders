@@ -144,7 +144,7 @@ for (const id of ["sc-cathay", "sc-simply"]) for (const payment of ["ewallet", "
 }
 
 // CUHK tuition by card: point to e-Banking, whichever card wins; no tip once it is paid that way, at a listed college, or after the offer ends.
-for (const [label, p, want] of [["by card", { merchant: "CUHK" }, 1], ["no school named", {}, 1], ["by e-Banking", { merchant: "CUHK", payment: "billpay" }, 0], ["listed college", { merchant: "HKCC" }, 0], ["exam body without the word exam", { merchant: "HKICPA" }, 1], ["exam fee", { merchant: "HKICPA exam" }, 0], ["exam course elsewhere", { merchant: "Kaplan" }, 0], ["2027", { date: "2027-01-05" }, 0]]) {
+for (const [label, p, want] of [["by card", { merchant: "CUHK" }, 1], ["no school named", {}, 1], ["by e-Banking", { merchant: "CUHK", payment: "billpay" }, 0], ["listed college", { merchant: "HKCC" }, 0], ["exam body without the word exam", { merchant: "HKICPA" }, 1], ["exam fee", { merchant: "HKICPA exam" }, 0], ["school not recognised", { merchant: "LU" }, 1], ["bare Hong Kong name", { merchant: "City University", payment: "billpay" }, 0], ["2027", { date: "2027-01-05" }, 0]]) {
   const r = E.recommend(rules, Object.assign({ date: "2026-12-26", amount: 5000, category: "tuition" }, p), ["hs-cuhk", "citi-pm"], [], {});
   check("tuition tip " + label, "tips", r.flatMap((x) => x.tips).length === want);
 }
@@ -158,7 +158,9 @@ for (const [text, want] of [
   ["HKCC tuition 5000 e-banking", 100],
   ["CFA exam 8000", 192], ["HKICPA QP exam 3000", 72], ["Hong Kong Institute of Certified Public Accountants exam fee 3000", 72], ["香港會計師公會考試費 3000", 72], ["Hong Kong Management Association exam fee 1000", 24],
   ["特許公認會計師公會考試費 3000", 12], ["澳洲會計師公會考試費 3000", 12], ["CPA Australia exam fee 3000", 12], ["HKMA diploma course fee 5000", 20], ["Kaplan CFA course fee 8000", 32],
-  ["Eslite 500", 12], ["Academic and Professional Book Centre 500", 12], ["HKCC canteen 100", 0], ["3 course dinner near HKU 500", 2], ["golf course green fee CUHK 1000", 4], ["中大醫院 身體檢查課程 1000", 4], ["台灣會計師公會考試費 3000 hkd", -105.38], ["Lingnan Hang Yee Memorial Secondary tuition 5000 e-banking", 0], ["CityU residence semester rent 7000", 28],
+  ["Eslite 500", 12], ["Academic and Professional Book Centre 500", 12], ["HKCC canteen 100", 0], ["3 course dinner near HKU 500", 2], ["5000 Education University tuition e-banking", 120], ["tuition fee Baptist University 5000 e-banking", 120], ["HK$5000 Metropolitan University tuition e-banking", 120],
+  ["交理工大學學費 5000 網上理財", 120], ["繳交科技大學學費 5000 網上理財", 120], ["港大李嘉誠醫學院學費 5000 網上理財", 120], ["Hong Kong University tuition 5000 e-banking", 120], ["City University tuition 5000 e-banking", 120],
+  ["Poly U tuition 5000 e-banking", 120], ["恆生大學學費 5000 網上理財", 120], ["HKU semester fee 5000 e-banking", 120], ["CFA考試教材 1000", 4], ["golf course green fee CUHK 1000", 4], ["中大醫院 身體檢查課程 1000", 4], ["台灣會計師公會考試費 3000 hkd", -105.38], ["Lingnan Hang Yee Memorial Secondary tuition 5000 e-banking", 0], ["CityU residence semester rent 7000", 28],
   ["CFA考試班 8000", 32], ["CFA exam books 800", 3], ["CFA exam tutorial 3000", 12], ["Lingnan tuition 5000 e-banking", 120], ["Chu Hai tuition 5000 e-banking", 120], ["Lingnan University tuition 5000 e-banking", 120],
   ["理工大學學費 5000 網上理財", 120], ["北京理工大學學費 5000 hkd 網上理財", -50], ["Manchester Metropolitan University tuition 5000 e-banking", 0], ["HKMU LiPACE tuition 5000 e-banking", 0], ["piano tuition 3000", 12],
 ]) {

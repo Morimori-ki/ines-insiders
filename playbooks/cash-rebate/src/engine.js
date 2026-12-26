@@ -30,6 +30,7 @@
     if (!m) return false;
     return keys.some((k) => {
       const key = k.toLowerCase();
+      if (key[0] === "=") return m.trim().replace(/^the /, "") === key.slice(1); // "=city university": the whole name, so not "City University of New York"
       if (/[^\x00-\x7f]/.test(key)) return m.includes(key); // Chinese names: plain contains
       const esc = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       return new RegExp("(^|[^a-z])" + esc + "([^a-z]|$)").test(m);
