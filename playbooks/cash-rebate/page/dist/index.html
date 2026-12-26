@@ -667,7 +667,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
       lines.push({ label: "Foreign currency fee " + pctTxt(card.fxFee || 0), amount: p.amount * (card.fxFee || 0) });
       const spreads = Object.assign({}, (f.networkSpread || {})[card.network] || {}, ((settings.networkSpread || {})[card.network]) || {});
       const s = spreads[p.fxCurrency] ?? spreads["*"] ?? 0;
-      if (s) lines.push({ label: card.network + " exchange rate, above the market’s " + pctTxt(s) + (p.fxCurrency ? " (" + p.fxCurrency + ")" : ""), amount: p.amount * s });
+      if (s) lines.push({ label: "Extra in " + card.network + "’s exchange rate " + pctTxt(s) + (p.fxCurrency ? " (" + p.fxCurrency + ")" : ""), amount: p.amount * s });
     } else if (p.currency === "dcc") {
       const m = settings.dccMarkup ?? f.dccMarkup ?? 0.03;
       // The HKD amount charged already includes the merchant's markup: cost vs paying in local currency.
