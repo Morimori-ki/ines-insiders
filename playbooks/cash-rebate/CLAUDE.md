@@ -114,6 +114,10 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 27 Dec 2026: Claude (AlipayHK and WeChat Pay top-up fees)
+
+**What:** `fees.walletTopup` now has `alipay` (1.5% on Standard Chartered, 2.5% on other cards, from [AlipayHK's fee page](https://www.alipayhk.com/zh/faq-shoppers/%E4%BB%98%E6%AC%BE%E6%89%8B%E7%BA%8C%E8%B2%BB/)) and `wechat` (at least 1.5%, up to 2.5%, from the Consumer Council, May 2026). `parse.js` names the wallet; the answer suggests FPS when every card loses money. Rules 2026-12-27b. **Why:** Ines asked which top-ups count. Which cards earn didn't change: HSBC, Hang Seng and Standard Chartered nothing; Citi and DBS the basic rate (DBS on HK$5,000 a month). **Open (`claude`):** which cards pay 1.5% and which 2.5% on WeChat Pay; Hang Seng isn't named on AlipayHK's top-up list; Mr Miles, miss-card and debitbaba list PayMe top-ups as earning on Standard Chartered cards (debitbaba: Simply Cash only), while the bank's terms exclude wallet top-ups.
+
 ### 27 Dec 2026: Claude (short notes on the answer, A to Z payment lists)
 
 **What:** Every note between the buttons and "How this is worked out" uses `tip(title, sub, rows)`: one bold line, one quieter line, amounts in rows. `exPayList()` sorts A to Z. "Paid another way" is now "Paid with something else". The Hang Seng tuition tips and the Standard Chartered e-wallet note in `rules.json` were reworded so their first sentence is the bold line; no rate changed (rules 2026-12-27a). **Why:** Ines asked for "crisper and cleaner" and alphabetical order. **Do not revert** to one-sentence reminders. New `tips` or `unsure` texts: put the point in a short first sentence.

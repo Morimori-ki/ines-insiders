@@ -135,7 +135,8 @@
     }
     // what the wallet itself charges to top up from a card, e.g. PayMe's 1.2% on cards that aren't HSBC's
     const w = p.payment === "ewallet_topup" && (f.walletTopup || {})[p.wallet];
-    if (w && !(w.free || []).includes(card.id)) lines.push({ label: w.label + " " + pctTxt(w.rate), amount: p.amount * w.rate });
+    const wr = w ? (w.cardRates || {})[card.id] ?? w.rate : 0;
+    if (w && !(w.free || []).includes(card.id)) lines.push({ label: w.label + " " + pctTxt(wr), amount: p.amount * wr });
     return lines.filter((l) => l.amount);
   }
   function pctTxt(x) { return (Math.round(x * 10000) / 100) + "%"; }

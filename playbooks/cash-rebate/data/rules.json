@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-27a",
+  "version": "2026-12-27b",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -6902,6 +6902,20 @@
         "sources": [
           "https://payme.hsbc.com.hk/files/PayMe-Fee-Schedule-TC.pdf"
         ]
+      },
+      "alipay": {
+        "label": "AlipayHK top-up fee",
+        "rate": 0.025,
+        "cardRates": { "sc-cathay": 0.015, "sc-simply": 0.015 },
+        "note": "AlipayHK charges 1.5% to top up from Bank of China, Standard Chartered and UnionPay cards issued in Hong Kong, and 2.5% from other credit cards. Its page doesn't name Hang Seng, so the 2.5% for other cards is used. Read 27 Dec 2026.",
+        "sources": ["https://www.alipayhk.com/zh/faq-shoppers/%E4%BB%98%E6%AC%BE%E6%89%8B%E7%BA%8C%E8%B2%BB/"]
+      },
+      "wechat": {
+        "label": "WeChat Pay top-up fee, at least",
+        "rate": 0.015,
+        "upTo": 0.025,
+        "note": "WeChat Pay HK charges 1.5% to 2.5% by type of card (Consumer Council, May 2026). No source found says which card pays which, so the app takes off the lowest fee and says it can be more.",
+        "sources": ["https://topick.hket.com/article/4125934/", "https://www.stheadline.com/society/3569909/"]
       }
     },
     "networkSpread": {

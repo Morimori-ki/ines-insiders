@@ -204,7 +204,7 @@
     else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
     else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
     else if (/(online|e)[- ]?banking|網上理財|網上銀行|電子銀行|bill ?pay|繳費靈|\bpps\b/i.test(t)) out.payment = "billpay";
-    if (out.payment === "ewallet_topup" && /\bpayme\b/i.test(t)) out.wallet = "payme";
+    if (out.payment === "ewallet_topup" && !/octopus|八達通/i.test(t)) { const w = /\bpayme\b/i.test(t) ? "payme" : /alipay|支付寶/i.test(t) ? "alipay" : /wechat|微信/i.test(t) ? "wechat" : ""; if (w) out.wallet = w; }
     if (/apple ?pay|google ?pay|samsung ?pay/i.test(t)) out.mobile = true;
     if (!out.payment && /apple ?pay|google ?pay|samsung ?pay|card|碌卡|信用卡/i.test(t)) out.payment = "card";
 
