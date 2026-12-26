@@ -1210,37 +1210,39 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   const APPROX = { date: "2026-12", JPY: 0.052, CNY: 1.08, KRW: 0.0056, TWD: 0.24, THB: 0.22, MOP: 0.97, SGD: 5.8, USD: 7.78, EUR: 8.4, GBP: 9.9, AUD: 5.1, CAD: 5.5, NZD: 4.4 };
 
   // currency tokens, checked in order (longer/more specific first)
+  // Latin codes and names count only as whole words: "toothbrush" holds "thb", "Fleur" holds "eur", "Americano" holds "america".
+  // "mop" and "CNY" are also a mop and Chinese New Year: in small letters, or for CNY always, they need the number beside them.
   const CUR = [
-    [/hk\$|hkd|港幣|港元/i, "HKD"], [/(?<![a-z])nt\$|twd|(?<![a-z])ntd(?![a-z])|\d\s*(?:k|萬)?\s*台元(?!朗)|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/(?<![a-z])sg?\$|sgd|\d\s*(?:k|萬)?\s*新元(?!朗)|新加坡元|新幣|坡元|坡幣|坡紙/i, "SGD"],
-    [/(?<![a-z])au?\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/(?<![a-z])ca?\$|(?<![a-z])cad(?![a-z])|加元(?![旦朗宵])|加幣/i, "CAD"], [/nz\$|nzd|紐元|紐幣/i, "NZD"], [/rmb|cny|人民幣|￥(?=\s*\d)/i, "CNY"], [/jpy|yen|円|日圓|日元|日幣/i, "JPY"], [/¥/, "JPY?"],
-    [/₩|krw|(?:\d\s*(?:k|萬)?|korean)\s*won(?![a-z]|[ -]?ton)|韓圜|韓元|韓幣/i, "KRW"], [/฿|thb|baht|泰銖|泰幣/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|英鎊/i, "GBP"],
+    [/hk\$|hkd|港幣|港元/i, "HKD"], [/(?<![a-z])nt\$|twd|(?<![a-z])ntd(?![a-z])|\d\s*(?:k|萬)?\s*台元(?!朗)|台幣|新台幣/i, "TWD"], [/us\$|(?<![a-z])usd(?![a-z])|美元|美金/i, "USD"], [/(?<![a-z])sg?\$|(?<![a-z])sgd(?![a-z])|\d\s*(?:k|萬)?\s*新元(?!朗)|新加坡元|新幣|坡元|坡幣|坡紙/i, "SGD"],
+    [/(?<![a-z])au?\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/(?<![a-z])ca?\$|(?<![a-z])cad(?![a-z])|加元(?![旦朗宵])|加幣/i, "CAD"], [/nz\$|(?<![a-z])nzd(?![a-z])|紐元|紐幣/i, "NZD"], [/(?<![a-z])rmb(?![a-z])|\d\s*(?:k|萬)?\s*cny(?![a-z])|(?<![a-z])cny\s*\d|人民幣|￥(?=\s*\d)/i, "CNY"], [/(?<![a-z])(?:jpy|yen)(?![a-z])|円|日圓|日元|日幣/i, "JPY"], [/¥/, "JPY?"],
+    [/₩|(?<![a-z])krw(?![a-z])|(?:\d\s*(?:k|萬)?|korean)\s*won(?![a-z]|[ -]?ton)|韓圜|韓元|韓幣/i, "KRW"], [/฿|(?<![a-z])(?:thb|baht)(?![a-z])|泰銖|泰幣/i, "THB"], [/(?<![A-Za-z])MOP(?![A-Za-z])/, "MOP"], [/\d\s*(?:k|萬)?\s*mop(?![a-z])|(?<![a-z])mop\d|澳門幣|葡幣/i, "MOP"], [/€|(?<![a-z])(?:eur|euros?)(?![a-z])|歐元/i, "EUR"], [/£|(?<![a-z])gbp(?![a-z])|英鎊/i, "GBP"],
   ];
   const PLACES = [
-    [/japan|tokyo|osaka|kyoto|fukuoka|sapporo|okinawa|日本|東京|大阪|京都|福岡|北海道|沖繩/i, "JPY"],
-    [/korea|seoul|busan|韓國|首爾|釜山/i, "KRW"], [/taiwan|taipei|台灣|台北|台中|高雄/i, "TWD"],
-    [/thailand|bangkok|phuket|chiang mai|泰國|曼谷|布吉|清邁/i, "THB"], [/macau|macao|澳門/i, "MOP"],
-    [/china|shenzhen|shanghai|beijing|guangzhou|內地|大陸|深圳|上海|北京|廣州|珠海/i, "CNY"], [/singapore|新加坡/i, "SGD"],
-    [/\busa?\b|america|new york|los angeles|san francisco|美國|紐約/i, "USD"], [/\buk\b|london|britain|英國|倫敦/i, "GBP"],
-    [/paris|france|italy|rome|germany|spain|europe|法國|巴黎|意大利|德國|西班牙|歐洲/i, "EUR"], [/australia|sydney|melbourne|澳洲|悉尼/i, "AUD"],
+    [/(?<![a-z])(?:japan|tokyo|osaka|kyoto|fukuoka|sapporo|okinawa)(?![a-z])|日本|東京|大阪|京都|福岡|北海道|沖繩/i, "JPY"],
+    [/(?<![a-z])(?:korea|seoul|busan)(?![a-z])|韓國|首爾|釜山/i, "KRW"], [/(?<![a-z])(?:taiwan|taipei)(?![a-z])|台灣|台北|台中|高雄/i, "TWD"],
+    [/(?<![a-z])(?:thailand|bangkok|phuket|chiang mai)(?![a-z])|泰國|曼谷|布吉|清邁/i, "THB"], [/(?<![a-z])(?:macau|macao)(?![a-z])|澳門/i, "MOP"],
+    [/(?<![a-z])(?:china|shenzhen|shanghai|beijing|guangzhou)(?![a-z])|內地|大陸|深圳|上海|北京|廣州|珠海/i, "CNY"], [/(?<![a-z])(?:singapore)(?![a-z])|新加坡/i, "SGD"],
+    [/(?<![a-z])(?:usa?|america|new york|los angeles|san francisco)(?![a-z])|美國|紐約/i, "USD"], [/(?<![a-z])(?:uk|london|britain)(?![a-z])|英國|倫敦/i, "GBP"],
+    [/(?<![a-z])(?:paris|france|italy|rome|germany|spain|europe)(?![a-z])|法國|巴黎|意大利|德國|西班牙|歐洲/i, "EUR"], [/(?<![a-z])(?:australia|sydney|melbourne)(?![a-z])|澳洲|悉尼/i, "AUD"],
   ];
   // Food, goods and flights named after a place but bought in Hong Kong: "日本料理", "Korean bbq", "Tokyo flight".
   // A trip names the place on its own ("日本 晚飯", "Tokyo dinner"), or a currency is written.
-  const FROM_THERE = /japanese|korean|taiwanese|日本城|京都念慈|(日本|韓國|台灣|泰國|上海|北京|新加坡|法國|意大利|德國|西班牙|美國|英國|澳洲)(料理|菜|餐|燒肉|烤肉|炸雞|火鍋|放題|拉麵|壽司|刺身|牛|豬|雞|羊|海鮮|生蠔|水果|士多啤梨|米|麵|包|飲品|奶茶|咖啡|甜品|零食|小食|食品|酒莊|紅酒|白酒|清酒|護膚|化妝|家品|用品|貨|填鴨|小籠包)|(shanghai|singapore|taiwan|japan|korea|thailand|beijing) (restaurant|noodles?|cuisine|food|bbq|beef|snacks?|skincare|cosmetics)|[^\s\d]*\s*(機票|航班)\s*[^\s\d]*|([a-z]+ )?(flights?|air ?tickets?)( to)?( [a-z]+)?/gi;
+  const FROM_THERE = /japanese|korean|taiwanese|日本城|京都念慈|(日本|韓國|台灣|泰國|上海|北京|新加坡|法國|意大利|德國|西班牙|美國|英國|澳洲)(料理|菜|餐|燒肉|烤肉|炸雞|火鍋|放題|拉麵|壽司|刺身|牛|豬|雞|羊|海鮮|生蠔|水果|士多啤梨|米|麵|包|飲品|奶茶|咖啡|甜品|零食|小食|食品|酒莊|紅酒|白酒|清酒|護膚|化妝|家品|用品|貨|填鴨|小籠包)|(shanghai|singapore|taiwan|japan|korea|thailand|beijing) (restaurant|noodles?|cuisine|food|bbq|beef|beer|tea|snacks?|skincare|cosmetics)|(bone|fine) china|paris baguette|[^\s\d]*\s*(機票|航班)\s*[^\s\d]*|([a-z]+ )?(flights?|air ?tickets?)( to)?( [a-z]+)?/gi;
   // Merchants: [pattern, canonical name, category, channel?, overseas-registered (charges HKD from abroad)?]
   const MERCHANTS = [
     [/sushiro|壽司郎/i, "Sushiro", "dining"], [/tam ?jai|譚仔/i, "TamJai", "dining"], [/mcdonald|麥當勞/i, "McDonald's", "dining"], [/starbucks|星巴克/i, "Starbucks", "dining"],
-    [/maxim|美心/i, "Maxim's", "dining"], [/foodpanda/i, "foodpanda", "dining", "online"], [/keeta/i, "Keeta", "dining", "online"], [/deliveroo/i, "Deliveroo", "dining", "online"],
-    [/wellcome|惠康/i, "Wellcome", "supermarket"], [/park ?n ?shop|百佳/i, "ParknShop", "supermarket"], [/aeon|永旺/i, "AEON", "supermarket"], [/yata|一田/i, "YATA", "supermarket"],
-    [/city'?super/i, "city'super", "supermarket"], [/\bfusion\b|\btaste\b/i, "Fusion/Taste", "supermarket"], [/759/i, "759 Store", "supermarket"], [/hktv ?mall/i, "HKTVmall", "shopping", "online"],
-    [/uniqlo/i, "Uniqlo", "shopping"], [/muji|無印/i, "MUJI", "shopping"], [/ikea/i, "IKEA", "shopping"], [/sephora/i, "Sephora", "shopping"], [/decathlon/i, "Decathlon", "shopping"],
+    [/\bmaxim('?s)?\b|美心/i, "Maxim's", "dining"], [/foodpanda/i, "foodpanda", "dining", "online"], [/\bkeeta/i, "Keeta", "dining", "online"], [/deliveroo/i, "Deliveroo", "dining", "online"],
+    [/wellcome|惠康/i, "Wellcome", "supermarket"], [/park ?n ?shop|百佳/i, "ParknShop", "supermarket"], [/\baeon|永旺/i, "AEON", "supermarket"], [/\byata\b|一田/i, "YATA", "supermarket"],
+    [/city'?super/i, "city'super", "supermarket"], [/\bfusion\b|\btaste\b/i, "Fusion/Taste", "supermarket"], [/759 ?(store|阿信屋)|阿信屋|(?<![\d.,])759(?![\d.,]).*\d|\d.*\D759(?![\d.,])/i, "759 Store", "supermarket"], [/hktv ?mall/i, "HKTVmall", "shopping", "online"],
+    [/uniqlo/i, "Uniqlo", "shopping"], [/\bmuji|無印/i, "MUJI", "shopping"], [/\bikea/i, "IKEA", "shopping"], [/sephora/i, "Sephora", "shopping"], [/decathlon/i, "Decathlon", "shopping"],
     [/fortress|豐澤/i, "Fortress", "shopping"], [/broadway|百老滙/i, "Broadway", "shopping"], [/mannings|萬寧/i, "Mannings", "shopping"], [/watsons|屈臣氏/i, "Watsons", "shopping"],
     [/apple store|apple\.com/i, "Apple Store", "shopping"], [/taobao|淘寶/i, "Taobao", "shopping", "online", true], [/amazon/i, "Amazon", "shopping", "online", true],
     [/familymart/i, "FamilyMart", "shopping"], [/olive ?young/i, "OLIVE YOUNG", "shopping"], [/\bsuica\b/i, "Suica", "travel"], [/t-?money/i, "Tmoney", "travel"],
     [/agoda/i, "Agoda", "travel", "online", true], [/booking\.com|\bbooking\b/i, "Booking.com", "travel", "online", true], [/airbnb/i, "Airbnb", "travel", "online", true],
     [/trip\.com|攜程/i, "Trip.com", "travel", "online"], [/klook/i, "Klook", "travel", "online"], [/cathay|國泰/i, "Cathay Pacific", "travel"], [/hk ?express|香港快運/i, "HK Express", "travel"],
-    [/uber/i, "Uber", "travel", "online", true], [/netflix/i, "Netflix", "shopping", "online", true], [/spotify/i, "Spotify", "shopping", "online", true],
+    [/\buber/i, "Uber", "travel", "online", true], [/netflix/i, "Netflix", "shopping", "online", true], [/spotify/i, "Spotify", "shopping", "online", true],
     [/xiaomi|小米/i, "Xiaomi", "shopping"], [/sogo|崇光/i, "SOGO", "shopping"], [/k11/i, "K11", "shopping"],
-    [/clp|中電/i, "CLP", "bills"], [/hk ?electric|港燈/i, "HK Electric", "bills"], [/towngas|煤氣/i, "Towngas", "bills"],
+    [/\bclp\b|中電/i, "CLP", "bills"], [/hk ?electric|港燈/i, "HK Electric", "bills"], [/towngas|煤氣/i, "Towngas", "bills"],
   ];
 
   // Hong Kong restaurant chains (traditional and simplified spellings), all dining
@@ -1260,20 +1262,20 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   ];
   // Restaurants inside hotels are their own category: HSBC's RYC dining (Visa Signature extra 3X) excludes them.
   const HOTEL = /st\.? ?regis|four seasons|mandarin oriental|landmark mandarin|peninsula|ritz[- ]?carlton|rosewood|grand hyatt|park hyatt|hyatt|conrad|shangri-?la|intercontinental|regent hong kong|\bregent\b|cordis|langham|marriott|\bw hong kong\b|upper house|the murray|hotel icon|eaton hk|harbour grand|sheraton|kerry hotel|the mira|hilton|半島|文華|四季|瑞吉|麗晶|香格里拉|萬豪|朗廷|君悅|酒店/i;
-  const STAY = /\bstay\b|room|night|nights|booking|booked|agoda|booking\.com|trip\.com|expedia|hotels\.com|check[- ]?in|住宿|訂房|房間/i;
+  const STAY = /\bstay\b|\brooms?\b|\bnights?\b|booking|booked|agoda|booking\.com|trip\.com|expedia|hotels\.com|check[- ]?in|住宿|訂房|房間/i;
 
   // Words that say a name is a place to eat ("中華小館", "XX Kitchen"), used only when nothing else set a category
   const EATERY = /小館|小馆|菜館|菜馆|酒家|酒樓|酒楼|茶樓|茶楼|茶居|茶室|飯店|饭店|食堂|冰室|冰廳|冰厅|燒臘|烧腊|燒味|烧味|麵家|麵館|面馆|面家|粉麵|粉面|粥|點心|点心|甜品|糖水|餐室|餐廳|餐厅|小廚|小厨|私房菜|火鍋|火锅|打邊爐|鍋物|串燒|串烧|燒鳥|烧鸟|烤肉|燒肉|烧肉|野菜|拉麵|拉面|丼|定食|壽司|寿司|鮨|和食|洋食|居酒屋|料理|食府|美食|咖啡|酒吧|bistro|grill|trattoria|osteria|pizzeria|pizza|steak|bbq|barbecue|noodle|dumpling|burger|bakery|patisserie|tea ?house|eatery|diner|canteen|brasserie|tavern|\bpub\b|omakase|yakiniku|yakitori|shabu|hot ?pot|\bthai\b|vietnam|\bpho\b|curry|tapas|taqueria/i;
   // What's left of the text once amounts, currencies, payment and time words are taken out: the name she typed
-  const NOISE = /hk\$|nt\$|us\$|s\$|a\$|hkd|rmb|cny|jpy|usd|eur|gbp|[¥￥$€£₩฿]|\d[\d,.]*\s*(?:萬|k\b)?\s*(?:元|円|蚊)?|\b(?:online|in ?store|apple ?pay|google ?pay|samsung ?pay|card|credit card|octopus|alipay|wechat ?pay|wechat|payme|today|yesterday|paid|for|at|on|in|with|the|hk|hong kong)\b|琴日|昨日|今日|碌卡|信用卡|八達通|支付寶|微信|網購|網上|門市|[,.;:!?()\[\]\/+\-–—_·、，。；：！？「」]/gi;
+  const NOISE = /hk\$|nt\$|us\$|s\$|a\$|(?<![a-z])(?:hkd|rmb|cny|jpy|yen|krw|won|twd|ntd|thb|baht|sgd|aud|cad|nzd|usd|euros?|eur|gbp)(?=\s*\d)|(?<=\d\s*)(?:hkd|rmb|cny|jpy|yen|krw|won|twd|ntd|thb|baht|mop|sgd|aud|cad|nzd|usd|euros?|eur|gbp)(?![a-z])|[¥￥$€£₩฿]|\d[\d,.]*\s*(?:萬|k\b)?\s*(?:元|円|蚊)?|\b(?:online|in ?store|apple ?pay|google ?pay|samsung ?pay|card|credit card|octopus|alipay|wechat ?pay|wechat|payme|today|yesterday|paid|for|at|on|in|with|the|hk|hong kong)\b|琴日|昨日|今日|碌卡|信用卡|八達通|支付寶|微信|網購|網上|門市|[,.;:!?()\[\]\/+\-–—_·、，。；：！？「」]/gi;
   const CATS = [
     [/\btax(es)?\b|交稅|稅單|稅款/i, "tax"], [/tuition|學費|exam fee|考試費|course fee|cuhk fee/i, "tuition"],
-    [/dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|bar\b|食飯|晚飯|午餐|早餐|餐廳|茶餐廳|ramen|sushi|izakaya|居酒屋|拉麵|壽司|燒肉|火鍋|dim sum|飲茶|meal|dining/i, "dining"],
+    [/dinner|lunch|breakfast|brunch|restaurant|cafe|café|coffee|americano|cappuccino|\blattes?\b|flat white|(?<!(?:chocolate|candy|energy|protein|granola|cereal) )\bbar\b|食飯|晚飯|午餐|早餐|餐廳|茶餐廳|ramen|sushi|izakaya|居酒屋|拉麵|壽司|燒肉|火鍋|dim sum|飲茶|\bmeals?\b|dining/i, "dining"],
     [/supermarket|grocer|超市|買餸/i, "supermarket"],
-    [/hotel|flight|air ?ticket|airline|機票|酒店|train|jr pass|taxi|的士|transport|交通/i, "travel"],
-    [/insurance|保險|保費|premium/i, "insurance"],
-    [/bill|electricity|water|gas bill|broadband|phone bill|電費|水費|差餉|管理費|rent|租/i, "bills"],
-    [/shop|shopping|clothes|shoes|bag|cosmetic|skincare|phone|laptop|iphone|ipad|camera|electronics|買衫|購物|電器/i, "shopping"],
+    [/hotel|flight|air ?ticket|airline|機票|酒店|\btrains?\b|jr pass|taxi|的士|transport|交通/i, "travel"],
+    [/insurance|保險|保費|(policy|life|medical) premium|^[\s\d.,$hk]*premiums?[\s\d.,$hk]*$/i, "insurance"],
+    [/\bbills?\b|electricity|\bwater (bill|fees?|charges?)|gas bill|broadband|phone bill|電費|水費|差餉|管理費|\brent\b|租/i, "bills"],
+    [/(?<!barber|photo|work|pawn)shop|clothes|shoes|trainers|sneakers|\b(hand|back)?bags?\b|cosmetic|skincare|phone|laptop|iphone|ipad|camera|electronics|買衫|購物|電器/i, "shopping"],
   ];
 
   // Schools and exam bodies in Hang Seng's tuition offer (clause 6). The name decides the rate, so it is read from the whole text.
@@ -1315,7 +1317,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     if (m) return parseFloat(m[1]) * 1000;
     const nums = [...text.matchAll(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?/g)].map((x) => parseFloat(x[0].replace(/,/g, "")));
     const big = nums.filter((n) => !(n === 759)); // store name
-    return big.length ? Math.max(...big) : null;
+    return big.length ? Math.max(...big) : nums.length && !/759 ?(store|阿信屋)/i.test(text) ? 759 : null; // "lunch 759" is an amount
   }
 
 
@@ -1371,7 +1373,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     if (/top ?up|增值|充值/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) ? "octopus" : "ewallet_topup";
     else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
     else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
-    else if (/(online|e)[- ]?banking|網上理財|網上銀行|電子銀行|bill ?pay|繳費靈|ppS\b/i.test(t)) out.payment = "billpay";
+    else if (/(online|e)[- ]?banking|網上理財|網上銀行|電子銀行|bill ?pay|繳費靈|\bpps\b/i.test(t)) out.payment = "billpay";
     if (/apple ?pay|google ?pay|samsung ?pay/i.test(t)) out.mobile = true;
     if (!out.payment && /apple ?pay|google ?pay|samsung ?pay|card|碌卡|信用卡/i.test(t)) out.payment = "card";
 

@@ -168,6 +168,15 @@ for (const [text, want] of [
   const q = P.quickParse(text), r = E.recommend(rules, Object.assign({ date: "2026-12-26" }, q), ["hs-cuhk"], [], {})[0];
   check("typed: " + text, "HK$", Math.abs(r.net - want) < 0.01, "want " + want + " got " + r.net + " (" + [q.merchant, q.category, q.payment, q.currency].join(", ") + ")");
 }
+// Whole words only. "54.9 Mannings toothbrush" was read as Thai baht ("tooTHBrush"), and "Americano 38" as US dollars (Ines, 26 Dec 2026).
+for (const [text, cur, category] of [
+  ["54.9 Mannings toothbrush", undefined, "shopping"], ["Americano 38", undefined, "dining"], ["American Express fee 200", undefined], ["Chromecast 400", undefined], ["Fleur 200", undefined], ["cayenne pepper 20", undefined], ["Paris Baguette 40", undefined],
+  ["mop 80", undefined], ["CNY dinner 3000", undefined, "dining"], ["trainers 800", undefined, "shopping"], ["watermelon 40", undefined, undefined], ["cabbage 12", undefined, undefined], ["dinner tonight St Regis 2000", undefined, "hoteldining"], ["lunch 759", undefined, "dining"],
+  ["500 thb massage", "THB"], ["THB500", "THB"], ["200 baht", "THB"], ["30 euros", "EUR"], ["1200yen", "JPY"], ["USD30", "USD"], ["80 mop", "MOP"], ["MOP 80", "MOP"], ["dinner 800 cny", "CNY"], ["dinner Rome 40", "EUR"],
+]) {
+  const q = P.quickParse(text);
+  check("whole words: " + text, "currency and category", q.fxCurrency === cur && (cur || q.region === "hk" && q.category === category && q.amount > 0 && !q.payment), "got " + [q.fxCurrency, q.region, q.category, q.amount, q.payment].join(" "));
+}
 // 元 is Hong Kong dollars here, and the local money in a named place
 for (const [text, cur] of [["晚飯 500元", undefined], ["惠康 200元", undefined], ["元朗 晚飯 300元", undefined], ["深圳 晚飯 300元", "CNY"], ["淘寶 200元", "CNY"], ["台北 晚飯 800元", "TWD"], ["東京拉麵 1000元", "JPY"], ["晚飯 1000日元", "JPY"], ["晚飯 100美元", "USD"],
   ["日幣3000元 晚飯", "JPY"], ["Korean bbq 30000won", "KRW"], ["台灣餐廳 800 NTD", "TWD"], ["CA$100 dinner", "CAD"], ["澳洲牛扒 AU$50", "AUD"], ["新加坡餐廳 SG$80", "SGD"], ["澳門餐廳 500", "MOP"], ["日本超市 3000", "JPY"], ["參加元朗 晚飯 300", undefined], ["wonton 60", undefined], ["won ton 60", undefined], ["Korean bbq 30k won", "KRW"], ["3萬won 燒肉", "KRW"], ["新元朗中心 晚飯 300", undefined], ["生日蛋糕 2鎊 380", undefined], ["晚飯 80新元", "SGD"], ["晚飯 30英鎊", "GBP"], ["酒店 1000加元", "CAD"], ["日本料理 500元", undefined], ["日本菜 500", undefined], ["Japanese restaurant 500", undefined], ["Korean bbq 300", undefined], ["台灣牛肉麵 90", undefined], ["Tokyo flight 3000", undefined], ["Tokyo dinner 3000", "JPY"], ["日本 晚飯 3000", "JPY"], ["首爾 晚飯 30000", "KRW"]]) {
