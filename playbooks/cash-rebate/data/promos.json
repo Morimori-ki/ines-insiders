@@ -334,7 +334,7 @@
               ]
             }
           ],
-          "track": "visa58k"
+          "track": "winter"
         }
       ],
       "draw": "One lucky-draw entry for each eligible spend of HK$250 or more.",
@@ -716,7 +716,7 @@
           "spend": "HK$60,000 in total",
           "rebate": "$800 +FUN",
           "anyRegion": true,
-          "track": "r3",
+          "track": "r1",
           "excludeMerchant": [
             "commercial press",
             "商務印書館",
