@@ -35,11 +35,13 @@ Create `playbooks/<name>/` with its `CLAUDE.md` (the jobs it handles and how to 
 
 ## Changing a playbook
 
-1. Change its code or data.
-2. Run its evals (its `CLAUDE.md` names the command). Don't publish if a check fails without a written reason.
-3. **If the change touches anything Ines sees** (layout, colours, fonts, words, a new screen): run the UX design playbook's review (Job 1: audit, rule-by-rule walk, written review in the project's `ux-design/reviews/<app>-<date>/`). Fix every Must before merging; link the review in the pull request. Ines asked for this on every UX change (20 Dec 2026).
-4. Rebuild and republish its page.
-5. Commit, push and open or update its pull request. Merge only after step 3 has a review with no open Must.
+1. Read the latest `## Agent Handoff Log` entry in `playbooks/<name>/CLAUDE.md` (and `page/LIVE-CHANGES.md` if present) before editing, so Claude and Gemini don't duplicate or revert each other's verified work.
+2. Change its code or data.
+3. Run its evals (its `CLAUDE.md` names the command). Don't publish if a check fails without a written reason.
+4. **If the change touches anything Ines sees** (layout, colours, fonts, words, a new screen): run the UX design playbook's review (Job 1: audit, rule-by-rule walk, written review in the project's `ux-design/reviews/<app>-<date>/`). Fix every Must before merging; link the review in the pull request. Ines asked for this on every UX change (20 Dec 2026).
+5. Rebuild and republish its page.
+6. **Agent handoff note (Claude & Gemini):** Whenever you change rules, engine logic, parser behaviour, or UI, append a concise dated entry to `## Agent Handoff Log` in `playbooks/<name>/CLAUDE.md` (and `page/LIVE-CHANGES.md` for page changes) stating **what** changed, **why** (with verbatim bank T&C PDF/clause or user decision), **do-not-revert** constraints, and any **open/on-hold items** for the next agent.
+7. Commit, push and open or update its pull request. Merge only after step 4 has a review with no open Must.
 
 ## Playbooks
 
