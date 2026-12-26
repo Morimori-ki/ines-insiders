@@ -1511,9 +1511,9 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 
   // currency tokens, checked in order (longer/more specific first)
   const CUR = [
-    [/hk\$|hkd|港幣|港元/i, "HKD"], [/(?<![a-z])nt\$|twd|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/(?<![a-z])s\$|sgd|新加坡元|新幣|坡元|坡幣|坡紙/i, "SGD"],
-    [/(?<![a-z])a\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/(?<![a-z])c\$|(?<![a-z])cad(?![a-z])|加元|加幣/i, "CAD"], [/nz\$|nzd|紐元|紐幣/i, "NZD"], [/rmb|cny|人民幣|￥(?=\s*\d)/i, "CNY"], [/jpy|yen|円|日圓|日元|日幣/i, "JPY"], [/¥/, "JPY?"],
-    [/₩|krw|\bwon\b|韓圜|韓元|韓幣/i, "KRW"], [/฿|thb|baht|泰銖|泰幣/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|英鎊/i, "GBP"],
+    [/hk\$|hkd|港幣|港元/i, "HKD"], [/(?<![a-z])nt\$|twd|(?<![a-z])ntd(?![a-z])|台元|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/(?<![a-z])sg?\$|sgd|新元|新加坡元|新幣|坡元|坡幣|坡紙/i, "SGD"],
+    [/(?<![a-z])au?\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/(?<![a-z])ca?\$|(?<![a-z])cad(?![a-z])|加元(?![旦朗宵])|加幣/i, "CAD"], [/nz\$|nzd|紐元|紐幣/i, "NZD"], [/rmb|cny|人民幣|￥(?=\s*\d)/i, "CNY"], [/jpy|yen|円|日圓|日元|日幣/i, "JPY"], [/¥/, "JPY?"],
+    [/₩|krw|(?<![a-z])won(?![a-z])|韓圜|韓元|韓幣/i, "KRW"], [/฿|thb|baht|泰銖|泰幣/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|鎊/i, "GBP"],
   ];
   const PLACES = [
     [/japan|tokyo|osaka|kyoto|fukuoka|sapporo|okinawa|日本|東京|大阪|京都|福岡|北海道|沖繩/i, "JPY"],
@@ -1525,7 +1525,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   ];
   // Food, goods and flights named after a place but bought in Hong Kong: "日本料理", "Korean bbq", "Tokyo flight".
   // A trip names the place on its own ("日本 晚飯", "Tokyo dinner"), or a currency is written.
-  const FROM_THERE = /japanese|korean|taiwanese|日本城|京都念慈|(日本|韓國|台灣|泰國|上海|北京|澳門|新加坡|法國|意大利|德國|西班牙|美國|英國|澳洲)(料理|菜|餐|茶餐廳|燒肉|烤肉|炸雞|火鍋|放題|拉麵|壽司|刺身|牛|豬|雞|羊|海鮮|生蠔|水果|士多啤梨|米|麵|包|飲品|奶茶|咖啡|甜品|零食|小食|食品|酒莊|紅酒|白酒|清酒|護膚|化妝|藥妝|家品|用品|超市|雜貨|貨|填鴨|小籠包)|(shanghai|macau|singapore|taiwan|japan|korea|thailand|beijing) (restaurant|noodles?|cuisine|food|bbq|beef|snacks?|skincare|cosmetics|groceries)|[^\s\d]*\s*(機票|航班)\s*[^\s\d]*|([a-z]+ )?(flights?|air ?tickets?)( to)?( [a-z]+)?/gi;
+  const FROM_THERE = /japanese|korean|taiwanese|日本城|京都念慈|(日本|韓國|台灣|泰國|上海|北京|新加坡|法國|意大利|德國|西班牙|美國|英國|澳洲)(料理|菜|餐|燒肉|烤肉|炸雞|火鍋|放題|拉麵|壽司|刺身|牛|豬|雞|羊|海鮮|生蠔|水果|士多啤梨|米|麵|包|飲品|奶茶|咖啡|甜品|零食|小食|食品|酒莊|紅酒|白酒|清酒|護膚|化妝|家品|用品|貨|填鴨|小籠包)|(shanghai|singapore|taiwan|japan|korea|thailand|beijing) (restaurant|noodles?|cuisine|food|bbq|beef|snacks?|skincare|cosmetics)|[^\s\d]*\s*(機票|航班)\s*[^\s\d]*|([a-z]+ )?(flights?|air ?tickets?)( to)?( [a-z]+)?/gi;
   // Merchants: [pattern, canonical name, category, channel?, overseas-registered (charges HKD from abroad)?]
   const MERCHANTS = [
     [/sushiro|壽司郎/i, "Sushiro", "dining"], [/tam ?jai|譚仔/i, "TamJai", "dining"], [/mcdonald|麥當勞/i, "McDonald's", "dining"], [/starbucks|星巴克/i, "Starbucks", "dining"],
@@ -1656,7 +1656,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     for (const [re, c] of PLACES) if (re.test(placeText)) { placeCur = c; break; }
     if (cur === "JPY?") cur = placeCur === "CNY" || /taobao|淘寶|天貓|tmall|京東|jd\.com|拼多多/i.test(t) ? "CNY" : placeCur === "TWD" ? "TWD" : "JPY";
     // Hong Kong people write 元 for dollars: it is yuan only on a mainland shopping site. In a named place it is that place's money.
-    if (!cur && !placeCur && /\d\s*元/.test(t) && /taobao|淘寶|天貓|tmall|京東|\bjd\b|jd\.com|唯品會|拼多多/i.test(t)) cur = "CNY";
+    if (!cur && !placeCur && /\d\s*元/.test(t) && /taobao|淘寶|天貓|tmall|京東|\bjd\b(?! ?sports)|jd\.com|唯品會|拼多多/i.test(t)) cur = "CNY";
     const overseas = !!placeCur;
 
     // merchant
@@ -2439,8 +2439,7 @@ function exParse(text, defPay, baseDate) {
     if (q.category && (q.found.includes("merchant") || cat === "other")) cat = exCatOf(q.category);
     // A foreign amount is turned into HK$. A currency guessed from a place name only applies to cards and to comparing.
     let amount = a.amount, fx = null;
-    const yuan = /元/.test(clean) && !/rmb|cny|人民幣|￥/i.test(clean); // "68元" in Hong Kong is HK$
-    if (q.currency === "fx" && q.fxCurrency && q.fxAmount === a.amount && payment !== "octopus_spend" && !yuan && (!q.assumedCurrency || !f || (payment || "").startsWith("card:"))) { fx = { cur: q.fxCurrency, amt: q.fxAmount }; amount = q.amount; }
+    if (q.currency === "fx" && q.fxCurrency && q.fxAmount === a.amount && payment !== "octopus_spend" && (!q.assumedCurrency || !f || (payment || "").startsWith("card:"))) { fx = { cur: q.fxCurrency, amt: q.fxAmount }; amount = q.amount; }
     items.push({ date: cur, desc, amount, fx, clean, category: cat, payment: payment || defPay, paySaid: !!f, src: (carry ? carry + ", " : "") + seg });
     carry = "";
   }
