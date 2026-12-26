@@ -661,7 +661,7 @@
         const again = next ? c.earn.filter((x) => x.cap && x.cap.pool === r.cap.pool && isActive(x, next)) : [];
         const resets = again.length ? next : null;
         const renew = !!resets && again.every((x) => x.registration && !registeredFor(x, next, settings)); // the next terms need a new registration
-        out.push({ card: c.id, name: c.name, pool: key, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), resets, renew, ends: resets ? null : (r.valid || {}).to || null });
+        out.push({ card: c.id, name: c.name, pool: key, rule: r.id, label: r.cap.label || r.label, cap: r.cap.spend, unit: c.unit, reward: r.cap.reward || null, per: r.cap.per, used: round2(u), left: round2(Math.max(0, r.cap.spend - u)), active: isActive(r, date), resets, renew, ends: resets ? null : (r.valid || {}).to || null });
       }
     }
     return out;

@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-26x",
+  "version": "2026-12-26y",
   "verifiedOn": "2026-12-26",
   "market": "HK",
   "notes": [
@@ -347,6 +347,7 @@
           },
           "cap": {
             "spend": 16666.67,
+            "reward": 500,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +3%"
@@ -392,6 +393,7 @@
           },
           "cap": {
             "spend": 30000,
+            "reward": 1200,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -436,6 +438,7 @@
           },
           "cap": {
             "spend": 36666.67,
+            "reward": 2200,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +6%"
@@ -1838,6 +1841,7 @@
           },
           "cap": {
             "spend": 16666.67,
+            "reward": 500,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +3%"
@@ -1883,6 +1887,7 @@
           },
           "cap": {
             "spend": 30000,
+            "reward": 1200,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -1927,6 +1932,7 @@
           },
           "cap": {
             "spend": 36666.67,
+            "reward": 2200,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +6%"
@@ -4437,6 +4443,7 @@
           },
           "cap": {
             "spend": 16666.67,
+            "reward": 500,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +3%"
@@ -4482,6 +4489,7 @@
           },
           "cap": {
             "spend": 30000,
+            "reward": 1200,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +4%"
@@ -4526,6 +4534,7 @@
           },
           "cap": {
             "spend": 36666.67,
+            "reward": 2200,
             "per": "april",
             "pool": "hsbc-tg",
             "label": "Travel Guru +6%"
@@ -6490,9 +6499,10 @@
           },
           "cap": {
             "spend": 15971.83,
+            "reward": 113400,
             "per": "statement",
             "pool": "citi-rw",
-            "label": "Extra points, counted as 8.1X shopping"
+            "label": "Extra shopping and mobile points"
           },
           "sources": [
             "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",
@@ -6521,10 +6531,11 @@
           },
           "cap": {
             "spend": 15971.83,
+            "reward": 113400,
             "per": "statement",
             "pool": "citi-rw",
             "weight": 0.23943661971830987,
-            "label": "Extra points, counted as 8.1X shopping"
+            "label": "Extra shopping and mobile points"
           },
           "sources": [
             "https://citibank.com.hk/english/credit-cards/pdf/rewards-card/terms-and-conditions.pdf",

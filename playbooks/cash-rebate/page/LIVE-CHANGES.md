@@ -4,7 +4,7 @@
 
 ## 26 Dec 2026: plain words in "How this is worked out"
 
-Short rows (name, how it's counted, result) replace the bullet paragraphs. Standard Chartered Cathay shows miles only. Transfer terms come last under every calculation. PayMe's top-up fee has its own row. Words are set in `plain()`, `UNITS` and `how()`. Numbers changed only for Citi e-wallet top-ups, PayMe's fee and Cathay's HK$ estimate (removed).
+Short rows (name, how it's counted, result) replace the bullet paragraphs. Standard Chartered Cathay shows miles only. Transfer terms come last under every calculation. PayMe's top-up fee has its own row. FX fees sit under the miles line. Wallet shows Travel Guru and Citi Rewards limits in RewardCash and points, as the banks state them. Words are set in `plain()`, `UNITS` and `how()`. Numbers changed only for Citi e-wallet top-ups, PayMe's fee and Cathay's HK$ estimate (removed).
 
 ## 12 Dec 2026
 
