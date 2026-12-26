@@ -45,6 +45,7 @@
     if (!inList(when.currency, p.currency)) return false;
     if (!inList(when.channel, p.channel)) return false;
     if (!inList(when.category, p.category)) return false;
+    if (when.noMerchant && p.merchant) return false;
     if (when.merchant && !merchantHit(p.merchant, when.merchant)) return false;
     if (when.notMerchant && merchantHit(p.merchant, when.notMerchant)) return false;
     if (when.minAmount && p.amount < when.minAmount) return false;
@@ -173,7 +174,7 @@
         let lifted = 0;
         if (min) {
           const goal = (ctx.goals || {})[goalKey(card, r, date, settings)] || { spend: 0, lift: 0 };
-          if (goal.spend + amt < min) continue;
+          if (goal.spend + (countsToGoal(r, p) ? amt : 0) < min) continue;
           if (goal.spend < min) lifted = goal.lift;
         }
         if (!hit && !lifted) continue;
@@ -210,7 +211,7 @@
         lines.push(c);
         if (c.poolKey) allocations.push({ poolKey: c.poolKey, spend: c.poolUse });
         if (c.cap && c.spend < amt && !(card.earn.find((e) => e.id === c.id) || {}).when?.minStatementSpend) {
-          warnings.push(c.label + ": only HK$" + round2(c.spend) + " of this purchase is under the cap; the rest earns " + (base ? "the basic rate." : "nothing."));
+          warnings.push(c.label + ": only HK$" + round2(c.spend) + " of this purchase is under the cap; the rest earns " + (base && base.rate ? "the basic rate." : "nothing."));
         }
       }
     }
@@ -309,12 +310,14 @@
   function goalKey(card, rule, date, settings) {
     return card.id + ":" + rule.id + ":" + periodKey(date, rule.goalPer || "statement", (settings.statementDay || {})[card.id]);
   }
+  // Some spending never counts to a goal (rule.goalWhen), e.g. Macau patacas on DBS Black.
+  function countsToGoal(rule, p) { return !rule.goalWhen || matches(rule.goalWhen, p, {}); }
   function addToGoals(goals, card, t0, earning, settings) {
     const t = settled(t0);
     if (findExclusion(card, t)) return;
     const date = DAY(t.date);
     for (const r of card.earn) {
-      if (!(r.when && r.when.minStatementSpend) || (r.registration && !registeredFor(r, date, settings))) continue;
+      if (!(r.when && r.when.minStatementSpend) || (r.registration && !registeredFor(r, date, settings)) || !countsToGoal(r, t)) continue;
       const g = goals[goalKey(card, r, date, settings)] || (goals[goalKey(card, r, date, settings)] = { spend: 0, lift: 0 });
       g.spend += earning;
       if (matches(r.when, t, {})) g.lift += earning;

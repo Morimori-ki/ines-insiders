@@ -144,9 +144,28 @@ for (const id of ["sc-cathay", "sc-simply"]) for (const payment of ["ewallet", "
 }
 
 // CUHK tuition by card: point to e-Banking, whichever card wins; no tip once it is paid that way, at a listed college, or after the offer ends.
-for (const [label, p, want] of [["by card", {}, 1], ["by e-Banking", { payment: "billpay" }, 0], ["listed college", { merchant: "HKCC" }, 0], ["2027", { date: "2027-01-05" }, 0]]) {
+for (const [label, p, want] of [["by card", { merchant: "CUHK" }, 1], ["no school named", {}, 1], ["by e-Banking", { merchant: "CUHK", payment: "billpay" }, 0], ["listed college", { merchant: "HKCC" }, 0], ["2027", { date: "2027-01-05" }, 0]]) {
   const r = E.recommend(rules, Object.assign({ date: "2026-12-26", amount: 5000, category: "tuition" }, p), ["hs-cuhk", "citi-pm"], [], {});
   check("tuition tip " + label, "tips", r.flatMap((x) => x.tips).length === want);
+}
+
+// From typed words to HK$ on the Hang Seng CUHK card: only the places in clause 6 of the tuition offer earn 2.4%, paid the right way.
+for (const [text, want] of [
+  ["CUHK tuition 5000 e-banking", 120], ["The University of Hong Kong tuition 5000 online banking", 120], ["Hong Kong Baptist University tuition 5000 e-banking", 120], ["嶺南大學學費 5000 網上理財", 120], ["香港珠海學院學費 5000 網上理財", 120], ["VTC tuition 5000 e-banking", 120],
+  ["HKUST tuition 5000", 20], ["CUHK tuition 5000", 20], ["VTC tuition 5000 PPS", 20],
+  ["HKU SPACE course fee 5000 e-banking", 0], ["香港大學專業進修學院學費 5000 網上理財", 0], ["Harrow tuition 5000 e-banking", 0], ["ACCA exam fee 3000 e-banking", 0], ["CUHK Shenzhen tuition 5000 hkd online banking", -50], ["tuition 5000 e-banking", 0],
+  ["Hong Kong Community College tuition 5000", 120], ["School of Continuing and Professional Studies CUHK tuition 5000", 120], ["中大專業進修學院學費 5000", 120], ["HKBU College of International Education tuition 5000", 120], ["Lingnan Institute of Further Education tuition 5000", 120],
+  ["HKCC tuition 5000 e-banking", 100],
+  ["CFA exam 8000", 192], ["HKICPA QP exam 3000", 72], ["Hong Kong Institute of Certified Public Accountants exam fee 3000", 72], ["香港會計師公會考試費 3000", 72], ["Hong Kong Management Association exam fee 1000", 24],
+  ["特許公認會計師公會考試費 3000", 12], ["澳洲會計師公會考試費 3000", 12], ["CPA Australia exam fee 3000", 12], ["HKMA diploma course fee 5000", 20], ["Kaplan CFA course fee 8000", 32],
+  ["Eslite 500", 12], ["Academic and Professional Book Centre 500", 12], ["HKCC canteen 100", 0], ["piano tuition 3000", 12],
+]) {
+  const q = P.quickParse(text), r = E.recommend(rules, Object.assign({ date: "2026-12-26" }, q), ["hs-cuhk"], [], {})[0];
+  check("typed: " + text, "HK$", Math.abs(r.net - want) < 0.01, "want " + want + " got " + r.net + " (" + [q.merchant, q.category, q.payment, q.currency].join(", ") + ")");
+}
+{
+  const r = E.recommend(rules, { date: "2026-12-26", amount: 5000, currency: "fx", fxCurrency: "TWD", region: "overseas", merchant: "Eslite" }, ["hs-cuhk"], [], {})[0];
+  check("Eslite in Taipei", "basic rate only", r.units === 20, "got " + r.units);
 }
 
 const summary = {

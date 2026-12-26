@@ -10,7 +10,7 @@
   // currency tokens, checked in order (longer/more specific first)
   const CUR = [
     [/hk\$|hkd|港幣|港元/i, "HKD"], [/nt\$|twd|台幣|新台幣/i, "TWD"], [/us\$|usd|美元|美金/i, "USD"], [/s\$|sgd|新加坡元|新幣/i, "SGD"],
-    [/a\$|aud|澳元|澳幣/i, "AUD"], [/rmb|cny|人民幣|￥(?=\s*\d)|元(?!朗)/i, "CNY"], [/jpy|yen|円|日圓|日元/i, "JPY"], [/¥/, "JPY?"],
+    [/a\$|(?<![a-z])aud(?![a-z])|澳元|澳幣/i, "AUD"], [/rmb|cny|人民幣|￥(?=\s*\d)|元(?!朗)/i, "CNY"], [/jpy|yen|円|日圓|日元/i, "JPY"], [/¥/, "JPY?"],
     [/₩|krw|\bwon\b|韓圜|韓元/i, "KRW"], [/฿|thb|baht|泰銖/i, "THB"], [/mop|澳門幣|葡幣/i, "MOP"], [/€|eur|euro|歐元/i, "EUR"], [/£|gbp|英鎊/i, "GBP"],
   ];
   const PLACES = [
@@ -71,6 +71,30 @@
     [/shop|shopping|clothes|shoes|bag|cosmetic|skincare|phone|laptop|iphone|ipad|camera|electronics|買衫|購物|電器/i, "shopping"],
   ];
 
+  // Schools and exam bodies in Hang Seng's tuition offer (clause 6). The name decides the rate, so it is read from the whole text.
+  // First match wins: places the offer leaves out, then its colleges, its exam bodies (exam fees only), then its universities.
+  const NOT_LISTED = /hku ?space|\bspace\b|\bscope\b|\bspeed\b|\bacca\b|cpa australia|shenzhen|macau|macao|affiliated|kindergarten|primary school|secondary school|特許公認|澳洲|深圳|澳門|附屬|同學會|校友會|中學|小學|幼稚園|(香港大學|港大|城大|城市大學)(專業)?進修|(理大|理工大學)專業/i;
+  const COLLEGES = [
+    [/cuscs|cuhk ?scs|school of continuing (and |& )?(professional )?studies|(中大|中文大學)(專業)?進修/i, "CUHK School of Continuing and Professional Studies"],
+    [/\bcie\b|college of international education|浸(會大學|大)國際學院/i, "HKBU CIE"], [/hkbu ?sce|school of continuing education|浸(會大學|大)持續教育/i, "HKBU SCE"],
+    [/lingnan institute of further|lingnan.*\blife\b|\blife\b.*lingnan|嶺(南大學|大)持續進修/i, "Lingnan Institute of Further Education"],
+    [/hkcc|(hong kong|hk) community college|香港專上學院/i, "HKCC"],
+  ];
+  const EXAM_BODIES = [[/\bcfa\b/i, "CFA Institute exam"], [/hkicpa|institute of certified public accountants|會計師公會/i, "HKICPA exam"], [/\bhkma\b|(hong kong|hk) management association|管理專業協會/i, "HKMA exam"]];
+  const UNIVERSITIES = [
+    [/cityu|city u(niversity)? of (hong kong|hk)|城市大學|城大/i, "CityU"], [/cuhk|chinese u(niversity)?\b|中文大學|中大/i, "CUHK"], [/hkbu|baptist u(niversity)?\b|浸會大學|浸大/i, "HKBU"],
+    [/hsuhk|hang seng university|恒生大學|恒大/i, "HSUHK"], [/hkust|university of science|科技大學|科大/i, "HKUST"], [/polyu|(hong kong|hk) polytechnic|理工大學|理大/i, "PolyU"],
+    [/hkmu|metropolitan university|都會大學|都大/i, "HKMU"], [/eduhk|education university|教育大學|教大/i, "EdUHK"], [/lingnan u(niversity)?\b|嶺南大學|嶺大/i, "Lingnan University"],
+    [/\bhku\b|university of (hong kong|hk)|香港大學|港大/i, "HKU"], [/\bvtc\b|vocational training council|職業訓練局/i, "VTC"], [/chu hai college|珠海學院/i, "Chu Hai College"],
+  ];
+  function schoolIn(t) {
+    if (NOT_LISTED.test(t)) return null;
+    const hit = (list) => { const m = list.find(([re]) => re.test(t)); return m ? m[1] : null; };
+    const college = hit(COLLEGES); if (college) return { name: college };
+    const body = hit(EXAM_BODIES); if (body) return /exam|考試|試費/i.test(t) && !/course|class|prep|review|課程|補習/i.test(t) ? { name: body, exam: true } : null;
+    const uni = hit(UNIVERSITIES); return uni ? { name: uni } : null;
+  }
+
   function amountIn(text) {
     // 1.2萬 / 12k / 12,000.50
     let m = text.match(/(\d+(?:\.\d+)?)\s*萬/);
@@ -115,7 +139,8 @@
     let cur = null;
     for (const [re, c] of CUR) if (re.test(t)) { cur = c; break; }
     let placeCur = null;
-    for (const [re, c] of PLACES) if (re.test(t)) { placeCur = c; break; }
+    const placeText = t.replace(/cpa australia|澳洲會計師公會|(chinese|city) university of hong kong|珠海學院/gi, " "); // names, not places
+    for (const [re, c] of PLACES) if (re.test(placeText)) { placeCur = c; break; }
     if (cur === "JPY?") cur = placeCur === "CNY" || /taobao|淘寶|天貓|tmall|京東|jd\.com|拼多多/i.test(t) ? "CNY" : placeCur === "TWD" ? "TWD" : "JPY";
     const overseas = !!placeCur;
 
@@ -131,13 +156,16 @@
     if (/top ?up|增值|充值/i.test(t) && /\bpayme\b|alipay|支付寶|wechat|微信|octopus|八達通|wallet/i.test(t)) out.payment = /octopus|八達通/i.test(t) ? "octopus" : "ewallet_topup";
     else if (/alipay|支付寶|wechat ?pay|微信支付|\bpayme\b/i.test(t)) out.payment = "ewallet";
     else if (/octopus|八達通/i.test(t) && /auto|自動/i.test(t)) out.payment = "octopus";
-    else if (/(online|e)[- ]?banking|網上理財|bill ?pay|繳費靈|ppS\b/i.test(t)) out.payment = "billpay";
+    else if (/(online|e)[- ]?banking|網上理財|網上銀行|電子銀行|bill ?pay|繳費靈|ppS\b/i.test(t)) out.payment = "billpay";
     if (/apple ?pay|google ?pay|samsung ?pay/i.test(t)) out.mobile = true;
     if (!out.payment && /apple ?pay|google ?pay|samsung ?pay|card|碌卡|信用卡/i.test(t)) out.payment = "card";
 
     // category (merchant wins unless a stronger word appears)
     if (HOTEL.test(t) && !STAY.test(t) && !overseas && !/flight|機票/i.test(t)) { out.category = "hoteldining"; out.found.push("category"); }
     else for (const [re, c] of CATS) if (re.test(t)) { if (!out.category || c === "tax" || c === "tuition" || (c === "dining" && out.category !== "supermarket")) out.category = c; break; }
+    const school = schoolIn(t);
+    if (school && !merch && (out.category === "tuition" || school.exam || /\bcourse\b|課程|semester|學期/i.test(t))) { out.category = "tuition"; out.merchant = school.name; }
+    if (out.category === "tuition" && /繳費靈|\bpps\b/i.test(t)) delete out.payment; // PPS isn't Hang Seng e-Banking
     // a name nothing above knows: keep it as the merchant, and call it dining if it reads like a restaurant
     if (!out.merchant) {
       const rest = t.replace(NOISE, " ").replace(/\s+/g, " ").trim();
@@ -145,7 +173,7 @@
     }
     // the school's name decides the Hang Seng tuition rate, so keep it
     if (!out.merchant && out.category === "tuition") {
-      const school = t.replace(NOISE, " ").replace(/tuition|學費|考試費|\b(e[- ]?banking|banking|exams?|courses?|fees?|at|for|to|by|via|through|hang seng)\b/gi, " ").replace(/\s+/g, " ").trim();
+      const school = t.replace(NOISE, " ").replace(/tuition|學費|考試費|理財|網上銀行|電子銀行|\b(e[- ]?banking|banking|bank bill payment|bill payment|exams?|courses?|fees?|at|for|to|by|via|through|hang seng)\b/gi, " ").replace(/\s+/g, " ").trim();
       if (school.length >= 2) { out.merchant = school.slice(0, 40); out.merchantGuess = true; }
     }
     if (!out.category && EATERY.test(t)) { out.category = "dining"; out.categoryGuess = true; out.found.push("category"); }

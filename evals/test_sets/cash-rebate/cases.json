@@ -756,7 +756,8 @@
         "date": "2026-12-09",
         "amount": 30000,
         "payment": "billpay",
-        "category": "tuition"
+        "category": "tuition",
+        "merchant": "CUHK"
       },
       "expect": {
         "best": "hs-cuhk",
@@ -774,14 +775,16 @@
           "card": "hs-cuhk",
           "amount": 20000,
           "category": "tuition",
-          "payment": "billpay"
+          "payment": "billpay",
+          "merchant": "CUHK"
         }
       ],
       "purchase": {
         "date": "2026-12-09",
         "amount": 10000,
         "payment": "billpay",
-        "category": "tuition"
+        "category": "tuition",
+        "merchant": "CUHK"
       },
       "expect": {
         "net": {
@@ -2991,10 +2994,117 @@
           "region": "overseas"
         }
       ]
+    },
+    {
+      "id": "black-mop-not-in-goal",
+      "why": "Patacas don't count to HK$20,000 (clause 5(i)): DBS$60 on yen = 125, less 97.50 fee",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-11-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "currency": "fx",
+        "region": "overseas",
+        "amount": 5000,
+        "fxCurrency": "JPY"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 27.5
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-12-05",
+          "amount": 20000,
+          "currency": "fx",
+          "fxCurrency": "MOP",
+          "region": "overseas"
+        }
+      ]
+    },
+    {
+      "id": "black-mop-crossing",
+      "why": "A pataca purchase can't reach the goal, so nothing is lifted: DBS$60 = 125, less 97.50",
+      "wallet": [
+        "dbs-black"
+      ],
+      "settings": {
+        "registrations": {
+          "dbs-black-2026": "2026-11-01"
+        }
+      },
+      "purchase": {
+        "date": "2026-12-20",
+        "currency": "fx",
+        "region": "overseas",
+        "amount": 5000,
+        "fxCurrency": "MOP"
+      },
+      "expect": {
+        "net": {
+          "dbs-black": 27.5
+        }
+      },
+      "history": [
+        {
+          "card": "dbs-black",
+          "date": "2026-12-05",
+          "amount": 16000,
+          "currency": "fx",
+          "fxCurrency": "JPY",
+          "region": "overseas"
+        }
+      ]
     }
   ],
   "promoCases": [
-    {"id": "hs-tuition-by-card-not-counted", "why": "University tuition moves the Hang Seng tuition target only through e-Banking (clause 4(i)(a)); a listed college also counts by card", "date": "2026-12-20", "registrations": {"hs-tuition-2026": "2026-09-01"}, "history": [{"date": "2026-12-05", "card": "hs-cuhk", "amount": 5000, "category": "tuition", "merchant": "CUHK"}, {"date": "2026-12-06", "card": "hs-cuhk", "amount": 2000, "category": "tuition", "merchant": "CUHK", "payment": "billpay"}, {"date": "2026-12-07", "card": "hs-cuhk", "amount": 1000, "category": "tuition", "merchant": "HKCC"}], "expect": {"hs-tuition-2026": {"tuition": {"spent": 3000, "left": 7000}}}},
+    {
+      "id": "hs-tuition-by-card-not-counted",
+      "why": "University tuition moves the Hang Seng tuition target only through e-Banking (clause 4(i)(a)); a listed college also counts by card",
+      "date": "2026-12-20",
+      "registrations": {
+        "hs-tuition-2026": "2026-09-01"
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "card": "hs-cuhk",
+          "amount": 5000,
+          "category": "tuition",
+          "merchant": "CUHK"
+        },
+        {
+          "date": "2026-12-06",
+          "card": "hs-cuhk",
+          "amount": 2000,
+          "category": "tuition",
+          "merchant": "CUHK",
+          "payment": "billpay"
+        },
+        {
+          "date": "2026-12-07",
+          "card": "hs-cuhk",
+          "amount": 1000,
+          "category": "tuition",
+          "merchant": "HKCC"
+        }
+      ],
+      "expect": {
+        "hs-tuition-2026": {
+          "tuition": {
+            "spent": 3000,
+            "left": 7000
+          }
+        }
+      }
+    },
     {
       "id": "hs-winter-progress",
       "why": "Counts registered spend of HK$500+ per transaction in the phase",

@@ -337,7 +337,7 @@
       "text": "CFA exam fee 9000",
       "expect": {
         "category": "tuition",
-        "merchant": "CFA"
+        "merchant": "CFA Institute exam"
       }
     },
     {
