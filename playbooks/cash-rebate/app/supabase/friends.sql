@@ -110,7 +110,7 @@ create view private.friends as select u.id, u.email, u.created_at from auth.user
 -- Cards friends asked for that the app doesn't have yet: names and counts only.
 create view private.card_requests as
   select r ->> 'name' as card, count(*) as friends, min(r ->> 'requested') as first_asked
-  from public.ines_docs d cross join lateral jsonb_array_elements(case when jsonb_typeof(d.data -> 'cardRequests') = 'array' then d.data -> 'cardRequests' else '[]' end) r
+  from public.ines_docs d join private.friends u on u.id = d.user_id cross join lateral jsonb_array_elements(case when jsonb_typeof(d.data -> 'cardRequests') = 'array' then d.data -> 'cardRequests' else '[]' end) r
   where d.path = 'me/profile' group by 1 order by 2 desc, 1;
 
 -- Feedback friends sent, newest first:  select * from private.feedback;
@@ -182,7 +182,7 @@ create view private.daily as
 create view private.features as
   with used as (
     select d.user_id as id, (d.data ->> 'day')::date as day, k.key, k.value::int as n
-    from public.ines_docs d cross join lateral jsonb_each_text(d.data - 'day') k where d.path like 'me/usage/%' and k.value ~ '^\d{1,6}$' and k.key not in ('open', 'followed', 'other')
+    from public.ines_docs d join private.friends u on u.id = d.user_id cross join lateral jsonb_each_text(d.data - 'day') k where d.path like 'me/usage/%' and k.value ~ '^\d{1,6}$' and k.key not in ('open', 'followed', 'other')
     union all select u.id, f.day, 'log', f.expenses_logged from private.daily_friends f join private.friends u on u.email = f.friend where f.expenses_logged > 0)
   select case key when 'log' then 'Log an expense' when 'compare' then 'Check a card' when 'card' then 'Add a card' when 'wallet' then 'Open Wallet' when 'offers' then 'Use Offers' when 'month' then 'Open the month''s spending'
            when 'how' then 'Open the workings or another card' when 'import' then 'Import a statement' when 'feedback' then 'Send feedback' when 'backup' then 'Export a backup' else key end as feature,

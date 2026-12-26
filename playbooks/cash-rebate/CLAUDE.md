@@ -114,6 +114,14 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 27 Dec 2026: Claude (friends' usage: Agnes is no longer counted)
+
+**What:** in `app/supabase/friends.sql`, `private.features` ("Features used") and `private.card_requests` ("Cards they asked for") now join `private.friends`. Both read `ines_docs` for every account, admins included. **Why:** Agnes saw her own use on the dashboard: "I was counted?" The other dashboard numbers already left admins out. Tested on a throwaway Postgres with one admin, then one friend with the same activity.
+
+**Do not revert:** any view that counts people or their activity goes through `private.friends`, never `ines_docs` alone.
+
+**Open (`you`):** the live database changes only when Agnes runs the short query in this change's pull request. Running all of `friends.sql` does the same.
+
 ### 27 Dec 2026: Claude (Ines' own app is "Moolah - Me")
 
 **What:** Ines' own app (`docs/cash-rebate/`) is named **Moolah - Me** when installed, in the browser tab and on its sign-in screen. The friends' app stays **Moolah**. **Why:** Agnes asked for a way to tell the one she uses from the test one; both had the same name and icon. Set in `app/manifest.webmanifest` and the `make()` titles in `build.js`. Don't change either manifest `id`.
