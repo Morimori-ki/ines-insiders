@@ -70,7 +70,7 @@
   }
   // The page shows save problems in one place, on every screen
   let warned = "";
-  function warn(t) { const b = document.getElementById("saveBanner"); if (b && (t || b.textContent === warned)) { b.textContent = t; b.hidden = !t; } warned = t; }
+  function warn(t) { const b = document.getElementById("saveBanner"); if (b && (t || b.textContent === warned)) { b.textContent = t; b.hidden = !t; } warned = window.CR_WARN = t; }
   async function pull() {
     if (mode !== "cloud" || !user || !navigator.onLine) return;
     const at = user.id, rows = [];
