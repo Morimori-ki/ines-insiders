@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-27c",
+  "version": "2026-12-27e",
   "verifiedOn": "2026-12-27",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -50,6 +50,13 @@
       "checked": {
         "source": "bank offer page",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Rewards of Your Choice 2027",
+        "get": "5X extra RewardCash in the category you chose, on your first HK$100,000 in 2027",
+        "notes": [
+          "The extra starts 3 working days after you register."
+        ]
       }
     },
     {
@@ -172,7 +179,12 @@
               ]
             }
           ],
-          "track": "winter"
+          "track": "winter",
+          "say": {
+            "goal": "HK$15,000 in total",
+            "get": "3% extra at restaurants and overseas shops",
+            "more": "In person, up to $150 RewardCash."
+          }
         },
         {
           "id": "t30k",
@@ -273,7 +285,12 @@
               ]
             }
           ],
-          "track": "winter"
+          "track": "winter",
+          "say": {
+            "goal": "HK$30,000 in total",
+            "get": "5% extra at restaurants and overseas shops",
+            "more": "In person, up to $300 RewardCash. Replaces the 3%."
+          }
         },
         {
           "id": "visa58k",
@@ -338,7 +355,11 @@
               ]
             }
           ],
-          "track": "winter"
+          "track": "winter",
+          "say": {
+            "goal": "HK$58,000 on HSBC Visa cards",
+            "get": "$500 RewardCash"
+          }
         }
       ],
       "draw": "One lucky-draw entry for each eligible spend of HK$250 or more.",
@@ -377,6 +398,16 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Winter Delight",
+        "get": "Up to 5% extra at restaurants and overseas shops",
+        "notes": [
+          "HK$ spending in Hong Kong counts, online too. So does foreign currency spent abroad.",
+          "Overseas shops that charge in HK$, e-wallets, Octopus, tax and instalments don’t count.",
+          "Once you reach a target, the extra also covers what you spent before it.",
+          "Paid by 31 May 2027."
+        ]
       }
     },
     {
@@ -463,7 +494,12 @@
           },
           "short": "HK$12,000 overseas → +1.5%",
           "spend": "HK$12,000 overseas",
-          "rebate": "1.5% extra on overseas spending (max $225 RewardCash)"
+          "rebate": "1.5% extra on overseas spending (max $225 RewardCash)",
+          "say": {
+            "goal": "HK$12,000 overseas this quarter",
+            "get": "1.5% extra on overseas spending",
+            "more": "Up to $225 RewardCash."
+          }
         }
       ],
       "credit": "Credited by 31 Mar 2027.",
@@ -485,6 +521,15 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-27"
+      },
+      "page": {
+        "name": "EveryMile overseas",
+        "get": "HK$2 = 1 mile on overseas spending",
+        "notes": [
+          "The shop must be outside Hong Kong and charge in foreign currency.",
+          "E-wallets, phone orders and recurring payments don’t count.",
+          "Paid by 31 Mar 2027."
+        ]
       }
     },
     {
@@ -553,7 +598,11 @@
           },
           "excludeCategory": [
             "tax"
-          ]
+          ],
+          "say": {
+            "goal": "HK$15,000, not counting tax",
+            "opens": "the tax reward"
+          }
         },
         {
           "id": "tax30k",
@@ -630,6 +679,9 @@
               },
               "rebate": "$50 RewardCash ($100 at 50k · $120 at 75k · $240 at 100k · $320 at 200k), plus $240 at 300k"
             }
+          },
+          "say": {
+            "of": "of tax"
           }
         }
       ],
@@ -663,6 +715,16 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Tax payment",
+        "get": "From $50 RewardCash for paying tax by card",
+        "notes": [
+          "Pay the tax with your card in HSBC Online or Mobile Banking.",
+          "You also need HK$15,000 of other spending. E-wallets, Octopus and bills don’t count toward it.",
+          "Paying HK$300,000 or more of tax on a Visa card adds more.",
+          "Paid by 31 May 2027."
+        ]
       }
     },
     {
@@ -752,7 +814,11 @@
               ],
               "ifRegistered": "hs-fortress-2026"
             }
-          ]
+          ],
+          "say": {
+            "goal": "HK$6,000 this month",
+            "get": "$100 +FUN Dollars"
+          }
         },
         {
           "id": "r1-12k",
@@ -805,7 +871,12 @@
               ],
               "ifRegistered": "hs-fortress-2026"
             }
-          ]
+          ],
+          "say": {
+            "goal": "HK$12,000 this month",
+            "get": "$400 +FUN Dollars",
+            "more": "Instead of the $100."
+          }
         },
         {
           "id": "r2-visa",
@@ -878,7 +949,12 @@
               ],
               "ifRegistered": "hs-fortress-2026"
             }
-          ]
+          ],
+          "say": {
+            "goal": "HK$6,000 at restaurants or online this month",
+            "get": "$200 +FUN Dollars",
+            "more": "Hong Kong restaurants, not in hotels."
+          }
         },
         {
           "id": "r3-60k",
@@ -931,7 +1007,11 @@
               ],
               "ifRegistered": "hs-fortress-2026"
             }
-          ]
+          ],
+          "say": {
+            "goal": "HK$60,000 for the whole winter",
+            "get": "$800 +FUN Dollars"
+          }
         }
       ],
       "credit": "Spend must post by 15 Mar 2027; +FUN Dollars credited by end of May 2027.",
@@ -965,6 +1045,14 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Winter Spending Rewards",
+        "get": "Up to $600 +FUN Dollars a month, and $800 more for the whole winter",
+        "notes": [
+          "Only purchases of HK$500 or more count.",
+          "Insurance, tax, tuition, bills, e-wallets and Octopus don’t count."
+        ]
       }
     },
     {
@@ -1374,6 +1462,15 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "University tuition",
+        "get": "2.4% back, until the extra reaches $200 +FUN Dollars in each half-year",
+        "notes": [
+          "Pay university tuition through Hang Seng e-Banking, not by card.",
+          "Some colleges, exam bodies and bookstores also earn 2.4% by card.",
+          "See what’s left under Spending caps."
+        ]
       }
     },
     {
@@ -1419,7 +1516,11 @@
           ],
           "short": "HK$15,000 → lucky draw",
           "spend": "HK$15,000",
-          "rebate": "Draw chances only, no guaranteed reward"
+          "rebate": "Draw chances only, no guaranteed reward",
+          "say": {
+            "goal": "HK$15,000 on your Citi Mastercard",
+            "get": "your first entry"
+          }
         }
       ],
       "draw": "Lucky draw only (travel packages, phones, vouchers); no guaranteed rebate. Spending must post by 8 Feb 2027.",
@@ -1437,6 +1538,15 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "WOW lucky draw",
+        "get": "Draw entries only, no guaranteed reward",
+        "notes": [
+          "After HK$15,000, each HK$3,000 is one entry. Foreign currency gets one more.",
+          "What you spent before registering counts too.",
+          "Tax, bills, insurance and Octopus top-ups don’t count."
+        ]
       }
     },
     {
@@ -1475,7 +1585,27 @@
           ],
           "short": "HK$50,000 PayAll → 0.4%",
           "spend": "HK$50,000 PayAll",
-          "rebate": "0.4% (0.8% at 130k · 1% at 300k)"
+          "rebate": "0.4% (0.8% at 130k · 1% at 300k)",
+          "say": {
+            "steps": [
+              [
+                50000,
+                "0.4% back",
+                "Up to HK$350."
+              ],
+              [
+                130000,
+                "0.8% back",
+                "Up to HK$1,400."
+              ],
+              [
+                300000,
+                "1% back",
+                "Up to HK$3,500."
+              ]
+            ],
+            "of": "through PayAll"
+          }
         }
       ],
       "sources": [
@@ -1492,6 +1622,15 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "PayAll for tax and bills",
+        "get": "0.4% to 1% back on what you pay through PayAll",
+        "notes": [
+          "Only payments with the PayAll fee count. The fee can cost more than you get back.",
+          "Only for people Citi sent the offer to, and the first 20,000 to register.",
+          "Paid by 30 Jun 2027."
+        ]
       }
     },
     {
@@ -1537,7 +1676,11 @@
           ],
           "spend": "HK$5,000 retail",
           "rebate": "Needed to unlock the tax rebate",
-          "unchecked": "Whether HKD charged by an overseas merchant counts isn't confirmed from Hang Seng's terms; progress counts it."
+          "unchecked": "Whether HKD charged by an overseas merchant counts isn't confirmed from Hang Seng's terms; progress counts it.",
+          "say": {
+            "goal": "HK$5,000, not counting tax",
+            "opens": "the tax reward"
+          }
         },
         {
           "id": "tax10k",
@@ -1580,7 +1723,10 @@
             "unit": "FUN"
           },
           "spend": "HK$10,000 tax",
-          "rebate": "$80 +FUN ($150 at 50k · $250 at 100k · $350 at 200k · $700 at 300k), plus $100 if you pay 50k by 10 Jan 2027"
+          "rebate": "$80 +FUN ($150 at 50k · $250 at 100k · $350 at 200k · $700 at 300k), plus $100 if you pay 50k by 10 Jan 2027",
+          "say": {
+            "of": "of tax"
+          }
         }
       ],
       "credit": "Spend must post by 15 Apr 2027. Visa extras: +$100 if HK$50,000+ of tax is paid by 10 Jan 2027, +$50 on HK$50,000+ if you haven't paid tax with a Hang Seng card from 25 Nov 2025 to 24 Nov 2026 (tax rewards capped at $850). Credited by the end of June 2027. Putting the tax on a 12-month+ instalment plan adds $200–$1,400 more (cap $1,500), but instalments carry fees.",
@@ -1604,6 +1750,16 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Tax payment",
+        "get": "From $80 +FUN Dollars for paying tax by card",
+        "notes": [
+          "Pay the tax with your card in the Hang Seng app or e-Banking.",
+          "You also need HK$5,000 of other spending.",
+          "Pay HK$50,000 of tax by 10 Jan 2027 for $100 more.",
+          "Paid by the end of June 2027."
+        ]
       }
     },
     {
@@ -1666,7 +1822,11 @@
             "billpay"
           ],
           "spend": "HK$500 retail spend",
-          "rebate": "Unlocks bills & insurance rewards"
+          "rebate": "Unlocks bills & insurance rewards",
+          "say": {
+            "goal": "HK$500 in shops this month",
+            "opens": "the bill and insurance rewards"
+          }
         },
         {
           "id": "ins10k",
@@ -1687,7 +1847,28 @@
           },
           "spend": "HK$10,000 insurance",
           "rebate": "$50 +FUN ($100 at 30k · $500 at 100k · $1,000 at 250k)",
-          "track": "ins"
+          "track": "ins",
+          "say": {
+            "of": "of insurance",
+            "steps": [
+              [
+                10000,
+                "$50 +FUN Dollars"
+              ],
+              [
+                30000,
+                "$100 +FUN Dollars"
+              ],
+              [
+                100000,
+                "$500 +FUN Dollars"
+              ],
+              [
+                250000,
+                "$1,000 +FUN Dollars"
+              ]
+            ]
+          }
         },
         {
           "id": "bills1500",
@@ -1713,7 +1894,12 @@
           },
           "spend": "HK$1,500 bills this month",
           "rebate": "0.4%, or 2% if you do it every month from Nov to Jan (max $50 +FUN)",
-          "track": "bills"
+          "track": "bills",
+          "say": {
+            "goal": "HK$1,500 of bills this month",
+            "get": "0.4% back on bills",
+            "more": "2% if you do it every month from Nov to Jan. Up to $50 +FUN Dollars."
+          }
         }
       ],
       "credit": "Also needs HK$500 of eligible retail spending: once from 1 Nov 2026 to 31 Jan 2027 for the insurance reward, and in the same month for the bill reward. Insurers, tax, brokers and bank or card payments are not bills. Credited in April 2027.",
@@ -1733,6 +1919,15 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Insurance and bills",
+        "get": "Up to $1,000 +FUN Dollars for insurance, and $50 a month for bills",
+        "notes": [
+          "Pay bills through Hang Seng e-Banking. Tax and card payments aren’t bills.",
+          "You also need HK$500 of shop spending: once for insurance, every month for bills.",
+          "Paid in April 2027."
+        ]
       }
     },
     {
@@ -1769,6 +1964,13 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Eminent 5% / 1% for 2026",
+        "get": "5% back in the bonus categories, 1% elsewhere",
+        "notes": [
+          "Register each card."
+        ]
       }
     },
     {
@@ -1815,6 +2017,13 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Eminent 5% / 1% for 2027",
+        "get": "5% back in the bonus categories, 1% elsewhere",
+        "notes": [
+          "Register each card, even if you registered for 2026."
+        ]
       }
     },
     {
@@ -1850,6 +2059,13 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Black World overseas miles 2026",
+        "get": "HK$2 = 1 mile overseas, in months you spend HK$20,000",
+        "notes": [
+          "The extra stops at DBS$240 a month."
+        ]
       }
     },
     {
@@ -1895,6 +2111,15 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Black World overseas miles 2027",
+        "get": "HK$2 = 1 mile overseas, in months you spend HK$20,000",
+        "notes": [
+          "Register again, even if you registered for 2026.",
+          "Registration is closed on 30 Dec 2026.",
+          "The extra stops at DBS$240 a month."
+        ]
       }
     },
     {
@@ -1939,7 +2164,12 @@
           "spend": "HK$300 in one purchase",
           "rebate": "HK$8, HK$28 or HK$88, by luck, once",
           "anyRegion": true,
-          "unchecked": "Tax counts unless paid through DBS iBanking, Bill Express or the Card+ app's payment function (terms clause 10b); the app can't tell how it was paid."
+          "unchecked": "Tax counts unless paid through DBS iBanking, Bill Express or the Card+ app's payment function (terms clause 10b); the app can't tell how it was paid.",
+          "say": {
+            "once": true,
+            "goal": "One purchase of HK$300 or more",
+            "get": "HK$8, HK$28 or HK$88"
+          }
         }
       ],
       "draw": "Each HK$300+ purchase also enters draws for HK$1,500 and HK$28,888.",
@@ -1956,6 +2186,14 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Winter draw",
+        "get": "HK$8, HK$28 or HK$88 for one purchase of HK$300 or more",
+        "notes": [
+          "Which amount you get is luck. You get it once.",
+          "HK$15,000 in a stage, or HK$50,000 in all, also enters a bigger draw."
+        ]
       }
     },
     {
@@ -1991,7 +2229,33 @@
           "short": "HK$10,000 tax → HK$50 or more",
           "spend": "HK$10,000+ tax in one payment",
           "rebate": "HK$50 (HK$150 at 50k · HK$200 at 75k · HK$250 at 100k · HK$400 at 200k). Claim it in DBS Card+",
-          "firstOnly": true
+          "firstOnly": true,
+          "say": {
+            "once": true,
+            "of": "of tax",
+            "steps": [
+              [
+                10000,
+                "HK$50"
+              ],
+              [
+                50000,
+                "HK$150"
+              ],
+              [
+                75000,
+                "HK$200"
+              ],
+              [
+                100000,
+                "HK$250"
+              ],
+              [
+                200000,
+                "HK$400"
+              ]
+            ]
+          }
         }
       ],
       "sources": [
@@ -2009,6 +2273,14 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Tax payment",
+        "get": "HK$50 to HK$400 for paying tax by card",
+        "notes": [
+          "Only your first tax payment counts, so pay in one amount.",
+          "Before you pay, turn on 一扣即享 notifications in DBS Card+. Then claim there by 15 Feb 2027. Places are limited."
+        ]
       }
     },
     {
@@ -2043,6 +2315,13 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Cathay and HK Express",
+        "get": "2,667 extra miles once you spend HK$8,000 with them",
+        "notes": [
+          "You get the extra miles once."
+        ]
       }
     },
     {
@@ -2074,6 +2353,15 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Hotels.com",
+        "get": "Up to HK$1 = 1 mile on prepaid hotels",
+        "notes": [
+          "Book at zh.hotels.com/sccxmiles and prepay in HK$.",
+          "Hotel-only bookings of HK$1,000 or more count.",
+          "The extra stops at 10,000 miles a quarter."
+        ]
       }
     },
     {
@@ -2105,6 +2393,15 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "Expedia",
+        "get": "Up to HK$1 = 1 mile on prepaid hotels",
+        "notes": [
+          "Book at expedia.com.hk/sccxmiles and prepay in HK$.",
+          "Hotel-only bookings of HK$1,000 or more count.",
+          "The extra stops at 10,000 miles a quarter."
+        ]
       }
     },
     {
@@ -2134,13 +2431,20 @@
       "flags": [
         {
           "who": "tip",
-          "show": true,
           "text": "Register once at go.amex/CjhSLK. 3 extra points per HK$1 on the first HK$15,000 a quarter. Tax, gas, electricity and wallet top-ups don't count."
         }
       ],
       "checked": {
         "source": "bank terms",
         "on": "2026-12-27"
+      },
+      "page": {
+        "name": "Spending in HK$",
+        "get": "HK$3 = 1 mile on your first HK$15,000 each quarter",
+        "notes": [
+          "That is 3 extra points per HK$1.",
+          "Tax, gas, electricity and wallet top-ups don’t count."
+        ]
       }
     },
     {
@@ -2170,13 +2474,20 @@
       "flags": [
         {
           "who": "tip",
-          "show": true,
           "text": "Register once at go.amex/11FMRb. 7.75 extra points per HK$1 on the first HK$10,000 a quarter. Amex's 2% foreign currency fee still applies."
         }
       ],
       "checked": {
         "source": "bank terms",
         "on": "2026-12-27"
+      },
+      "page": {
+        "name": "Spending in foreign currency",
+        "get": "HK$1.68 = 1 mile on your first HK$10,000 each quarter",
+        "notes": [
+          "That is 7.75 extra points per HK$1.",
+          "Amex’s 2% foreign currency fee still applies."
+        ]
       }
     },
     {
@@ -2206,13 +2517,19 @@
       "flags": [
         {
           "who": "tip",
-          "show": true,
           "text": "Register once at go.amex/5x-offer-cn-d. 2 extra points per HK$1 at supermarkets, Mannings, Watsons, Fortress, AEON, Donki, YATA and listed online shops."
         }
       ],
       "checked": {
         "source": "bank terms",
         "on": "2026-12-27"
+      },
+      "page": {
+        "name": "5X shops",
+        "get": "2 extra points per HK$1 at supermarkets, Mannings, Watsons and more",
+        "notes": [
+          "Fortress, AEON, Donki, YATA and listed online shops count too."
+        ]
       }
     }
   ],
@@ -2335,7 +2652,17 @@
         "source": "bank terms",
         "on": "2026-12-26"
       },
-      "maxPerDay": 1
+      "maxPerDay": 1,
+      "page": {
+        "name": "Fortress (豐澤)",
+        "get": "Up to $350 +FUN Dollars on one purchase",
+        "notes": [
+          "Fortress shops and its online shop count. E-wallets, instalments, split payments and gift cards don’t.",
+          "If you buy twice in a day, only the bigger reward counts.",
+          "If you register, this month’s Fortress spending doesn’t count toward Winter Spending Rewards.",
+          "Paid in March 2027."
+        ]
+      }
     },
     {
       "id": "hsbc-fortress",
@@ -2472,6 +2799,14 @@
           "unit": "RCE",
           "capUnits": 200
         }
+      },
+      "page": {
+        "name": "Mannings (萬寧)",
+        "notes": [
+          "Use one HSBC card. Only the card with the most Mannings spending gets the extra.",
+          "E-wallets, stage 1 baby formula and plastic bags don’t count.",
+          "Paid by 31 May 2027."
+        ]
       }
     },
     {
@@ -2575,6 +2910,14 @@
             }
           ]
         }
+      },
+      "page": {
+        "name": "Broadway (百老滙)",
+        "notes": [
+          "Use one HSBC card. Only the card with the most Broadway spending gets the extra.",
+          "E-wallets don’t count.",
+          "Paid by 31 May 2027."
+        ]
       }
     },
     {
@@ -2638,6 +2981,14 @@
           "unit": "RCE",
           "capUnits": 450
         }
+      },
+      "page": {
+        "name": "SOGO (崇光)",
+        "notes": [
+          "Causeway Bay, Kai Tak and the online shop count.",
+          "E-wallets and instalments don’t.",
+          "Paid by 30 Apr 2027."
+        ]
       }
     },
     {
@@ -2698,6 +3049,15 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "K11 MUSEA",
+        "get": "Up to 2,450 K Dollars for spending HK$3,000 or more in a day",
+        "notes": [
+          "Join KLUB 11 first, and pay with an HSBC Visa card.",
+          "Collect the same day at the B1 service desk, 10am to 10pm. Bring the card and receipts.",
+          "First come, first served."
+        ]
       }
     },
     {
@@ -2758,6 +3118,15 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "page": {
+        "name": "K11 Art Mall",
+        "get": "Up to 750 K Dollars for spending HK$1,800 or more in a day",
+        "notes": [
+          "Join KLUB 11 first, and pay with an HSBC Visa card.",
+          "Collect the same day at the G/F service desk. Bring the card and receipts.",
+          "First come, first served."
+        ]
       }
     }
   ]

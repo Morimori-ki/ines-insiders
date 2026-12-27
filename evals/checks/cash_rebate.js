@@ -513,6 +513,21 @@ check("share: totals", "her part, never more than the amount", P.myShare({ amoun
   check("new cards", "quarter resets", E.nextReset("2026-12-27", "quarter") === "2027-01-01" && E.nextReset("2026-02-10", "quarter") === "2026-04-01" && E.nextReset("2026-09-30", "quarter") === "2026-10-01");
 }
 
+// ---- Offers page (Agnes, 27 Dec 2026: "too clumsy now - add a tracker"): spending so far, and words for every offer ----
+{
+  const mo = (id) => promos.merchantOffers.find((o) => o.id === id), at = "2026-12-27";
+  const buy = (merchant, amount, date, card) => ({ merchant, amount, date, card: card || "hsbc-red", currency: "hkd", region: "hk", channel: "instore", payment: "card", category: "shopping" });
+  const spent = (id, tx, reg) => E.shopSpent(mo(id), tx, reg, at);
+  const same = (name, got, want) => check("offers page", name, got === want, got + " vs " + want);
+  same("Broadway: not registered counts nothing", spent("hsbc-broadway-2026", [buy("Broadway", 5000, "2026-12-04")], null), 0);
+  same("Broadway: only from the registration date", spent("hsbc-broadway-2026", [buy("Broadway", 5000, "2026-12-01"), buy("Broadway", 700, "2026-12-04")], "2026-12-02"), 700);
+  same("Broadway Cinema is not Broadway", spent("hsbc-broadway-2026", [buy("Broadway Cinema", 900, "2026-12-04")], "2026-12-01"), 0);
+  same("Broadway: under HK$500 doesn't count", spent("hsbc-broadway-2026", [buy("Broadway", 400, "2026-12-04")], "2026-12-01"), 0);
+  same("Mannings: the card with the most, not both added", spent("hsbc-mannings-2026", [buy("Mannings", 600, "2026-12-04"), buy("Mannings", 800, "2026-12-05", "hsbc-vs")], "2026-12-01"), 800);
+  for (const o of [...promos.promos, ...promos.merchantOffers.filter((x) => !x.unconfirmed)]) check("offers page", o.id + " has a name for the page", !!(o.page && o.page.name), "no page.name");
+  for (const o of promos.promos) for (const r of o.requirements.filter((x) => !x.inRates)) check("offers page", o.id + " " + r.id + " says its goal in plain words", !!(r.say && (r.say.goal || r.say.steps || r.say.of && r.tiers)), "no say.goal");
+}
+
 const summary = {
   playbook: "cash-rebate",
   rulesVersion: rules.version,

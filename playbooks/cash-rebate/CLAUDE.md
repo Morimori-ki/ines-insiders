@@ -115,6 +115,22 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 27 Dec 2026: Claude (Offers with a tracker, and every word reviewed)
+
+**What:**
+- **Offers page** (`renderOffers`): one section per bank (Agnes: "SHould you make th bank as the section opener and have all the offers belong to that bank in one section, then a second bank with another?"), one row per offer that opens on tap. In each bank: offers under way, then those to register by deadline, then the rest. A registered offer shows the next step ("HK$3,900 more by 31 Dec gets you $400 +FUN Dollars"), a bar and how many targets are reached. An unregistered one shows its deadline and the benefit. Each bank shows four rows, plus any under way or with a deadline within 7 days, then "Show N more from HSBC". The rest (targets, what counts, where to register, terms) is inside.
+- **Offer words** live in `data/promos.json`: `page` (name, get, notes) on every offer and `say` (goal, get, more, opens, of, once, steps) on each requirement. The evals fail if a new offer has no `page.name` or its targets have no `say`.
+- **Shop offers are tracked too:** `shopSpent()` in `engine.js` uses the same purchase filter as the ranking. That filter now also skips `notMerchant`, so an earlier Broadway Cinema ticket no longer counts toward the Broadway offer.
+- **Words:** Pay, Wallet, forms, errors, sign-up and account, checked against `ux-design/guide/writing.md`. System errors are now next steps (`fix()` in `host.js`; the raw error goes to the console).
+- **Questions** (delete account, sign out, restore, remove a card or offer, not registered) use the app's own pop-up, `CR_ASK` in `host.js` or `sure()` in the page, with a button that names the action.
+- **Save warning:** a failed upload now keeps its warning on screen (`CR_WARN`). The page used to clear it at once.
+
+**Why:** Agnes: "Fix them" (seven wording findings), "Also rewrite the offers page when it is apliable 0 ot's too clumsy now - add a tracker to show the progress if needed", "review all the UX writing as well".
+
+**Do not revert:** no browser pop-ups; no "Ines" or "other friends" in the friends' app; no claim there that nobody can see the data. Bank terms stay in `flags`; `page` and `say` only say them plainly. If a term changes, change both.
+
+**Open:** pull request #37 (Supermarket) changes the same built files, so whoever merges second reruns `page/embed.js` and `app/build.js`. The Claude page isn't republished yet.
+
 ### 27 Dec 2026: Claude (your share of a payment, a test in Ines' own app)
 
 **What:** a purchase can say how much of it is her own spending. "Your share" is the last field in Edit details and is in an entry's edit form: one HK$ box that starts as the whole bill, with "Split by − 1 +" under it. A typed amount turns Split by grey; emptying the box brings it back; 0 means none of it is hers. Or type it: "dinner 800 split 3", "family dinner 7000 my share 2500", "concert 900 not mine", 「晚飯 800 三個人夾」. The month's total, wheel and "Paid with" add up her share. "Paid for others" lists the rest. **Why:** Agnes: "build a feature that allows me to mark whether the spend contributes to my money spending", with a HK$7,000 family bill of which she pays HK$2,500, and the HK$7,000 still counting for the card.

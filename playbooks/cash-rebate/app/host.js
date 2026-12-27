@@ -63,23 +63,24 @@
         : sb.from("ines_docs").delete().eq("app", APP).eq("path", op.path);
       const { error } = await q;
       if (error && error.code === "23514") { warn("One change was too big to save and was left out."); outbox.shift(); persist(); continue; } // it would block everything after it
-      if (error) { if (waiting()) warn("Not synced yet. Your changes are safe on this device and will be sent again."); status(); return; }
+      if (error) { if (waiting()) warn(FRIENDS ? "Not saved to your account yet. Your changes are safe on this device, and the app will try again." : "Not synced yet. Your changes are safe on this device and will be sent again."); status(); return; }
       outbox.shift(); persist();
     }
     warn("");
   }
   // The page shows save problems in one place, on every screen
   let warned = "";
-  function warn(t) { const b = document.getElementById("saveBanner"); if (b && (t || b.textContent === warned)) { b.textContent = t; b.hidden = !t; } warned = t; }
+  function warn(t) { const b = document.getElementById("saveBanner"); if (b && (t || b.textContent === warned)) { b.textContent = t; b.hidden = !t; } warned = window.CR_WARN = t; }
   async function pull() {
     if (mode !== "cloud" || !user || !navigator.onLine) return;
     const at = user.id, rows = [];
     for (let from = 0; ; from += 1000) {
       const { data, error } = await sb.from("ines_docs").select("path,data").eq("app", APP).range(from, from + 999);
-      if (error) { status("Couldn't load from the cloud: " + error.message); return; }
+      if (error) { loadMsg = "Couldn’t load your saved data. " + fix(error); status(loadMsg); return; }
       rows.push(...data); if (data.length < 1000) break;
     }
     if (!user || user.id !== at) return; // signed out meanwhile
+    loadMsg = "";
     const next = {};
     for (const r of rows) next[r.path] = r.data;
     for (const op of outbox) { if (op.op === "set") next[op.path] = op.data; else delete next[op.path]; } // keep unsent local changes
@@ -111,8 +112,44 @@
   let resolveDb; const dbReady = new Promise((r) => (resolveDb = r));
   window.claude = { use: (what) => (what === "db" ? dbReady : Promise.resolve(null)) };
 
+  // What went wrong, as the next thing to do. The system's own message is for developers, so it goes to the console.
+  function fix(e) {
+    console.warn(e);
+    const code = String(e.code || ""), m = String(e.message || "");
+    if (!navigator.onLine || e.name === "AuthRetryableFetchError" || /failed to fetch|networkerror|load failed/i.test(m)) return "Check your internet and try again.";
+    if (e.status === 429 || /rate.?limit/i.test(code + m)) return "There were too many tries. Wait a few minutes, then try again.";
+    if (code === "same_password") return "That’s already your password. Choose a different one.";
+    if (code === "weak_password") return "That password is too easy to guess. Choose a longer one.";
+    if (code === "email_address_invalid" || code === "validation_failed") return "Check the email address and try again.";
+    if (code === "email_not_confirmed") return "Open the confirmation email and tap the link, then sign in.";
+    if (e.name === "AuthSessionMissingError" || /^session_|^reauth|^PGRST30/.test(code) || /not signed in/i.test(m)) return "Sign out, sign in again, then try once more.";
+    return "Try again in a few minutes.";
+  }
+  // Asks before something that can't be undone. The button says what it does, which confirm()'s "OK" can't.
+  function ask({ title, text, go, danger }) {
+    return new Promise((done) => {
+      const d = document.createElement("dialog"); d.id = "crAsk"; d.setAttribute("aria-labelledby", "crAskH"); d.setAttribute("aria-describedby", "crAskP");
+      d.innerHTML = '<h2 id="crAskH">' + esc(title) + '</h2><p id="crAskP">' + esc(text) + '</p><p class="crAct"><button type="button" data-go class="' + (danger ? "danger" : "primary") + '">' + esc(go) + '</button><button type="button" class="link" autofocus>Cancel</button></p>';
+      let yes = false;
+      d.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { yes = "go" in b.dataset; d.close(); } });
+      d.addEventListener("close", () => { d.remove(); done(yes); }); // Escape and the phone's back gesture count as Cancel
+      document.body.appendChild(d); d.showModal();
+    });
+  }
+  window.CR_ASK = ask;
+  // Friends' account page: how many purchases, and whether they're in the account yet
+  let total = null, loadMsg = "";
+  window.CR_SAVED = (n) => { total = n; status(); };
+  const unsaved = () => waiting() + (waiting() > 1 ? " changes aren’t" : " change isn’t") + " saved to your account yet.";
+  function savedLine() {
+    const count = total ? total + (total === 1 ? " purchase" : " purchases") : "No purchases yet";
+    if (waiting()) return count + ". " + unsaved() + (navigator.onLine ? "" : (waiting() > 1 ? " They’ll" : " It’ll") + " be saved when you’re back online.");
+    return count + (total ? ", saved to your account." : ".");
+  }
+
   function status(msg) {
     const el = document.getElementById("saveState");
+    if (FRIENDS) { if (el && (msg || loadMsg || total !== null)) el.textContent = msg || loadMsg || savedLine(); return renderAccount(); }
     const pending = waiting() ? " · " + waiting() + " change" + (waiting() > 1 ? "s" : "") + " waiting to sync" : "";
     window.CR_SAVED_TEXT = mode === "cloud" ? "Synced to your account" + (navigator.onLine ? "" : " (offline now)") + "." + pending : "Saved on this device only.";
     if (el) el.textContent = msg || el.textContent.replace(/(Synced to your account|Saved on this device only).*$/, () => window.CR_SAVED_TEXT);
@@ -128,7 +165,7 @@
     const say = (t, id) => { const m = document.getElementById(id || "crAccMsg"); if (m) m.textContent = t; };
     on("crSignOut", async () => {
       await flush();
-      if (waiting() && !confirm(waiting() + " change(s) haven’t synced yet. Signing out now deletes them. Sign out anyway?")) return;
+      if (waiting() && !(await ask({ title: "Sign out now?", text: unsaved() + " If you sign out now, you’ll lose " + (waiting() > 1 ? "them." : "it."), go: "Sign out", danger: true }))) return;
       await sb.auth.signOut({ scope: "local" }); wipe(); location.reload();
     });
     on("crSignIn", () => { ls.del(K_MODE); location.reload(); });
@@ -138,12 +175,12 @@
       e.preventDefault();
       const { error } = await sb.auth.updateUser({ password: document.getElementById("crPw2").value });
       if (!error) { pf.hidden = true; pf.reset(); }
-      say(error ? "Couldn’t change it: " + error.message : "Password changed.");
+      say(error ? "Couldn’t change your password. " + fix(error) : "Password changed.");
     };
     on("crDelete", async () => {
-      if (!confirm("Delete your account and everything saved in it? This can’t be undone. Save a backup first if you want to keep your data.")) return;
+      if (!(await ask({ title: "Delete your account?", text: "This permanently deletes your account and everything saved in it. You can’t undo it. Save a backup first if you want to keep your data.", go: "Delete account", danger: true }))) return;
       const { error } = await sb.rpc("delete_my_account");
-      if (error) return say("Couldn’t delete it: " + error.message, "crDelMsg");
+      if (error) return say("Couldn’t delete your account. " + fix(error), "crDelMsg");
       await sb.auth.signOut({ scope: "local" }).catch(() => {}); wipe(); location.reload();
     });
   }
@@ -230,7 +267,7 @@
       const forgot = (open) => { g.querySelector("#crForgot").setAttribute("aria-expanded", open); g.querySelector("#crForgotMsg").textContent = open ? "Ask the person who invited you. They can give you a temporary password, and you can change it once you’ve signed in." : ""; };
       const set = (j) => {
         joining = j;
-        g.querySelector("#crLead").textContent = FRIENDS ? "See which of your Hong Kong credit cards earns the most on each purchase." : j ? "Create your account to sync your cards and purchases." : "Sign in to see your cards and purchases on any device.";
+        g.querySelector("#crLead").textContent = FRIENDS ? "See which of your Hong Kong credit cards gives you the most cash back or miles on each purchase." : j ? "Create your account to sync your cards and purchases." : "Sign in to see your cards and purchases on any device.";
         g.querySelector("#crGo").textContent = j ? "Create account" : "Sign in";
         g.querySelector("#crSwap").textContent = j ? "I already have an account" : "Create an account";
         g.querySelector("#crPw").autocomplete = j ? "new-password" : "current-password";
@@ -248,11 +285,11 @@
         try {
           if (!joining) {
             const { data, error } = await sb.auth.signInWithPassword({ email, password });
-            if (error) return msgSet(error.message === "Invalid login credentials" ? "Email or password is wrong." : error.message);
+            if (error) return msgSet(error.message === "Invalid login credentials" ? "Email or password is wrong." : "Couldn’t sign you in. " + fix(error));
             return startCloud(data.user);
           }
           const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname, data: FRIENDS ? { invite: val("crCode") } : {} } });
-          if (error) return msgSet(/database error/i.test(error.message) && FRIENDS ? "That invite code isn’t valid, or it has been used. Ask the person who invited you for a new one." : /already registered/i.test(error.message) ? "This email already has an account. Sign in instead." : error.message);
+          if (error) return msgSet(/database error/i.test(error.message) && FRIENDS ? "That invite code doesn’t work. It may have been used already. Ask the person who invited you for a new one." : /already registered/i.test(error.message) ? "This email already has an account. Sign in instead." : "Couldn’t create your account. " + fix(error));
           if (data.session) { if (FRIENDS) location.hash = "wallet"; return startCloud(data.user); }
           msgSet("Check your email and tap the confirmation link, then come back and sign in.");
         } catch (err) { msgSet("Couldn’t connect. Check your internet and try again."); }
@@ -277,7 +314,7 @@
     const { data } = await sb.auth.getSession();
     if (data.session) return startCloud(data.session.user);
     if (!navigator.onLine && ls.get(K_MODE) === "cloud" && ls.get(K_USER)) { mode = "cloud"; user = { id: ls.get(K_USER), email: "your account" }; hideGate(); resolveDb(db); feedback(); startCounting();
-      addEventListener("online", async () => { const { data: d } = await sb.auth.getSession(); mode = null; if (d.session) startCloud(d.session.user); else showGate("Please sign in again to sync."); }, { once: true });
+      addEventListener("online", async () => { const { data: d } = await sb.auth.getSession(); mode = null; if (d.session) startCloud(d.session.user); else showGate(FRIENDS ? "Sign in again to see your latest cards and purchases." : "Please sign in again to sync."); }, { once: true });
       return status();
     }
     showGate();
