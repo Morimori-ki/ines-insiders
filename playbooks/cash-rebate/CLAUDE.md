@@ -125,6 +125,8 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **Where it sits (Agnes, 27 Dec 2026):** "it shouldn't be the most common feature therefore I think you can hide it in the edit details"; "why it is a drop down what if i only pay for 2500 out of 7500?". **Do not** bring back a menu on the main screen or a drop-down. The main screen shows one line, "Your share HK$…", only once a share is set.
 
+**Open edit form (both apps):** when the log is drawn again, `renderExpenses` puts the open form back with what was typed (`exForm`). Before, a purchase synced from another device reset the name and amount but not the share, and Save mixed them.
+
 **Friends' app:** off (`SHARE` in the page, switched by `build.js`). Agnes asked for it in her own version only.
 
 **Not built:** who owes her and whether they paid back.

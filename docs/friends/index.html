@@ -2332,11 +2332,11 @@ function whoseNow(p) {
 const shareErr = (t) => { const m = $("#parseMsg"); m.textContent = t; m.classList.toggle("warn", !!t); };
 // The share box, in Edit details and in a logged entry's form (Agnes, 27 Dec 2026): one HK$ box that starts as the whole bill, and
 // "Split by" under it, which fills the box. A typed amount turns Split by grey; emptying the box goes back to the whole bill.
-const shareHtml = (id) => '<div class="shbox"><label for="' + id + '">Your share</label><span class="hk"><span aria-hidden="true">HK$</span><input id="' + id + '" data-share class="num" inputmode="decimal" autocomplete="off"></span>' +
-  '<div class="shby" role="group" aria-label="Split by"><span>Split by</span><button type="button" data-by="-1" aria-label="One person fewer">−</button><output class="num"></output><button type="button" data-by="1" aria-label="One person more">+</button></div><p class="small mute" aria-live="polite"></p></div>';
+const shareHtml = (id) => '<div class="shbox"><label for="' + id + '">Your share</label><span class="hk"><span aria-hidden="true">HK$</span><input id="' + id + '" data-share aria-describedby="' + id + 'N" class="num" inputmode="decimal" autocomplete="off"></span>' +
+  '<div class="shby" role="group" aria-label="Split by"><span>Split by</span><button type="button" data-by="-1" aria-label="One person fewer">−</button><output class="num"></output><button type="button" data-by="1" aria-label="One person more">+</button></div><p class="small mute" id="' + id + 'N" aria-live="polite"></p></div>';
 const splitBy = (w) => (w.how === "all" ? 1 : w.how === "own" ? 0 : Number(w.how)); // 0 = typed
-function sharePaint(box, w, amount, said) {
-  const r = whoseRead(w, amount), n = splitBy(w), el = box.querySelector("[data-share]"), by = (d) => box.querySelector('[data-by="' + d + '"]'), note = box.querySelector("p"), full = Math.abs(amount).toLocaleString("en-HK");
+function sharePaint(box, w, amount, said, card = true) {
+  const r = amount ? whoseRead(w, amount) : {}, n = splitBy(w), el = box.querySelector("[data-share]"), by = (d) => box.querySelector('[data-by="' + d + '"]'), note = box.querySelector("p"), full = Math.abs(amount).toLocaleString("en-HK");
   if (document.activeElement !== el || !el.value && w.how !== "all") el.value = w.how === "own" ? w.hk : Math.abs(r.share === undefined ? amount : r.share).toLocaleString("en-HK");
   el.placeholder = full;
   box.querySelector("output").textContent = n || ""; box.querySelector(".shby").classList.toggle("off", !n);
@@ -2344,7 +2344,7 @@ function sharePaint(box, w, amount, said) {
   // a share that is too big is said once the box is left, not while it's being typed
   const err = r.err && (said || document.activeElement !== el) ? r.err : "";
   if (err) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
-  note.classList.toggle("warn", !!err); note.textContent = err || (r.share === undefined ? "" : "Your card still earns on the full HK$" + full + ".");
+  note.classList.toggle("warn", !!err); note.textContent = err || (r.share === undefined || !card || amount < 0 ? "" : "Your card still earns on the full HK$" + full + ".");
 }
 // What a tap on Split by, or typing in the box, makes of it
 const shareStep = (w, by) => { const n = Math.min(20, Math.max(1, splitBy(w) + by)); return { how: n === 1 ? "all" : String(n), hk: "" }; };
@@ -3334,13 +3334,13 @@ function resetText() {
 
 // Edit a logged entry in place: name, amount, date and how it was paid
 let exEditing = null;
-let exeW = null; // the share of the entry being edited, as its box shows it
+let exForm = null, exeW = null; // the open form, and the share its box shows
 // A refund stays a refund: its minus sign isn't typed in the box
 const exeAmt = (t) => cents(parseFloat(String($("#exeA").value).replace(/[^\d.]/g, "")) * (t.amount < 0 ? -1 : 1));
 function exEditForm(t) {
   const key = t.card ? "card:" + t.card : (t.payment && t.payment !== "card" ? t.payment : "cash");
   const opts = exPayList(key).map(([k, v]) => '<option value="' + esc(k) + '"' + (k === key ? " selected" : "") + ">" + esc(v) + "</option>").join("");
-  return '<div class="exitem exedit"><label>Name<input id="exeN" value="' + esc(t.merchant || t.note || "") + '"></label>' +
+  return '<div class="exitem exedit" data-id="' + esc(t.id) + '"><label>Name<input id="exeN" value="' + esc(t.merchant || t.note || "") + '"></label>' +
     '<label>Amount (HK$)<input id="exeA" class="num" inputmode="decimal" value="' + esc(t.amount ?? "") + '"></label>' +
     '<label>Date<input id="exeD" type="date" max="' + today() + '" value="' + esc(t.date || today()) + '"></label>' +
     '<label>Paid with<select id="exeP">' + opts + "</select></label><label>Category<select id=\"exeC\">" + Object.entries(EXCAT).map(([k, v]) => '<option value="' + k + '"' + (k === exCatOf(t.category) ? " selected" : "") + ">" + esc(v) + "</option>").join("") + "</select></label>" +
@@ -3399,7 +3399,12 @@ function renderExpenses() {
       (tops.length ? '<p class="small mute">Not counted: ' + tops.length + " Octopus / e-wallet top-up" + (tops.length === 1 ? "" : "s") + " by card (" + money(tops.reduce((s, t) => s + (t.amount || 0), 0)) + "). The spending from them is logged on its own.</p>" : "") +
       '<div><button type="button" class="link" data-mo="-1">‹ ' + esc(name(-1)) + "</button>" + (exMonth < now ? '<button type="button" class="link" data-mo="1">' + esc(name(1)) + " ›</button>" : "") + "</div></div>";
   }
+  // An open form keeps what was typed in it when the log is drawn again (another device saved something) or is put away for a moment
+  exForm = box.querySelector(".exedit") || exForm; if (exForm && exForm.dataset.id !== exEditing) exForm = null;
+  const kept = exForm, el = kept && kept.contains(document.activeElement) ? document.activeElement : null;
+  const sel = el && el.tagName === "INPUT" && el.type !== "date" ? [el.selectionStart, el.selectionEnd] : null;
   box.innerHTML = html + "</div>";
+  const slot = kept && box.querySelector(".exedit"); if (slot) { slot.replaceWith(kept); if (el) { el.focus({ preventScroll: true }); if (sel) setTimeout(() => el.setSelectionRange(...sel), 0); } }
   if (exEditing) exePaint();
   if (top && open) $(".panel").scrollTop = top;
 }
@@ -3445,8 +3450,9 @@ $("#exMonthBox").addEventListener("click", (e) => {
     exToast("Changed", u, () => { [exMonth, exPick] = at; addTx(Object.assign({}, t, { edited: new Date().toISOString() })); });
   }
 });
-const exePaint = (said) => { const t = $("#exeH") && txs.find((x) => x.id === exEditing); if (t) sharePaint($("#exMonthBox .shbox"), exeW, exeAmt(t) || 0, said); };
+const exePaint = (said) => { const t = $("#exeH") && txs.find((x) => x.id === exEditing); if (t) sharePaint($("#exMonthBox .shbox"), exeW, exeAmt(t) || 0, said, $("#exeP").value.startsWith("card:")); };
 $("#exMonthBox").addEventListener("input", (e) => { if (e.target.id === "exeH") exeW = shareTyped(e.target); else if (e.target.id !== "exeA") return; exePaint(); });
+$("#exMonthBox").addEventListener("change", (e) => { if (e.target.id === "exeP") exePaint(); });
 $("#exMonthBox").addEventListener("focusout", (e) => { if (e.target.id === "exeH") setTimeout(exePaint, 0); });
 $("#exMonthBox").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest(".exedit") && e.target.tagName === "INPUT") { e.preventDefault(); const s = $("[data-exsave]"); if (s) s.click(); } else if (e.key === "Escape" && exEditing) { exEditing = null; renderExpenses(); } else if (e.key === "Escape" && exOpen) exClose(); });
 
