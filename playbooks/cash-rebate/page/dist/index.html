@@ -120,6 +120,7 @@ details.other{border-bottom:1px solid var(--line)}details.other>summary{cursor:p
         <div><label for="fPay">Paid by</label><select id="fPay">
           <option value="card">Card / Apple Pay / Google Pay</option><option value="ewallet">Alipay, WeChat Pay, PayMe (paying)</option><option value="ewallet_topup">E-wallet top-up</option><option value="octopus">Octopus auto top-up</option><option value="billpay">Bank bill payment</option></select></div>
       </div>
+      <div id="share" hidden></div>
 </div></details>
     <div id="exPreview" aria-live="polite"></div>
     <div class="exopts" id="exWhen" hidden><label for="exDate">Date</label><input type="date" id="exDate"></div>
@@ -542,6 +543,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 /* registration date and what was already spent, one form on the offer */
 .ostart{margin:6px 0 0}.regform{display:grid;gap:14px;background:var(--card);border-radius:18px;padding:16px;margin:12px 0 4px}.regform fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:12px}.regform legend{font-weight:700;font-size:16px;padding:0;margin:0 0 4px}.regform legend .mute{font-weight:500;font-size:14px}.regform p{margin:0}.regform .small{font-size:14px;line-height:1.45}
 .regform label{display:block;margin:0 0 6px;font-size:15px;line-height:1.35;color:var(--ink)}.regform input{width:100%;min-height:48px;box-sizing:border-box;border:1.5px solid var(--edge);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}.regform #rg-hint{margin-top:6px}.regform #rg-hint:empty{display:none}.regform input[aria-invalid]{border-color:var(--red);border-width:2px}.regform input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.regform [hidden]{display:none}
+#parseMsg.warn{color:var(--red);font-weight:600}.shbox{display:flex;flex-direction:column;gap:8px}#v-pay .shbox .hk input{padding-left:50px}.shby{display:flex;align-items:center;gap:8px}.shby>span{font-size:15px;margin-right:auto}.shby button,.panel .shby button{width:48px;min-height:48px;padding:0;border:1.5px solid var(--edge);border-radius:14px;background:var(--card);justify-content:center;text-align:center;font-size:22px;line-height:1}.shby output{min-width:32px;text-align:center;font-size:18px;font-weight:700}.shby.off>span,.shby button:disabled{opacity:.45}.shbox p,.shset{margin:0}.shset{margin-top:2px}.shbox p:empty,#exeErr:empty{display:none}.shbox p.warn,.shset.warn{color:var(--red);font-weight:600}.exedit .shbox,.exedit #exeErr{grid-column:1/-1;margin:0}.others .small{display:block;font-weight:500}
 .hk{position:relative;display:block}.hk>span{position:absolute;left:12px;top:0;line-height:48px;color:var(--mute);font-size:16px}.regform .hk input{padding-left:50px}.regform #rg-err:empty{display:none}.regform .ownbtn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}.regform .ownbtn .primary{padding:0 28px}.regform .link{margin:0}
 .pbar{height:12px;border-radius:6px;background:var(--card);box-shadow:0 0 0 1px var(--edge);margin:8px 1px 6px!important}.pbar i{border-radius:6px;background:light-dark(#2f7a55,#5bbd86)!important}
 .drop{border:1.5px solid var(--edge);border-radius:18px;background:var(--card);padding:16px}
@@ -1733,7 +1735,54 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     return out;
   }
 
-  const api = { quickParse, dateIn, APPROX };
+  // ---------- whose spending is it (Agnes, 27 Dec 2026) ----------
+  // "dinner 800 split 3", "family dinner 7000 my share 2500", "not mine": how much of a payment is her own spending.
+  // shareIn returns { share, rest }: share is { of: ways }, { part: 0 to 1 }, { amount, cur } (cur only if a currency was typed),
+  // { none: true } or null; rest is the text without it. Cards, caps and offers always use the full amount.
+  // A wrong guess here quietly lowers her spending, so a phrase counts only when nothing unexplained follows it:
+  // "split 3" but not "split 3 way adaptor" or "split 12 months". endOk(text) says if what follows is only a payment or a date.
+  const WAYS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, 二: 2, 兩: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
+  const SHARE_CUR = { hk$: "HKD", hkd: "HKD", us$: "USD", usd: "USD", yen: "JPY", jpy: "JPY", 円: "JPY", won: "KRW", krw: "KRW", baht: "THB", thb: "THB", twd: "TWD", ntd: "TWD", nt$: "TWD", rmb: "CNY", cny: "CNY", eur: "EUR", euro: "EUR", euros: "EUR", gbp: "GBP", pounds: "GBP", aud: "AUD", sgd: "SGD", mop: "MOP", cad: "CAD", nzd: "NZD" };
+  const CUR_RE = "(?:hk\\$|us\\$|nt\\$|\\$|円|(?:hkd|usd|yen|jpy|won|krw|baht|thb|twd|ntd|rmb|cny|euros?|eur|gbp|pounds|aud|sgd|mop|cad|nzd)(?![a-z]))";
+  const VALUE = "(?:(?<pc>\\d{1,3}(?:\\.\\d+)?)\\s*[%％]|(?<a>\\d{1,2})\\/(?<b>\\d{1,2})(?![\\d/])|(?<w>half|(?:a |one )?third|(?:a |one )?quarter|一半)|(?<c1>" + CUR_RE + ")?\\s*(?<n>(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d{1,2})?)(?![\\d.,]*\\d|\\s*[%％/])\\s*(?<k>k(?![a-z])|萬|万)?\\s*(?<c2>" + CUR_RE + "|蚊|元)?)";
+  const EN_N = "(?<ways>\\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)(?![\\d.,/]*\\d|[a-z%])", ZH_N = "(?<ways>(?<!\\d)\\d{1,2}|[二兩两三四五六七八九十])", FOLK = "(?:others?|other people|friends?|people|colleagues?)";
+  const rx = (t) => new RegExp(t, "i"), split = (g) => ({ of: WAYS[g.ways.toLowerCase()] || Number(g.ways) }), plusMe = (g) => ({ of: split(g).of + 1 });
+  function value(g) {
+    if (g.pc) return { part: Number(g.pc) / 100 };
+    if (g.b) return { part: Number(g.a) / Number(g.b) };
+    if (g.w) return { of: /third/i.test(g.w) ? 3 : /quarter/i.test(g.w) ? 4 : 2 };
+    const cur = SHARE_CUR[(g.c1 || g.c2 || "").toLowerCase()], amount = Math.round(parseFloat(g.n.replace(/,/g, "")) * (!g.k ? 1 : /k/i.test(g.k) ? 1000 : 10000) * 100) / 100;
+    return cur ? { amount, cur } : { amount };
+  }
+  const SHARE_SAYS = [
+    [rx("\\b(?:not mine|none (?:of it )?(?:is )?mine|not my (?:spending|expense|money))\\b|(?:唔係|不是)我[嘅的]"), () => ({ none: true })],
+    [rx("(?:\\bmy (?:share|part|portion)|(?<!\\bof )\\bmine|\\bi (?:only )?(?:pay|owe)|我(?:嗰|個|的)?份|我(?:只)?出)\\s*(?:is|was|係|是)?\\s*[:=]?\\s*" + VALUE), value],
+    [rx("(?<![\\d.,/:$-])" + VALUE + "\\s*(?:is |was )?(?:mine|my (?:share|part|portion))\\b"), value],
+    [rx("\\b(?:split (?:it )?(?:in half|50\\/50)|50\\/50(?: split)?|split halves|my half)(?![\\w/])|一人一半"), () => ({ of: 2 })],
+    [rx("\\b(?:split|shared?)\\s+(?:it\\s+)?(?:with|(?:between|among)\\s+(?:me|us)\\s+(?:and|&))\\s+" + EN_N + "(?:\\s+" + FOLK + "\\b)?"), plusMe],
+    [rx("\\b(?:split|(?:shared?|divided)\\s+(?:between|by|among))\\s+(?:(?:it\\s+)?(?:between|by|among|into)\\s+)?" + EN_N + "(?:[\\s-]*(?:ways?|people|persons?|pax|of us)\\b)?"), split],
+    [rx("\\b" + EN_N + "[\\s-]*(?:ways?[\\s-]+split|people split)\\b"), split],
+    [rx("[同和]\\s*" + ZH_N + "\\s*個?(?:朋友|同事|屋企人|家人|人)\\s*(?:平分|夾|分|AA)"), plusMe],
+    [rx("(?:平分|夾|(?<!百)分|AA)\\s*" + ZH_N + "\\s*(?:份|個?人)"), split],
+    [rx(ZH_N + "\\s*個?人\\s*(?:平分|夾|分|AA)"), split],
+  ];
+  const SHARE_STOP = /[，、;；\n]|,(?!\d{3}(?:\D|$))|\s[+&]\s|\sand\s/i; // where the next item starts
+  function shareIn(text, endOk) {
+    const t = String(text || "");
+    for (const [re, read] of SHARE_SAYS) {
+      const m = t.match(re); if (!m) continue;
+      const after = t.slice(m.index + m[0].length), end = after.split(SHARE_STOP)[0];
+      if (/[^\s.!。！]/.test(end) && !(endOk && endOk(end))) continue;
+      const share = read(m.groups || {});
+      if (share.of !== undefined && !(share.of >= 2 && share.of <= 20) || share.part !== undefined && !(share.part >= 0 && share.part <= 1)) continue;
+      return { share, rest: (t.slice(0, m.index) + " " + after).replace(/[^\S\n]+/g, " ").trim() };
+    }
+    return { share: null, rest: t };
+  }
+  // Her own part of a saved purchase, in HK$. No `share` = all of it. A refund's share is negative, like its amount.
+  const myShare = (t) => { const a = t.amount || 0; return typeof t.share !== "number" ? a : a > 0 ? Math.min(a, Math.max(0, t.share)) : Math.max(a, Math.min(0, t.share)); };
+
+  const api = { quickParse, dateIn, shareIn, myShare, APPROX };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuickParse = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -1808,7 +1857,7 @@ const toProfile = (d) => ({ wallet: Array.isArray(d.wallet) ? [...d.wallet] : DE
   customOffers: (Array.isArray(d.customOffers) ? d.customOffers : []).filter((o) => o && o.id && typeof o.what === "string").slice(0, 50) });
 const profileDoc = () => ({ wallet: profile.wallet, settings: profile.settings, registrations: profile.registrations, cardRequests: profile.cardRequests || [], customOffers: profile.customOffers || [] });
 let profile = toProfile({});
-let txs = []; // {id, date, amount, currency, region, channel, category, merchant, payment, card, source}
+let txs = []; // {id, date, amount, share (HK$, only when part of it is hers), currency, region, channel, category, merchant, payment, card, source}
 let db = null, profVersion = false;
 const cardTx = () => txs.filter((t) => t.card); // the rebate engine only sees card purchases
 // What was already spent on an offer before the log began: { offer id: { on, amounts, seen } }, see startOf in the engine (Agnes, 26 Dec 2026)
@@ -1825,7 +1874,7 @@ document.querySelectorAll("[data-k]").forEach((g) => g.addEventListener("click",
   state[g.dataset.k] = b.dataset.v;
   if (g.dataset.k === "currency" && b.dataset.v !== "hkd") state.region = "overseas";
   // she corrected the category of a name the page guessed: remember it for next time
-  if (g.dataset.k === "category") { const r = window.QuickParse.quickParse($("#fText").value); if (r.merchantGuess && r.merchant) rememberCat(r.merchant, b.dataset.v); }
+  if (g.dataset.k === "category") { const r = window.QuickParse.quickParse(textOnly($("#fText").value)); if (r.merchantGuess && r.merchant) rememberCat(r.merchant, b.dataset.v); }
   syncSegs(); render();
 }));
 ["#fAmt", "#fDate", "#fMerchant", "#fPay", "#fFx"].forEach((s) => $(s).addEventListener("input", () => { if (s === "#fAmt") fxInfo.approx = false; render(); }));
@@ -1836,10 +1885,10 @@ let parseSrc = "";
 // What was logged takes the hint's place for 5 seconds, then the hint is back (Agnes, 26 Dec 2026)
 let saidT = 0;
 function sayLogged(text) {
-  const m = $("#parseMsg"); m.textContent = text; m.classList.add("logged");
+  const m = $("#parseMsg"); m.textContent = text; m.classList.remove("warn"); m.classList.add("logged");
   clearTimeout(saidT); saidT = setTimeout(unsay, 5000);
 }
-function unsay() { const m = $("#parseMsg"); clearTimeout(saidT); m.textContent = ""; m.classList.remove("logged"); }
+function unsay() { const m = $("#parseMsg"); clearTimeout(saidT); m.textContent = ""; m.classList.remove("logged", "warn"); }
 let dateFromText = false;
 function applyParse(r, src) {
   // the description is the source of truth: reset, then fill what was found
@@ -1856,11 +1905,109 @@ function applyParse(r, src) {
   syncSegs(); render();
 }
 let qt = null;
+// ----- whose spending it is (Agnes, 27 Dec 2026) -----
+// She may pay a whole bill and only owe part of it. A purchase keeps the full `amount`, which cards, caps and offers count,
+// and `share` (HK$) when only part of it is her own spending. The month's totals add up shares. No `share` = all of it.
+const SHARE = true; // off in the friends' app (app/build.js)
+const mine = (t) => (SHARE ? window.QuickParse.myShare(t) : t.amount || 0), theirs = (t) => (t.amount || 0) - mine(t);
+const cents = (n) => Math.round(n * 100) / 100;
+// { how, hk } is what the box shows: "all", an even split ("2" to "20"), or "own" with the HK$ typed
+function whoseOf(amount, share) {
+  if (share === undefined || share === null || share === amount) return { how: "all", hk: "" };
+  const n = share && [...Array(19)].map((_, i) => i + 2).find((k) => cents(amount / k) === share);
+  return n ? { how: String(n), hk: "" } : { how: "own", hk: String(Math.abs(share)) };
+}
+// What the text says ("split 3", "my share 2500"), for a purchase of `amount` HK$. raw and cur: the amount as typed, in a foreign currency.
+function whoseSaid(s, amount, raw, cur) {
+  if (!s) return whoseOf(amount);
+  if (s.none) return whoseOf(amount, 0);
+  if (s.amount === undefined) return whoseOf(amount, cents(s.of ? amount / s.of : amount * s.part));
+  if (s.cur && s.cur !== "HKD" && s.cur !== cur) return whoseOf(amount); // another currency than the bill's: don't guess
+  return whoseOf(amount, cents(cur && raw && s.cur !== "HKD" ? s.amount * amount / raw : s.amount));
+}
+// The share to save (undefined = all of it), or what's wrong with it
+function whoseRead(w, amount) {
+  if (!SHARE || !w || w.how === "all") return {};
+  if (w.how !== "own") return { share: cents(amount / Number(w.how)) };
+  const m = String(w.hk).replace(/hk\$|[$,\s]/gi, "").match(/^(\d+(?:\.\d*)?|\.\d+)(k?)$/i);
+  if (!m) return { err: "Type your share in HK$, like 2,500." };
+  const v = cents(parseFloat(m[1]) * (m[2] ? 1000 : 1)), a = Math.abs(amount);
+  return v > a ? { err: "Your share can’t be more than the " + money(a) + " paid." } : v === a ? {} : { share: v && amount < 0 ? -v : v };
+}
+// After a share phrase, only a payment or a date may follow ("split 3 hsbc red", "split 3 yesterday")
+function shareEnd(t) {
+  t = t.replace(/\b(yesterday|ytd|ystd|today)\b|琴日|尋日|昨天|昨日|今日|今天/gi, " ");
+  const d = window.QuickParse.dateIn(t, today()); if (d) t = d.rest;
+  const f = exPayIn(t); if (f) t = f.rest;
+  return !/[^\s.]/.test(t.replace(/\b(paid|by|with|on|using|use)\b|用/gi, " "));
+}
+// The share said in a text, and the text without it. It counts only if a purchase amount is left, and the share isn't more than that.
+function shareText(t) {
+  const no = { share: null, rest: t }; if (!SHARE) return no;
+  const s = window.QuickParse.shareIn(t, shareEnd); if (!s.share) return no;
+  const big = s.rest.replace(/(\d+(?:\.\d+)?)\s*[萬万]/g, (_, n) => String(Math.round(n * 1e4))).replace(/(\d+(?:\.\d+)?)k\b/gi, (_, n) => String(Math.round(n * 1e3)));
+  const d = window.QuickParse.dateIn(big, today()), a = exAmount(d ? d.rest : big);
+  if (!a) return Object.assign(no, { alone: s }); // "my share 300" on its own: exParse gives it to the item beside it
+  // More than the bill: "dinner for 4 my share 300" names people, not a price, so it says nothing. Otherwise the share is shown as too big.
+  return s.share.amount > a.amount && !s.share.cur && a.amount < 20 ? no : s;
+}
+const textOnly = (t) => shareText(t).rest;
+// What she picked, by purchase: another purchase, amount or typed share starts again. Both ways of logging use the same pick.
+let picks = {};
+const TOPUPS = ["octopus", "ewallet_topup"]; // moved money, never in the totals, so there's nothing to share
+const oneItem = () => exItems.find((x) => x.amount != null), pickKey = () => { const x = oneItem(); return x ? x.wkey : "text:" + $("#fText").value; };
+function whoseNow(p) {
+  if (TOPUPS.includes(p.payment)) return whoseOf(p.amount);
+  const x = oneItem(), fx = p.currency === "fx";
+  return picks[pickKey()] || whoseSaid(x && x.said, p.amount, fx && x ? x.raw : 0, fx ? p.fxCurrency : "");
+}
+const shareErr = (t) => { const m = $("#parseMsg"); m.textContent = t; m.classList.toggle("warn", !!t); };
+// The share box, in Edit details and in a logged entry's form (Agnes, 27 Dec 2026): one HK$ box that starts as the whole bill, and
+// "Split by" under it, which fills the box. A typed amount turns Split by grey; emptying the box goes back to the whole bill.
+const shareHtml = (id) => '<div class="shbox"><label for="' + id + '">Your share</label><span class="hk"><span aria-hidden="true">HK$</span><input id="' + id + '" data-share aria-describedby="' + id + 'N" class="num" inputmode="decimal" autocomplete="off"></span>' +
+  '<div class="shby" role="group" aria-label="Split by"><span>Split by</span><button type="button" data-by="-1" aria-label="One person fewer">−</button><output class="num"></output><button type="button" data-by="1" aria-label="One person more">+</button></div><p class="small mute" id="' + id + 'N" aria-live="polite"></p></div>';
+const splitBy = (w) => (w.how === "all" ? 1 : w.how === "own" ? 0 : Number(w.how)); // 0 = typed
+function sharePaint(box, w, amount, said, card = true) {
+  const r = amount ? whoseRead(w, amount) : {}, n = splitBy(w), el = box.querySelector("[data-share]"), by = (d) => box.querySelector('[data-by="' + d + '"]'), note = box.querySelector("p"), full = Math.abs(amount).toLocaleString("en-HK");
+  if (document.activeElement !== el || !el.value && w.how !== "all") el.value = w.how === "own" ? w.hk : Math.abs(r.share === undefined ? amount : r.share).toLocaleString("en-HK");
+  el.placeholder = full;
+  box.querySelector("output").textContent = n || ""; box.querySelector(".shby").classList.toggle("off", !n);
+  by(-1).disabled = n < 2; by(1).disabled = !n || n > 19;
+  // a share that is too big is said once the box is left, not while it's being typed
+  const err = r.err && (said || document.activeElement !== el) ? r.err : "";
+  if (err) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
+  note.classList.toggle("warn", !!err); note.textContent = err || (r.share === undefined || !card || amount < 0 ? "" : "Your card still earns on the full HK$" + full + ".");
+}
+// What a tap on Split by, or typing in the box, makes of it
+const shareStep = (w, by) => { const n = Math.min(20, Math.max(1, splitBy(w) + by)); return { how: n === 1 ? "all" : String(n), hk: "" }; };
+const shareTyped = (el) => (el.value.trim() ? { how: "own", hk: el.value } : { how: "all", hk: "" });
+document.addEventListener("focusin", (e) => { if (e.target.matches("[data-share]")) setTimeout(() => { if (document.activeElement === e.target) e.target.select(); }, 0); }); // typing replaces the amount
+
+function renderShare() {
+  const p = purchase(), box = $("#share"), show = SHARE && mode === "compare" && !!p.amount && !isList() && !TOPUPS.includes(p.payment);
+  box.hidden = !show; if (!show) { box.innerHTML = ""; return; }
+  if (!box.firstChild) box.innerHTML = shareHtml("shHk");
+  sharePaint(box, whoseNow(p), p.amount);
+}
+const sharePick = (w) => { picks[pickKey()] = w; shareErr(""); renderShare(); renderSum(); };
+$("#share").addEventListener("click", (e) => { const b = e.target.closest("[data-by]"); if (b) sharePick(shareStep(whoseNow(purchase()), Number(b.dataset.by))); });
+$("#share").addEventListener("input", (e) => sharePick(shareTyped(e.target)));
+$("#share").addEventListener("focusout", () => setTimeout(renderShare, 0));
+$("#share").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "shHk") { e.preventDefault(); e.target.blur(); } }); // Enter here must not send the form
+// Opens Edit details on a share that is too big. True = don't log yet.
+function shareBad(p) {
+  const w = whoseNow(p); if (!whoseRead(w, p.amount).err) return false;
+  $("#det").open = true; renderSum(); renderShare(); $("#shHk").focus(); sharePaint($("#share"), w, p.amount, true); $("#share").scrollIntoView({ block: "center" }); return true;
+}
+// The line under the amount, only when part of it is hers
+function shareLine(w, amount) { const r = whoseRead(w, amount); return r.err ? '<p class="small shset warn">' + esc(r.err) + "</p>" : r.share === undefined ? "" : '<p class="small mute shset">Your share ' + esc(money(r.share)) + "</p>"; }
+
 // One input, two jobs. No payment in the text: compare the cards. A card, cash, Octopus or a wallet in the text: it's
 // already paid, so log it (Agnes, 25 Dec 2026).
 let mode = "idle"; // "idle" | "compare" | "log"
 function readText() {
   const text = $("#fText").value;
+  if (!text.trim()) picks = {};
   exRead();
   mode = !text.trim() ? "idle" : exSaid ? "log" : "compare";
   $("#howTo").hidden = mode !== "idle";
@@ -1884,7 +2031,7 @@ function rememberCat(name, cat) {
   if (db) db.doc("me/merchants").set({ cats: mcat }).catch(() => {});
 }
 function quickRead(text) {
-  const r = window.QuickParse.quickParse(text);
+  const r = window.QuickParse.quickParse(textOnly(text));
   const known = r.merchantGuess && mcat[mkey(r.merchant)];
   if (known && known !== "other" && (!r.category || r.categoryGuess)) { r.category = known; r.categoryGuess = false; r.found.push("category"); }
   return r;
@@ -1897,7 +2044,7 @@ function lookUpName(text, r) {
     const m = $("#parseMsg");
     if (!r.category) m.textContent = "Looking up " + r.merchant + "…";
     try {
-      const a = await sample.json('A Hong Kong card purchase was described as: "' + text + '". What kind of business is "' + r.merchant + '"? It may be a shop or restaurant name in English, Chinese or Japanese. Reply with JSON {"category": one of "dining" (restaurants, cafés, bars, food delivery), "hoteldining" (a restaurant inside a hotel), "supermarket", "shopping", "travel", "bills", "other"; "name": the business name as usually written}. Use "other" if you do not recognise it.', { modelTier: "quick" });
+      const a = await sample.json('A Hong Kong card purchase was described as: "' + textOnly(text) + '". What kind of business is "' + r.merchant + '"? It may be a shop or restaurant name in English, Chinese or Japanese. Reply with JSON {"category": one of "dining" (restaurants, cafés, bars, food delivery), "hoteldining" (a restaurant inside a hotel), "supermarket", "shopping", "travel", "bills", "other"; "name": the business name as usually written}. Use "other" if you do not recognise it.', { modelTier: "quick" });
       if ($("#fText").value !== text) return; // typed on meanwhile
       const cat = CATN[a && a.category] && a.category !== "tax" && a.category !== "tuition" ? a.category : "other";
       rememberCat(r.merchant, cat);
@@ -1918,7 +2065,7 @@ function renderSum() {
   const amtTxt = p.amount ? money(p.amount) : "Amount?";
   const fxTxt = p.currency === "fx" && fxInfo.amount ? (p.fxCurrency || "") + " " + fxInfo.amount.toLocaleString() + (fxInfo.approx ? " ≈ " + amtTxt + " (approx. rate)" : " = " + amtTxt) : amtTxt;
   // Show only the amount (with the conversion); every other field is in Edit details.
-  box.innerHTML = '<p class="sumamt">' + (p.amount ? esc(fxTxt) + (p.currency === "dcc" ? " · charged in HKD abroad" : "") : '<span class="mute">Amount not found</span>') + '<button type="button" class="chk" data-det="1">' + ($("#det").open ? "Hide details" : "Edit details") + "</button></p>" +
+  box.innerHTML = '<p class="sumamt">' + (p.amount ? esc(fxTxt) + (p.currency === "dcc" ? " · charged in HKD abroad" : "") : '<span class="mute">Amount not found</span>') + '<button type="button" class="chk" data-det="1">' + ($("#det").open ? "Hide details" : "Edit details") + "</button></p>" + (SHARE && p.amount && !$("#det").open ? shareLine(whoseNow(p), p.amount) : "") +
     (p.amount && sample && profile.wallet.length ? '<p class="sumv"><button type="submit" class="chk" title="Have Claude double-check the details">Validate</button></p>' : "");
 }
 $("#sum").addEventListener("click", (e) => {
@@ -2029,6 +2176,7 @@ let suggested = null, cmpT = 0, compared = false;
 const comparing = () => { clearTimeout(cmpT); if (!compared) cmpT = setTimeout(comparedNow, 1200); };
 const comparedNow = () => { clearTimeout(cmpT); if (!compared) { compared = true; count("compare"); } };
 function renderLedger() {
+  renderShare();
   const p = purchase();
   const L = $("#ledger");
   if ($("#v-pay").classList.contains("sheet") !== (exOpen && mode === "idle")) renderExpenses();
@@ -2288,28 +2436,31 @@ function bestFor(x) {
   const mi = (r) => r.units * perMile(r.unit);
   return res.sort((a, b) => (inMilesView() && Math.round((mi(b) - mi(a)) * 100)) || b.net - a.net || mi(b) - mi(a))[0] || null;
 }
+const shareTag = (x) => { const r = whoseRead(x.whose, x.amount); return r.share === undefined ? "" : ' <span class="small mute">· your share ' + esc(money(r.share)) + "</span>"; };
 function renderList(L) {
   const items = exItems.filter((x) => x.amount != null);
   L.innerHTML = (profile.wallet.length ? rankSwitch() : "") + '<div class="mlist">' + items.map((x) => { const b = profile.wallet.length ? bestFor(x) : null; x.best = b && b.card;
-    return '<div class="exrow"><div class="exd"><div class="exn">' + esc(x.desc) + '</div><div class="mbest">' + (b ? "<strong>" + esc(b.name) + "</strong> · " + ((inMilesView() || byMiles(b.unit)) && b.units * perMile(b.unit) ? "you get " + milesTxt(b.unit, b.units) + (b.fee ? ", less a " + money(b.fee) + " fee" : "") : (b.net < 0 ? "costs " : "you get ") + money(Math.abs(b.net)) + ", " + milesTxt(b.unit, b.units)) : "Add your cards in Wallet to compare them") + '</div></div><div class="exa num">' + esc(exAmtTxt(x)) + "</div></div>"; }).join("") +
+    return '<div class="exrow"><div class="exd"><div class="exn">' + esc(x.desc) + shareTag(x) + '</div><div class="mbest">' + (b ? "<strong>" + esc(b.name) + "</strong> · " + ((inMilesView() || byMiles(b.unit)) && b.units * perMile(b.unit) ? "you get " + milesTxt(b.unit, b.units) + (b.fee ? ", less a " + money(b.fee) + " fee" : "") : (b.net < 0 ? "costs " : "you get ") + money(Math.abs(b.net)) + ", " + milesTxt(b.unit, b.units)) : "Add your cards in Wallet to compare them") + '</div></div><div class="exa num">' + esc(exAmtTxt(x)) + "</div></div>"; }).join("") +
     '<div class="logrow">' + paidSelect("", "Already paid with…", profile.wallet.length ? '<option value="best">The best card for each</option>' : "") + '</div><p class="small mute">Offers you still need to spend toward aren’t counted here. Type one purchase on its own to see them.</p></div>' + sceneSvg("strip");
 }
 function logWith(card) {
   const p = purchase(); if (!p.amount || !card) return;
-  const t = Object.assign(p, { card, source: "manual", note: $("#fText").value.trim().slice(0, 120), logged: new Date().toISOString() });
+  if (shareBad(p)) return;
+  const t = Object.assign(p, { share: whoseRead(whoseNow(p), p.amount).share, card, source: "manual", note: $("#fText").value.trim().slice(0, 120), logged: new Date().toISOString() });
   paidAfter("card:" + card); addTx(t);
   resetText(); exMonth = t.date.slice(0, 7); renderExpenses();
-  sayLogged("Logged " + money(t.amount) + (t.merchant ? " at " + t.merchant : "") + " on " + cardName(card) + ".");
+  sayLogged("Logged " + money(t.amount) + (t.merchant ? " at " + t.merchant : "") + " on " + cardName(card) + "." + (t.share === undefined ? "" : " Your share: " + money(t.share) + "."));
   $("#fText").focus();
 }
 $("#ledger").addEventListener("click", (e) => { const b = e.target.closest("[data-log]"); if (b) logWith(b.dataset.log); });
 $("#ledger").addEventListener("change", (e) => {
   if (e.target.id !== "paidHow" || !e.target.value) return;
   const v = e.target.value;
+  if (!isList() && shareBad(purchase())) { e.target.value = ""; return; }
   if (!isList() && v.startsWith("card:")) return logWith(v.slice(5));
   if (!isList()) { // cash, Octopus or a wallet: log it with the amount and date on screen
     const p = purchase(), x = exItems.find((i) => i.amount != null) || { desc: p.merchant || "Expense", category: exCatOf(p.category), src: $("#fText").value.trim() };
-    paidAfter(v); exLog([Object.assign({}, x, { amount: p.amount, date: p.date, payment: v, fx: p.currency === "fx" && p.fxCurrency && fxInfo.amount ? { cur: p.fxCurrency, amt: fxInfo.amount } : null })]); return;
+    paidAfter(v); exLog([Object.assign({}, x, { amount: p.amount, date: p.date, payment: v, whose: whoseNow(p), fx: p.currency === "fx" && p.fxCurrency && fxInfo.amount ? { cur: p.fxCurrency, amt: fxInfo.amount } : null })]); return;
   }
   exLog(exItems.filter((x) => x.amount != null).map((x) => Object.assign({}, x, { payment: v === "best" ? "card:" + x.best : v })));
 });
@@ -2663,9 +2814,18 @@ function exParse(text, defPay, baseDate) {
   t = t.replace(/\btoday\b|今日|今天/gi, " ");
   t = t.replace(/(\d+(?:\.\d+)?)\s*萬/g, (_, n) => String(Math.round(n * 1e4))).replace(/(\d+(?:\.\d+)?)k\b/gi, (_, n) => String(Math.round(n * 1e3)));
   let said = false;
+  if (SHARE) t = t.replace(/\b(?:between|among)\s+(?:me|us)\s+(?:and|&)\s/gi, "with ");
   const parts = t.split(/\s*(?:(?<!\d),|,(?!\d{3}(?:\D|$))|[，、;；\n]|\s\+\s|\s(?:and|&)\s)\s*/i).map((s) => s.trim()).filter(Boolean);
   const items = []; let carry = "", cur = null;
+  let next = null; // "my share 300, dinner 800": said before its item
   for (let seg of parts) {
+    // "dinner 800 split 3", or on its own beside the item: "dinner 800, my share 300". Read before the date: 1/3 is a share here.
+    let said1 = next;
+    if (SHARE) {
+      const s = shareText(seg);
+      if (s.share) { said1 = s.share; seg = s.rest; }
+      else if (s.alone) { const f = exPayIn(s.alone.rest); if (!exTidy(f ? f.rest : s.alone.rest)) { if (items.length) items[items.length - 1].said = s.alone.share; else next = s.alone.share; if (!f) continue; seg = s.alone.rest; } }
+    }
     // "12/12 lunch 68, taxi 45, 13/12 dinner 300": a date applies to its item and the ones after it
     const dt = window.QuickParse.dateIn(seg, today());
     if (dt) { cur = dt.date; seg = dt.rest; if (!seg) continue; }
@@ -2689,7 +2849,8 @@ function exParse(text, defPay, baseDate) {
     // A foreign amount is turned into HK$. A currency guessed from a place name only applies to cards and to comparing.
     let amount = a.amount, fx = null;
     if (q.currency === "fx" && q.fxCurrency && q.fxAmount === a.amount && payment !== "octopus_spend" && (!q.assumedCurrency || !f || (payment || "").startsWith("card:"))) { fx = { cur: q.fxCurrency, amt: q.fxAmount }; amount = q.amount; }
-    items.push({ date: cur, desc, amount, fx, clean, category: cat, payment: payment || defPay, paySaid: !!f, src: (carry ? carry + ", " : "") + seg });
+    next = null;
+    items.push({ said: said1, raw: a.amount, date: cur, desc, amount, fx, clean, category: cat, payment: payment || defPay, paySaid: !!f, src: (carry ? carry + ", " : "") + seg });
     carry = "";
   }
   if (carry) items.push({ desc: exTidy(carry), amount: null, category: exCategory(carry), payment: defPay, src: carry });
@@ -2712,11 +2873,14 @@ function exRead() {
   const base = $("#exDate").value || today();
   const r = exParse($("#fText").value, "", base);
   exDate = r.date; exSaid = r.said;
+  const seen = {};
   exItems = r.items.map((it) => {
     const k = exKey(it), ed = exEdits[k] || {};
     const cat = ed.category || (it.category === "other" && exAiCat[it.desc.toLowerCase()]) || it.category;
     const dup = exDupOf(it, it.date || r.date);
-    return Object.assign(it, { key: k, category: cat, payment: ed.payment || it.payment, dup, on: ed.on !== undefined ? ed.on : !dup && it.amount != null });
+    const w0 = it.desc.toLowerCase() + "|" + it.raw + "|" + JSON.stringify(it.said || ""), wkey = w0 + "|" + (seen[w0] = (seen[w0] || 0) + 1);
+    const top = SHARE && (ed.payment || it.payment || "").startsWith("card:") && TOPUPS.includes(window.QuickParse.quickParse(it.clean || "").payment);
+    return Object.assign(it, { wkey, top, whose: top ? whoseOf(it.amount) : picks[wkey] || whoseSaid(it.said, it.amount, it.fx && it.fx.amt, it.fx && it.fx.cur), key: k, category: cat, payment: ed.payment || it.payment, dup, on: ed.on !== undefined ? ed.on : !dup && it.amount != null });
   });
   exRenderPreview();
   clearTimeout(exAiT); if (exSaid) exAiT = setTimeout(exAskClaude, 700);
@@ -2733,7 +2897,7 @@ function exRenderPreview() {
   box.innerHTML = (exDate !== today() && !exItems.some((x) => x.date) ? '<p class="small mute exday">For ' + esc(exNiceDate(exDate)) + "</p>" : "") + exItems.map((x, i) => x.amount == null ? "" :
     '<div class="exrow' + (x.on || x.amount == null ? "" : " off") + '">' + (x.amount == null ? '<span class="exck" style="width:20px"></span>' : '<label class="exck"><input type="checkbox" data-i="' + i + '" data-f="on"' + (x.on ? " checked" : "") + ' aria-label="Include ' + esc(x.desc) + '"></label>') +
     '<div class="exd"><div class="exn">' + esc(x.desc) + (x.date && x.date !== today() ? ' <span class="small mute">· ' + esc(exNiceDate(x.date)) + "</span>" : "") + "</div>" +
-    '<div class="exmeta"><select data-i="' + i + '" data-f="category" aria-label="Category">' + catOpts(x.category) + '</select><select data-i="' + i + '" data-f="payment" aria-label="Paid with"' + (x.payment ? "" : ' class="ask"') + ">" + payOpts(x.payment) + "</select></div>" +
+    '<div class="exmeta"><select data-i="' + i + '" data-f="category" aria-label="Category">' + catOpts(x.category) + '</select><select data-i="' + i + '" data-f="payment" aria-label="Paid with"' + (x.payment ? "" : ' class="ask"') + ">" + payOpts(x.payment) + "</select>" + (SHARE ? shareLine(x.whose, x.amount) : "") + "</div>" +
     (x.dup ? '<div class="small warn">Already logged: ' + esc(x.dup.merchant || x.dup.note || "an entry") + " · " + esc(money(x.dup.amount)) + " · " + esc(exPayLabel(x.dup)) + " on " + esc(exNiceDate(x.dup.date)) + ". Tick to log it again.</div>" : "") +
     (x.amount == null ? '<div class="small mute">Now add the amount, e.g. “' + esc(x.desc.toLowerCase()) + ' 50”</div>' : "") +
     '</div><div class="exa num">' + (x.amount == null ? "—" : esc(exAmtTxt(x))) + "</div></div>").join("");
@@ -2756,8 +2920,8 @@ $("#exDate").addEventListener("change", exRead);
 $("#exPreview").addEventListener("change", (e) => {
   const el = e.target.closest("[data-i]"); if (!el) return;
   const x = exItems[+el.dataset.i]; if (!x) return;
-  const ed = exEdits[x.key] = exEdits[x.key] || {};
-  ed[el.dataset.f] = el.type === "checkbox" ? el.checked : el.value;
+  const f = el.dataset.f;
+  { const ed = exEdits[x.key] = exEdits[x.key] || {}; ed[f] = el.type === "checkbox" ? el.checked : el.value; }
   exRead();
 });
 function exSubmit() {
@@ -2770,9 +2934,11 @@ function exSubmit() {
 }
 async function exLog(go) {
   const msg = $("#parseMsg");
+  const bad = go.find((x) => whoseRead(x.whose, x.amount).err);
+  if (bad) { shareErr((go.length > 1 ? bad.desc + ": " : "") + whoseRead(bad.whose, bad.amount).err); return; }
   const now = new Date().toISOString(), ids = [], list = [], when = exDate;
   for (const x of go) {
-    const t = { id: uid(), date: x.date || when, amount: x.amount, currency: "hkd", region: "hk", channel: "instore", category: x.category, merchant: x.desc.slice(0, 80), payment: x.payment.startsWith("card:") ? "card" : x.payment, card: x.payment.startsWith("card:") ? x.payment.slice(5) : undefined, source: "chat", note: x.src.slice(0, 120), logged: now };
+    const t = { id: uid(), date: x.date || when, amount: x.amount, share: whoseRead(x.whose, x.amount).share, currency: "hkd", region: "hk", channel: "instore", category: x.category, merchant: x.desc.slice(0, 80), payment: x.payment.startsWith("card:") ? "card" : x.payment, card: x.payment.startsWith("card:") ? x.payment.slice(5) : undefined, source: "chat", note: x.src.slice(0, 120), logged: now };
     if (x.fx) Object.assign(t, { currency: "fx", region: "overseas", fxCurrency: x.fx.cur, fxAmount: x.fx.amt });
     // A card purchase: read online / overseas / top-up the way the comparison does, so caps and offers count it right
     if (t.card) {
@@ -2783,14 +2949,15 @@ async function exLog(go) {
       if (q.mobile) t.mobile = true;
       if (q.currency === "dcc") t.currency = "dcc";
       if (q.category === "hoteldining" && t.category === "dining") t.category = "hoteldining";
+      if (exIsTopup(t)) t.share = undefined;
     }
     ids.push(t.id); list.push(t);
   }
   resetText(); // clear first, so a second Enter can't log it twice
   exMonth = (go[go.length - 1].date || when).slice(0, 7);
   for (const t of list) await addTx(t);
-  const tot = go.reduce((s, x) => s + x.amount, 0);
-  sayLogged("Logged " + (go.length === 1 ? money(tot) + " for " + go[0].desc + ", " + exPayLabel(list[0]) : go.length + " expenses, " + money(tot)) + ".");
+  const tot = go.reduce((s, x) => s + x.amount, 0), own = list.reduce((s, t) => s + mine(t), 0);
+  sayLogged("Logged " + (go.length === 1 ? money(tot) + " for " + go[0].desc + ", " + exPayLabel(list[0]) : go.length + " expenses, " + money(tot)) + "." + (list.some((t) => t.share !== undefined) ? " Your share: " + money(own) + "." : ""));
   $("#fText").focus();
 }
 function resetText() {
@@ -2800,20 +2967,24 @@ function resetText() {
 
 // Edit a logged entry in place: name, amount, date and how it was paid
 let exEditing = null;
+let exForm = null, exeW = null; // the open form, and the share its box shows
+// A refund stays a refund: its minus sign isn't typed in the box
+const exeAmt = (t) => cents(parseFloat(String($("#exeA").value).replace(/[^\d.]/g, "")) * (t.amount < 0 ? -1 : 1));
 function exEditForm(t) {
   const key = t.card ? "card:" + t.card : (t.payment && t.payment !== "card" ? t.payment : "cash");
   const opts = exPayList(key).map(([k, v]) => '<option value="' + esc(k) + '"' + (k === key ? " selected" : "") + ">" + esc(v) + "</option>").join("");
-  return '<div class="exitem exedit"><label>Name<input id="exeN" value="' + esc(t.merchant || t.note || "") + '"></label>' +
+  return '<div class="exitem exedit" data-id="' + esc(t.id) + '"><label>Name<input id="exeN" value="' + esc(t.merchant || t.note || "") + '"></label>' +
     '<label>Amount (HK$)<input id="exeA" class="num" inputmode="decimal" value="' + esc(t.amount ?? "") + '"></label>' +
     '<label>Date<input id="exeD" type="date" max="' + today() + '" value="' + esc(t.date || today()) + '"></label>' +
     '<label>Paid with<select id="exeP">' + opts + "</select></label><label>Category<select id=\"exeC\">" + Object.entries(EXCAT).map(([k, v]) => '<option value="' + k + '"' + (k === exCatOf(t.category) ? " selected" : "") + ">" + esc(v) + "</option>").join("") + "</select></label>" +
+    (SHARE && !exIsTopup(t) ? shareHtml("exeH") : "") + '<p class="small warn" id="exeErr" role="alert"></p>' +
     '<div class="exebtn"><button type="button" class="primary" data-exsave="' + esc(t.id) + '">Save</button><button type="button" class="link" data-excancel="1">Cancel</button><button type="button" class="link del" data-exdel="' + esc(t.id) + '">Delete</button></div></div>';
 }
 // The month by category, as a wheel: the six biggest, the rest together. A category keeps its colour whatever its size.
 const EXSLOT = { dining: 1, entertainment: 2, personal: 2, shopping: 3, transport: 4, tuition: 4, health: 5, bills: 6, tax: 6, supermarket: 7, travel: 8, insurance: 8 };
 let exPick = null, exRest = []; // exRest: the categories folded into "Everything else"
 function exWheel(cats, total, spend) {
-  if (!cats.length || !(total > 0)) { exPick = null; return '<p class="mute">Nothing logged this month yet.</p>'; }
+  if (!cats.length || !(total > 0)) { if (exPick !== "others") exPick = null; return total === 0 && spend.some(theirs) ? '<p class="mute">None of this month’s spending is yours so far.</p>' : '<p class="mute">Nothing logged this month yet.</p>'; }
   const top = cats.filter(([c]) => EXSLOT[c]).slice(0, cats.length > 6 ? 5 : 6);
   const rest = cats.filter((x) => !top.includes(x)), restV = rest.reduce((s, [, v]) => s + v, 0);
   exRest = rest.map(([c]) => c);
@@ -2824,7 +2995,7 @@ function exWheel(cats, total, spend) {
   const pct = (v) => { const x = v / total * 100; return x < 1 ? "<1%" : Math.round(x) + "%"; };
   const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
   const R = 86, C = 2 * Math.PI * R, gap = parts.length > 1 ? 2.5 : 0; let at0 = 0;
-  if (!parts.some((x) => x.k === exPick)) exPick = null;
+  if (exPick !== "others" && !parts.some((x) => x.k === exPick)) exPick = null;
   const arcs = parts.map((x) => { const len = x.v / total * C, a = '<circle class="s k' + x.n + (x.k === exPick ? " hi" : "") + '" data-pick="' + x.k + '" cx="108" cy="108" r="' + R + '" transform="rotate(-90 108 108)" stroke-dasharray="' + Math.max(0.8, len - gap).toFixed(2) + " " + C.toFixed(2) + '" stroke-dashoffset="' + (-at0).toFixed(2) + '"><title>' + esc(x.name + ": " + money(x.v) + ", " + pct(x.v)) + "</title></circle>"; x.mid = (at0 + len / 2) / R - Math.PI / 2; at0 += len; return a; }).join("");
   // Each slice that has room carries the icon from its line in the list, so a slice never depends on colour alone.
   const icons = parts.filter((x) => x.v / total >= 0.07).map((x) => { const px = 108 + R * Math.cos(x.mid), py = 108 + R * Math.sin(x.mid); return '<g class="ic k' + x.n + '" transform="translate(' + px.toFixed(1) + "," + py.toFixed(1) + ')">' + catMark(x.icon) + "</g>"; }).join("");
@@ -2837,7 +3008,7 @@ let exOpen = false, exAll = false;
 function exLogList(list, withCat) {
   list.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.logged || "").localeCompare(a.logged || ""));
   const cut = exAll ? list : list.slice(0, 10), day = (d) => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
-  return '<ul class="log">' + cut.map((t) => "<li>" + (t.id === exEditing ? exEditForm(t) : '<button type="button" class="ent" data-exedit="' + esc(t.id) + '" title="Change or delete"><span>' + esc(t.merchant || t.note || "Expense") + '<span class="small mute">' + esc(day(t.date) + ", " + exPayLabel(t) + (withCat ? ", " + EXCAT[exCatOf(t.category)] : "")) + '</span></span><span class="num">' + money(t.amount || 0) + "</span></button>") + "</li>").join("") +
+  return '<ul class="log">' + cut.map((t) => "<li>" + (t.id === exEditing ? exEditForm(t) : '<button type="button" class="ent" data-exedit="' + esc(t.id) + '" title="Change or delete"><span>' + esc(t.merchant || t.note || "Expense") + '<span class="small mute">' + esc(day(t.date) + ", " + exPayLabel(t) + (withCat ? ", " + EXCAT[exCatOf(t.category)] : "")) + (theirs(t) ? "<br>" + esc((exPick === "others" ? "Your share " + money(mine(t)) : "Your share") + " of " + money(t.amount)) : "") + '</span></span><span class="num">' + money(exPick === "others" ? theirs(t) : mine(t)) + "</span></button>") + "</li>").join("") +
     (list.length > cut.length ? '<li><button type="button" class="all" data-exall="1">Show all ' + list.length + "</button></li>" : "") + "</ul>";
 }
 function renderExpenses() {
@@ -2846,19 +3017,28 @@ function renderExpenses() {
   const name = (d) => new Date(y, m - 1 + d, 1).toLocaleDateString("en-GB", new Date(y, m - 1 + d, 1).getFullYear() === +now.slice(0, 4) ? { month: "long" } : { month: "long", year: "numeric" });
   const rows = txs.filter((t) => (t.date || "").startsWith(exMonth));
   const spend = rows.filter((t) => !exIsTopup(t)), tops = rows.filter(exIsTopup);
-  const total = spend.reduce((s, t) => s + (t.amount || 0), 0);
+  const total = spend.reduce((s, t) => s + mine(t), 0), shared = spend.filter((t) => theirs(t));
   const open = exOpen && mode === "idle", old = $(".sheet .panel"), top = old ? old.scrollTop : 0; // typing a purchase puts the panel away until it's saved
   $("#v-pay").classList.toggle("sheet", open);
   let html = sceneSvg(open ? (exPick ? "up" : "open") : "") + '<div class="panel' + (open && !old ? " rise" : "") + '"><button type="button" class="fold top" data-exopen="1" aria-expanded="' + open + '"><span>' + esc(name(0)) + " spending</span>" + '<span class="' + (spend.length ? 'num">HK$' + Math.round(total).toLocaleString("en-HK") : 'mute small">Nothing logged yet') + "</span></button>";
   if (open) {
-    const sum = (key) => { const o = {}; for (const t of spend) { const k = key(t); o[k] = (o[k] || 0) + (t.amount || 0); } return Object.entries(o).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]); };
+    const sum = (key) => { const o = {}; for (const t of spend) { const k = key(t); o[k] = (o[k] || 0) + mine(t); } return Object.entries(o).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]); };
     const byPay = sum((t) => t.card ? cardName(t.card) : EXPAY[t.payment] || "Cash");
-    html += exWheel(sum((t) => exCatOf(t.category)), total, spend) + '<div class="exfoot">' +
+    html += exWheel(sum((t) => exCatOf(t.category)), total, spend) +
+      // paid on her cards for other people: outside the total, but each one can still be opened and changed
+      (shared.length ? '<div class="cat others"><button type="button" class="fold" data-pick="others" aria-expanded="' + (exPick === "others") + '"><span>Paid for others<span class="small mute">Not in your spending. Card rewards still count it.</span></span><span class="num">HK$' + Math.round(shared.reduce((s, t) => s + theirs(t), 0)).toLocaleString("en-HK") + "</span></button>" + (exPick === "others" ? exLogList(shared, true) : "") + "</div>" : "") +
+      '<div class="exfoot">' +
       (byPay.length ? '<h3>Paid with</h3><ul class="paidby">' + byPay.map(([k, v]) => "<li><span>" + esc(k) + '</span><span class="num">' + "HK$" + Math.round(v).toLocaleString("en-HK") + "</span></li>").join("") + "</ul>" : "") +
       (tops.length ? '<p class="small mute">Not counted: ' + tops.length + " Octopus / e-wallet top-up" + (tops.length === 1 ? "" : "s") + " by card (" + money(tops.reduce((s, t) => s + (t.amount || 0), 0)) + "). The spending from them is logged on its own.</p>" : "") +
       '<div><button type="button" class="link" data-mo="-1">‹ ' + esc(name(-1)) + "</button>" + (exMonth < now ? '<button type="button" class="link" data-mo="1">' + esc(name(1)) + " ›</button>" : "") + "</div></div>";
   }
+  // An open form keeps what was typed in it when the log is drawn again (another device saved something) or is put away for a moment
+  exForm = box.querySelector(".exedit") || exForm; if (exForm && exForm.dataset.id !== exEditing) exForm = null;
+  const kept = exForm, el = kept && kept.contains(document.activeElement) ? document.activeElement : null;
+  const sel = el && el.tagName === "INPUT" && el.type !== "date" ? [el.selectionStart, el.selectionEnd] : null;
   box.innerHTML = html + "</div>";
+  const slot = kept && box.querySelector(".exedit"); if (slot) { slot.replaceWith(kept); if (el) { el.focus({ preventScroll: true }); if (sel) setTimeout(() => el.setSelectionRange(...sel), 0); } }
+  if (exEditing) exePaint();
   if (top && open) $(".panel").scrollTop = top;
 }
 // Swipe the panel's title down, or press Escape, to close it.
@@ -2883,23 +3063,30 @@ $("#exMonthBox").addEventListener("click", (e) => {
   else if (b.dataset.exall) { exAll = true; const i = document.querySelectorAll(".log .ent").length; renderExpenses(); const n = document.querySelectorAll(".log .ent")[i]; if (n) n.focus({ preventScroll: true }); }
   else if (b.dataset.mo) { exPick = exEditing = null; exAll = false; const [y, m] = exMonth.split("-").map(Number); const d = new Date(y, m - 1 + Number(b.dataset.mo), 1); exMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); renderExpenses(); }
   else if (b.dataset.exdel) { const t = txs.find((x) => x.id === b.dataset.exdel), at = [exMonth, exPick]; exEditing = null; delTx(b.dataset.exdel); if (t) exToast("Deleted", t, () => { [exMonth, exPick] = at; addTx(t); }); }
-  else if (b.dataset.exedit) { exEditing = b.dataset.exedit; renderExpenses(); const n = $("#exeN"); if (n) n.focus(); }
+  else if (b.dataset.by) { exeW = shareStep(exeW, Number(b.dataset.by)); exePaint(); }
+  else if (b.dataset.exedit) { exEditing = b.dataset.exedit; const t = txs.find((x) => x.id === exEditing); exeW = t && whoseOf(t.amount, t.share); renderExpenses(); exePaint(); const n = $("#exeN"); if (n) n.focus(); }
   else if (b.dataset.excancel) { exEditing = null; renderExpenses(); }
   else if (b.dataset.exsave) {
     const t = txs.find((x) => x.id === b.dataset.exsave); if (!t) return;
-    const amt = parseFloat(String($("#exeA").value).replace(/[^\d.]/g, ""));
-    if (!(amt > 0)) { $("#exeA").focus(); return; }
+    const amt = exeAmt(t);
+    if (!amt) { $("#exeA").focus(); return; }
     const pay = $("#exeP").value, date = $("#exeD").value || t.date;
-    const u = Object.assign({}, t, { merchant: $("#exeN").value.trim().slice(0, 80) || t.merchant, amount: Math.round(amt * 100) / 100, date, edited: new Date().toISOString() });
+    const own = $("#exeH") ? whoseRead(exeW, amt) : { share: t.share };
+    if (own.err) { $("#exeH").focus(); exePaint(true); return; }
+    const u = Object.assign({}, t, { share: own.share, merchant: $("#exeN").value.trim().slice(0, 80) || t.merchant, amount: amt, date, edited: new Date().toISOString() });
     if ($("#exeC").value !== exCatOf(t.category)) u.category = $("#exeC").value;
     if (pay.startsWith("card:")) { u.card = pay.slice(5); if (!t.card) u.payment = "card"; } else { u.card = undefined; u.payment = pay; }
     if (u.amount !== t.amount && u.currency === "fx") { u.fxAmount = undefined; u.approx = undefined; } // the HK$ figure she typed is the real one
-    const same = ["merchant", "amount", "date", "category", "card", "payment"].every((k) => u[k] === t[k]);
+    const same = ["merchant", "amount", "date", "category", "card", "payment", "share"].every((k) => u[k] === t[k]);
     exEditing = null; if (same) { renderExpenses(); return; }
     const at = [exMonth, exPick]; exMonth = date.slice(0, 7); addTx(u);
     exToast("Changed", u, () => { [exMonth, exPick] = at; addTx(Object.assign({}, t, { edited: new Date().toISOString() })); });
   }
 });
+const exePaint = (said) => { const t = $("#exeH") && txs.find((x) => x.id === exEditing); if (t) sharePaint($("#exMonthBox .shbox"), exeW, exeAmt(t) || 0, said, $("#exeP").value.startsWith("card:")); };
+$("#exMonthBox").addEventListener("input", (e) => { if (e.target.id === "exeH") exeW = shareTyped(e.target); else if (e.target.id !== "exeA") return; exePaint(); });
+$("#exMonthBox").addEventListener("change", (e) => { if (e.target.id === "exeP") exePaint(); });
+$("#exMonthBox").addEventListener("focusout", (e) => { if (e.target.id === "exeH") setTimeout(exePaint, 0); });
 $("#exMonthBox").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest(".exedit") && e.target.tagName === "INPUT") { e.preventDefault(); const s = $("[data-exsave]"); if (s) s.click(); } else if (e.key === "Escape" && exEditing) { exEditing = null; renderExpenses(); } else if (e.key === "Escape" && exOpen) exClose(); });
 
 $("#exDate").value = today(); $("#exDate").max = today();
@@ -2998,7 +3185,7 @@ $("#askForm").addEventListener("submit", async (e) => {
   if (!sample) { m.textContent = "Read instantly on this device. Use Edit details to correct anything."; return; }
   m.textContent = "Claude is checking…";
   try {
-    const r = await sample.json("Turn this Hong Kong credit card purchase into JSON. " + FIELDS + " Also give fxAmount (the amount in the foreign currency, if any). If the merchant name is given, also infer its category and whether it is an overseas-registered business. Reply with one JSON object only.\n\nPurchase: " + text, { modelTier: "quick" });
+    const r = await sample.json("Turn this Hong Kong credit card purchase into JSON. " + FIELDS + " Also give fxAmount (the amount in the foreign currency, if any). If the merchant name is given, also infer its category and whether it is an overseas-registered business. Reply with one JSON object only.\n\nPurchase: " + textOnly(text), { modelTier: "quick" });
     if ($("#fText").value.trim() !== text) return; // typed on meanwhile
     if (typeof r.amount === "number") r.amount = Math.round(r.amount * 100) / 100;
     if (r.currency === "fx") r.approx = true;
@@ -3105,7 +3292,7 @@ $("#stmtFile").addEventListener("change", async (e) => {
       $("#impGo").addEventListener("click", async () => {
         const c = $("#impCard").value;
         const m = matchAll(c);
-        for (let i = 0; i < pending.length; i++) { const t = pending[i]; if (alreadyIn(t, c)) continue; await addTx(Object.assign({}, t, { id: m[i] ? m[i].id : undefined, card: c, source: "statement", logged: new Date().toISOString() })); }
+        for (let i = 0; i < pending.length; i++) { const t = pending[i]; if (alreadyIn(t, c)) continue; await addTx(Object.assign({}, t, { id: m[i] ? m[i].id : undefined, share: m[i] ? m[i].share : undefined, card: c, source: "statement", logged: new Date().toISOString() })); }
         const per = r.period && r.period.from && r.period.to ? { from: String(r.period.from).slice(0, 10), to: String(r.period.to).slice(0, 10) } : { from: pending.map((t) => t.date).sort()[0], to: pending.map((t) => t.date).sort().slice(-1)[0] };
         const n = pending.length; pending = [];
         showRecon(box, c, per, r.rewards || null, n);

@@ -413,6 +413,33 @@ for (const [text, cur] of [["晚飯 500元", undefined], ["惠康 200元", undef
   check("Eslite in Taipei", "basic rate only", r.units === 20, "got " + r.units);
 }
 
+// Your share (27 Dec 2026): the text says how much of a payment is her own. Cards, caps and offers keep the full amount.
+for (const [text, share, rest] of [["dinner 800 split 3", { of: 3 }, "dinner 800"], ["dinner 800 split between 3 people", { of: 3 }, "dinner 800"], ["dinner 800 split with 2 friends", { of: 3 }, "dinner 800"], ["dinner 800 3-way split hsbc red", { of: 3 }, "dinner 800 hsbc red"], ["dinner 800 half mine", { of: 2 }, "dinner 800"],
+  ["family dinner 7000 my share 2500", { amount: 2500 }, "family dinner 7000"], ["family dinner 7k mine 2.5k", { amount: 2500 }, "family dinner 7k"], ["family dinner 7,000 my share is HK$2,500", { amount: 2500, cur: "HKD" }, "family dinner 7,000"], ["concert 900 not mine", { none: true }, "concert 900"],
+  ["晚飯 800 三個人夾", { of: 3 }, "晚飯 800"], ["晚飯 800 夾3份", { of: 3 }, "晚飯 800"], ["家庭晚飯 7000 我份2500", { amount: 2500 }, "家庭晚飯 7000"],
+  ["banana split 45", null, "banana split 45"], ["shared taxi 45", null, "shared taxi 45"], ["mineral water 12", null, "mineral water 12"], ["分3期 9000", null, "分3期 9000"], ["三人晚飯 900", null, "三人晚飯 900"],
+  ["dinner 800 split between me and 2 friends", { of: 3 }, "dinner 800"], ["dinner 800 split 50/50", { of: 2 }, "dinner 800"], ["dinner 800 my share is a third", { of: 3 }, "dinner 800"], ["dinner 800 my share 1/4", { part: 0.25 }, "dinner 800"], ["dinner 800 my share 50%", { part: 0.5 }, "dinner 800"], ["旅行 7萬 我份2萬", { amount: 20000 }, "旅行 7萬"], ["晚飯 800 同2個朋友夾", { of: 3 }, "晚飯 800"], ["晚飯 800 我出300", { amount: 300 }, "晚飯 800"], ["hotel usd 300 my share usd 100", { amount: 100, cur: "USD" }, "hotel usd 300"], ["hotel 30000 yen my share hk$500", { amount: 500, cur: "HKD" }, "hotel 30000 yen"],
+  // ordinary words that only look like a share: nothing may be taken off her spending
+  ...["lunch with a friend of mine 26 dec 800", "dinner 800 with friend of mine 26 dec", "iphone 9000 split 12 months", "iphone 9000 split into 12 instalments", "dinner 800 split 2 cards", "三個人分享餐 300", "3人分量火鍋 300", "banana split 2 60 cash", "half marathon my half 500", "split 3 way adaptor 80", "gold mine 1887 dinner 300"].map((t) => [t, null, t])]) {
+  const r = P.shareIn(text, (end) => / hsbc red$/.test(end));
+  check("share: " + text, "share and what's left", JSON.stringify(r.share) === JSON.stringify(share) && r.rest === rest, JSON.stringify(r));
+}
+check("share: totals", "her part, never more than the amount", P.myShare({ amount: 7000, share: 2500 }) === 2500 && P.myShare({ amount: 900, share: 0 }) === 0 && P.myShare({ amount: 420 }) === 420 && P.myShare({ amount: 100, share: 250 }) === 100 && P.myShare({ amount: -80 }) === -80 && P.myShare({ amount: -80, share: -40 }) === -40);
+{
+  const wallet = ["hsbc-red", "hsbc-vs", "citi-pm", "hs-cuhk"], regs = {}; for (const o of promos.promos) regs[o.id] = "2026-12-01";
+  const full = [{ id: "a", date: "2026-12-10", amount: 7000, currency: "hkd", region: "hk", channel: "instore", category: "dining", payment: "card", card: "hsbc-red" }, { id: "b", date: "2026-12-12", amount: 800, currency: "hkd", region: "hk", channel: "online", category: "shopping", payment: "card", card: "hs-cuhk" }];
+  const part = full.map((t) => Object.assign({}, t, { share: t.amount === 7000 ? 2500 : 0 })), next = { date: "2026-12-20", amount: 5000, currency: "hkd", region: "hk", channel: "online", category: "shopping", merchant: "", payment: "card" };
+  const all = (h) => JSON.stringify([E.recommend(rules, next, wallet, h, { promos, registrations: regs }), E.capStatus(rules, wallet, h, {}, "2026-12-20"), E.promoStatus(promos, h, wallet, regs, "2026-12-20"), E.targetsFor(promos, h, wallet, regs, next, rules)]);
+  const offers = E.promoStatus(promos, part, wallet, regs, "2026-12-20").flatMap((o) => o.requirements || o.reqs || []);
+  check("share: cards", "ranking, caps and offers use the full HK$7,000", all(full) === all(part));
+  check("share: cards", "an offer counts HK$7,000, not HK$2,500", offers.some((r) => r.spent === 7000 || r.spent === 7800) && !offers.some((r) => r.spent === 2500), JSON.stringify(offers.map((r) => r.spent)));
+}
+{
+  const fs = require("fs"), path = require("path"), app = (d) => fs.readFileSync(path.join(__dirname, "..", "..", "docs", d, "index.html"), "utf8");
+  check("share: apps", "on in her own app, off in the friends' app", app("cash-rebate").includes("const SHARE = true;") && app("friends").includes("const SHARE = false;"));
+
+}
+
 // HSBC EveryMile and Amex Explorer (Agnes, 27 Dec 2026). Every number is worked out by hand from the terms.
 {
   const D = "2026-12-27", EM = "hsbc-everymile", AX = "amex-explorer", all = { "amex-local-2026": "2026-07-02", "amex-fx-2026": "2026-07-02", "amex-5x-2026": "2026-07-02" };

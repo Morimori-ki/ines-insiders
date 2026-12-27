@@ -258,7 +258,54 @@
     return out;
   }
 
-  const api = { quickParse, dateIn, APPROX };
+  // ---------- whose spending is it (Agnes, 27 Dec 2026) ----------
+  // "dinner 800 split 3", "family dinner 7000 my share 2500", "not mine": how much of a payment is her own spending.
+  // shareIn returns { share, rest }: share is { of: ways }, { part: 0 to 1 }, { amount, cur } (cur only if a currency was typed),
+  // { none: true } or null; rest is the text without it. Cards, caps and offers always use the full amount.
+  // A wrong guess here quietly lowers her spending, so a phrase counts only when nothing unexplained follows it:
+  // "split 3" but not "split 3 way adaptor" or "split 12 months". endOk(text) says if what follows is only a payment or a date.
+  const WAYS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, 二: 2, 兩: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
+  const SHARE_CUR = { hk$: "HKD", hkd: "HKD", us$: "USD", usd: "USD", yen: "JPY", jpy: "JPY", 円: "JPY", won: "KRW", krw: "KRW", baht: "THB", thb: "THB", twd: "TWD", ntd: "TWD", nt$: "TWD", rmb: "CNY", cny: "CNY", eur: "EUR", euro: "EUR", euros: "EUR", gbp: "GBP", pounds: "GBP", aud: "AUD", sgd: "SGD", mop: "MOP", cad: "CAD", nzd: "NZD" };
+  const CUR_RE = "(?:hk\\$|us\\$|nt\\$|\\$|円|(?:hkd|usd|yen|jpy|won|krw|baht|thb|twd|ntd|rmb|cny|euros?|eur|gbp|pounds|aud|sgd|mop|cad|nzd)(?![a-z]))";
+  const VALUE = "(?:(?<pc>\\d{1,3}(?:\\.\\d+)?)\\s*[%％]|(?<a>\\d{1,2})\\/(?<b>\\d{1,2})(?![\\d/])|(?<w>half|(?:a |one )?third|(?:a |one )?quarter|一半)|(?<c1>" + CUR_RE + ")?\\s*(?<n>(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d{1,2})?)(?![\\d.,]*\\d|\\s*[%％/])\\s*(?<k>k(?![a-z])|萬|万)?\\s*(?<c2>" + CUR_RE + "|蚊|元)?)";
+  const EN_N = "(?<ways>\\d{1,2}|two|three|four|five|six|seven|eight|nine|ten)(?![\\d.,/]*\\d|[a-z%])", ZH_N = "(?<ways>(?<!\\d)\\d{1,2}|[二兩两三四五六七八九十])", FOLK = "(?:others?|other people|friends?|people|colleagues?)";
+  const rx = (t) => new RegExp(t, "i"), split = (g) => ({ of: WAYS[g.ways.toLowerCase()] || Number(g.ways) }), plusMe = (g) => ({ of: split(g).of + 1 });
+  function value(g) {
+    if (g.pc) return { part: Number(g.pc) / 100 };
+    if (g.b) return { part: Number(g.a) / Number(g.b) };
+    if (g.w) return { of: /third/i.test(g.w) ? 3 : /quarter/i.test(g.w) ? 4 : 2 };
+    const cur = SHARE_CUR[(g.c1 || g.c2 || "").toLowerCase()], amount = Math.round(parseFloat(g.n.replace(/,/g, "")) * (!g.k ? 1 : /k/i.test(g.k) ? 1000 : 10000) * 100) / 100;
+    return cur ? { amount, cur } : { amount };
+  }
+  const SHARE_SAYS = [
+    [rx("\\b(?:not mine|none (?:of it )?(?:is )?mine|not my (?:spending|expense|money))\\b|(?:唔係|不是)我[嘅的]"), () => ({ none: true })],
+    [rx("(?:\\bmy (?:share|part|portion)|(?<!\\bof )\\bmine|\\bi (?:only )?(?:pay|owe)|我(?:嗰|個|的)?份|我(?:只)?出)\\s*(?:is|was|係|是)?\\s*[:=]?\\s*" + VALUE), value],
+    [rx("(?<![\\d.,/:$-])" + VALUE + "\\s*(?:is |was )?(?:mine|my (?:share|part|portion))\\b"), value],
+    [rx("\\b(?:split (?:it )?(?:in half|50\\/50)|50\\/50(?: split)?|split halves|my half)(?![\\w/])|一人一半"), () => ({ of: 2 })],
+    [rx("\\b(?:split|shared?)\\s+(?:it\\s+)?(?:with|(?:between|among)\\s+(?:me|us)\\s+(?:and|&))\\s+" + EN_N + "(?:\\s+" + FOLK + "\\b)?"), plusMe],
+    [rx("\\b(?:split|(?:shared?|divided)\\s+(?:between|by|among))\\s+(?:(?:it\\s+)?(?:between|by|among|into)\\s+)?" + EN_N + "(?:[\\s-]*(?:ways?|people|persons?|pax|of us)\\b)?"), split],
+    [rx("\\b" + EN_N + "[\\s-]*(?:ways?[\\s-]+split|people split)\\b"), split],
+    [rx("[同和]\\s*" + ZH_N + "\\s*個?(?:朋友|同事|屋企人|家人|人)\\s*(?:平分|夾|分|AA)"), plusMe],
+    [rx("(?:平分|夾|(?<!百)分|AA)\\s*" + ZH_N + "\\s*(?:份|個?人)"), split],
+    [rx(ZH_N + "\\s*個?人\\s*(?:平分|夾|分|AA)"), split],
+  ];
+  const SHARE_STOP = /[，、;；\n]|,(?!\d{3}(?:\D|$))|\s[+&]\s|\sand\s/i; // where the next item starts
+  function shareIn(text, endOk) {
+    const t = String(text || "");
+    for (const [re, read] of SHARE_SAYS) {
+      const m = t.match(re); if (!m) continue;
+      const after = t.slice(m.index + m[0].length), end = after.split(SHARE_STOP)[0];
+      if (/[^\s.!。！]/.test(end) && !(endOk && endOk(end))) continue;
+      const share = read(m.groups || {});
+      if (share.of !== undefined && !(share.of >= 2 && share.of <= 20) || share.part !== undefined && !(share.part >= 0 && share.part <= 1)) continue;
+      return { share, rest: (t.slice(0, m.index) + " " + after).replace(/[^\S\n]+/g, " ").trim() };
+    }
+    return { share: null, rest: t };
+  }
+  // Her own part of a saved purchase, in HK$. No `share` = all of it. A refund's share is negative, like its amount.
+  const myShare = (t) => { const a = t.amount || 0; return typeof t.share !== "number" ? a : a > 0 ? Math.min(a, Math.max(0, t.share)) : Math.max(a, Math.min(0, t.share)); };
+
+  const api = { quickParse, dateIn, shareIn, myShare, APPROX };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuickParse = api;
 })(typeof window !== "undefined" ? window : globalThis);
