@@ -486,6 +486,13 @@ for (const [text, cur] of [["晚飯 500元", undefined], ["惠康 200元", undef
   check("new cards", "quarter resets", E.nextReset("2026-12-27", "quarter") === "2027-01-01" && E.nextReset("2026-02-10", "quarter") === "2026-04-01" && E.nextReset("2026-09-30", "quarter") === "2026-10-01");
 }
 
+// The supermarket category has one name on every screen (Agnes, 27 Dec 2026).
+{
+  const page = require("fs").readFileSync(path.join(root, "playbooks/cash-rebate/page/dist/index.html"), "utf8");
+  const names = [/data-v="supermarket">([^<]+)</, /const CATN = \{[^}]*supermarket: "([^"]+)"/, /const EXCAT = \{[^}]*supermarket: "([^"]+)"/].map((re) => (page.match(re) || [])[1]);
+  check("category names", "supermarket reads the same in Edit details and the log", names.every((n) => n === "Supermarket"), names.join(", "));
+}
+
 const summary = {
   playbook: "cash-rebate",
   rulesVersion: rules.version,

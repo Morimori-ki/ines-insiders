@@ -2930,7 +2930,7 @@ $("#addCardForm").addEventListener("submit", (e) => {
 });
 
 // ---------- Expenses: one line → many entries (cash, Octopus, e-wallets), saved in the same log as card purchases ----------
-const EXCAT = { dining: "Food & drink", supermarket: "Groceries", transport: "Transport", shopping: "Shopping", entertainment: "Fun", health: "Health", personal: "Personal care", bills: "Bills", travel: "Travel", tuition: "Tuition", insurance: "Insurance", tax: "Tax", other: "Other" };
+const EXCAT = { dining: "Food & drink", supermarket: "Supermarket", transport: "Transport", shopping: "Shopping", entertainment: "Fun", health: "Health", personal: "Personal care", bills: "Bills", travel: "Travel", tuition: "Tuition", insurance: "Insurance", tax: "Tax", other: "Other" };
 const EXPAY = { cash: "Cash", octopus_spend: "Octopus", ewallet: "Alipay / PayMe / WeChat", uk_chase: "UK Chase" };
 // Cash-type methods, then the credit cards in your wallet (as "card:<id>").
 // A card that isn't in the wallet is offered too when the text (or an old entry) names it.
