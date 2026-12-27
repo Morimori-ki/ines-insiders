@@ -18,7 +18,7 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
 - **Two front ends, same screens:** the Claude page (below) and the installable app (`app/`, synced through Ines' own Supabase project, see `app/README.md`). Chat can't read the app's Supabase data yet; if she uses the app, ask her for a backup export (Wallet → Export backup).
 - **Her data** in the Claude page lives in the page's database. The slug is `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`; read and write it with the artifact database tools.
   - `me/profile`: `wallet`, `settings` (`statementDates` ({card id: day}) and `lastStatements` ({card id: "YYYY-MM-DD"}, the date picked under the card in Wallet; the day drives the engine, and a day with no date shows as "about"; `citiStatementDate` is the older form); `mileValue`, `dccMarkup` and `networkSpread` may exist in old profiles and are ignored: the app uses `fees` in `rules.json`; `choices.tg`; `choices.ryc`: `dining`, `home`, `shopping`, `lifestyle` or `world`; HSBC also allows a split such as 3X + 2X, which the app can't hold yet), `registrations` ({offer id: "YYYY-MM-DD"}), `settings.offerStart` (spent on an offer before logging began; see the handoff log of 27 Dec 2026) and `customOffers` (offers she added herself: tracked, never counted in the ranking).
-  - `me/profile/tx/<id>`: one purchase, `{date, card, amount (HKD), currency: hkd|fx|dcc, fxCurrency, fxAmount, region: hk|overseas, channel: instore|online, category, merchant, payment: card|ewallet|ewallet_topup|octopus|billpay, mobile: true for Apple/Google/Samsung Pay, source}`. No `card` = paid another way (`cash`, `octopus_spend`, `ewallet`, `uk_chase`).
+  - `me/profile/tx/<id>`: one purchase, `{date, card, amount (HKD), currency: hkd|fx|dcc, fxCurrency, fxAmount, region: hk|overseas, channel: instore|online, category, merchant, payment: card|ewallet|ewallet_topup|octopus|billpay, mobile: true for Apple/Google/Samsung Pay, source, share}`. `share` (HK$) is there only when part of the payment is her own spending; no `share` = all of it. **Spending totals add up `share`; cards, caps, offers and statement checks always use `amount`** (`myShare` in `src/parse.js`). No `card` = paid another way (`cash`, `octopus_spend`, `ewallet`, `uk_chase`).
   - `me/profile/recon/<id>`: statement checks (predicted vs credited).
   - `config/rules`, `config/promos`, `config/fxrates`: the shared rule data. (`config/flags` is no longer shown: open source questions live in the [Card source tracker](https://claude.ai/artifact/386vggq6Lwz9XUT1jVefU7).) The page uses whichever is newer, this repo's copy or the database's.
 - **HK$ value of a reward (Ines, 26 Dec 2026):** each card counts at its own bank's cash rate (`units.*.cash`): RewardCash, DBS$, +FUN and CashBack $1 = HK$1, PremierMiles 205 points = HK$1, Citi Rewards 270 points = HK$1. Standard Chartered Cathay's miles have no cash rate: show miles, count HK$0 when ranking by cash, and never estimate a HK$ value (Ines: "don't make up stuff"). Never use one bank's rate for another.
@@ -113,6 +113,18 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 ## Agent Handoff Log (Claude ↔ Gemini)
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
+
+### 27 Dec 2026: Claude (your share of a payment, a test in Ines' own app)
+
+**What:** a purchase can say how much of it is her own spending: not split, half, a third, a quarter, none, or part of it in HK$. Pick it beside the amount, while logging, or in an entry's edit form, or type it: "dinner 800 split 3", "family dinner 7000 my share 2500", "concert 900 not mine", 「晚飯 800 三個人夾」. The month's total, wheel and "Paid with" add up her share. "Paid for others" lists the rest. **Why:** Agnes: "build a feature that allows me to mark whether the spend contributes to my money spending", with a HK$7,000 family bill of which she pays HK$2,500, and the HK$7,000 still counting for the card.
+
+**Do not revert:** `amount` stays the full charge and the engine never reads `share`; the evals compare every result with and without it. A statement import keeps the share of the entry it replaces. "Paid for others" must stay openable, or an entry with no share of hers can't be reached.
+
+**Reading the words:** a wrong guess quietly lowers her spending, so `shareIn` accepts a phrase only when nothing unexplained follows it ("split 3", not "split 12 months"), and the page only when a purchase amount is left. Add an eval for both kinds when you add a phrase. A picked share belongs to one purchase (`picks`): another name or amount starts again. Editing a refund now keeps its minus sign (both apps).
+
+**Friends' app:** off (`SHARE` in the page, switched by `build.js`). Agnes asked for it in her own version only.
+
+**Not built:** who owes her and whether they paid back.
 
 ### 27 Dec 2026: Claude (Ines' own app is "Moolah - Me")
 
