@@ -146,7 +146,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **Open:** pull request #37 (Supermarket) changes the same built files, so whoever merges second reruns `page/embed.js` and `app/build.js`. The Claude page isn't republished yet.
 
-### 27 Dec 2026: Claude (your share of a payment, a test in Ines' own app)
+### 27 Dec 2026: Claude (your share of a payment, in both apps)
 
 **What:** a purchase can say how much of it is her own spending. "Your share" is the last field in Edit details and is in an entry's edit form: one HK$ box that starts as the whole bill, with "Split by − 1 +" under it. A typed amount turns Split by grey; emptying the box brings it back; 0 means none of it is hers. Or type it: "dinner 800 split 3", "family dinner 7000 my share 2500", "concert 900 not mine", 「晚飯 800 三個人夾」. The month's total, wheel and "Paid with" add up her share. "Paid for others" lists the rest. **Why:** Agnes: "build a feature that allows me to mark whether the spend contributes to my money spending", with a HK$7,000 family bill of which she pays HK$2,500, and the HK$7,000 still counting for the card.
 
@@ -158,7 +158,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **Open edit form (both apps):** when the log is drawn again, `renderExpenses` puts the open form back with what was typed (`exForm`). Before, a purchase synced from another device reset the name and amount but not the share, and Save mixed them.
 
-**Friends' app:** off (`SHARE` in the page, switched by `build.js`). Agnes asked for it in her own version only.
+**Friends' app:** on since 27 Dec 2026. It began as a test in Agnes' own app; the same day she asked: "Also merge the split PR into the friends app too". `build.js` no longer switches `SHARE` off, and an eval checks it is on in both apps. Friends' purchases with a share are saved and backed up like any other. Its UX review led to five fixes in both apps: a minus amount with a share phrase ("dinner -600 split 3") asks for the amount instead of logging HK$3; the "too much" error stays after a tap on Save; the box starts with "Paying for others too? Enter only your part."; the month's "Paid with" reads "Your spending by card or wallet" once something is shared, because it adds up shares; no "Your card still earns" without a card. **Open, from before:** "buffet 1200 paid for 3 hsbc red" logs HK$3; "refund brunch 450" logs as spending.
 
 **Not built:** who owes her and whether they paid back.
 

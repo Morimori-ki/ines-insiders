@@ -1954,7 +1954,7 @@ let qt = null;
 // ----- whose spending it is (Agnes, 27 Dec 2026) -----
 // She may pay a whole bill and only owe part of it. A purchase keeps the full `amount`, which cards, caps and offers count,
 // and `share` (HK$) when only part of it is her own spending. The month's totals add up shares. No `share` = all of it.
-const SHARE = true; // off in the friends' app (app/build.js)
+const SHARE = true; // on in both apps (Agnes, 27 Dec 2026)
 const mine = (t) => (SHARE ? window.QuickParse.myShare(t) : t.amount || 0), theirs = (t) => (t.amount || 0) - mine(t);
 const cents = (n) => Math.round(n * 100) / 100;
 // { how, hk } is what the box shows: "all", an even split ("2" to "20"), or "own" with the HK$ typed
@@ -1993,6 +1993,7 @@ function shareText(t) {
   const s = window.QuickParse.shareIn(t, shareEnd); if (!s.share) return no;
   const big = s.rest.replace(/(\d+(?:\.\d+)?)\s*[萬万]/g, (_, n) => String(Math.round(n * 1e4))).replace(/(\d+(?:\.\d+)?)k\b/gi, (_, n) => String(Math.round(n * 1e3)));
   const d = window.QuickParse.dateIn(big, today()), a = exAmount(d ? d.rest : big);
+  if (!a && /(^|\s)[-−]\s?(hk)?\$?\s?\d/i.test(big)) return s; // "dinner -600 split 3": the 3 isn't a price, so the amount is asked for
   if (!a) return Object.assign(no, { alone: s }); // "my share 300" on its own: exParse gives it to the item beside it
   // More than the bill: "dinner for 4 my share 300" names people, not a price, so it says nothing. Otherwise the share is shown as too big.
   return s.share.amount > a.amount && !s.share.cur && a.amount < 20 ? no : s;
@@ -2020,20 +2021,21 @@ function sharePaint(box, w, amount, said, card = true) {
   box.querySelector("output").textContent = n || ""; box.querySelector(".shby").classList.toggle("off", !n);
   by(-1).disabled = n < 2; by(1).disabled = !n || n > 19;
   // a share that is too big is said once the box is left, not while it's being typed
-  const err = r.err && (said || document.activeElement !== el) ? r.err : "";
+  if (said) el.dataset.said = "1"; // stays until the box is typed in again: a tap on Save leaves the box and comes back to it
+  const err = r.err && (el.dataset.said || document.activeElement !== el) ? r.err : "";
   if (err) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid");
-  note.classList.toggle("warn", !!err); note.textContent = err || (r.share === undefined || !card || amount < 0 ? "" : "Your card still earns on the full HK$" + full + ".");
+  note.classList.toggle("warn", !!err); note.textContent = err || (w.how === "all" && amount > 0 ? "Paying for others too? Enter only your part." : r.share === undefined || !card || amount < 0 ? "" : "Your card still earns on the full HK$" + full + ".");
 }
 // What a tap on Split by, or typing in the box, makes of it
 const shareStep = (w, by) => { const n = Math.min(20, Math.max(1, splitBy(w) + by)); return { how: n === 1 ? "all" : String(n), hk: "" }; };
-const shareTyped = (el) => (el.value.trim() ? { how: "own", hk: el.value } : { how: "all", hk: "" });
+const shareTyped = (el) => (delete el.dataset.said, el.value.trim() ? { how: "own", hk: el.value } : { how: "all", hk: "" });
 document.addEventListener("focusin", (e) => { if (e.target.matches("[data-share]")) setTimeout(() => { if (document.activeElement === e.target) e.target.select(); }, 0); }); // typing replaces the amount
 
 function renderShare() {
   const p = purchase(), box = $("#share"), show = SHARE && mode === "compare" && !!p.amount && !isList() && !TOPUPS.includes(p.payment);
   box.hidden = !show; if (!show) { box.innerHTML = ""; return; }
   if (!box.firstChild) box.innerHTML = shareHtml("shHk");
-  sharePaint(box, whoseNow(p), p.amount);
+  sharePaint(box, whoseNow(p), p.amount, false, profile.wallet.length > 0);
 }
 const sharePick = (w) => { picks[pickKey()] = w; shareErr(""); renderShare(); renderSum(); };
 $("#share").addEventListener("click", (e) => { const b = e.target.closest("[data-by]"); if (b) sharePick(shareStep(whoseNow(purchase()), Number(b.dataset.by))); });
@@ -3142,7 +3144,7 @@ function renderExpenses() {
       // paid on her cards for other people: outside the total, but each one can still be opened and changed
       (shared.length ? '<div class="cat others"><button type="button" class="fold" data-pick="others" aria-expanded="' + (exPick === "others") + '"><span>Paid for others<span class="small mute">Not in your spending. Card rewards still count it.</span></span><span class="num">HK$' + Math.round(shared.reduce((s, t) => s + theirs(t), 0)).toLocaleString("en-HK") + "</span></button>" + (exPick === "others" ? exLogList(shared, true) : "") + "</div>" : "") +
       '<div class="exfoot">' +
-      (byPay.length ? '<h3>Paid with</h3><ul class="paidby">' + byPay.map(([k, v]) => "<li><span>" + esc(k) + '</span><span class="num">' + "HK$" + Math.round(v).toLocaleString("en-HK") + "</span></li>").join("") + "</ul>" : "") +
+      (byPay.length ? "<h3>" + (shared.length ? "Your spending by card or wallet" : "Paid with") + "</h3>" + '<ul class="paidby">' + byPay.map(([k, v]) => "<li><span>" + esc(k) + '</span><span class="num">' + "HK$" + Math.round(v).toLocaleString("en-HK") + "</span></li>").join("") + "</ul>" : "") +
       (tops.length ? '<p class="small mute">Not counted: ' + tops.length + " Octopus / e-wallet top-up" + (tops.length === 1 ? "" : "s") + " by card (" + money(tops.reduce((s, t) => s + (t.amount || 0), 0)) + "). The spending from them is logged on its own.</p>" : "") +
       '<div><button type="button" class="link" data-mo="-1">‹ ' + esc(name(-1)) + "</button>" + (exMonth < now ? '<button type="button" class="link" data-mo="1">' + esc(name(1)) + " ›</button>" : "") + "</div></div>";
   }

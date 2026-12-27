@@ -28,7 +28,6 @@ function forFriends(html) {
   for (const p of [...promos.promos, ...promos.merchantOffers]) p.flags = (p.flags || []).filter((f) => f.who !== "you" && !/\bInes\b/.test(f.text || f));
   html = setJson(setJson(html, "rulesData", rules), "promosData", promos);
   html = swap(html, ', uk_chase: "UK Chase"', "");
-  html = swap(html, "const SHARE = true;", "const SHARE = false;"); // "Your share" is a test in Ines' own app only (Agnes, 27 Dec 2026)
   // Ines adds the cards friends ask for by hand (private.card_requests), so say that.
   html = swap(html, "It’s set up from the bank’s terms first, then switches on here by itself.", "Your request goes to the person who runs Moolah. The card switches on here once they’ve checked the bank’s terms and added it.");
   html = swap(html, "Its terms, fees and offers are being checked. It switches on here by itself.", "You’ve asked for this card. It switches on here once it’s been added.");
