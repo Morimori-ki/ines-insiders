@@ -138,3 +138,7 @@ Short rows (name, how it's counted, result) replace the bullet paragraphs. Stand
 - Alipay and WeChat Pay top-ups now take off the wallet's own fee, and the answer suggests FPS when every card loses money.
 - The notes box is about the recommended card only. Another card is named only when registering, or paying tuition its way, would beat the pick.
 - HSBC EveryMile and Amex Explorer added (rules `2026-12-27d`, offers `2026-12-27c`). When two sign-ups add up on one purchase, the note names both. Offers show a card's own limits, and only the rows for cards you hold. UX review: project files `ux-design/reviews/finance-new-cards-2026-12-27/`.
+
+## 27 Dec 2026 (Claude: target tracker on the answer)
+
+- The note under the answer tracks the target with a bar. The best card without the offer leads "Your other cards". "Did you mean Uniqlo?" offers the right spelling. UX review: project files `ux-design/reviews/moolah-guaranteed-first-2026-12-27/`.

@@ -115,6 +115,21 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 27 Dec 2026: Claude (the pick tracks its target; best card without the offer; "Did you mean")
+
+**What:**
+- **Ranking unchanged:** registered targets count, marked `*`.
+- **`tracker()`** in `renderLedger` replaces the "If not…" note: "* HK$5,200 more by 31 Dec gets you $100 +FUN Dollars", how much of the amount depends on it, a bar, and what counts. It uses the offers' `say` words. Tax offers and two offers at once keep the longer note (`remind`).
+- **Best card without the offer** (`plan`, `planWhy`) comes first in "Your other cards", larger, with "Best without Hang Seng’s offer" under its name. Its amount leaves that offer out.
+- **"Did you mean Uniqlo?"** under the amount. `nearName()` in `parse.js` finds the closest known shop (one slip, or two in longer names) and sets `near`. It only asks; it never changes the text by itself. "Unquiyte" is too far off to match.
+- **Words:** "Miles not applicable" replaces "Can’t be turned into miles". "Read instantly on this device" is gone.
+
+**Why:** Agnes tried a mock that put the guaranteed reward first, then chose to keep the pick: "keep 返而家嗰個 recommendation", "remove 嗰個 button completely， 你直接就 track 嗰個 progress". On a white box for the other card: "looks weird because it feels like they are the same thing as above but you actually want to only differentiate this from your other cards right?"
+
+**Do not revert:** no "aim for it" or "put first" buttons; the best card without the offer stays inside the list, not in its own box.
+
+**Open:** the suggestion shows only while comparing cards, not when logging a payment already made. The Claude page isn't republished yet.
+
 ### 27 Dec 2026: Claude (Offers with a tracker, and every word reviewed)
 
 **What:**
