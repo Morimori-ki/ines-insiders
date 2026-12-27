@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-27b",
-  "verifiedOn": "2026-12-26",
+  "version": "2026-12-27c",
+  "verifiedOn": "2026-12-27",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
     "Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.",
@@ -26,9 +26,7 @@
         "beforeSpend": true,
         "url": "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/"
       },
-      "requirements": [
-
-      ],
+      "requirements": [],
       "credit": "Extra 5X applies from 3 working days after registration, on the first HK$100,000 of 2027 spend in the chosen category.",
       "sources": [
         "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
@@ -349,7 +347,8 @@
         "HSBC terms Y26-U8-CAMH0106 (PDF read 19 Dec 2026)",
         "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/red-hot-winter/winter-delight/local-and-overseas/",
         "https://www.mrmiles.hk/red-hot-winter/",
-        "https://www.spendwisehk.com/articles/hsbc-winter-promotion/"
+        "https://www.spendwisehk.com/articles/hsbc-winter-promotion/",
+        "https://flyformiles.hk/17132/hsbc-%E6%9C%80%E7%B4%85%E5%86%AC%E6%97%A5%E8%B3%9E-%E6%9C%AC%E5%9C%B0%E7%B0%BD%E8%B3%AC%E5%84%AA%E6%83%A0"
       ],
       "flags": [
         {
@@ -367,11 +366,125 @@
         {
           "who": "tip",
           "text": "SOGO is left out until 3 Jan 2027 only; Broadway, Mannings and GNC for the whole offer. The extra RewardCash is credited by 31 May 2027 to whichever card spent more."
+        },
+        {
+          "who": "tip",
+          "card": "hsbc-everymile",
+          "show": true,
+          "text": "EveryMile isn't part of this offer. Spending on it doesn't count."
         }
       ],
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      }
+    },
+    {
+      "id": "hsbc-everymile-overseas-2026",
+      "bank": "HSBC",
+      "title": "HSBC EveryMile overseas offer: HK$2 = 1 mile",
+      "cards": [
+        "hsbc-everymile"
+      ],
+      "period": {
+        "from": "2026-07-01",
+        "to": "2026-12-31"
+      },
+      "phases": [
+        {
+          "id": "p1",
+          "from": "2026-07-01",
+          "to": "2026-09-30"
+        },
+        {
+          "id": "p2",
+          "from": "2026-10-01",
+          "to": "2026-12-31"
+        }
+      ],
+      "register": {
+        "required": true,
+        "where": "HSBC Reward+ app",
+        "by": "2026-12-31",
+        "beforeSpend": true,
+        "url": "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/everymile-spending-offer/"
+      },
+      "requirements": [
+        {
+          "id": "em12k",
+          "startLabel": "Total spent overseas on EveryMile since {from}",
+          "label": "HK$12,000 overseas in the quarter → extra 1.5% (max $225 RewardCash, 4,500 miles)",
+          "target": 12000,
+          "per": "phase",
+          "cards": [
+            "hsbc-everymile"
+          ],
+          "excludePayment": [
+            "ewallet",
+            "ewallet_topup",
+            "octopus",
+            "billpay"
+          ],
+          "excludeCategory": [
+            "tax"
+          ],
+          "onlyWhen": {
+            "any": [
+              {
+                "region": [
+                  "overseas"
+                ],
+                "currency": [
+                  "fx"
+                ]
+              }
+            ]
+          },
+          "reward": {
+            "units": 225,
+            "unit": "RCE"
+          },
+          "bonus": {
+            "rate": 0.015,
+            "capUnits": 225,
+            "when": {
+              "any": [
+                {
+                  "region": [
+                    "overseas"
+                  ],
+                  "currency": [
+                    "fx"
+                  ]
+                }
+              ]
+            },
+            "label": "1.5% extra on overseas spending"
+          },
+          "short": "HK$12,000 overseas → +1.5%",
+          "spend": "HK$12,000 overseas",
+          "rebate": "1.5% extra on overseas spending (max $225 RewardCash)"
+        }
+      ],
+      "credit": "Credited by 31 Mar 2027.",
+      "sources": [
+        "https://www.redhotoffers.hsbc.com.hk/media/113388652/EN_TC_2026-EM-Overseas-Promopage.pdf",
+        "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/everymile-spending-offer/",
+        "https://www.mrmiles.hk/hsbc-everymile-promo/"
+      ],
+      "flags": [
+        {
+          "who": "tip",
+          "text": "From HSBC's terms: the shop must be registered outside Hong Kong and charge in foreign currency. E-wallets, phone orders and recurring payments don't count."
+        },
+        {
+          "who": "claude",
+          "text": "Two card sites say the extra covers all overseas spending in the quarter once you reach HK$12,000, and the $225 limit fits that. HSBC's terms don't spell it out."
+        }
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-27"
       }
     },
     {
@@ -381,7 +494,8 @@
       "cards": [
         "hsbc-red",
         "hsbc-vs",
-        "hsbc-premier"
+        "hsbc-premier",
+        "hsbc-everymile"
       ],
       "period": {
         "from": "2026-11-20",
@@ -404,7 +518,8 @@
           "cards": [
             "hsbc-red",
             "hsbc-vs",
-            "hsbc-premier"
+            "hsbc-premier",
+            "hsbc-everymile"
           ],
           "excludePayment": [
             "ewallet",
@@ -449,20 +564,73 @@
           "cards": [
             "hsbc-red",
             "hsbc-vs",
-            "hsbc-premier"
+            "hsbc-premier",
+            "hsbc-everymile"
           ],
           "onlyCategory": [
             "tax"
           ],
           "needs": "retail15k",
-          "tiers": [[30000, 50], [50000, 100], [75000, 150], [100000, 300], [200000, 400]],
+          "tiers": [
+            [
+              30000,
+              50
+            ],
+            [
+              50000,
+              100
+            ],
+            [
+              75000,
+              150
+            ],
+            [
+              100000,
+              300
+            ],
+            [
+              200000,
+              400
+            ]
+          ],
           "reward": {
             "units": 50,
             "unit": "RC"
           },
           "short": "HK$30,000+ tax → from +$50",
           "spend": "HK$30,000 tax",
-          "rebate": "$50 RewardCash ($100 at 50k · $150 at 75k · $300 at 100k · $400 at 200k), plus $300 at 300k on a Visa card"
+          "rebate": "$50 RewardCash ($100 at 50k · $150 at 75k · $300 at 100k · $400 at 200k), plus $300 at 300k on a Visa card",
+          "cardTerms": {
+            "hsbc-everymile": {
+              "tiers": [
+                [
+                  30000,
+                  50
+                ],
+                [
+                  50000,
+                  100
+                ],
+                [
+                  75000,
+                  120
+                ],
+                [
+                  100000,
+                  240
+                ],
+                [
+                  200000,
+                  320
+                ]
+              ],
+              "reward": {
+                "units": 50,
+                "unit": "RCE"
+              },
+              "rebate": "$50 RewardCash ($100 at 50k · $120 at 75k · $240 at 100k · $320 at 200k), plus $240 at 300k"
+            }
+          }
         }
       ],
       "credit": "Extra RC credited by 31 May 2027.",
@@ -480,6 +648,16 @@
         {
           "who": "tip",
           "text": "Counts toward the HK$15,000: HKD spend at Hong Kong merchants and foreign-currency spend abroad. Doesn't count: HKD charged by an overseas merchant (e.g. Agoda, Booking.com), e-wallets, Octopus and other top-ups, bill payments in the HSBC app, phone and mail orders, instalments, autopay and recurring payments, and the tax itself."
+        },
+        {
+          "who": "tip",
+          "card": "hsbc-everymile",
+          "show": true,
+          "text": "If you pay most of your tax on EveryMile, HK$75,000 or more pays less: $120, $240 or $320."
+        },
+        {
+          "who": "tip",
+          "text": "Tax on all your HSBC cards adds up, and the card with the most tax sets the amount. EveryMile's amounts come from Mr Miles' copy of the terms."
         }
       ],
       "checked": {
@@ -1180,9 +1358,7 @@
         "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
         "https://www.mrmiles.hk/hang-seng-student/"
       ],
-      "flags": [
-
-      ],
+      "flags": [],
       "phases": [
         {
           "id": "h1",
@@ -1377,7 +1553,28 @@
             "tax"
           ],
           "needs": "retail5k",
-          "tiers": [[10000, 80], [50000, 150], [100000, 250], [200000, 350], [300000, 700]],
+          "tiers": [
+            [
+              10000,
+              80
+            ],
+            [
+              50000,
+              150
+            ],
+            [
+              100000,
+              250
+            ],
+            [
+              200000,
+              350
+            ],
+            [
+              300000,
+              700
+            ]
+          ],
           "reward": {
             "units": 80,
             "unit": "FUN"
@@ -1558,9 +1755,7 @@
         "url": "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate",
         "nextDay": true
       },
-      "requirements": [
-
-      ],
+      "requirements": [],
       "credit": "Extra DBS$ posts after the purchase posts.",
       "sources": [
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
@@ -1600,9 +1795,7 @@
         },
         "nextDay": true
       },
-      "requirements": [
-
-      ],
+      "requirements": [],
       "credit": "Extra DBS$ posts after the purchase posts.",
       "sources": [
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf",
@@ -1643,9 +1836,7 @@
         "url": "https://www.dbs.com.hk/personal/promotion/black-mc-cvp",
         "nextDay": true
       },
-      "requirements": [
-
-      ],
+      "requirements": [],
       "credit": "Needs HK$20,000 of spending in the calendar month. Extra capped at DBS$240 a month.",
       "sources": [
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf"
@@ -1684,9 +1875,7 @@
         },
         "nextDay": true
       },
-      "requirements": [
-
-      ],
+      "requirements": [],
       "credit": "Needs HK$20,000 of spending in the calendar month. Extra capped at DBS$240 a month.",
       "sources": [
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/TNC_Black_MC_Overseas_HKD2_1_Mile_2027_ENG.pdf",
@@ -1837,9 +2026,7 @@
         "required": false,
         "note": "Cathay's page doesn't mention registration."
       },
-      "requirements": [
-
-      ],
+      "requirements": [],
       "credit": "Spend HK$8,000 with Cathay and HK Express by 31 Dec 2026: 4,000 miles in all, so HK$2 = 1 mile. Once in the period.",
       "sources": [
         "https://av.sc.com/hk/content/docs/hk-cxuo-bonus-miles-tnc.pdf",
@@ -1873,9 +2060,7 @@
         "required": false,
         "note": "Prepay in HKD through zh.hotels.com/sccxmiles."
       },
-      "requirements": [
-
-      ],
+      "requirements": [],
       "sources": [
         "https://av.sc.com/hk/content/docs/hk-cc-hotel-cx-tnc-2604.pdf",
         "https://www.sc.com/hk/credit-cards/cathay/social-coupon/"
@@ -1906,9 +2091,7 @@
         "required": false,
         "note": "Prepay in HKD through expedia.com.hk/sccxmiles."
       },
-      "requirements": [
-
-      ],
+      "requirements": [],
       "sources": [
         "https://av.sc.com/hk/content/docs/hk-cc-expedia-cx-tnc-2607.pdf",
         "https://www.sc.com/hk/credit-cards/cathay/social-coupon/"
@@ -1922,6 +2105,114 @@
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      }
+    },
+    {
+      "id": "amex-local-2026",
+      "bank": "American Express",
+      "title": "Amex Explorer HK$ spending: HK$3 = 1 mile",
+      "cards": [
+        "amex-explorer"
+      ],
+      "period": {
+        "from": "2026-07-02",
+        "to": "2026-12-31"
+      },
+      "register": {
+        "required": true,
+        "where": "Amex's website: go.amex/CjhSLK",
+        "by": "2026-12-31",
+        "beforeSpend": true,
+        "url": "https://go.amex/CjhSLK"
+      },
+      "requirements": [],
+      "credit": "Extra points come within 15 working days, or within 90 days of the offer's end.",
+      "sources": [
+        "https://www.americanexpress.com/content/dam/amex/hk/ch/staticassets/pdf/cards/explorer-credit-card/MRTnC_CHI.pdf",
+        "https://www.mrmiles.hk/ae-explorer/"
+      ],
+      "flags": [
+        {
+          "who": "tip",
+          "show": true,
+          "text": "Register once at go.amex/CjhSLK. 3 extra points per HK$1 on the first HK$15,000 a quarter. Tax, gas, electricity and wallet top-ups don't count."
+        }
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-27"
+      }
+    },
+    {
+      "id": "amex-fx-2026",
+      "bank": "American Express",
+      "title": "Amex Explorer foreign currency: HK$1.68 = 1 mile",
+      "cards": [
+        "amex-explorer"
+      ],
+      "period": {
+        "from": "2026-07-02",
+        "to": "2026-12-31"
+      },
+      "register": {
+        "required": true,
+        "where": "Amex's website: go.amex/11FMRb",
+        "by": "2026-12-31",
+        "beforeSpend": true,
+        "url": "https://go.amex/11FMRb"
+      },
+      "requirements": [],
+      "credit": "Extra points come within 15 working days, or within 90 days of the offer's end.",
+      "sources": [
+        "https://www.americanexpress.com/content/dam/amex/hk/ch/staticassets/pdf/cards/explorer-credit-card/MRTnC_CHI.pdf",
+        "https://www.mrmiles.hk/ae-overseas/"
+      ],
+      "flags": [
+        {
+          "who": "tip",
+          "show": true,
+          "text": "Register once at go.amex/11FMRb. 7.75 extra points per HK$1 on the first HK$10,000 a quarter. Amex's 2% foreign currency fee still applies."
+        }
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-27"
+      }
+    },
+    {
+      "id": "amex-5x-2026",
+      "bank": "American Express",
+      "title": "Amex Explorer 5X shops: 2 extra points",
+      "cards": [
+        "amex-explorer"
+      ],
+      "period": {
+        "from": "2026-01-02",
+        "to": "2026-12-31"
+      },
+      "register": {
+        "required": true,
+        "where": "Amex's website: go.amex/5x-offer-cn-d",
+        "by": "2026-12-31",
+        "beforeSpend": true,
+        "url": "https://go.amex/5x-offer-cn-d"
+      },
+      "requirements": [],
+      "credit": "Extra points come within 15 working days, or within 90 days of the offer's end.",
+      "sources": [
+        "https://www.americanexpress.com/content/dam/amex/hk/ch/staticassets/pdf/cards/explorer-credit-card/MRTnC_CHI.pdf",
+        "https://www.mrmiles.hk/ae-explorer-promo/"
+      ],
+      "flags": [
+        {
+          "who": "tip",
+          "show": true,
+          "text": "Register once at go.amex/5x-offer-cn-d. 2 extra points per HK$1 at supermarkets, Mannings, Watsons, Fortress, AEON, Donki, YATA and listed online shops."
+        }
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2026-12-27"
       }
     }
   ],
@@ -1959,6 +2250,22 @@
         "dbs-eminent-vs",
         "dbs-eminent-pt",
         "dbs-black"
+      ]
+    },
+    {
+      "id": "everymile-2027",
+      "date": "2027-01-01",
+      "label": "HSBC EveryMile's extra 1.5% overseas ends 31 Dec 2026. Check whether HSBC has published a 2027 offer.",
+      "cards": [
+        "hsbc-everymile"
+      ]
+    },
+    {
+      "id": "amex-2027",
+      "date": "2027-01-01",
+      "label": "Amex Explorer's extra points (HK$, foreign currency, 5X shops) end 31 Dec 2026. Check whether Amex has published 2027 offers, and register again.",
+      "cards": [
+        "amex-explorer"
       ]
     }
   ],
@@ -2098,7 +2405,8 @@
       "cards": [
         "hsbc-red",
         "hsbc-vs",
-        "hsbc-premier"
+        "hsbc-premier",
+        "hsbc-everymile"
       ],
       "unit": "RC",
       "period": {
@@ -2145,6 +2453,12 @@
         {
           "who": "tip",
           "text": "Not counted: e-wallets, stage 1 infant milk powder and plastic bags. It can't be combined with other discounts unless stated. Mannings doesn't count toward Winter Delight. Credited by 31 May 2027."
+        },
+        {
+          "who": "tip",
+          "card": "hsbc-everymile",
+          "show": true,
+          "text": "On EveryMile the 5% stops at $200, not $300."
         }
       ],
       "perCard": true,
@@ -2152,7 +2466,13 @@
         "source": "bank terms",
         "on": "2026-12-26"
       },
-      "highestCardOnly": true
+      "highestCardOnly": true,
+      "cardTerms": {
+        "hsbc-everymile": {
+          "unit": "RCE",
+          "capUnits": 200
+        }
+      }
     },
     {
       "id": "hsbc-broadway-2026",
@@ -2165,7 +2485,8 @@
       "cards": [
         "hsbc-red",
         "hsbc-vs",
-        "hsbc-premier"
+        "hsbc-premier",
+        "hsbc-everymile"
       ],
       "unit": "RC",
       "period": {
@@ -2216,6 +2537,12 @@
         {
           "who": "tip",
           "text": "Each HSBC card is counted on its own, and only the card with the most Broadway spend gets the extra RewardCash: keep Broadway on one HSBC card."
+        },
+        {
+          "who": "tip",
+          "card": "hsbc-everymile",
+          "show": true,
+          "text": "On EveryMile the limits are $100, $280 and $600."
         }
       ],
       "checked": {
@@ -2226,7 +2553,29 @@
       "highestCardOnly": true,
       "notMerchant": [
         "broadway cinema"
-      ]
+      ],
+      "cardTerms": {
+        "hsbc-everymile": {
+          "unit": "RCE",
+          "tiers": [
+            {
+              "min": 3500,
+              "rate": 0.03,
+              "capUnits": 100
+            },
+            {
+              "min": 6000,
+              "rate": 0.04,
+              "capUnits": 280
+            },
+            {
+              "min": 10000,
+              "rate": 0.06,
+              "capUnits": 600
+            }
+          ]
+        }
+      }
     },
     {
       "id": "hsbc-sogo-2026",
@@ -2239,7 +2588,8 @@
       "cards": [
         "hsbc-red",
         "hsbc-vs",
-        "hsbc-premier"
+        "hsbc-premier",
+        "hsbc-everymile"
       ],
       "unit": "RC",
       "period": {
@@ -2271,17 +2621,30 @@
         {
           "who": "tip",
           "text": "From HSBC's terms: all HKD personal HSBC credit cards qualify, Red and Visa Signature included. SOGO Causeway Bay, SOGO Kai Tak and the SOGO eStore count. Extra RewardCash credited by 30 Apr 2027."
+        },
+        {
+          "who": "tip",
+          "card": "hsbc-everymile",
+          "show": true,
+          "text": "On EveryMile the limit is $450, not $700."
         }
       ],
       "checked": {
         "source": "bank terms",
         "on": "2026-12-26"
+      },
+      "cardTerms": {
+        "hsbc-everymile": {
+          "unit": "RCE",
+          "capUnits": 450
+        }
       }
     },
     {
       "bank": "HSBC",
       "cards": [
-        "hsbc-vs"
+        "hsbc-vs",
+        "hsbc-everymile"
       ],
       "unit": "KD",
       "period": {
@@ -2340,7 +2703,8 @@
     {
       "bank": "HSBC",
       "cards": [
-        "hsbc-vs"
+        "hsbc-vs",
+        "hsbc-everymile"
       ],
       "unit": "KD",
       "period": {

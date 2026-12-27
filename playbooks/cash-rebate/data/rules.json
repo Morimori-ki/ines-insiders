@@ -1,12 +1,13 @@
 {
-  "version": "2026-12-27c",
-  "verifiedOn": "2026-12-26",
+  "version": "2026-12-27d",
+  "verifiedOn": "2026-12-27",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
     "Caps are on spend (HK$), counted per pool and period. Pools can be shared across cards.",
     "Rules in the same group do not stack: only the most valuable one applies to a purchase.",
-    "spendLimits: a card earns on only the first HK$ of some payment types per period (DBS e-wallets). With valid it applies between two dates, with registration only once registered, and with rule only to that bonus and its spending goal. cap.weight: how much of a shared cap HK$1 uses, when bonuses with different rates share one cap."
+    "spendLimits: a card earns on only the first HK$ of some payment types per period (DBS e-wallets). With valid it applies between two dates, with registration only once registered, and with rule only to that bonus and its spending goal. cap.weight: how much of a shared cap HK$1 uses, when bonuses with different rates share one cap.",
+    "exclude entries can be narrowed with region and wallet (e.g. EveryMile's 0.4% is for supermarkets in Hong Kong only)."
   ],
   "units": {
     "RC": {
@@ -23,6 +24,22 @@
         "https://www.cathaypacific.com/cx/en_HK/our-partners/hsbc.html"
       ],
       "checked": "2026-12-25"
+    },
+    "RCE": {
+      "name": "HSBC RewardCash",
+      "cash": 1,
+      "miles": 20,
+      "milesBasis": "bank",
+      "cashBasis": "bank",
+      "note": "$1 RewardCash earned on EveryMile = 20 Asia Miles, or HK$1 off your bill. Other HSBC cards get 10 miles.",
+      "limits": "Only RewardCash earned on EveryMile gets 20 miles a dollar; RewardCash from other HSBC cards converts at 10. At HSBC's flight and hotel partners, $1 pays for HK$1.25.",
+      "sources": [
+        "https://www.hsbc.com.hk/zh-hk/emtnc",
+        "https://www.redhotoffers.hsbc.com.hk/media/gnklycjj/2025redhotwinterrewards_broadway_tnc_en.pdf",
+        "https://www.hsbc.com.hk/credit-cards/products/everymile/",
+        "https://debitbaba.com/hsbc-rewardcash/"
+      ],
+      "checked": "2026-12-27"
     },
     "FUN": {
       "name": "Hang Seng +FUN Dollars",
@@ -144,6 +161,22 @@
         "https://www.sc.com/hk/credit-cards/360rewards/"
       ],
       "checked": "2026-12-25"
+    },
+    "AEP": {
+      "name": "Amex points",
+      "cash": 0.0033333333333333335,
+      "miles": 0.05555555555555555,
+      "milesBasis": "bank",
+      "cashBasis": "bank",
+      "note": "18 points = 1 Asia Mile. 300 points = HK$1 off your bill (3,000 points = HK$10). Amex can change both.",
+      "limits": "Miles move from 18,000 points (1,000 miles), free on this card. Until 31 Dec 2026, card sites list better cash rates at some shops: 260 points = HK$1, or 220 for travel.",
+      "sources": [
+        "https://www.americanexpress.com/zh-hk/campaigns/explorer-credit-card/welcome-offer/index.html",
+        "https://www.americanexpress.com/zh-hk/rewards/membership-rewards/terms",
+        "https://www.mrmiles.hk/ae-explorer/",
+        "https://debitbaba.com/ae-explorer/"
+      ],
+      "checked": "2026-12-27"
     }
   },
   "cards": [
@@ -2889,7 +2922,10 @@
               "都會大學專業"
             ]
           },
-          "upTo": { "rate": 0.024, "max": 200 },
+          "upTo": {
+            "rate": 0.024,
+            "max": 200
+          },
           "text": "Hang Seng CUHK pays 2.4% on tuition only through e-Banking. To compare, tap Edit details, then Paid by: Bank bill payment.",
           "to": "2026-12-31"
         },
@@ -2900,7 +2936,10 @@
             ],
             "noMerchant": true
           },
-          "upTo": { "rate": 0.024, "max": 200 },
+          "upTo": {
+            "rate": 0.024,
+            "max": 200
+          },
           "text": "Add the school’s name. Hang Seng CUHK’s 2.4% depends on it. For example, “CUHK tuition 5000”.",
           "to": "2026-12-31"
         },
@@ -3253,7 +3292,10 @@
               "都會大學專業"
             ]
           },
-          "upTo": { "rate": 0.024, "max": 200 },
+          "upTo": {
+            "rate": 0.024,
+            "max": 200
+          },
           "text": "Hang Seng CUHK’s 2.4% isn’t counted. The app can’t find this school on the bank’s list. Try its full name, for example “Lingnan University”.",
           "to": "2026-12-31"
         },
@@ -3446,9 +3488,424 @@
               "都會大學專業"
             ]
           },
-          "upTo": { "rate": 0.024, "max": 200 },
+          "upTo": {
+            "rate": 0.024,
+            "max": 200
+          },
           "text": "Is this tuition? Hang Seng CUHK pays more on it. Tap Edit details, then Category: Tuition.",
           "to": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "hsbc-everymile",
+      "name": "HSBC EveryMile",
+      "issuer": "HSBC",
+      "network": "Visa",
+      "unit": "RCE",
+      "fxFee": 0.0195,
+      "hkdOverseasFee": 0.01,
+      "earn": [
+        {
+          "id": "em-base",
+          "kind": "base",
+          "label": "Basic 1%",
+          "rate": 0.01,
+          "when": {},
+          "sources": [
+            "https://www.hsbc.com.hk/zh-hk/emtnc",
+            "https://www.hsbc.com.hk/credit-cards/products/everymile/",
+            "https://www.mrmiles.hk/hsbc-everymile/"
+          ],
+          "note": "HK$5 = 1 mile, in Hong Kong or overseas, with no cap."
+        },
+        {
+          "id": "em-everyday",
+          "kind": "bonus",
+          "label": "Everyday and travel shops on HSBC's list 2.5%",
+          "rate": 0.015,
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "=noc",
+              "noc coffee",
+              "天仁茗茶",
+              "ten ren",
+              "tenren",
+              "arabica",
+              "apt. coffee",
+              "apt coffee",
+              "basao",
+              "blue bottle",
+              "春水堂",
+              "chun shui tang",
+              "cupping room",
+              "dazzling cafe",
+              "dazzling café",
+              "flipper's",
+              "green common",
+              "habitu",
+              "habitū",
+              "ecup",
+              "i'm not nothing",
+              "lady m",
+              "圓貝",
+              "ninetys",
+              "pacific coffee",
+              "太平洋咖啡",
+              "pret a manger",
+              "pret",
+              "sensory zero",
+              "starbucks",
+              "星巴克",
+              "tea wg",
+              "urban coffee roaster",
+              "kmb",
+              "九巴",
+              "long win",
+              "龍運",
+              "citybus",
+              "城巴",
+              "first bus",
+              "新巴",
+              "mtr",
+              "港鐵",
+              "tramways",
+              "香港電車",
+              "amigo taxi",
+              "big bee",
+              "大黃蜂",
+              "dash taxi",
+              "joie taxi",
+              "樂行",
+              "syncab",
+              "星群的士",
+              "caltex",
+              "加德士",
+              "esso",
+              "埃索",
+              "petrochina",
+              "中國石油",
+              "sinopec",
+              "中石化",
+              "shell",
+              "蜆殼",
+              "supercharger",
+              "car park",
+              "carpark",
+              "parking",
+              "停車場",
+              "泊車",
+              "tunnel",
+              "隧道",
+              "mother pearl",
+              "gobybus",
+              "china travel service",
+              "中國旅行社",
+              "kwoon chung",
+              "冠忠",
+              "12306",
+              "永東",
+              "eternal east",
+              "go bus",
+              "go巴",
+              "airsim",
+              "cotai water jet",
+              "金光飛航",
+              "kkday",
+              "klook",
+              "turbojet",
+              "噴射飛航",
+              "avis",
+              "hertz",
+              "赫茲",
+              "tocoo",
+              "toyota rent",
+              "豐田租車"
+            ],
+            "notMerchant": [
+              "autotoll",
+              "快易通",
+              "hketoll",
+              "易通行",
+              "airport express",
+              "機場快綫",
+              "機場快線",
+              "light rail",
+              "輕鐵",
+              "mtr bus",
+              "港鐵巴士",
+              "mtr mobile"
+            ]
+          },
+          "sources": [
+            "https://www.hsbc.com.hk/zh-hk/emtnc",
+            "https://www.broking.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/everymile/everymile-everyday-spend.pdf",
+            "https://www.hongkongcard.com/cards/product/hsbc-everymile",
+            "https://www.mrmiles.hk/hsbc-everymile/",
+            "https://www.flyasia.co/2026/hsbc-everymile/"
+          ],
+          "note": "HK$2 = 1 mile, no cap, no registration, in Hong Kong only. MTR counts only when you tap this card at the gates, not for Airport Express, Light Rail or MTR Bus. E-wallets, fuel cards and Autotoll don't count. HSBC's list (code 04/25) says only \"Public Transport\" and doesn't name Klook, KKday, TurboJET or Caltex; three card sites do (one updated April 2026), so they are kept. Uber, Agoda, Trip.com, streaming and ordinary taxis earn 1%."
+        },
+        {
+          "id": "em-tg-go",
+          "kind": "bonus",
+          "label": "Travel Guru GO +3% (overseas shops, in person; up to $500 RewardCash)",
+          "rate": 0.03,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ],
+            "channel": [
+              "instore"
+            ],
+            "notMerchant": [
+              "suica",
+              "tmoney",
+              "t-money"
+            ]
+          },
+          "cap": {
+            "spend": 16666.67,
+            "reward": 500,
+            "per": "april",
+            "pool": "hsbc-tg",
+            "label": "Travel Guru +3%"
+          },
+          "valid": {
+            "from": "2025-04-01",
+            "to": "2027-03-31",
+            "published": "2026-12-31"
+          },
+          "choice": {
+            "key": "tg",
+            "value": "go"
+          },
+          "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
+            "https://www.mrmiles.hk/hsbc-travel-guru/"
+          ],
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too; paid to the HSBC card you spend most on overseas that month, so the extra is worth 20 miles a dollar only if that is EveryMile",
+          "roundNearest": true
+        },
+        {
+          "id": "em-tg-ging",
+          "kind": "bonus",
+          "label": "Travel Guru GING +4% (overseas shops, in person; up to $1,200 RewardCash)",
+          "rate": 0.04,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ],
+            "channel": [
+              "instore"
+            ],
+            "notMerchant": [
+              "suica",
+              "tmoney",
+              "t-money"
+            ]
+          },
+          "cap": {
+            "spend": 30000,
+            "reward": 1200,
+            "per": "april",
+            "pool": "hsbc-tg",
+            "label": "Travel Guru +4%"
+          },
+          "valid": {
+            "from": "2025-04-01",
+            "to": "2027-03-31",
+            "published": "2026-12-31"
+          },
+          "choice": {
+            "key": "tg",
+            "value": "ging"
+          },
+          "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
+            "https://www.mrmiles.hk/hsbc-travel-guru/"
+          ],
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "roundNearest": true,
+          "condition": "paid to the HSBC card you spend most on overseas that month, so the extra is worth 20 miles a dollar only if that is EveryMile"
+        },
+        {
+          "id": "em-tg-guru",
+          "kind": "bonus",
+          "label": "Travel Guru GURU +6% (overseas shops, in person; up to $2,200 RewardCash)",
+          "rate": 0.06,
+          "when": {
+            "region": [
+              "overseas"
+            ],
+            "currency": [
+              "fx"
+            ],
+            "channel": [
+              "instore"
+            ],
+            "notMerchant": [
+              "suica",
+              "tmoney",
+              "t-money"
+            ]
+          },
+          "cap": {
+            "spend": 36666.67,
+            "reward": 2200,
+            "per": "april",
+            "pool": "hsbc-tg",
+            "label": "Travel Guru +6%"
+          },
+          "valid": {
+            "from": "2025-04-01",
+            "to": "2027-03-31",
+            "published": "2026-12-31"
+          },
+          "choice": {
+            "key": "tg",
+            "value": "guru"
+          },
+          "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
+            "https://www.mrmiles.hk/hsbc-travel-guru/"
+          ],
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "roundNearest": true,
+          "condition": "paid to the HSBC card you spend most on overseas that month, so the extra is worth 20 miles a dollar only if that is EveryMile"
+        }
+      ],
+      "exclude": [
+        {
+          "category": [
+            "tax"
+          ],
+          "rate": 0,
+          "label": "Tax payments earn nothing"
+        },
+        {
+          "payment": [
+            "ewallet"
+          ],
+          "rate": 0,
+          "label": "Paying through an e-wallet (PayMe, AlipayHK, WeChat Pay) earns nothing"
+        },
+        {
+          "payment": [
+            "ewallet_topup"
+          ],
+          "rate": 0,
+          "label": "E-wallet top-ups earn nothing"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
+        },
+        {
+          "payment": [
+            "billpay"
+          ],
+          "rate": 0.004,
+          "label": "Bill payment through HSBC banking earns basic 0.4% only"
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 0.004,
+          "label": "Octopus auto top-up earns basic 0.4% only"
+        },
+        {
+          "category": [
+            "supermarket"
+          ],
+          "region": [
+            "hk"
+          ],
+          "rate": 0.004,
+          "label": "Supermarkets in Hong Kong earn 0.4% only"
+        },
+        {
+          "category": [
+            "bills",
+            "insurance"
+          ],
+          "rate": 0.004,
+          "label": "Bills, insurance, rent and management fees earn 0.4% only"
+        }
+      ],
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (HSBC key facts statement). Annual fee HK$2,000, first year free.",
+      "feeSources": [
+        "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/key-fact-statement.pdf"
+      ],
+      "crediting": {
+        "basis": "block-carry",
+        "note": "HSBC credits whole RewardCash: $1 per full HK$250 per multiplier, worked out separately for the basic and each extra; the leftover spending carries to the next purchase.",
+        "sources": [
+          "https://www.hsbc.com.hk/zh-hk/help/faq/credit-cards/rewards/"
+        ]
+      },
+      "aliases": [
+        "HSBC EveryMile Credit Card",
+        "HSBC Every Mile",
+        "EveryMile",
+        "Every Mile",
+        "滙豐 EveryMile",
+        "匯豐 EveryMile"
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "billpay"
+          ],
+          "spend": 10000,
+          "per": "statement",
+          "pool": "hsbc-everymile-billpay",
+          "label": "HSBC online bill payment limit",
+          "note": "HSBC RewardCash terms cl. 7(d): RewardCash is awarded only on the first HK$10,000 of eligible online bill payments per card in each monthly statement cycle.",
+          "sources": [
+            "https://www.hsbc.com.hk/credit-cards/rewards/terms/"
+          ]
+        }
+      ],
+      "tips": [
+        {
+          "text": "Tap this card at the MTR gate. Tickets bought at a counter or in the MTR app earn 1%, not 2.5%.",
+          "when": {
+            "region": [
+              "hk"
+            ],
+            "merchant": [
+              "mtr",
+              "港鐵"
+            ],
+            "notMerchant": [
+              "airport express",
+              "機場快綫",
+              "機場快線",
+              "light rail",
+              "輕鐵",
+              "mtr bus",
+              "港鐵巴士",
+              "mtr mobile"
+            ]
+          }
         }
       ]
     },
@@ -6888,6 +7345,313 @@
           "https://av.sc.com/hk/content/docs/hk-promo-simply-cash-tnc-noc.pdf"
         ]
       }
+    },
+    {
+      "id": "amex-explorer",
+      "name": "Amex Explorer",
+      "issuer": "American Express",
+      "network": "Amex",
+      "unit": "AEP",
+      "fxFee": 0.02,
+      "hkdOverseasFee": 0,
+      "earn": [
+        {
+          "id": "ax-base",
+          "kind": "base",
+          "label": "Basic 3 points per HK$1",
+          "rate": 3,
+          "when": {},
+          "sources": [
+            "https://www.americanexpress.com/content/dam/amex/hk/ch/staticassets/pdf/cards/explorer-credit-card/MRTnC_CHI.pdf",
+            "https://www.americanexpress.com/zh-hk/campaigns/explorer-credit-card/welcome-offer/index.html",
+            "https://www.mrmiles.hk/ae-explorer/"
+          ],
+          "note": "HK$6 = 1 mile, in HK$ or foreign currency, with no cap and no registration."
+        },
+        {
+          "id": "ax-local",
+          "kind": "bonus",
+          "label": "Extra on HK$ spending 3 points per HK$1 (first HK$15,000 a quarter)",
+          "rate": 3,
+          "when": {
+            "currency": [
+              "hkd"
+            ]
+          },
+          "cap": {
+            "spend": 15000,
+            "per": "quarter",
+            "pool": "ax-local",
+            "label": "HK$ spending, 3 extra points"
+          },
+          "valid": {
+            "from": "2026-07-02",
+            "to": "2026-12-31"
+          },
+          "registration": "amex-local-2026",
+          "registerWhere": "Amex's website",
+          "sources": [
+            "https://www.americanexpress.com/content/dam/amex/hk/ch/staticassets/pdf/cards/explorer-credit-card/MRTnC_CHI.pdf",
+            "https://www.americanexpress.com/zh-hk/campaigns/explorer-credit-card/welcome-offer/index.html",
+            "https://www.mrmiles.hk/ae-explorer/"
+          ],
+          "note": "6 points per HK$1 in all, HK$3 = 1 mile. Terms cl. 18-24. Stored-value top-ups don't count."
+        },
+        {
+          "id": "ax-fx",
+          "kind": "bonus",
+          "label": "Extra in foreign currency 7.75 points per HK$1 (first HK$10,000 a quarter)",
+          "rate": 7.75,
+          "when": {
+            "currency": [
+              "fx"
+            ]
+          },
+          "cap": {
+            "spend": 10000,
+            "per": "quarter",
+            "pool": "ax-fx",
+            "label": "Foreign currency, 7.75 extra points"
+          },
+          "valid": {
+            "from": "2026-07-02",
+            "to": "2026-12-31"
+          },
+          "registration": "amex-fx-2026",
+          "registerWhere": "Amex's website",
+          "sources": [
+            "https://www.americanexpress.com/content/dam/amex/hk/ch/staticassets/pdf/cards/explorer-credit-card/MRTnC_CHI.pdf",
+            "https://www.americanexpress.com/zh-hk/campaigns/explorer-credit-card/welcome-offer/index.html",
+            "https://www.mrmiles.hk/ae-overseas/"
+          ],
+          "note": "10.75 points per HK$1 in all, about HK$1.68 = 1 mile, online or in person. Paid as 31 points per HK$4; the leftover carries over. Terms cl. 25-32."
+        },
+        {
+          "id": "ax-5x",
+          "kind": "bonus",
+          "label": "Extra at shops on Amex's list 2 points per HK$1 (first HK$45,000 a quarter)",
+          "rate": 2,
+          "when": {
+            "currency": [
+              "hkd"
+            ],
+            "any": [
+              {
+                "region": [
+                  "hk"
+                ],
+                "merchant": [
+                  "aeon",
+                  "永旺",
+                  "donki",
+                  "驚安",
+                  "fortress",
+                  "豐澤",
+                  "mannings",
+                  "萬寧",
+                  "parknshop",
+                  "百佳",
+                  "fusion",
+                  "taste",
+                  "=international",
+                  "international supermarket",
+                  "food le parc",
+                  "food parc",
+                  "great food hall",
+                  "watsons",
+                  "屈臣氏",
+                  "wellcome",
+                  "惠康",
+                  "market place",
+                  "3hreesixty",
+                  "oliver's",
+                  "yata",
+                  "一田"
+                ],
+                "notMerchant": [
+                  "watson's wine",
+                  "watsons wine"
+                ]
+              },
+              {
+                "channel": [
+                  "online"
+                ],
+                "merchant": [
+                  "amazon",
+                  "apple store",
+                  "app store",
+                  "apple tv",
+                  "icloud",
+                  "itunes",
+                  "netflix",
+                  "disney",
+                  "hktvmall",
+                  "iherb",
+                  "taobao",
+                  "淘寶",
+                  "foodpanda",
+                  "mcdonald's",
+                  "麥當勞",
+                  "watson's wine",
+                  "watsons wine",
+                  "amex insurance",
+                  "american express insurance"
+                ]
+              }
+            ]
+          },
+          "cap": {
+            "spend": 45000,
+            "per": "quarter",
+            "pool": "ax-5x",
+            "label": "Shops on Amex's list, 2 extra points"
+          },
+          "valid": {
+            "from": "2026-10-01",
+            "to": "2026-12-31"
+          },
+          "registration": "amex-5x-2026",
+          "registerWhere": "Amex's website",
+          "sources": [
+            "https://www.americanexpress.com/content/dam/amex/hk/ch/staticassets/pdf/cards/explorer-credit-card/MRTnC_CHI.pdf",
+            "https://www.mrmiles.hk/ae-explorer-promo/",
+            "https://www.5news.com.hk/amex-explorer-credit-card-rewards-2026-q4-update/"
+          ],
+          "note": "Supermarkets, Mannings, Watsons, Fortress, AEON, Donki and YATA from 1 Oct to 31 Dec 2026 (terms cl. 34). The online shops (HKTVmall, Taobao app, Netflix and others) run all year and come from Mr Miles; Amex's terms name only the shops. Adds to the extra 3 points: 8 in all on the first HK$15,000. Two card sites say so; the terms neither allow nor forbid it."
+        }
+      ],
+      "exclude": [
+        {
+          "category": [
+            "tax"
+          ],
+          "rate": 0,
+          "label": "Tax payments earn nothing"
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
+        },
+        {
+          "payment": [
+            "billpay"
+          ],
+          "rate": 0,
+          "label": "Bill payment through a bank can't be charged to this card"
+        },
+        {
+          "payment": [
+            "ewallet"
+          ],
+          "rate": 0,
+          "label": "PayMe, AlipayHK and WeChat Pay earn nothing"
+        },
+        {
+          "payment": [
+            "ewallet_topup"
+          ],
+          "wallet": [
+            "payme",
+            "alipay",
+            "wechat"
+          ],
+          "rate": 0,
+          "label": "PayMe, AlipayHK and WeChat Pay top-ups earn nothing"
+        },
+        {
+          "payment": [
+            "octopus",
+            "ewallet_topup"
+          ],
+          "rate": 0.5,
+          "label": "Octopus top-ups 0.5 points per HK$1"
+        },
+        {
+          "category": [
+            "bills"
+          ],
+          "rate": 0,
+          "label": "Bills treated as earning no points (gas and electricity are excluded; a phone or internet bill charged to the card may earn 3 points per HK$1)"
+        }
+      ],
+      "feeNote": "2% foreign currency. No fee found for HKD transactions abroad (Amex key facts statement for the Platinum card, and card sites; Explorer's own statement couldn't be opened). Annual fee HK$2,200, first year free.",
+      "feeSources": [
+        "https://www.americanexpress.com/content/dam/amex/hk/en/staticassets/pdf/The_Platinum_KFS.pdf",
+        "https://debitbaba.com/ae-explorer/",
+        "https://www.flyasia.co/2026/ae-explorer/"
+      ],
+      "crediting": {
+        "basis": "round-points",
+        "pointsPerUnit": 1,
+        "note": "Amex counts each purchase to the nearest HK$1. Extra points come within 15 working days, or within 90 days of the offer's end.",
+        "sources": [
+          "https://www.americanexpress.com/content/dam/amex/hk/ch/staticassets/pdf/cards/explorer-credit-card/MRTnC_CHI.pdf"
+        ]
+      },
+      "tips": [
+        {
+          "text": "Check that the shop takes Amex. Some shops take only Visa and Mastercard.",
+          "when": {
+            "notMerchant": [
+              "aeon",
+              "永旺",
+              "donki",
+              "驚安",
+              "fortress",
+              "豐澤",
+              "mannings",
+              "萬寧",
+              "parknshop",
+              "百佳",
+              "fusion",
+              "taste",
+              "=international",
+              "international supermarket",
+              "food le parc",
+              "food parc",
+              "great food hall",
+              "watsons",
+              "屈臣氏",
+              "wellcome",
+              "惠康",
+              "market place",
+              "3hreesixty",
+              "oliver's",
+              "yata",
+              "一田",
+              "amazon",
+              "apple store",
+              "app store",
+              "apple tv",
+              "icloud",
+              "itunes",
+              "netflix",
+              "disney",
+              "hktvmall",
+              "iherb",
+              "taobao",
+              "淘寶",
+              "foodpanda",
+              "mcdonald's",
+              "麥當勞"
+            ]
+          }
+        }
+      ],
+      "aliases": [
+        "American Express Explorer",
+        "American Express Explorer Credit Card",
+        "Amex Explorer Credit Card",
+        "AE Explorer",
+        "Amex Traveler Explorer",
+        "Amex Traveller Explorer",
+        "Explorer card",
+        "美國運通 Explorer"
+      ]
     }
   ],
   "fees": {
@@ -6900,7 +7664,8 @@
         "free": [
           "hsbc-red",
           "hsbc-vs",
-          "hsbc-premier"
+          "hsbc-premier",
+          "hsbc-everymile"
         ],
         "note": "PayMe charges 1.2% to top up, or to pay a friend, from a card that isn't HSBC's. Paying a shop is free.",
         "sources": [
@@ -6910,16 +7675,24 @@
       "alipay": {
         "label": "AlipayHK top-up fee",
         "rate": 0.025,
-        "cardRates": { "sc-cathay": 0.015, "sc-simply": 0.015 },
+        "cardRates": {
+          "sc-cathay": 0.015,
+          "sc-simply": 0.015
+        },
         "note": "AlipayHK charges 1.5% to top up from Bank of China, Standard Chartered and UnionPay cards issued in Hong Kong, and 2.5% from other credit cards. Its page doesn't name Hang Seng, so the 2.5% for other cards is used. Read 27 Dec 2026.",
-        "sources": ["https://www.alipayhk.com/zh/faq-shoppers/%E4%BB%98%E6%AC%BE%E6%89%8B%E7%BA%8C%E8%B2%BB/"]
+        "sources": [
+          "https://www.alipayhk.com/zh/faq-shoppers/%E4%BB%98%E6%AC%BE%E6%89%8B%E7%BA%8C%E8%B2%BB/"
+        ]
       },
       "wechat": {
         "label": "WeChat Pay top-up fee, at least",
         "rate": 0.015,
         "upTo": 0.025,
         "note": "WeChat Pay HK charges 1.5% to 2.5% by type of card (Consumer Council, May 2026). No source found says which card pays which, so the app takes off the lowest fee and says it can be more.",
-        "sources": ["https://topick.hket.com/article/4125934/", "https://www.stheadline.com/society/3569909/"]
+        "sources": [
+          "https://topick.hket.com/article/4125934/",
+          "https://www.stheadline.com/society/3569909/"
+        ]
       }
     },
     "networkSpread": {

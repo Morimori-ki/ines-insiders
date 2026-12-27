@@ -5,6 +5,7 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
 ## Her cards and data
 
 - **Cards:** HSBC Red (Mastercard) · HSBC Visa Signature (RYC 5X on 賞世界) · Citi PremierMiles (Mastercard) · Hang Seng CUHK card (Visa, confirmed by Ines on 9 Dec 2026).
+- **Asked for on 27 Dec 2026:** HSBC EveryMile (Visa) and Amex Explorer. The app knows both; she adds them in Wallet → + Add a card.
 - **Other cards the app knows** (for friends, or if she gets one): HSBC Premier, DBS Eminent Signature and Platinum, DBS Black World, Citi Rewards, Standard Chartered Cathay, Standard Chartered Simply Cash. They are not in her wallet. A missing wallet falls back to `defaultWallet` in `rules.json`, never to every card.
 - **Every card read against its T&C (26 Dec 2026):** DBS e-wallets and Octopus earn on the first HK$5,000 a calendar month, per cardholder (`spendLimits`); Eminent's 5% and 1% include e-wallets but not Octopus auto top-up; Citi Rewards' two bonuses share 113,400 extra points a statement (`cap.weight`); Hang Seng's +FUN Dollars terms exclude e-Banking bills and stored-value or e-wallet top-ups, but not Octopus auto top-up. Spending goals (`minStatementSpend`) count local spend and lift earlier foreign spend when crossed; DBS Black's runs by calendar month (`goalPer`). Hang Seng's 2.4% covers university tuition (CUHK included) only through e-Banking, 2.4% in all, capped at $200 a phase; by card it covers only the colleges, exam bodies and bookstores in clause 6 (`card.tips` points to e-Banking, or asks for the school's name). `src/parse.js` reads the school from the whole text and stores one name for it; schools outside clause 6, and courses at exam bodies, earn no 2.4%. `goalWhen` leaves patacas out of DBS Black's goal. Sources and open points: Card source tracker.
 - **DBS 2027 terms (read 26 Dec 2026):** Eminent and Black run on through 2027 with the same rates and caps, but need a new registration (`dbs-eminent-2027`, `dbs-black-2027`): from 17 Dec 2026, counting from 1 Jan if done by 31 Dec, otherwise from the next day. Pet shops, pet food and supplies, and vets join Eminent's 5%. From 1 Feb 2027 e-wallets count on the first HK$3,000 a month: for Eminent that covers all rewards; for Black only the goal and the extra miles, because the DBS$ scheme terms still say HK$5,000. A goal counts its own e-wallet limit even when Octopus has used up the basic one. The app shares Eminent's HK$3,000 across both Eminent cards and keeps it inside the DBS$ scheme's HK$5,000: cautious, the terms don't say. Eminent counts by posting date and Black by transaction date; the app uses the purchase date. "Top up Octopus with Apple Pay" is e-wallet spending, not Octopus auto top-up. `spendLimits` takes `valid`, `registration` and `rule` for this.
@@ -21,7 +22,7 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
   - `me/profile/tx/<id>`: one purchase, `{date, card, amount (HKD), currency: hkd|fx|dcc, fxCurrency, fxAmount, region: hk|overseas, channel: instore|online, category, merchant, payment: card|ewallet|ewallet_topup|octopus|billpay, mobile: true for Apple/Google/Samsung Pay, source}`. No `card` = paid another way (`cash`, `octopus_spend`, `ewallet`, `uk_chase`).
   - `me/profile/recon/<id>`: statement checks (predicted vs credited).
   - `config/rules`, `config/promos`, `config/fxrates`: the shared rule data. (`config/flags` is no longer shown: open source questions live in the [Card source tracker](https://claude.ai/artifact/386vggq6Lwz9XUT1jVefU7).) The page uses whichever is newer, this repo's copy or the database's.
-- **HK$ value of a reward (Ines, 26 Dec 2026):** each card counts at its own bank's cash rate (`units.*.cash`): RewardCash, DBS$, +FUN and CashBack $1 = HK$1, PremierMiles 205 points = HK$1, Citi Rewards 270 points = HK$1. Standard Chartered Cathay's miles have no cash rate: show miles, count HK$0 when ranking by cash, and never estimate a HK$ value (Ines: "don't make up stuff"). Never use one bank's rate for another.
+- **HK$ value of a reward (Ines, 26 Dec 2026):** each card counts at its own bank's cash rate (`units.*.cash`): RewardCash, DBS$, +FUN and CashBack $1 = HK$1, PremierMiles 205 points = HK$1, Citi Rewards 270 points = HK$1, Amex Explorer 300 points = HK$1. Standard Chartered Cathay's miles have no cash rate: show miles, count HK$0 when ranking by cash, and never estimate a HK$ value (Ines: "don't make up stuff"). Never use one bank's rate for another.
 - **Cash or miles:** ranking is by cash after fees unless `settings.rankBy` is `miles` (the switch under the answer). Miles view ranks by miles at the bank's own rate (`miles` in the cli output); HK$ offers and fees stay in HK$ and only break ties; a card that can't earn miles counts as 0.
 - **Points to miles and cash** differ by bank. They live in `units` in `rules.json`, each with its `sources`, `checked` date and where it comes from (`milesBasis`, `cashBasis`: `bank` = the bank's or Cathay's own words, `example` = worked out from a bank's example, `app` = read in the bank's own app by Ines, `blog` = a card site only, `absent` = the bank offers or publishes none). The [Card source tracker](https://claude.ai/artifact/386vggq6Lwz9XUT1jVefU7) is the readable record: rates, terms by card, and terms still missing. Change both together.
   - `mileFee` is a fee that grows with the miles (DBS Eminent, HK$100 per 5,000) and is taken off the value. `transferFee` is a flat fee per transfer (Citi, HK$200): shown, not taken off, because it depends on the batch.
@@ -113,6 +114,29 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 ## Agent Handoff Log (Claude ↔ Gemini)
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
+
+### 27 Dec 2026: Claude (HSBC EveryMile and Amex Explorer)
+
+**What:** two new cards, in both apps. **Why:** Agnes asked for them: how EveryMile works alone, with other HSBC cards in seasonal offers and with Travel Guru; how Amex points turn into cash and miles.
+
+| EveryMile | Rule | Source |
+|---|---|---|
+| Basic | 1% (HK$5 = 1 mile); 2.5% (HK$2) at listed coffee, transport, petrol, parking and travel shops in Hong Kong, no cap. MTR only at the gates | HSBC `emtnc` terms and product page |
+| Low rates | 0.4% at Hong Kong supermarkets, bills, insurance, rent, Octopus; nothing on tax and e-wallets | same terms, 2(c) and 3 |
+| Miles | $1 = 20 miles for RewardCash earned on this card only, so it has its own unit, `RCE`. Never merge it with `RC` (10 miles) | Broadway terms cl. 2, debitbaba |
+| Overseas offer | +1.5% after HK$12,000 a quarter, max $225, to 31 Dec 2026 | HSBC offer terms |
+| Travel Guru | Same +3/4/6% and one limit shared with other HSBC cards. HSBC pays it to the card with the most overseas spending that month (cl. 9(d)) | HSBC Travel Guru terms |
+| Winter Delight | Left out: it earns nothing and its spending doesn't count | Mr Miles and Siu C, quoting the terms |
+| Mannings, Broadway, SOGO, tax | In, with lower limits (`cardTerms` in `promos.json`; on tax, `cardTerms` on the requirement. Tax and SOGO add up across HSBC cards, and the card with the most sets the limit) | HSBC pages and terms; tax from Mr Miles |
+| Rewards of Your Choice | Not eligible | debitbaba |
+
+**Amex Explorer** (terms updated 1 Oct 2026): 3 points per HK$1. With registration, to 31 Dec 2026: +3 on HK$ spending (first HK$15,000 a quarter), +7.75 in foreign currency (first HK$10,000), +2 at listed shops (first HK$45,000). 18 points = 1 mile, free. 300 points = HK$1. 2% foreign currency fee. Octopus top-ups 0.5; tax, gas and electricity nothing.
+
+**Second review (Agnes asked for one):** an independent agent checked the facts, 20 hand-worked purchases and 1,500 random ones on the older cards (no change). It found the tax, SOGO, overseas-shop, Airport Express, Watson's Wine and typed-name errors, all fixed here.
+
+**Engine:** `per: "quarter"`; `region` and `wallet` on exclusions; `cardTerms` for one card's own limits in a shared offer; `promoStatus` hides requirements for cards you don't hold.
+
+**Open (`claude`):** 2027 terms for all of the above (EveryMile overseas, all three Amex offers); whether Klook, KKday, TurboJET and Caltex still earn 2.5% (HSBC's list, code 04/25, doesn't name them; hongkongcard.com, Mr Miles and FlyAsia do); the current EveryMile terms (the copy read covers Jan to Jun 2026; the product page still shows the same rates); whether Amex's +2 and +3 add up (two card sites say yes, the terms are silent); Explorer's own fee sheet (the 2% comes from the Platinum one and card sites).
 
 ### 27 Dec 2026: Claude (Ines' own app is "Moolah - Me")
 

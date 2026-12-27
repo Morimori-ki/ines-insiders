@@ -129,3 +129,4 @@ Short rows (name, how it's counted, result) replace the bullet paragraphs. Stand
 - Notes above "How this is worked out" are one bold line, one quieter line, then rows of amounts. "Paid with something else" replaces "Paid another way". Payment lists run A to Z. A hotel meal shows "Hotel restaurants don't count as dining". UX review: project files `ux-design/reviews/finance-notes-2026-12-27/`.
 - Alipay and WeChat Pay top-ups now take off the wallet's own fee, and the answer suggests FPS when every card loses money.
 - The notes box is about the recommended card only. Another card is named only when registering, or paying tuition its way, would beat the pick.
+- HSBC EveryMile and Amex Explorer added (rules `2026-12-27d`, offers `2026-12-27c`). When two sign-ups add up on one purchase, the note names both. Offers show a card's own limits, and only the rows for cards you hold. UX review: project files `ux-design/reviews/finance-new-cards-2026-12-27/`.
