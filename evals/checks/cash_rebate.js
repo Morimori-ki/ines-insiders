@@ -436,7 +436,7 @@ check("share: totals", "her part, never more than the amount", P.myShare({ amoun
 }
 {
   const fs = require("fs"), path = require("path"), app = (d) => fs.readFileSync(path.join(__dirname, "..", "..", "docs", d, "index.html"), "utf8");
-  check("share: apps", "on in her own app, off in the friends' app", app("cash-rebate").includes("const SHARE = true;") && app("friends").includes("const SHARE = false;"));
+  check("share: apps", "on in both apps", ["cash-rebate", "friends"].every((d) => app(d).includes("const SHARE = true;")));
 
 }
 

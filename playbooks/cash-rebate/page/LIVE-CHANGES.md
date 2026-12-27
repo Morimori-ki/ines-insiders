@@ -8,7 +8,7 @@ Each offer is one row that opens on tap. Registered offers show what's left to s
 
 ## 27 Dec 2026: your share of a payment
 
-"Your share" in Edit details, and in a logged entry's form, says how much of a payment is Ines' own spending: an amount box with "Split by" under it. The month counts that share; cards and offers count the full amount. "Paid for others" lists the rest. Not yet on the Claude page: publish after the pull request merges.
+"Your share" in Edit details, and in a logged entry's form, says how much of a payment is Ines' own spending: an amount box with "Split by" under it. The month counts that share; cards and offers count the full amount. "Paid for others" lists the rest. In the friends' app too, since later the same day. Not yet on the Claude page: publish after the pull request merges.
 
 ## 27 Dec 2026: backup buttons the same height
 
