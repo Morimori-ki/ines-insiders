@@ -330,7 +330,31 @@
   // Her own part of a saved purchase, in HK$. No `share` = all of it. A refund's share is negative, like its amount.
   const myShare = (t) => { const a = t.amount || 0; return typeof t.share !== "number" ? a : a > 0 ? Math.min(a, Math.max(0, t.share)) : Math.max(a, Math.min(0, t.share)); };
 
-  const api = { quickParse, dateIn, shareIn, myShare, APPROX };
+  const HEADS = /^\s*(people|persons?|ppl|pax|friends|個人|个人|人|位)(?![a-z])/i, CUR_NEXT = /^\s*(won|yen|jpy|krw|usd|twd|ntd|thb|baht|sgd|aud|cad|nzd|euros?|eur|gbp|mop|rmb|cny)(?![a-z])/i;
+  // The amount in one item of the log: a $-marked number if there is one, otherwise the last stand-alone number ("7-11 23" → 23).
+  function itemAmount(seg) {
+    const re = /(hk\$|\$|hkd\s?)?(\d{1,3}(?:,\d{3})+|\d+)(\.\d{1,2})?(\s?(?:蚊|元|hkd|dollars?|bucks))?/gi;
+    const found = []; let m;
+    while ((m = re.exec(seg))) {
+      const s = m.index, e = s + m[0].length, before = seg[s - 1] || "", after = seg[e] || "", after2 = seg[e + 1] || "";
+      if (/[\d.\-\/:]/.test(before) && !m[1]) continue;
+      if (/[\-\/:]/.test(after) && /\d/.test(after2)) continue;
+      if (/[a-z]/i.test(after) && !m[4] && !/^(won|yen|jpy|krw|usd|twd|ntd|thb|baht|sgd|aud|cad|nzd|eur|gbp|mop|rmb|cny)(?![a-z])/i.test(seg.slice(e))) continue; // "30000won", "100usd"
+      found.push({ s, e, v: parseFloat(m[2].replace(/,/g, "") + (m[3] || "")), marked: !!(m[1] || m[4]) });
+    }
+    if (!found.length) return null;
+    // "buffet 1200 paid for 3", "dinner 1200 for 4", "buffet 1200 3人": how many people, when another number can be the price
+    const price = (g, min) => g.v > min && !/\b(bus|route|flight|room|gate|line|no\.?|table)\s*$/i.test(seg.slice(0, g.s));
+    const heads = (f) => { if (f.marked || f.v > 20 || f.v % 1) return false;
+      const sure = /\bpaid for\s*$/i.test(seg.slice(0, f.s)) || HEADS.test(seg.slice(f.e));
+      return (sure || /\bfor\s*$/i.test(seg.slice(0, f.s)) && !CUR_NEXT.test(seg.slice(f.e))) && found.some((g) => g !== f && price(g, sure ? f.v : f.v * 5)); };
+    const sums = found.filter((f) => !heads(f));
+    const pick = sums.filter((f) => f.marked).pop() || sums[sums.length - 1];
+    if (!(pick.v > 0)) return null;
+    return { amount: Math.round(pick.v * 100) / 100, rest: seg.slice(0, pick.s) + " " + seg.slice(pick.e) };
+  }
+
+  const api = { quickParse, dateIn, shareIn, itemAmount, myShare, APPROX };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuickParse = api;
 })(typeof window !== "undefined" ? window : globalThis);
