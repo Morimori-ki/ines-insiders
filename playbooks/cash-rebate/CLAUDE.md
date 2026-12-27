@@ -117,7 +117,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 ### 27 Dec 2026 — Gemini (Raw-PDF verification & 7 fixes for PR #36: HSBC EveryMile & Amex Explorer)
 
-**Context:** Agnes asked Gemini to independently verify PR #36 (HSBC EveryMile + Amex Explorer) against the **raw official bank T&C PDFs**, settle Claude's 8 open items on PR #36, and fix all confirmed bugs after PR #39/#40 merged. Built cleanly on `main` (`53c0d0c`) with **1,241/1,241 checks passing** (`rules.json` `2026-12-27e`, `promos.json` `2026-12-27f`).
+**Context:** Agnes asked Gemini to independently verify PR #36 (HSBC EveryMile + Amex Explorer) against the **raw official bank T&C PDFs**, settle Claude's 8 open items on PR #36, and fix all confirmed bugs cleanly on top of `main` (rebased onto PR #41, `77480de`) with **1,259/1,259 checks passing** (`rules.json` `2026-12-27e`, `promos.json` `2026-12-27f`).
 
 **All 8 of Claude's PR #36 open items — settled verbatim against raw PDFs:**
 1. **EveryMile Reward Scheme (`everymile-rewards-scheme-travel-benefits.pdf`, 1 Jul–31 Dec 2026):** Confirmed 2.5% Everyday Spend (uncapped), 1% Local/Overseas, 0.4% HK supermarkets/bills/insurance/rent/Octopus (including non-AAVS Octopus top-ups, Cl. 2(c)), 0% tax & non-Octopus e-wallet/SVF reloads (Cl. 3(iv)), not eligible for RYC (General Cl. 3). Live RewardCash Terms Cl. 49 confirms `$1 RC = 20 miles` applies only to EveryMile-earned RC (transfers into EveryMile are blocked).
@@ -173,6 +173,12 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **Open:** pull request #37 (Supermarket) changes the same built files, so whoever merges second reruns `page/embed.js` and `app/build.js`. The Claude page isn't republished yet.
 
+### 27 Dec 2026: Claude (how many people isn't the price)
+
+**What:** "buffet 1200 paid for 3 hsbc red" and "dinner 1200 for 4 hsbc red" log HK$1,200. They logged HK$3 and HK$4, because the log takes the last number. `itemAmount` in `src/parse.js` (moved from the page's `exAmount`, so evals reach it) skips a whole number up to 20 after "for" or beside "people", "pax" or 人, only when another number can be the price. After a plain "for", that number must be more than 5 times bigger, and not a bus, room or flight number: "2 coffees for 9" is still HK$9, "bus 970 for 12" is HK$12.
+
+**Do not revert:** "paid for 3" doesn't set a share. It may mean a treat, and a wrong guess quietly lowers spending. "split 3" does. **Why:** found in the UX review of "Your share" for friends.
+
 ### 27 Dec 2026: Claude (your share of a payment, in both apps)
 
 **What:** a purchase can say how much of it is her own spending. "Your share" is the last field in Edit details and is in an entry's edit form: one HK$ box that starts as the whole bill, with "Split by − 1 +" under it. A typed amount turns Split by grey; emptying the box brings it back; 0 means none of it is hers. Or type it: "dinner 800 split 3", "family dinner 7000 my share 2500", "concert 900 not mine", 「晚飯 800 三個人夾」. The month's total, wheel and "Paid with" add up her share. "Paid for others" lists the rest. **Why:** Agnes: "build a feature that allows me to mark whether the spend contributes to my money spending", with a HK$7,000 family bill of which she pays HK$2,500, and the HK$7,000 still counting for the card.
@@ -185,7 +191,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **Open edit form (both apps):** when the log is drawn again, `renderExpenses` puts the open form back with what was typed (`exForm`). Before, a purchase synced from another device reset the name and amount but not the share, and Save mixed them.
 
-**Friends' app:** on since 27 Dec 2026. It began as a test in Agnes' own app; the same day she asked: "Also merge the split PR into the friends app too". `build.js` no longer switches `SHARE` off, and an eval checks it is on in both apps. Friends' purchases with a share are saved and backed up like any other. Its UX review led to five fixes in both apps: a minus amount with a share phrase ("dinner -600 split 3") asks for the amount instead of logging HK$3; the "too much" error stays after a tap on Save; the box starts with "Paying for others too? Enter only your part."; the month's "Paid with" reads "Your spending by card or wallet" once something is shared, because it adds up shares; no "Your card still earns" without a card. **Open, from before:** "buffet 1200 paid for 3 hsbc red" logs HK$3; "refund brunch 450" logs as spending.
+**Friends' app:** on since 27 Dec 2026. It began as a test in Agnes' own app; the same day she asked: "Also merge the split PR into the friends app too". `build.js` no longer switches `SHARE` off, and an eval checks it is on in both apps. Friends' purchases with a share are saved and backed up like any other. Its UX review led to five fixes in both apps: a minus amount with a share phrase ("dinner -600 split 3") asks for the amount instead of logging HK$3; the "too much" error stays after a tap on Save; the box starts with "Paying for others too? Enter only your part."; the month's "Paid with" reads "Your spending by card or wallet" once something is shared, because it adds up shares; no "Your card still earns" without a card. **Open, from before:** "refund brunch 450" logs as spending.
 
 **Not built:** who owes her and whether they paid back.
 

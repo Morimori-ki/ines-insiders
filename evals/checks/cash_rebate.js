@@ -424,6 +424,10 @@ for (const [text, share, rest] of [["dinner 800 split 3", { of: 3 }, "dinner 800
   const r = P.shareIn(text, (end) => / hsbc red$/.test(end));
   check("share: " + text, "share and what's left", JSON.stringify(r.share) === JSON.stringify(share) && r.rest === rest, JSON.stringify(r));
 }
+// How many people isn't the price (27 Dec 2026): "buffet 1200 paid for 3 hsbc red" logged HK$3
+for (const [text, want] of [["buffet 1200 paid for 3 hsbc red", 1200], ["dinner 1200 for 4", 1200], ["dinner for 4 1200", 1200], ["buffet 1200 for 3 people", 1200], ["buffet 1200 4 pax", 1200], ["自助餐 1200 3人", 1200], ["dinner $1200 for 4", 1200], ["lunch 88.5 for 2", 88.5],
+  ["2 coffees for 9", 9], ["bus 970 for 12", 12], ["taxi for 45", 45], ["dinner for 4", 4], ["3 beers for 15", 15], ["7-11 23", 23], ["snacks 30 for $12", 12], ["2 tickets for 18 usd", 18], ["dinner -600", null], ["paid for 3", 3]])
+  check("people: " + text, "the price, not the head count", ((P.itemAmount(text) || {}).amount || null) === want, JSON.stringify(P.itemAmount(text)));
 check("share: totals", "her part, never more than the amount", P.myShare({ amount: 7000, share: 2500 }) === 2500 && P.myShare({ amount: 900, share: 0 }) === 0 && P.myShare({ amount: 420 }) === 420 && P.myShare({ amount: 100, share: 250 }) === 100 && P.myShare({ amount: -80 }) === -80 && P.myShare({ amount: -80, share: -40 }) === -40);
 {
   const wallet = ["hsbc-red", "hsbc-vs", "citi-pm", "hs-cuhk"], regs = {}; for (const o of promos.promos) regs[o.id] = "2026-12-01";
