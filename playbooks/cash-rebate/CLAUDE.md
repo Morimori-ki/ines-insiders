@@ -115,6 +115,12 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 27 Dec 2026: Claude ("Groceries" renamed "Supermarket")
+
+**What:** the log's category menu and the spending chart say "Supermarket", as Edit details already did. **Why:** Agnes: "i cant see supermarket as a category in the app". It was there, under another name. Only the label changed: the saved value was already `supermarket`, so old entries and card rates are untouched. **Do not revert:** one name on every screen; a check in the evals holds it.
+
+**Also:** "watson", "watson's" and "watson wine" are now read as the shop (`src/parse.js`); only "watsons" was, so the others lost HSBC's Watsons bonus. "Dr Watson" and "dinner with Watson" stay out.
+
 ### 27 Dec 2026: Claude (HSBC EveryMile and Amex Explorer)
 
 **What:** two new cards, in both apps. **Why:** Agnes asked for them: how EveryMile works alone, with other HSBC cards in seasonal offers and with Travel Guru; how Amex points turn into cash and miles.
