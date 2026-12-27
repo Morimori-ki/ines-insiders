@@ -49,7 +49,7 @@
     [/xiaomi|小米/i, "Xiaomi", "shopping"], [/sogo|崇光/i, "SOGO", "shopping"],
     [/k11 ?musea/i, "K11 MUSEA", "shopping"], [/k11 ?art ?mall/i, "K11 Art Mall", "shopping"], [/k11/i, "K11", "shopping"],
     [/sportshouse|運動家|运动家/i, "Sportshouse", "shopping"], [/24\/7 ?fitness/i, "24/7 Fitness", "shopping"],
-    [/\b1[o0]1[o0]\b/i, "1O1O"], [/\b3hk\b|3香港|3supreme/i, "3HK"],
+    [/\b1[o0]1[o0]\b/i, "1O1O"], [/\b3hk\b|3香港|3supreme/i, "3HK"], [/\bcsl\b/i, "csl"], [/smartone|數碼通/i, "SmarTone"], [/netvigator|網上行/i, "Netvigator"], [/hkbn|香港寬頻/i, "HKBN"],
     [/citi ?payall|\bpayall\b/i, "Citi PayAll", "payall", "online"],
     [/\baia\b|友邦/i, "AIA", "insurance"], [/prudential|保誠/i, "Prudential", "insurance"], [/manulife|宏利/i, "Manulife", "insurance"],
     [/\bbupa\b|保柏/i, "Bupa", "insurance"], [/bowtie|保泰/i, "Bowtie", "insurance"], [/hsbc life|[滙匯]豐人壽/i, "HSBC Life", "insurance"],
@@ -59,6 +59,8 @@
     [/^(?!.*(groom|boarding|\bspas?\b|salon|training|sitt|day ?care|hotel|funeral|burial|cremat|memorial|insur|shop boys|美容|水[療疗]|寄[養养]|酒店|[訓训][練练]|日托|火化|殯|殡|[紀纪]念|善[終终後后]|沙[龍龙]|保[險险]|小精靈)).*(\bpets? ?(shop|store|suppl(y|ies)|clothes|toys?)s?\b|[寵宠]物(店|超市|用品))/i, "Pet shop", "shopping"],
     [/^(?!.*(groom|boarding|\bspas?\b|salon|training|sitt|day ?care|hotel|funeral|burial|cremat|memorial|insur|shop boys|美容|水[療疗]|寄[養养]|酒店|[訓训][練练]|日托|火化|殯|殡|[紀纪]念|善[終终後后]|沙[龍龙]|保[險险]|小精靈)).*(\b(pet|dog|cat) ?(food|treats?|litter)\b|[寵宠]物(糧|粮|食品)|[貓猫狗][糧粮砂])/i, "Pet food", "shopping"],
     [/\bclp\b|中電/i, "CLP", "bills"], [/hk ?electric|港燈/i, "HK Electric", "bills"], [/towngas|煤氣/i, "Towngas", "bills"],
+    [/\belectricity\b|電費/i, "Electricity", "bills"], [/\bgas bill\b/i, "Gas", "bills"],
+    [/\btaxis?\b|的士/i, "Taxi", "travel"],
   ];
 
   // Hong Kong restaurant chains (traditional and simplified spellings), all dining
