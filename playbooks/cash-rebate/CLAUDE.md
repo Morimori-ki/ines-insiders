@@ -118,7 +118,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 ### 27 Dec 2026: Claude (Offers with a tracker, and every word reviewed)
 
 **What:**
-- **Offers page** (`renderOffers`): one row per offer that opens on tap. A registered offer shows the next step ("HK$3,900 more by 31 Dec gets you $400 +FUN Dollars"), a bar and how many targets are reached. An unregistered one shows the date and the benefit; three show, sorted by deadline, then "Show N more". The rest (targets, what counts, where to register, terms) is inside.
+- **Offers page** (`renderOffers`): one row per offer that opens on tap, with the bank and date above the name (Agnes: "I wonder if the bank name should come at the top instead of in the second row?"). A registered offer shows the next step ("HK$3,900 more by 31 Dec gets you $400 +FUN Dollars"), a bar and how many targets are reached. An unregistered one shows the date and the benefit; three show, sorted by deadline, then "Show N more". The rest (targets, what counts, where to register, terms) is inside.
 - **Offer words** live in `data/promos.json`: `page` (name, get, notes) on every offer and `say` (goal, get, more, opens, of, once, steps) on each requirement. The evals fail if a new offer has no `page.name` or its targets have no `say`.
 - **Shop offers are tracked too:** `shopSpent()` in `engine.js` uses the same purchase filter as the ranking. That filter now also skips `notMerchant`, so an earlier Broadway Cinema ticket no longer counts toward the Broadway offer.
 - **Words:** Pay, Wallet, forms, errors, sign-up and account, checked against `ux-design/guide/writing.md`. System errors are now next steps (`fix()` in `host.js`; the raw error goes to the console).
