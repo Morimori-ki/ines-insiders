@@ -136,7 +136,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **Engine:** `per: "quarter"`; `region` and `wallet` on exclusions; `cardTerms` for one card's own limits in a shared offer; `promoStatus` hides requirements for cards you don't hold.
 
-**Open (`claude`):** 2027 terms for all of the above (EveryMile overseas, all three Amex offers); whether Klook, KKday, TurboJET and Caltex still earn 2.5% (HSBC's list, code 04/25, doesn't name them; hongkongcard.com, Mr Miles and FlyAsia do); the current EveryMile terms (the copy read covers Jan to Jun 2026; the product page still shows the same rates); whether Amex's +2 and +3 add up (two card sites say yes, the terms are silent); Explorer's own fee sheet (the 2% comes from the Platinum one and card sites).
+**Open (`claude`):** 2027 terms for all of the above (EveryMile overseas, all three Amex offers); whether Klook, KKday, TurboJET and Caltex still earn 2.5% (HSBC's list, code 04/25, doesn't name them; hongkongcard.com, Mr Miles and FlyAsia do); the current EveryMile terms (the copy read covers Jan to Jun 2026; the product page still shows the same rates); whether Amex's +2 and +3 add up (two card sites say yes, the terms are silent); Explorer's own fee sheet (the 2% comes from the Platinum one and card sites); whether Amex phone bills earn points (shown as 0); EveryMile's lower tax tiers (Mr Miles only, HSBC's terms couldn't be opened); its Mannings and K11 terms (the PDFs had no readable text). Agnes is asking Gemini to double-check these: the list with links is in the comments on PR 36.
 
 ### 27 Dec 2026: Claude (Ines' own app is "Moolah - Me")
 
