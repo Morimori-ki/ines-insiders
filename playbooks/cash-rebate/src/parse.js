@@ -172,6 +172,31 @@
     return { date: iso, rest: (t.slice(0, m.index) + " " + t.slice(m.index + m[0].length)).replace(/\s+/g, " ").trim() };
   }
 
+  // A shop name with a slip in it ("Uniqlue"): the known name it is closest to, or null. The page asks; it never changes the name by itself.
+  // One slip in short names, two from seven letters when the first three agree. Names of four letters or fewer are too easy to mix up.
+  const NAMES = [...MERCHANTS, ...DINING_CHAINS].filter(([re, name]) => !SHARED_NAMES.has(name) && !/[/]|^Pet /.test(name)).map(([re, name]) => ({ re, name: name.replace(/[^\x00-\u024f]+/g, "").trim() }))
+    .filter((x) => x.re.test(x.name)).map((x) => Object.assign(x, { key: plainName(x.name) })).filter((x) => x.key.length > 4);
+  function plainName(s) { return s.normalize("NFD").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function slips(a, b) { // letters added, dropped, changed or swapped with the next one
+    const d = [...Array(a.length + 1)].map((x, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+  function nearName(typed) {
+    const words = String(typed || "").split(/\s+/), k = plainName(words.join(""));
+    if (k.length < 5 || words.length > 3) return null;
+    let best = null;
+    for (const x of NAMES) {
+      const n = slips(k, x.key), most = Math.max(k.length, x.key.length) > 6 && k.slice(0, 3) === x.key.slice(0, 3) ? 2 : 1;
+      if (n && n <= most && k[0] === x.key[0] && (!best || n < best.n)) best = { n, name: x.name };
+    }
+    return best && best.name;
+  }
+
   function quickParse(text) {
     let t = String(text || "");
     const out = { found: [] };
@@ -220,7 +245,7 @@
     // a name nothing above knows: keep it as the merchant, and call it dining if it reads like a restaurant
     if (!out.merchant) {
       const rest = t.replace(NOISE, " ").replace(/\s+/g, " ").trim();
-      if (rest.length >= 2 && !out.category) { out.merchant = rest.slice(0, 40); out.merchantGuess = true; }
+      if (rest.length >= 2 && !out.category) { out.merchant = rest.slice(0, 40); out.merchantGuess = true; const near = nearName(rest); if (near) out.near = near; }
     }
     if (!out.merchant && school && out.payment === "billpay") out.merchant = school.name; // a school's bill that may be tuition: the card's note asks
     // the school's name decides the Hang Seng tuition rate, so keep it

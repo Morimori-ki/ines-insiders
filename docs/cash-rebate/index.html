@@ -527,6 +527,10 @@ html details.more>summary,.offer details summary,details.od summary{color:var(--
 .tip>strong{display:block;font-weight:700;line-height:1.35}.tip .sub{display:block;font-size:14px;line-height:1.45;color:var(--mute);margin-top:2px}.ground .tip{--mute:light-dark(#44624f,#b3c9b6);--line:light-dark(#c3d6b6,#365443)}.tip .bd{margin-top:8px}.tip .bd tr:first-child td{border-top:1px solid var(--line)}.tip .bd tr:last-child td{border-bottom:0;padding-bottom:0}.tip .bd td.r{font-weight:700}
 /* notes that follow each other share one box */
 .tip:has(+.tip){border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:4px}.tip+.tip{margin-top:0;border-top-left-radius:0;border-top-right-radius:0;padding-top:4px}
+.goal .pbar{display:block;margin:8px 0 4px;height:6px;border-radius:3px;background:var(--line)}.goal .pbar i{height:100%;margin:0;border-radius:3px}.ans .earn .orm.na{font-size:16px;font-weight:500}
+/* best without the offer: the first of the other cards, larger (Agnes, 27 Dec 2026) */
+html .others>p{margin-bottom:8px}html details.other.plan>summary{padding:10px 0;align-items:flex-start}.plan summary b{display:block;font-size:18px;font-weight:700;line-height:1.25}.plan .val{flex:none}.plan .why{display:block;font-size:14px;line-height:1.35;margin-top:2px}@media(max-width:360px){.plan summary b{font-size:16px}}
+.near{margin:0}.sum .near button{font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:0 2px}
 .ans details.more{margin-top:4px}html .ans details.more>summary{display:flex;justify-content:center}
 .ans details.more[open]{background:var(--card);border-radius:18px;padding:4px 16px 12px;margin-top:10px;--mute:light-dark(#44624f,#b3c9b6);--line:light-dark(#c3d6b6,#365443);--amber:light-dark(#8a4400,#f3be78)}
 .bd td{font-size:15px;border-bottom-color:var(--line)}.bd tr.sub td,.bd tr.tot td{border-color:var(--line);font-weight:700}
@@ -2051,6 +2055,31 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     return { date: iso, rest: (t.slice(0, m.index) + " " + t.slice(m.index + m[0].length)).replace(/\s+/g, " ").trim() };
   }
 
+  // A shop name with a slip in it ("Uniqlue"): the known name it is closest to, or null. The page asks; it never changes the name by itself.
+  // One slip in short names, two from seven letters when the first three agree. Names of four letters or fewer are too easy to mix up.
+  const NAMES = [...MERCHANTS, ...DINING_CHAINS].filter(([re, name]) => !SHARED_NAMES.has(name) && !/[/]|^Pet /.test(name)).map(([re, name]) => ({ re, name: name.replace(/[^\x00-\u024f]+/g, "").trim() }))
+    .filter((x) => x.re.test(x.name)).map((x) => Object.assign(x, { key: plainName(x.name) })).filter((x) => x.key.length > 4);
+  function plainName(s) { return s.normalize("NFD").toLowerCase().replace(/[^a-z0-9]/g, ""); }
+  function slips(a, b) { // letters added, dropped, changed or swapped with the next one
+    const d = [...Array(a.length + 1)].map((x, i) => [i]);
+    for (let j = 1; j <= b.length; j++) d[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[a.length][b.length];
+  }
+  function nearName(typed) {
+    const words = String(typed || "").split(/\s+/), k = plainName(words.join(""));
+    if (k.length < 5 || words.length > 3) return null;
+    let best = null;
+    for (const x of NAMES) {
+      const n = slips(k, x.key), most = Math.max(k.length, x.key.length) > 6 && k.slice(0, 3) === x.key.slice(0, 3) ? 2 : 1;
+      if (n && n <= most && k[0] === x.key[0] && (!best || n < best.n)) best = { n, name: x.name };
+    }
+    return best && best.name;
+  }
+
   function quickParse(text) {
     let t = String(text || "");
     const out = { found: [] };
@@ -2099,7 +2128,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     // a name nothing above knows: keep it as the merchant, and call it dining if it reads like a restaurant
     if (!out.merchant) {
       const rest = t.replace(NOISE, " ").replace(/\s+/g, " ").trim();
-      if (rest.length >= 2 && !out.category) { out.merchant = rest.slice(0, 40); out.merchantGuess = true; }
+      if (rest.length >= 2 && !out.category) { out.merchant = rest.slice(0, 40); out.merchantGuess = true; const near = nearName(rest); if (near) out.near = near; }
     }
     if (!out.merchant && school && out.payment === "billpay") out.merchant = school.name; // a school's bill that may be tuition: the card's note asks
     // the school's name decides the Hang Seng tuition rate, so keep it
@@ -2406,6 +2435,12 @@ function shareLine(w, amount) { const r = whoseRead(w, amount); return r.err ? '
 
 // One input, two jobs. No payment in the text: compare the cards. A card, cash, Octopus or a wallet in the text: it's
 // already paid, so log it (Agnes, 25 Dec 2026).
+let nearFrom = "";
+$("#sum").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-near]"); if (!b) return;
+  const f = $("#fText"), at = nearFrom.split(" ").map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+");
+  f.value = f.value.replace(new RegExp(at), () => b.dataset.near); readText(); $("#sum [data-det]").focus({ preventScroll: true }); // not the text box: that would open the phone keyboard over the answer
+});
 let mode = "idle"; // "idle" | "compare" | "log"
 function readText() {
   const text = $("#fText").value;
@@ -2414,7 +2449,8 @@ function readText() {
   mode = !text.trim() ? "idle" : exSaid ? "log" : "compare";
   $("#howTo").hidden = mode !== "idle";
   if (mode === "compare") {
-    const r = quickRead(text);
+    const r = quickRead(text), typed = r.merchant;
+    near = r.near && !r.category ? r.near : ""; nearFrom = typed;
     if (!r.date && exDate !== today()) r.date = exDate; // "yesterday"
     applyParse(r, "quick");
     if (r.regionGuess && !isList()) $("#parseMsg").textContent = r.merchant + " can bill from Hong Kong or abroad. If the line on your statement ends in HK, add \u201chk\u201d: then it counts as local spend, with no overseas fee.";
@@ -2459,6 +2495,7 @@ function lookUpName(text, r) {
 
 const CATN = { dining: "Dining", hoteldining: "Hotel restaurant", supermarket: "Supermarket", shopping: "Shopping", travel: "Travel", tuition: "Tuition", bills: "Bills", tax: "Tax", other: "No category" };
 const PAYN = { card: "Card / Apple Pay", ewallet: "Alipay / WeChat / PayMe", ewallet_topup: "E-wallet top-up", octopus: "Octopus top-up", billpay: "Bank bill payment" };
+let near = ""; // a known shop the typed name is close to
 function renderSum() {
   const p = purchase(), box = $("#sum");
   $("#det").hidden = !$("#fText").value.trim() && !p.amount;
@@ -2468,6 +2505,7 @@ function renderSum() {
   const fxTxt = p.currency === "fx" && fxInfo.amount ? (p.fxCurrency || "") + " " + fxInfo.amount.toLocaleString() + (fxInfo.approx ? " ≈ " + amtTxt + " (approx. rate)" : " = " + amtTxt) : amtTxt;
   // Show only the amount (with the conversion); every other field is in Edit details.
   box.innerHTML = '<p class="sumamt">' + (p.amount ? esc(fxTxt) + (p.currency === "dcc" ? " · charged in HK$ abroad" : "") : '<span class="mute">Amount not found</span>') + '<button type="button" class="chk" data-det="1">' + ($("#det").open ? "Hide details" : "Edit details") + "</button></p>" + (SHARE && p.amount && !$("#det").open ? shareLine(whoseNow(p), p.amount) : "") +
+    (near && p.amount && !isList() ? '<p class="small near">Did you mean <button type="button" data-near="' + esc(near) + '">' + esc(near) + "</button>?</p>" : "") +
     (p.amount && sample && profile.wallet.length ? '<p class="sumv"><button type="submit" class="chk" title="Have Claude double-check the details">Validate</button></p>' : "");
 }
 $("#sum").addEventListener("click", (e) => {
@@ -2731,7 +2769,7 @@ function renderLedger() {
   const hasTfee = w.units > 0 && !!(RULES.units[w.unit] || {}).transferFee, feeTxt = w.fee ? (p.payment === "ewallet_topup" ? "Top-up fee: " : p.currency === "fx" ? "Foreign currency fee: " : "Fee for paying in HK$ abroad: ") + money(w.fee) : "";
   const discW = w.lines.reduce((s, l) => s + (l.hkd || 0), 0) + tgMine.reduce((s, t) => s + (tMiles(t) ? 0 : t.gain.value), 0); // offers paid in HK$
   const orMiles = !w.units && !tgMine.length ? "No rewards on this" : MW ? [cashW ? "or " + money(w.units * cashW + tgMine.reduce((s, t) => s + (tMiles(t) ? t.gain.value : 0), 0)) + " cash" + (tgIf.some((t) => tMiles(t)) ? "*" : "") : "Can’t be turned into cash", discW > 0.004 ? "plus " + money(discW) + " from offers" : ""].filter(Boolean).join(" · ") :
-    pmW ? "or " + nf(wMiles) + " Asia Miles" + (hasTfee ? "*" : "") : M ? "No miles on any of your cards for this" : "Can’t be turned into miles";
+    pmW ? "or " + nf(wMiles) + " Asia Miles" + (hasTfee ? "*" : "") : M ? "No miles on any of your cards for this" : "Miles not applicable";
   const sureFor = (r) => bestPer(tgFor0(r).filter(tSure)); // what is certain, even when a higher tier is still open
   const sureS = score(w, sureFor(w)), topS = score(w, tgMine);
   const tshort = (t) => tname(t).split(":")[0].trim();
@@ -2742,7 +2780,6 @@ function renderLedger() {
   const tip = (title, sub, rows) => '<div class="tip"><strong>' + title + "</strong>" + (sub ? '<span class="sub">' + sub + "</span>" : "") + (rows ? '<table class="bd"><tbody>' + rows.map(([l, d, x]) => "<tr><td>" + l + (d ? '<span class="sub">' + d + "</span>" : "") + '</td><td class="r num">' + x + "</td></tr>").join("") + "</tbody></table>" : "") + "</div>";
   const tipText = (t) => { const m = t.match(/^(.+?[.?])\s+(.+)$/) || [t, t, ""]; return tip(esc(m[1].replace(/\.$/, "")), esc(m[2])); };
   const remind = (tgIf.length ? (() => {
-    const alt = res.reduce((a, r) => (score(r, sureFor(r)) > score(a, sureFor(a)) ? r : a), res[0]), altS = score(alt, sureFor(alt));
     const total = (o) => goal(o) + (/ /.test(goal(o)) ? "" : " in total"), by = (t) => (t.until ? " by " + esc(dayMonth(t.until)) : ""), left = (t) => Math.max(0, t.left - p.amount);
     // each goal still open: what it is, which offer, how much is left after this purchase
     const open = tgIf.flatMap((t) => { const n = t.gain.needs, other = n && [whole(n.target) + " of other spending", t, n.left]; return !n ? [[total(t), t, left(t)]] : p.amount >= t.left ? [other] : [[total(t), t, left(t)], other]; });
@@ -2751,13 +2788,33 @@ function renderLedger() {
     const min = Math.max(...open.map(([, t]) => promoReq(t).minTxn || 0));
     const only = open.map(([l]) => (l.match(/ (on .*)$/) || [])[1]).find(Boolean); // spending there counts toward every goal of the offer
     const rows = [!MW && sureS < 0 ? ["If not, this card costs you", "", money(-sureS)] : ["If not, this card earns", "", MW ? nf(milesOf(w, sureFor(w))) + " miles" : say(sureS)]];
-    if (alt.card !== w.card && altS > sureS) rows.push(["If not, " + esc(alt.name) + " earns", "", say(altS)]);
     return one ? tip("* Spend " + whole(open[0][2]) + " more" + by(t0), "For " + esc(tshort(t0)) + (only || kind || min ? ". Only " + (only ? esc(only.slice(3)) + " purchases" : kind === "overseas" ? "overseas purchases" : kind ? esc(kind) : "purchases") + (min ? " of " + whole(min) + " or more count." : " count.") : ""), rows)
       : tip("* Only if you reach these targets", same ? esc(tshort(t0)) + by(t0) + (min ? ". Only purchases of " + whole(min) + " or more count." : "") : "", [...open.map(([l, t, n]) => [esc(l), same ? "" : esc(tshort(t)) + by(t), whole(n) + " to go"]), ...rows]);
   })() : "");
+  // A target still open: what is left after this purchase, what it gets you, and a bar. No buttons: it only tracks (Agnes, 27 Dec 2026).
+  const tracker = () => {
+    const t0 = tgIf.reduce((a, t) => (t.left > a.left || (t.left === a.left && /dining/.test(t.spend)) ? t : a)), left = (t) => Math.max(0, t.left - p.amount);
+    const get = (t) => { const s = promoReq(t).say || {}; return s.get || ((s.steps || [])[0] || [])[1]; };
+    // offers with a second condition (tax), or two offers at once, keep the longer note
+    if (tgIf.some((t) => t.promo !== t0.promo || t.until !== t0.until || t.gain.needs || !get(t)) || (tgIf.length > 1 && tgIf.some((t) => t.gain.kind !== "share"))) return remind;
+    const of = t0.spend.replace(/^HK\$[\d,]+\+? */, ""), where = /dining/.test(of) ? " at Hong Kong restaurants or online" : /^insurance/.test(of) ? " of insurance" : /^bills/.test(of) ? " of bills" : /^overseas/.test(of) ? " overseas" : /^on Visa/.test(of) ? " on HSBC Visa cards" : "";
+    const bonus = tgIf.reduce((s, t) => s + t.gain.value, 0), units = tgIf.reduce((s, t) => s + promoReq(t).reward.units, 0), reward = tgIf.length > 1 ? "$" + units.toLocaleString("en-HK") + get(t0).replace(/^\$[\d,]+/, "") : get(t0);
+    const sooner = tgIf.find((t) => left(t) < left(t0)), min = Math.max(...tgIf.map((t) => promoReq(t).minTxn || 0)), sum = t0.spent + p.amount;
+    const line = (x) => (x ? '<span class="sub">' + x + "</span>" : "");
+    return '<div class="tip goal"><strong>* ' + whole(left(t0)) + " more" + where + " by " + esc(dayMonth(t0.until)) + " gets you " + esc(reward) + "</strong>" +
+      line(MW ? "" : bonus < topV - 0.004 ? money(bonus) + " of the " + money(topV) + " depends on this." : "If you don’t reach it, this card " + (sureS < -0.004 ? "costs you " + money(-sureS) : "earns " + money(Math.max(0, sureS))) + ".") +
+      '<span class="pbar"><i style="width:' + Math.min(100, sum / t0.target * 100).toFixed(1) + '%"></i></span>' + line(whole(sum) + " of " + whole(t0.target) + ", with this purchase") +
+      line([min ? "Only purchases of " + whole(min) + " or more count." : "", sooner ? "You get " + esc(get(sooner)) + " of it after " + whole(left(sooner)) + " more, at any shop." : "", t0.gain.kind === "rate" ? esc((promoReq(t0).say || {}).more || "") : ""].filter(Boolean).join(" ")) + "</div>";
+  };
+  // The best card if that offer didn't exist. It leads "Your other cards", larger.
+  const without = (r) => bestPer(tgFor0(r).filter((t) => tSure(t) || !tgIf.some((x) => x.promo === t.promo)));
+  const plan = tgIf.length ? res.reduce((a, r) => (score(r, without(r)) > score(a, without(a)) + 0.004 ? r : a), w) : w;
+  const bankOf = (t) => ((PROMOS.promos.find((x) => x.id === t.promo) || {}).bank || "").replace("American Express", "Amex");
+  const planIf = plan === w ? null : without(plan).find((t) => !tSure(t)); // its own amount can depend on another target
+  const planWhy = plan === w ? "" : "Best without " + bankOf(tgIf[0]) + "’s offer" + (planIf ? ". * Needs " + bankOf(planIf) + "’s own target." : "");
   let html = '<div class="ans"><h2 class="n">Use ' + esc(w.name) + '</h2>' +
     '<p class="earn"><span class="v num' + ((MW ? wSay : money(topV)).length > 8 ? " long" : "") + '">' + (MW ? wSay : money(topV)) + (tgIf.length || (MW && hasTfee) ? "*" : "") + "</span>" +
-    '<span class="orm">' + orMiles + "</span>" + (feeTxt ? '<span class="fee">' + feeTxt + "</span>" : "") +
+    '<span class="orm' + (/^Miles not/.test(orMiles) ? " na" : "") + '">' + orMiles + "</span>" + (feeTxt ? '<span class="fee">' + feeTxt + "</span>" : "") +
     "</p>" + rankSwitch() + sceneSvg("card") + '<div class="ground"><div class="logrow"><button type="button" class="primary" data-log="' + esc(w.card) + '">Paid with this card</button>' + paidSelect(w.card, "Paid with something else") + "</div>";
   html += (w.merchantOffers || []).map((o) => o.registered && o.hint ? '<div class="tip">' + esc(o.hint) + "</div>" : "").join("");
   // What registering first would change: the same ranking with every open sign-up done.
@@ -2806,13 +2863,13 @@ function renderLedger() {
   for (const r of res) for (const t of r.tips) if (tipUp(r, t)) html += tipText(t.text);
   if (w.assumed.length) html += tip(esc(p.date.slice(0, 4)) + " bonus rate not confirmed", "This uses last year’s rate until the bank publishes new terms.");
   if (w.ended.length) html += tip("A bonus on this card ended on " + esc(day(w.ended[0].on)), "Not counted until new terms are out.");
-  html += remind + more(breakdown(w, tgMine) + how(w) + checked(w));
+  html += (tgIf.length ? tracker() : "") + more(breakdown(w, tgMine) + how(w) + checked(w));
   // The bank's terms don't settle this payment type: say so on the answer itself.
-  if (res.length > 1) html += '<div class="others"><p>Your other cards' + (res.some((r) => r.fee) ? (M ? ", before fees" : ", after fees") : "") + '</p>' + res.slice(1).map((r) => {
-    const rtg = tgFor(r), rTot = totalOf(r, rtg), rIf = rtg.some((t) => !tSure(t));
+  if (res.length > 1) html += '<div class="others"><p>Your other cards' + (res.some((r) => r.fee) ? (M ? ", before fees" : ", after fees") : "") + '</p>' + res.slice(1).sort((a, b) => (b === plan) - (a === plan)).map((r) => {
+    const top = r === plan, rtg = top ? without(r) : tgFor(r), rTot = totalOf(r, rtg), rIf = rtg.some((t) => !tSure(t));
     const rMiles = milesOf(r, rtg), pm = perMile(r.unit), mt = pm ? nf(rMiles) + (nf(rMiles) === "1" ? " mile" : " miles") : "no miles", star = rIf ? "*" : "";
     const [big, small] = !M && asMiles(r) ? [mt + star, r.fee ? "less " + money(r.fee) + " fee" : "no cash option"] : M ? [mt + (pm ? star : ""), (RULES.units[r.unit] || {}).cash ? money(rTot + r.fee) + " cash" + (pm ? "" : star) : ""] : [money(rTot) + star, mt];
-    return '<details class="other"><summary><span>' + esc(r.name) + (r.unsure.length ? '<br><span class="small mute">Rate not confirmed</span>' : r.assumed.length ? '<br><span class="small mute">' + esc(p.date.slice(0, 4)) + " rate not confirmed</span>" : "") + '</span><span class="num val"><b class="' + (!M && !asMiles(r) && rTot < 0 ? "neg" : "") + '">' + big + '</b><span class="small mute">' + small + "</span></span></summary>" + breakdown(r, rtg) + how(r) + checked(r) + "</details>";
+    return '<details class="other' + (top ? " plan" : "") + '"><summary><span>' + (top ? "<b>" + esc(r.name) + '</b><span class="why">' + esc(planWhy) + "</span>" : esc(r.name)) + (r.unsure.length ? '<br><span class="small mute">Rate not confirmed</span>' : r.assumed.length ? '<br><span class="small mute">' + esc(p.date.slice(0, 4)) + " rate not confirmed</span>" : "") + '</span><span class="num val"><b class="' + (!M && !asMiles(r) && rTot < 0 ? "neg" : "") + '">' + big + '</b><span class="small mute">' + small + "</span></span></summary>" + breakdown(r, rtg) + how(r) + checked(r) + "</details>";
   }).join("") + "</div>";
   L.innerHTML = html + "</div></div>";
   suggested = w.card; comparing();
@@ -3624,7 +3681,7 @@ $("#askForm").addEventListener("submit", async (e) => {
   if (!text) return;
   if (mode === "log") return exSubmit();
   if (isList()) return;
-  if (!sample) { m.textContent = "Read instantly on this device. Use Edit details to correct anything."; return; }
+  if (!sample) { m.textContent = "Use Edit details to correct anything."; return; }
   m.textContent = "Claude is checking…";
   try {
     const r = await sample.json("Turn this Hong Kong credit card purchase into JSON. " + FIELDS + " Also give fxAmount (the amount in the foreign currency, if any). If the merchant name is given, also infer its category and whether it is an overseas-registered business. Reply with one JSON object only.\n\nPurchase: " + textOnly(text), { modelTier: "quick" });

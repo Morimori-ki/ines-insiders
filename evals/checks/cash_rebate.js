@@ -440,6 +440,13 @@ check("share: totals", "her part, never more than the amount", P.myShare({ amoun
 
 }
 
+// "Did you mean Uniqlo?" (Agnes, 27 Dec 2026): a slip in a known name is offered, never applied; ordinary words and other shops are left alone
+for (const [text, near] of [["600 Uniqlue in store", "Uniqlo"], ["300 unqilo", "Uniqlo"], ["120 Starbuck", "Starbucks"], ["300 Decathalon", "Decathlon"], ["60 Subwya", "Subway"], ["450 Sephra", "Sephora"], ["600 Uniqlo in store", ""], ["600 Unquiyte in store", ""],
+  ["300 mango", ""], ["250 Maison", ""], ["100 Zaras", ""], ["88 Market", ""], ["200 Agnes b", ""], ["50 Circle K", ""], ["300 Cotton On", ""], ["400 Nike", ""], ["100 parking", ""]]) {
+  const r = P.quickParse(text);
+  check("near: " + text, near ? "asks about " + near : "asks nothing", (r.near || "") === near && (!near || (r.merchantGuess && r.merchant !== near)), JSON.stringify(r));
+}
+
 // HSBC EveryMile and Amex Explorer (Agnes, 27 Dec 2026). Every number is worked out by hand from the terms.
 {
   const D = "2026-12-27", EM = "hsbc-everymile", AX = "amex-explorer", all = { "amex-local-2026": "2026-07-02", "amex-fx-2026": "2026-07-02", "amex-5x-2026": "2026-07-02" };
