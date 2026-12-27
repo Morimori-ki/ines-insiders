@@ -580,7 +580,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 .drop{border:1.5px solid var(--edge);border-radius:18px;background:var(--card);padding:16px}
 #saveBanner{background:var(--card);border:1.5px solid var(--red);border-radius:14px}
 /* offers: one row each, details on tap */
-.osec{margin-top:26px}.osec>h3{padding-bottom:4px}.osum{display:block;flex:1;min-width:0}.osum>strong,.osum>span{display:block}.omute{display:block;font-size:14px;line-height:1.45;color:var(--mute);font-weight:400}.osoon{color:var(--red);font-weight:700}
+.osec{margin-top:34px}.osec>h3{padding-bottom:6px;font-size:18px}.osum{display:block;flex:1;min-width:0}.osum>strong,.osum>span{display:block}.omute{display:block;font-size:14px;line-height:1.45;color:var(--mute);font-weight:400}.osoon{color:var(--red);font-weight:700}
 .oget{margin-top:4px;font-size:15px}.onext{margin-top:8px;font-size:15px;line-height:1.45}.onext.done{color:var(--green);font-weight:700}.osum .pbar{display:block;margin:8px 1px 6px!important}
 .obody{padding:4px 0 2px}.ogoals,.onotes{list-style:none;margin:10px 0 0;padding:0}.ogoals li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;font-size:15px;border-top:1px solid var(--line)}.ogoals li>span:first-child{min-width:0}.ogoals .num{flex:none;font-size:14px;color:var(--mute)}.ogoals .done .num{color:var(--green);font-weight:700}
 .onotes{padding-left:18px;list-style:disc;font-size:14px;line-height:1.5;color:var(--mute)}.onotes li{margin:4px 0}.owhere{margin:8px 0 0;font-size:15px}.ofoot{display:flex;flex-wrap:wrap;align-items:center;gap:0 18px;margin-top:8px}.ofoot .reg,.ofoot .reg:not(.regnew){margin:0;padding:0;text-align:left}.ofoot .regnew button{border:1.5px solid var(--edge);border-radius:14px;padding:0 16px;text-decoration:none;background:var(--card)}.ofoot .oterms{margin:0}.omore{min-height:48px}
@@ -2885,7 +2885,7 @@ function renderCaps() {
 const sure = (title, text, go, danger) => (window.CR_ASK ? window.CR_ASK({ title, text, go, danger }) : Promise.resolve(confirm(title + (text ? " " + text : ""))));
 let editingReg = null; // offer id whose registration date is being edited
 // ---------- Offers: one row each, with the next target and a bar; everything else opens on tap (Agnes, 27 Dec 2026: "it's too clumsy now - add a tracker") ----------
-const offersOpen = new Set(); let offersAll = false; // rows opened, and whether the whole "Not registered yet" list shows
+const offersOpen = new Set(); const offersAll = new Set(); // rows opened, and banks whose whole list shows
 function renderOffers() {
   const d = today(), reg0 = profile.registrations, draft = regDraft();
   const st = E.promoStatus(PROMOS, cardTx(), profile.wallet, reg0, d, offerStart());
@@ -2926,7 +2926,7 @@ function renderOffers() {
   for (const o of (profile.customOffers || []).filter((x) => !x.ends || x.ends >= d)) {
     const since = o.registered || o.added || d, start = E.startOf(offerStart(), o.id, "total", since, o.ends);
     const spent = (start ? start.amount : 0) + cardTx().filter((t) => t.date >= since && (!start || start.after(t)) && (!o.ends || t.date <= o.ends) && (!o.card || t.card === o.card)).reduce((a, t) => a + (t.amount || 0), 0);
-    items.push({ id: o.id, own: true, bank: "Added by you" + (o.card ? " · " + cardName(o.card) : ""), name: o.what, get: o.spend ? "" : o.get || "", from: "", ends: o.ends, needsReg: o.signup !== "none", reg: o.registered || null, joined: o.signup === "none" || !!o.registered,
+    items.push({ id: o.id, own: true, bank: (RULES.cards.find((c) => c.id === o.card) || {}).bank || "Added by you", card: o.card ? cardName(o.card) : "", name: o.what, get: o.spend ? "" : o.get || "", from: "", ends: o.ends, needsReg: o.signup !== "none", reg: o.registered || null, joined: o.signup === "none" || !!o.registered,
       goals: o.spend ? [{ goal: hk(o.spend) + " in total", get: o.get || "", target: o.spend, spent, until: o.ends }] : [], start: startNote(o.id, start ? [{ start }] : []), flags: [], notes: [] });
   }
   for (const x of items) {
@@ -2957,16 +2957,21 @@ function renderOffers() {
       (x.start ? '<p class="omute ostart">' + esc(x.start) + "</p>" : "") + (notes.length ? '<ul class="onotes">' + notes.map(line).join("") + "</ul>" : "") +
       '<div class="ofoot">' + (x.needsReg || x.own && x.track.length ? regCorner(x.id, x.reg, x.needsReg, dt) : "") + (/^https:\/\//.test(x.terms || "") ? '<a class="oterms" href="' + esc(x.terms) + '" target="_blank" rel="noopener">' + (blogs.has(x.id) ? "Source" : "Bank’s terms") + "</a>" : "") + (x.own ? '<button type="button" class="link" data-ownrm="' + esc(x.id) + '">Remove</button>' : "") + "</div>";
   };
-  const when = (x) => x.joined ? (x.from > d ? "starts " + esc(dt(x.from)) : x.ends ? "ends " + esc(dt(x.ends)) : "") : x.early ? "register " + esc(x.early) : x.by || x.ends ? '<span class="' + (soon(x.by || x.ends) ? "osoon" : "") + '">register by ' + esc(dt(x.by || x.ends)) + "</span>" : "register first";
-  const row = (x) => '<details class="oopen" data-offer="' + esc(x.id) + '"' + (offersOpen.has(x.id) || editingReg === x.id ? " open" : "") + '><summary><span class="osum"><span class="omute">' + [esc(x.bank), when(x)].filter(Boolean).join(" · ") + "</span><strong>" + esc(x.name) + "</strong>" + (tracker(x) || (x.get ? '<span class="oget">' + esc(x.get) + "</span>" : "")) + "</span></summary>" + '<div class="obody">' + body(x) + "</div></details>";
-  const part = (h, list, more) => list.length ? '<section class="osec"><h3>' + h + "</h3>" + list.map(row).join("") + (more || "") + "</section>" : "";
-  const rank = (x) => x.from > d ? 3 : x.next ? 0 : x.track.length ? 2 : 1, end = (x) => (x.next && x.next.until) || x.ends || "9";
-  const active = items.filter((x) => x.joined).sort((a, b) => rank(a) - rank(b) || end(a).localeCompare(end(b)));
-  const open = items.filter((x) => !x.joined).sort((a, b) => (a.by || a.ends || "9").localeCompare(b.by || b.ends || "9"));
-  const few = offersAll || open.length <= 4 ? open : open.filter((x, i) => i < 3 || x.id === editingReg);
+  // Under the name: is it registered, and until when
+  const state = (x) => x.joined ? [x.own ? "Added by you" : x.needsReg ? "Registered" : "No registration needed", x.own && x.card ? esc(x.card) : "", x.from > d ? "starts " + esc(dt(x.from)) : x.ends ? "ends " + esc(dt(x.ends)) : ""].filter(Boolean).join(" · ")
+    : x.early ? "Register " + esc(x.early) : x.by || x.ends ? '<span class="' + (soon(x.by || x.ends) ? "osoon" : "") + '">Register by ' + esc(dt(x.by || x.ends)) + "</span>" : "Register first";
+  const row = (x) => '<details class="oopen" data-offer="' + esc(x.id) + '"' + (offersOpen.has(x.id) || editingReg === x.id ? " open" : "") + '><summary><span class="osum"><strong>' + esc(x.name) + '</strong><span class="omute">' + state(x) + "</span>" + (tracker(x) || (x.get ? '<span class="oget">' + esc(x.get) + "</span>" : "")) + "</span></summary>" + '<div class="obody">' + body(x) + "</div></details>";
+  // One section per bank (Agnes, 27 Dec 2026), in the order of the card list. In each: under way, then to register by deadline, then the rest.
+  const rank = (x) => x.next ? 0 : !x.joined ? 1 : x.from > d ? 4 : x.track.length ? 3 : 2, end = (x) => (x.next && x.next.until) || (!x.joined && x.by) || x.ends || "9";
+  const banks = [...new Set([...RULES.cards.map((c) => c.bank), ...items.map((x) => x.bank)])];
+  const part = (bank) => {
+    const list = items.filter((x) => x.bank === bank).sort((a, b) => rank(a) - rank(b) || end(a).localeCompare(end(b))); if (!list.length) return "";
+    // four rows, plus any that is under way, close to its deadline or opened
+    const few = list.filter((x, i) => i < 4 || x.next || (!x.joined && soon(x.by || x.ends)) || x.id === editingReg || offersOpen.has(x.id)), all = offersAll.has(bank) || list.length - few.length < 2;
+    return '<section class="osec"><h3>' + esc(bank) + "</h3>" + (all ? list : few).map(row).join("") + (all ? "" : '<button type="button" class="link omore" data-offers-all="' + esc(bank) + '">Show ' + (list.length - few.length) + " more from " + esc(bank) + "</button>") + "</section>";
+  };
   $("#offersNote").textContent = PROMOS.verifiedOn ? "Last checked " + dt(PROMOS.verifiedOn) : "";
-  $("#offers").innerHTML = (part("Registered", active.filter((x) => x.needsReg)) + part("Not registered yet", few, few.length < open.length ? '<button type="button" class="link omore" data-offers-all="1">Show ' + (open.length - few.length) + " more</button>" : "") + part("No registration needed", active.filter((x) => !x.needsReg))) ||
-    '<p class="mute">' + (profile.wallet.length ? "No offers for your cards right now." : "Add a card to see its offers.") + "</p>";
+  $("#offers").innerHTML = banks.map(part).join("") || '<p class="mute">' + (profile.wallet.length ? "No offers for your cards right now." : "Add a card to see its offers.") + "</p>";
   if (draft) regRestore(draft);
   regParts();
 }
@@ -3063,7 +3068,7 @@ function regCorner(id, date, required, dt) {
 }
 $("#offers").addEventListener("click", async (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.offersAll) { const n = $("#offers").querySelectorAll('[data-offer]').length, at = [...$("#offers").querySelectorAll("[data-offer]")].indexOf(b.closest("section").querySelector("[data-offer]:last-of-type")); offersAll = true; renderOffers(); const next = $("#offers").querySelectorAll("[data-offer] > summary")[at + 1]; if (next && n) next.focus({ preventScroll: true }); }
+  if (b.dataset.offersAll) { const had = new Set([...$("#offers").querySelectorAll("[data-offer]")].map((x) => x.dataset.offer)); offersAll.add(b.dataset.offersAll); renderOffers(); const next = [...$("#offers").querySelectorAll("[data-offer]")].find((x) => !had.has(x.dataset.offer)); if (next) next.querySelector("summary").focus({ preventScroll: true }); }
   else if (b.dataset.edit) { offersOpen.add(b.dataset.edit); editingReg = b.dataset.edit; renderOffers(); const n = $("#rg-date") || $("#ra-0"); if (n) { n.focus({ preventScroll: true }); $("#regForm").scrollIntoView({ block: "nearest" }); } const i = $("#reg-" + CSS.escape(editingReg)); if (i) { i.focus(); try { i.showPicker(); } catch (_) {} } }
   else if (b.dataset.done) regClose(editingReg);
   else if (b.dataset.unreg) { const id = editingReg; if (!(await sure("Mark as not registered?", "This also removes the amounts you entered for this offer.", "Mark as not registered", true))) return; setReg(id, ""); setStart(id, null); saveProfile(); regClose(id); }
