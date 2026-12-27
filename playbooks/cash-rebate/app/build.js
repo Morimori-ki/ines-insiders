@@ -37,9 +37,10 @@ function forFriends(html) {
   if (a < open.length || z < a) throw new Error("page changed: the settings screen has moved");
   html = html.slice(0, a) + read("friends", "account.html") + html.slice(z);
   html = swap(html, '<a href="#settings">Your data and backup</a>', '<a href="#settings">Account and backup</a>');
-  html = swap(html, '"Import " + add.length + " new purchases and replace your cards, settings and offers with the backup\'s?"', '"Restore this backup? It adds " + add.length + (add.length === 1 ? " new purchase" : " new purchases") + " and replaces your cards, settings and offers."');
+  html = swap(html, 'if (!confirm("Import " + add.length + " new purchases and replace your cards, settings and offers with the backup\'s?")) return;', 'if (!(await window.CR_ASK({ title: "Restore this backup?", text: "It " + (add.length ? "adds " + add.length + (add.length === 1 ? " new purchase" : " new purchases") + " and " : "") + "replaces your cards, settings and offers.", go: "Restore backup" }))) { e.target.value = ""; return; }');
   html = swap(html, '"Imported " + add.length + " purchases"', '"Restored " + add.length + (add.length === 1 ? " purchase" : " purchases")');
-  html = swap(html, '"Couldn\'t import: "', '"Couldn’t restore: "');
+  html = swap(html, '"Couldn\'t import: " + (err.message || err)', '"Couldn’t restore that file. Choose a backup file you saved from Moolah."');
+  html = swap(html, '$("#saveState").textContent = txs.length + (txs.length === 1 ? " purchase" : " purchases") + " logged. " + (window.CR_SAVED_TEXT || "Saved privately to this page.");', "window.CR_SAVED(txs.length);");
   html = html.replace(/^  \["uk_chase",.*\n/m, "").replace(/<meta name="claude:search"[^>]*>\n?/, "");
   return html.split("cr-merchant-cats").join("crf-merchant-cats"); // both apps share one web address
 }
