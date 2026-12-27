@@ -486,6 +486,12 @@ for (const [text, cur] of [["晚飯 500元", undefined], ["惠康 200元", undef
   check("new cards", "quarter resets", E.nextReset("2026-12-27", "quarter") === "2027-01-01" && E.nextReset("2026-02-10", "quarter") === "2026-04-01" && E.nextReset("2026-09-30", "quarter") === "2026-10-01");
 }
 
+// "watson" and "watson's" are the shop too (Agnes, 27 Dec 2026); a person or a meal isn't.
+for (const [text, name] of [["watsons 200", "Watsons"], ["watson 200", "Watsons"], ["Watson's 200", "Watsons"], ["Watson’s 200", "Watsons"], ["屈臣氏 200", "Watsons"], ["watson wine 200", "Watson's Wine"], ["Watson's Wine 200", "Watson's Wine"]]) {
+  const r = P.quickParse(text); check("Watsons: " + text, name, r.merchant === name && r.category === "shopping", r.merchant + ", " + r.category);
+}
+for (const text of ["dr watson 200", "dinner with watson 200", "watson clinic 200"]) check("Watsons: " + text, "not the shop", P.quickParse(text).merchant !== "Watsons", P.quickParse(text).merchant);
+
 // The supermarket category has one name on every screen (Agnes, 27 Dec 2026).
 {
   const page = require("fs").readFileSync(path.join(root, "playbooks/cash-rebate/page/dist/index.html"), "utf8");
