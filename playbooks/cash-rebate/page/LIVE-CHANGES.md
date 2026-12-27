@@ -142,3 +142,8 @@ Short rows (name, how it's counted, result) replace the bullet paragraphs. Stand
 ## 27 Dec 2026 (Claude: target tracker on the answer)
 
 - The note under the answer tracks the target with a bar. The best card without the offer leads "Your other cards". "Did you mean Uniqlo?" offers the right spelling. UX review: project files `ux-design/reviews/moolah-guaranteed-first-2026-12-27/`.
+
+## 27 Dec 2026 (Gemini: raw-PDF verification fixes for HSBC EveryMile & Amex Explorer)
+
+- **Travel Guru & cross-card HSBC miles (`engine.js`, `page/dist/index.html`):** Miles view and "Or in miles" now use exact `r.miles` / `t.gain.miles` so Travel Guru extra RewardCash (Cl. 9(d)) and shared HSBC offers (SOGO, Mannings, Broadway, Tax) count at 10 vs 20 miles/$1 according to which single HSBC card leads spend, including overtaking flips and HSBC Cl. 8 tie-breaking.
+- **Rules & offers (`rules.json` `2026-12-27e`, `promos.json` `2026-12-27f`, `parse.js`):** Added HSBC Tax Offer 2 Visa 300k+ tier (`$700` VS / `$560` EveryMile), EveryMile Apple Pay Octopus top-up at `0.4%`, EveryMile overseas Suica/Tmoney exclusion, EveryMile HK street taxi at `2.5%` (Uber stays `1%`), Amex Explorer direct phone/internet bills at `3X/6X` (only gas/electricity `0X`), Amex Explorer `5X` online vs retail start dates, `31 pts/HK$4` FX carry crediting, and official KFS/CMA/Apple Rewards Store terms. Full details in `playbooks/cash-rebate/CLAUDE.md` (`## Agent Handoff Log`).

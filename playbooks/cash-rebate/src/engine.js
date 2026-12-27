@@ -98,6 +98,14 @@
     return (rules.units[unit] || { cash: 1 }).cash || 0;
   }
 
+  function unitMiles(rules, unit) {
+    return (rules && rules.units && rules.units[unit] && rules.units[unit].miles) || 0;
+  }
+
+  // HSBC tie-breaker order when two HSBC cards have the exact same spend (e.g. 2026/27 tax terms cl. 8).
+  const HSBC_ORDER = ["hsbc-premier", "hsbc-vs", "hsbc-red", "hsbc-everymile"];
+  const hsbcRank = (id) => { const i = HSBC_ORDER.indexOf(id); return i < 0 ? 99 : i; };
+
   // Some bonuses depend on a category the cardholder picked at the bank (rules.choices), e.g. HSBC's extra 5X.
   function chosen(rules, rule, settings) {
     if (!rule.choice) return true;
@@ -109,6 +117,8 @@
     for (const ex of card.exclude || []) {
       if (ex.region && !ex.region.includes(p.region)) continue;
       if (ex.wallet && !ex.wallet.includes(p.wallet)) continue;
+      if (ex.merchant && !merchantHit(p.merchant, ex.merchant)) continue;
+      if (ex.notMerchant && merchantHit(p.merchant, ex.notMerchant)) continue;
       if (ex.exceptCategory && ex.exceptCategory.includes(p.category)) continue;
       if (ex.category && ex.category.includes(p.category)) return ex;
       if (ex.payment && ex.payment.includes(p.payment)) return ex;
@@ -236,7 +246,7 @@
         }
         // Some banks credit bonuses per transaction in whole units, dropping the fraction.
         const u = r.roundDown ? Math.floor(eligible * r.rate) : eligible * r.rate;
-        const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolUse: (r.roundDown ? u / r.rate : eligible) * weight, poolKey, capLeft, cap: r.cap, priority: r.priority || 0, roundNearest: !!r.roundNearest };
+        const cand = { id: r.id, label: r.label, rate: r.rate, spend: eligible, units: u, poolUse: (r.roundDown ? u / r.rate : eligible) * weight, poolKey, capLeft, cap: r.cap, priority: r.priority || 0, roundNearest: !!r.roundNearest, blockCarry: r.blockCarry || 0, blockPer: r.blockPer || (r.cap && r.cap.per) || "quarter" };
         assumed(r);
         if (r.capUnknown) warnings.push(r.label + ": HSBC does not publish a cap. Check your statement.");
         if (r.condition) notes.push(r.label + ": " + r.condition + ".");
@@ -261,11 +271,49 @@
     // A better way to pay on this card (card.tips), shown whichever card comes first.
     const tips = (card.tips || []).filter((t) => matches(t.when, p, ctx) && !(t.to && date > t.to)).map((t) => ({ text: t.text, most: t.upTo ? Math.min(p.amount * t.upTo.rate, t.upTo.max) : 0 }));
 
+    // Travel Guru Cl. 9(d): monthly extra RewardCash across all HSBC cards is credited to the single
+    // HSBC card with the highest overseas in-store spend that calendar month (affecting 10 vs 20 miles/$1).
+    let tgUpdate = null;
+    let tgMilesAdj = 0;
+    if (!ex) {
+      const tgRule = card.earn.find((r) => r.kind === "bonus" && r.cap && r.cap.pool === "hsbc-tg" && chosen(rules, r, settings) && isActive(r, date) && matches(r.when, p, ctx));
+      if (tgRule && amt > 0) {
+        const tgLine = lines.find((l) => l.id === tgRule.id);
+        tgUpdate = { ym: date.slice(0, 7), card: card.id, spend: amt, rc: tgLine ? tgLine.units : 0 };
+        if (ctx.tg) {
+          const cardsById = ctx.cards || Object.fromEntries(rules.cards.map((c) => [c.id, c]));
+          const prev = ctx.tg[tgUpdate.ym] || { spend: {}, rc: 0 };
+          const topOf = (sp) => Object.keys(sp).filter((k) => sp[k] > 0).sort((a, b) => sp[b] - sp[a] || hsbcRank(a) - hsbcRank(b))[0] || null;
+          const leadBefore = topOf(prev.spend);
+          const spendAfter = Object.assign({}, prev.spend, { [card.id]: (prev.spend[card.id] || 0) + tgUpdate.spend });
+          const leadAfter = topOf(spendAfter);
+          const rcAfter = prev.rc + tgUpdate.rc;
+          const milesBefore = leadBefore ? prev.rc * unitMiles(rules, cardsById[leadBefore].unit) : 0;
+          const milesAfter = leadAfter ? rcAfter * unitMiles(rules, cardsById[leadAfter].unit) : 0;
+          tgMilesAdj = (milesAfter - milesBefore) - tgUpdate.rc * unitMiles(rules, card.unit);
+          if (Math.abs(tgMilesAdj) > 1e-6) {
+            const afterCard = cardsById[leadAfter];
+            const afterRate = unitMiles(rules, afterCard.unit);
+            if (leadAfter !== card.id) {
+              notes.push("Travel Guru extra RewardCash this month goes to " + afterCard.name + " (your highest overseas spend card this month, at " + afterRate + " miles/$1).");
+            } else if (leadBefore && leadBefore !== leadAfter) {
+              const beforeCard = cardsById[leadBefore];
+              const beforeRate = unitMiles(rules, beforeCard.unit);
+              notes.push(afterRate > beforeRate
+                ? "This makes " + card.name + " your top overseas card this month, lifting this month's Travel Guru RewardCash from " + beforeRate + " to " + afterRate + " miles/$1."
+                : "This makes " + card.name + " your top overseas card this month, dropping this month's Travel Guru RewardCash from " + beforeRate + " to " + afterRate + " miles/$1.");
+            }
+          }
+        }
+      }
+    }
+
     // What the bank actually credits for this purchase (whole units, carry-over, rounding).
     const cr = creditFor(card, lines, ctx.acc || {}, date);
 
     const valueUnits = card.crediting && card.crediting.basis === "floor" ? cr.credited : units;
     const value = valueUnits * unitValue(rules, card.unit);
+    const milesExact = valueUnits * unitMiles(rules, card.unit) + tgMilesAdj;
     const feeLines = feesFor(rules, card, p0, settings);
     const fee = feeLines.reduce((s, l) => s + l.amount, 0);
     const net = value - fee;
@@ -279,6 +327,8 @@
       ruleEarning: ruleAmt,
       units: round2(units),
       unitsExact: units,
+      miles: round2(milesExact),
+      milesExact,
       value: round2(value),
       fee: round2(fee),
       net: round2(net),
@@ -291,6 +341,7 @@
       tips,
       notes,
       allocations,
+      tgUpdate,
       credited: cr.credited,
       creditedLines: cr.lines,
       accUpdates: cr.updates,
@@ -309,10 +360,27 @@
     const out = { credited: 0, lines: [], updates: [] };
     if (c.basis === "round-points") {
       const k = c.pointsPerUnit || 1;
-      const exact = lines.reduce((t, l) => t + (l.units || 0), 0);
-      out.credited = Math.round(exact * k) / k;
-      out.lines = lines.map((l) => ({ id: l.id || "excl", label: l.label, exact: l.units || 0, credited: null }));
-      out.points = Math.round(exact * k);
+      let normalExact = 0;
+      let blockTotal = 0;
+      for (const l of lines) {
+        const id = l.id || "excl";
+        const exact = l.units || 0;
+        if (l.blockCarry) {
+          const step = l.blockCarry;
+          const key = card.id + ":" + id + ":" + (date ? periodKey(date, l.blockPer || "quarter") : "q");
+          const a = acc[key] || { exact: 0, credited: 0 };
+          const got = Math.floor((a.exact + exact + 1e-9) / step) * step - a.credited;
+          out.updates.push({ key, exact, credited: got });
+          out.lines.push({ id, label: l.label, exact, credited: got });
+          blockTotal += got;
+        } else {
+          normalExact += exact;
+          out.lines.push({ id, label: l.label, exact, credited: null });
+        }
+      }
+      const normalCred = Math.round(normalExact * k) / k;
+      out.credited = normalCred + blockTotal;
+      out.points = Math.round(out.credited * k);
       return out;
     }
     for (const l of lines) {
@@ -379,17 +447,23 @@
     const used = {};
     const acc = {};
     const goals = {};
+    const tg = {};
     const cards = Object.fromEntries(rules.cards.map((c) => [c.id, c]));
     const sorted = (history || []).map(norm).filter((t) => t.card && cards[t.card]).sort((a, b) => (a.date < b.date ? -1 : 1));
     for (const t of sorted) {
       if (upTo && DAY(t.date) > upTo) continue;
       const card = cards[t.card];
-      const r = evaluateCard(rules, card, t, { used, acc, goals, settings });
+      const r = evaluateCard(rules, card, t, { used, acc, goals, tg, cards, settings });
       for (const a of r.allocations) used[a.poolKey] = (used[a.poolKey] || 0) + a.spend;
       applyAcc(acc, r.accUpdates);
       addToGoals(goals, card, t, r, settings);
+      if (r.tgUpdate) {
+        const m = tg[r.tgUpdate.ym] || (tg[r.tgUpdate.ym] = { spend: {}, rc: 0 });
+        m.spend[r.tgUpdate.card] = (m.spend[r.tgUpdate.card] || 0) + r.tgUpdate.spend;
+        m.rc += r.tgUpdate.rc;
+      }
     }
-    return { used, goals, acc };
+    return { used, goals, acc, tg, cards };
   }
 
   const DEFAULTS = { payment: "card", channel: "instore", region: "hk", currency: "hkd", category: "other" };
@@ -398,13 +472,12 @@
   function recommend(rules, purchase, wallet, history, settings) {
     settings = settings || {};
     const p = norm(purchase);
-    const { used, goals, acc } = buildContext(rules, history, settings, DAY(p.date));
+    const { used, goals, acc, tg, cards } = buildContext(rules, history, settings, DAY(p.date));
     const results = rules.cards
       .filter((c) => !wallet || wallet.includes(c.id))
-      .map((c) => evaluateCard(rules, c, p, { used, acc, goals, settings }));
+      .map((c) => evaluateCard(rules, c, p, { used, acc, goals, tg, cards, settings }));
     applyMerchantOffers(rules, settings.promos, results, p, history, settings.registrations);
-    const miles = (r) => r.units * ((rules.units[r.unit] || {}).miles || 0); // the same HK$: the card with more miles first
-    results.sort((a, b) => b.net - a.net || b.value - a.value || miles(b) - miles(a));
+    results.sort((a, b) => b.net - a.net || b.value - a.value || b.miles - a.miles);
     return results;
   }
 
@@ -423,7 +496,7 @@
   // Types: perTxnTier (one-off amount per single purchase tier), pctThreshold (% once total spend passes
   // a threshold, optional weekend extra), tieredCumulative (% by total-spend tier, capped), instantDiscount (HK$ off).
   // cardTerms: one card's own limits inside a shared offer (HSBC EveryMile's are lower).
-  const topCard = (list) => { const by = {}; for (const t of list) by[t.card] = (by[t.card] || 0) + t.amount; return Object.keys(by).sort((a, b) => by[b] - by[a])[0] || null; };
+  const topCard = (list) => { const by = {}; for (const t of list) by[t.card] = (by[t.card] || 0) + t.amount; return Object.keys(by).sort((a, b) => by[b] - by[a] || hsbcRank(a) - hsbcRank(b))[0] || null; };
   const termsOn = (mo, cardId) => Object.assign({}, mo, (mo.cardTerms || {})[cardId]);
   const offerName = (mo) => (mo.page || {}).name || mo.title; // the name the Offers page uses
   // Purchases that add up toward a single-shop offer, from one date to another.
@@ -560,25 +633,31 @@
     if (mo.perCard && mo.highestCardOnly && (mo.type === "pctThreshold" || mo.type === "tieredCumulative")) {
       const byCard = {};
       for (const t of allPrior) (byCard[t.card] = byCard[t.card] || []).push(t);
-      let bestOtherCard = null, bestOtherSpend = 0;
-      for (const [cid, list] of Object.entries(byCard)) {
-        if (cid === card.id) continue;
-        const s = list.reduce((a, t) => a + t.amount, 0);
-        if (s > bestOtherSpend) { bestOtherSpend = s; bestOtherCard = cid; }
-      }
+      const sumOf = (cid) => (byCard[cid] || []).reduce((a, t) => a + t.amount, 0);
+      const rankCards = (a, b) => sumOf(b) - sumOf(a) || hsbcRank(a) - hsbcRank(b);
+      const otherCards = Object.keys(byCard).filter((cid) => cid !== card.id).sort(rankCards);
+      const bestOtherCard = otherCards[0] || null;
+      const bestOtherSpend = bestOtherCard ? sumOf(bestOtherCard) : 0;
+      const prevLeaderCard = Object.keys(byCard).sort(rankCards)[0] || null;
       const myPriorSpend = prior.reduce((a, t) => a + t.amount, 0);
       const myAfterSpend = myPriorSpend + p.amount;
-      if (bestOtherSpend > 0 && myAfterSpend < bestOtherSpend) {
+      if (bestOtherSpend > 0 && (myAfterSpend < bestOtherSpend || (myAfterSpend === bestOtherSpend && hsbcRank(card.id) > hsbcRank(bestOtherCard)))) {
         const otherName = (cardsById[bestOtherCard] && cardsById[bestOtherCard].name) || bestOtherCard;
         out.hint = offerName(mo) + " pays only the card you spend most on there. " + otherName + " already has HK$" + bestOtherSpend.toLocaleString() + ".";
         return out;
       }
-      const myAfterReward = totalForList([...prior, Object.assign({}, p, { card: card.id })]);
-      const prevLeaderReward = bestOtherSpend > myPriorSpend ? totalForList(byCard[bestOtherCard] || [], bestOtherCard) : totalForList(prior);
-      out.units = Math.max(0, myAfterReward - prevLeaderReward);
-      if (!out.units && mo.type === "pctThreshold" && myAfterSpend < mo.threshold) {
+      const myAfterReward = totalForList([...prior, Object.assign({}, p, { card: card.id })], card.id);
+      const prevLeaderReward = prevLeaderCard ? totalForList(byCard[prevLeaderCard], prevLeaderCard) : 0;
+      const prevUnit = prevLeaderCard ? termsOn(mo0, prevLeaderCard).unit : mo.unit;
+      out.units = round2(myAfterReward - prevLeaderReward);
+      out.miles = round2(myAfterReward * unitMiles(rules0, mo.unit) - prevLeaderReward * unitMiles(rules0, prevUnit));
+      if (out.units < 0 && out.miles > 0) {
+        out.hint = "Paying here on " + card.name + " moves " + offerName(mo) + " to " + card.name + " (lower cash limit, but 20 miles per $1).";
+      } else if (out.miles < 0 && out.units > 0) {
+        out.hint = "Paying here on " + card.name + " moves " + offerName(mo) + " from EveryMile to " + card.name + " (higher cash limit, but 10 miles per $1 instead of 20).";
+      } else if (!out.units && !out.miles && mo.type === "pctThreshold" && myAfterSpend < mo.threshold) {
         out.hint = "HK$" + (mo.threshold - myAfterSpend).toLocaleString() + " more here gets you " + Math.round(mo.rate * 100) + "% extra from " + offerName(mo) + ".";
-      } else if (!out.units && mo.type === "tieredCumulative") {
+      } else if (!out.units && !out.miles && mo.type === "tieredCumulative") {
         const next = mo.tiers.find((tr) => myAfterSpend < tr.min);
         if (next) out.hint = "HK$" + (next.min - myAfterSpend).toLocaleString() + " more here in total gets you " + Math.round(next.rate * 100) + "% from " + offerName(mo) + ".";
       } else if (mo.type === "pctThreshold" && mo.weekend) {
@@ -592,8 +671,18 @@
     // All cards add up, and the reward goes to the card with the most spending, within that card's own limit (SOGO cl. 6-7).
     if (mo.type === "pctThreshold" && mo0.cardTerms && !mo.perCard && !mo.weekend && cum + p.amount >= mo.threshold) {
       const lead = topCard(prior), after = [...prior, Object.assign({}, p, { card: card.id })], leadAfter = topCard(after);
-      out.units = Math.max(0, totalForList(after, leadAfter) - (lead ? totalForList(prior, lead) : 0));
-      out.unit = termsOn(mo0, leadAfter).unit;
+      const prevUnits = lead ? totalForList(prior, lead) : 0;
+      const afterUnits = totalForList(after, leadAfter);
+      const prevUnit = lead ? termsOn(mo0, lead).unit : mo.unit;
+      const afterUnit = termsOn(mo0, leadAfter).unit;
+      out.units = round2(afterUnits - prevUnits);
+      out.unit = afterUnit;
+      out.miles = round2(afterUnits * unitMiles(rules0, afterUnit) - prevUnits * unitMiles(rules0, prevUnit));
+      if (out.units < 0 && out.miles > 0) {
+        out.hint = "Paying here on " + card.name + " moves " + offerName(mo) + " to " + card.name + " (lower $450 cash limit, but 20 miles per $1).";
+      } else if (out.miles < 0 && out.units > 0) {
+        out.hint = "Paying here on " + card.name + " moves " + offerName(mo) + " from EveryMile to " + card.name + " (higher $700 cash limit, but 10 miles per $1 instead of 20).";
+      }
       return out;
     }
     if (mo.type === "pctThreshold") {
@@ -633,15 +722,17 @@
         r.merchantOffers.push(o);
         if (!o.registered) continue; // shown as "if you register", not counted
         const v = o.hkd + o.units * (o.unit === "HKD" ? 1 : unitValue(rules, o.unit));
-        if (!v) continue;
-        if (o.units) { r.units = round2(r.units + o.units); r.unitsExact += o.units; }
+        const m = typeof o.miles === "number" ? o.miles : (o.units && o.unit !== "HKD" ? o.units * unitMiles(rules, o.unit) : 0);
+        if (!v && !m) continue;
         if (o.hkd && p.amount) { // rewards accrue on the amount paid after the discount
           const k = (p.amount - o.hkd) / p.amount, cut = r.value * (1 - k);
-          r.units = round2(r.units * k); r.unitsExact *= k; r.value = round2(r.value - cut); r.net = round2(r.net - cut);
+          r.units = round2(r.units * k); r.unitsExact *= k; r.milesExact *= k; r.miles = round2(r.milesExact); r.value = round2(r.value - cut); r.net = round2(r.net - cut);
         }
+        if (o.units) { r.units = round2(r.units + o.units); r.unitsExact += o.units; }
+        if (m) { r.milesExact += m; r.miles = round2(r.milesExact); }
         r.value = round2(r.value + v); r.net = round2(r.net + v);
         r.netRate = p.amount ? r.net / p.amount : 0;
-        r.lines.push({ id: "mo:" + mo.id, label: mo.title + (o.hkd ? " (HK$ off at the till)" : ""), units: o.units, hkd: o.hkd, spend: p.amount, merchantOffer: true, credit: o.credit });
+        r.lines.push({ id: "mo:" + mo.id, label: mo.title + (o.hkd ? " (HK$ off at the till)" : ""), units: o.units, miles: m, hkd: o.hkd, spend: p.amount, merchantOffer: true, credit: o.credit });
       }
     }
   }
@@ -867,18 +958,21 @@
     return { kind: "share", units: u, unit, value: val(u) };
   }
 
-  // Tax on all HSBC cards adds up, and the card with the most tax sets the tiers (2026/27 tax terms cl. 3-4).
+  // Tax on all HSBC cards adds up, and the card with the most tax sets the tiers and unit (2026/27 tax terms cl. 2-4, 7-8).
   function sharedTierGain(req, r, p, cardId, history, rules, regSince, registrations, start) {
     const from = regSince && regSince > r.window.from ? regSince : r.window.from;
     const prior = (history || []).map(norm).filter((t) => DAY(t.date) >= from && DAY(t.date) <= r.window.to && t !== p && reqCounts(req, t, registrations));
     const after = [...prior, Object.assign({}, p, { card: cardId })], lead = topCard(prior) || cardId, leadAfter = topCard(after);
     const at = (sum, c) => termsOn(req, c).tiers.reduce((u, [min, units]) => (sum >= min ? units : u), 0);
-    const reward = termsOn(req, leadAfter).reward, unit = reward.unit, val = (u) => round2(u * (rules ? unitValue(rules, unit) : 1));
-    const u = Math.max(0, at(r.spent + p.amount, leadAfter) - at(r.spent, lead));
-    if (u > 0) return { kind: "complete", units: u, unit, value: val(u) };
-    if (r.done || p.amount >= r.left) return { kind: "progress", units: 0, unit, value: 0 };
-    const s = round2(reward.units * Math.min(1, p.amount / r.target));
-    return { kind: "share", units: s, unit, value: val(s) };
+    const prevUnits = at(r.spent, lead), afterUnits = at(r.spent + p.amount, leadAfter);
+    const prevReward = termsOn(req, lead).reward, afterReward = termsOn(req, leadAfter).reward;
+    const unit = afterReward.unit, val = (u) => round2(u * (rules ? unitValue(rules, unit) : 1));
+    const u = round2(afterUnits - prevUnits);
+    const m = round2(afterUnits * unitMiles(rules, afterReward.unit) - prevUnits * unitMiles(rules, prevReward.unit));
+    if (u !== 0 || m !== 0) return { kind: "complete", units: u, unit, value: val(u), miles: m };
+    if (r.done || p.amount >= r.left) return { kind: "progress", units: 0, unit, value: 0, miles: 0 };
+    const s = round2(afterReward.units * Math.min(1, p.amount / r.target));
+    return { kind: "share", units: s, unit, value: val(s), miles: round2(s * unitMiles(rules, unit)) };
   }
 
   function targetsFor(promos, history, wallet, registrations, purchase, rules, starts) {
@@ -911,11 +1005,11 @@
         if (start && !start.after(pNorm)) continue; // dated before the starting amount, so it is in there already
         const cards = wallet.filter((c) => reqCounts(req, Object.assign({}, pNorm, { card: c }), registrations));
         if (!cards.length) continue;
-        // a card with its own tiers (EveryMile and tax): its own gain, added up with tax on the other cards
-        const special = req.cardTerms ? cards.filter((c) => req.cardTerms[c]) : [];
-        for (const group of [cards.filter((c) => !special.includes(c)), ...special.map((c) => [c])].filter((g) => g.length)) {
+        // a card with its own tiers (EveryMile and Visa cards on tax): evaluate each card's own gain when combined with prior spend
+        const groups = req.cardTerms ? cards.map((c) => [c]) : [cards];
+        for (const group of groups) {
         const gain = req.cardTerms ? sharedTierGain(req, r, pNorm, group[0], history, rules, regSince, registrations, start) : targetGain(req, r, pNorm, history, req.cards || wallet, rules, regSince, registrations, startOf(starts, o.id, r.id + ":bonus", r.window.from, r.window.to, since));
-        if (r.done && !gain.units) continue;
+        if (r.done && !gain.units && !gain.miles) continue;
         const t = { promo: o.id, title: o.title, req: r.id, track, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards: group, gain };
         // a second condition (other spending, for the tax offers) that isn't met yet: the reward isn't certain
         const need = req.needs && reqById[req.needs];

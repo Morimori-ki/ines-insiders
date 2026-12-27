@@ -515,9 +515,79 @@ for (const [text, near] of [["600 Uniqlue in store", "Uniqlo"], ["300 unqilo", "
   is("AX in January: basic only", run(AX, { date: "2027-01-02", amount: 1000 }, reg).units, 3000);
   is("AX HKTVmall online counts, McDonald's in a shop doesn't", run(AX, { amount: 100, merchant: "HKTVmall", channel: "online" }, reg).units - run(AX, { amount: 100, merchant: "McDonald's", category: "dining" }, reg).units, 200);
   is("AX Octopus 1,000 x 0.5", run(AX, { amount: 1000, payment: "octopus" }, reg).units, 500);
-  for (const x of [{ category: "tax" }, { category: "bills" }, { payment: "ewallet" }]) is("AX earns nothing on " + JSON.stringify(x), run(AX, Object.assign({ amount: 1000 }, x), reg).units, 0);
+  for (const x of [{ category: "tax" }, { category: "bills", merchant: "CLP" }, { category: "bills", merchant: "Towngas" }, { category: "bills", merchant: "HK Electric" }, { payment: "ewallet" }]) is("AX earns nothing on " + JSON.stringify(x), run(AX, Object.assign({ amount: 1000 }, x), reg).units, 0);
   is("AX DCC abroad earns the HK$ rate and no fee but the shop's markup: 20 - 29.13", run(AX, { amount: 1000, currency: "dcc", region: "overseas" }, reg).net, -9.13);
   check("new cards", "quarter resets", E.nextReset("2026-12-27", "quarter") === "2027-01-01" && E.nextReset("2026-02-10", "quarter") === "2026-04-01" && E.nextReset("2026-09-30", "quarter") === "2026-10-01");
+
+  // ---- Raw-PDF verification fixes for EveryMile & Amex Explorer (Gemini, 27 Dec 2026) ----
+  // 1. Travel Guru Cl. 9(d): monthly extra RC goes to the single HSBC card with the most overseas in-store spend that calendar month
+  const vs10k = [Object.assign({ date: "2026-12-05", card: "hsbc-vs", amount: 10000 }, fx)];
+  const emAfterVs10k = run(EM, Object.assign({ amount: 1000 }, fx), guru, vs10k);
+  is("TG cl.9(d): VS leads month (10k), EM 1k earns 800 miles (200 base + 600 TG at VS 10mi/$1)", emAfterVs10k.miles, 800);
+  is("TG cl.9(d): VS leads month (10k), EM 1k cash unchanged (70 RC)", emAfterVs10k.units, 70);
+  const vs5k = [Object.assign({ date: "2026-12-05", card: "hsbc-vs", amount: 5000 }, fx)];
+  is("TG cl.9(d): EM 6k overtakes VS 5k -> lifts month TG to 20mi/$1 (11,400 miles)", run(EM, Object.assign({ amount: 6000 }, fx), guru, vs5k).miles, 11400);
+  const em5k = [Object.assign({ date: "2026-12-05", card: EM, amount: 5000 }, fx)];
+  is("TG cl.9(d): VS 6k overtakes EM 5k -> drops month TG to 10mi/$1 (2,760 miles)", run("hsbc-vs", Object.assign({ amount: 6000 }, fx), Object.assign({ choices: { tg: "guru", ryc: "world" } }), em5k).miles, 2760);
+  is("TG cl.9(d): EM leads month (5k), VS 1k TG goes to EM at 20mi/$1 (1,560 miles)", run("hsbc-vs", Object.assign({ amount: 1000 }, fx), Object.assign({ choices: { tg: "guru", ryc: "world" } }), em5k).miles, 1560);
+  const vsNov = [Object.assign({ date: "2026-11-20", card: "hsbc-vs", amount: 10000 }, fx)];
+  is("TG cl.9(d): prior month VS spend does not affect Dec leader (1,400 miles)", run(EM, Object.assign({ amount: 1000 }, fx), guru, vsNov).miles, 1400);
+
+  // 2. Unit-mixing (RC 10mi vs RCE 20mi) in SOGO, Mannings, Broadway, and Tax + Tax Offer 2 Visa 300k + Cl. 8 tie-breaker
+  const sogoRes = (first, card, n) => run(card, { amount: n, merchant: "SOGO", category: "shopping" }, { promos, registrations: { "hsbc-sogo-2026": "2026-12-01" } }, [{ date: "2026-12-10", card: first, amount: 10000, merchant: "SOGO", category: "shopping" }]);
+  const sogoRedEm = sogoRes("hsbc-red", EM, 3000);
+  is("SOGO: Red 10k then EM 3k -> +100 RC = +1,000 miles (total 1,600, not 2,600)", sogoRedEm.miles, 1600);
+  const sogoVsEmOver = sogoRes("hsbc-vs", EM, 11000);
+  is("SOGO: VS 10k then EM 11k overtakes -> -$150 cash, +3,000 offer miles (total 5,200)", sogoVsEmOver.merchantOffers[0].units, -150);
+  is("SOGO: VS 10k then EM 11k overtakes -> total miles 5,200", sogoVsEmOver.miles, 5200);
+  const sogoEmVsOver = sogoRes(EM, "hsbc-vs", 11000);
+  is("SOGO: EM 10k then VS 11k overtakes -> +$250 cash, -2,000 offer miles", sogoEmVsOver.merchantOffers[0].units, 250);
+  is("SOGO: EM 10k then VS 11k overtakes -> offer miles -2,000", sogoEmVsOver.merchantOffers[0].miles, -2000);
+  const manRedEm = run(EM, { amount: 1500, merchant: "Mannings", category: "shopping" }, { promos, registrations: { "hsbc-mannings-2026": "2026-12-01" } }, [{ date: "2026-12-09", card: "hsbc-red", amount: 1000, merchant: "Mannings", category: "shopping" }]);
+  is("Mannings: Red 1k (50 RC) then Sun EM 1.5k (150 RCE) -> +100 cash, +2,500 offer miles", manRedEm.merchantOffers[0].miles, 2500);
+  const manTie = run(EM, { amount: 1000, merchant: "Mannings", category: "shopping" }, { promos, registrations: { "hsbc-mannings-2026": "2026-12-01" } }, [{ date: "2026-12-09", card: "hsbc-red", amount: 1000, merchant: "Mannings", category: "shopping" }]);
+  is("Mannings: exact 1k tie goes to Red (HSBC cl. 8), EM gets 0", manTie.merchantOffers[0].units, 0);
+  const bwRedEm = run(EM, { amount: 13000, merchant: "Broadway", category: "shopping" }, { promos, registrations: { "hsbc-broadway-2026": "2026-12-01" } }, [{ date: "2026-12-09", card: "hsbc-red", amount: 12000, merchant: "Broadway", category: "shopping" }]);
+  is("Broadway: Red 12k (720 RC) then EM 13k (600 RCE) -> -$120 cash, +4,800 offer miles", bwRedEm.merchantOffers[0].units, -120);
+  is("Broadway: Red 12k then EM 13k -> +4,800 offer miles", bwRedEm.merchantOffers[0].miles, 4800);
+  const taxGain = (priorCard, priorAmt, nextCard, nextAmt) => T([{ date: "2026-12-05", card: priorCard, amount: 15000 }, ...(priorAmt ? [{ date: "2026-12-06", card: priorCard, amount: priorAmt, category: "tax", payment: "billpay" }] : [])], { amount: nextAmt, category: "tax", payment: "billpay" }, TX, ["hsbc-red", "hsbc-vs", EM]).find((t) => t.cards.includes(nextCard));
+  const taxVsEm = taxGain("hsbc-vs", 100000, EM, 110000);
+  is("Tax: VS 100k (300 RC) then EM 110k (320 RCE) -> +$20 cash, +3,400 miles", taxVsEm.gain.units, 20);
+  is("Tax: VS 100k then EM 110k -> +3,400 miles (not 400)", taxVsEm.gain.miles, 3400);
+  const taxTie = taxGain("hsbc-vs", 100000, EM, 100000);
+  check("new cards", "Tax cl. 8 exact 100k tie keeps VS as leader (+100 RC = 1,000 miles)", taxTie.gain.units === 100 && taxTie.gain.unit === "RC" && taxTie.gain.miles === 1000, JSON.stringify(taxTie.gain));
+  is("Tax Offer 2 Visa 300k: VS 200k + 100k -> +$300 RC (total $700)", taxGain("hsbc-vs", 200000, "hsbc-vs", 100000).gain.units, 300);
+  is("Tax Offer 2 Visa 300k: EM 200k + 100k -> +$240 RCE (total $560)", taxGain(EM, 200000, EM, 100000).gain.units, 240);
+  check("new cards", "Tax Offer 2 Visa 300k: Red (Mastercard) 200k + 100k earns 0 extra", !taxGain("hsbc-red", 200000, "hsbc-red", 100000));
+
+  // 3. EveryMile Apple Pay Octopus top-up earns 0.4% (Cl. 2(c)), while PayMe/Alipay/WeChat top-ups earn 0% (Cl. 3(iv))
+  is("EM Apple Pay Octopus top-up 1,000 earns 0.4% (4 RCE)", run(EM, P.quickParse("Top up Octopus with Apple Pay 1000")).units, 4);
+  is("EM Alipay top-up 1,000 earns 0", run(EM, P.quickParse("top up Alipay 1000")).units, 0);
+
+  // 4. EveryMile Overseas Offer excludes Suica & Tmoney (Cl. 21(b)(iii))
+  is("EM overseas offer excludes Suica", T([], Object.assign({ amount: 5000, merchant: "Suica" }, fx)).length, 0);
+  is("EM overseas offer excludes Tmoney", T([], Object.assign({ amount: 5000, merchant: "Tmoney", fxCurrency: "KRW" }, { currency: "fx", region: "overseas" })).length, 0);
+
+  // 5. EveryMile 2.5% HK street taxi vs Uber (everymile-everyday-spend.pdf Note 6)
+  is("EM HK street taxi 100 earns 2.5%", run(EM, P.quickParse("taxi 100")).units, 2.5);
+  is("EM HK 的士 100 earns 2.5%", run(EM, P.quickParse("的士 100")).units, 2.5);
+  is("EM Uber 100 earns 1% only", run(EM, P.quickParse("Uber 100")).units, 1);
+  is("EM Tokyo taxi earns 1% only (outside HK)", run(EM, Object.assign({ amount: 1000, merchant: "Taxi" }, fx)).units, 10);
+
+  // 6. Amex Explorer bills (MRTnC_ENG.pdf Cl. 5): gas & electricity = 0, direct phone/internet bills = 3X / 6X
+  is("AX electricity bill earns 0", run(AX, P.quickParse("electricity bill 1000"), reg).units, 0);
+  is("AX 電費 earns 0", run(AX, P.quickParse("電費 1000"), reg).units, 0);
+  is("AX gas bill earns 0", run(AX, P.quickParse("gas bill 1000"), reg).units, 0);
+  is("AX 3HK bill earns 6X registered (6,000 pts)", run(AX, P.quickParse("3HK bill 1000"), reg).units, 6000);
+  is("AX 1010 bill earns 3X unregistered (3,000 pts)", run(AX, P.quickParse("1010 bill 1000")).units, 3000);
+  is("AX phone bill earns 6X registered (6,000 pts)", run(AX, P.quickParse("phone bill 1000"), reg).units, 6000);
+  is("AX HKBN broadband earns 6X registered (6,000 pts)", run(AX, P.quickParse("HKBN broadband 1000"), reg).units, 6000);
+
+  // 7. Amex Explorer 5X online Jan-Dec vs retail Oct-Dec (Cl. 33-34) & FX 31 pts/HK$4 block-carry (Cl. 29)
+  is("AX 5X online active in Aug 2026 (HKTVmall 8X)", run(AX, { date: "2026-08-15", amount: 1000, merchant: "HKTVmall", channel: "online" }, { registrations: { "amex-local-2026": "2026-07-02", "amex-5x-2026": "2026-01-02" } }).units, 8000);
+  is("AX 5X retail not active in Aug 2026 (Wellcome 6X only)", run(AX, { date: "2026-08-15", amount: 1000, merchant: "Wellcome", category: "supermarket" }, { registrations: { "amex-local-2026": "2026-07-02", "amex-5x-2026": "2026-01-02" } }).units, 6000);
+  const axFxCarry = E.predictCredited(rules, [Object.assign({ date: "2026-12-01", card: AX, amount: 50 }, fx), Object.assign({ date: "2026-12-02", card: AX, amount: 50 }, fx)], reg, AX, "2026-12-01", "2026-12-31");
+  check("new cards", "AX FX 31 pts/HK$4 carry (Cl. 29 example: 522 + 553 = 1,075)", axFxCarry.credited === 1075 && axFxCarry.items[0].credited === 522 && axFxCarry.items[1].credited === 553, JSON.stringify(axFxCarry));
 }
 
 // ---- Offers page (Agnes, 27 Dec 2026: "too clumsy now - add a tracker"): spending so far, and words for every offer ----

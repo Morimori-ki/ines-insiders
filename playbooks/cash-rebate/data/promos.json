@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-27e",
+  "version": "2026-12-27f",
   "verifiedOn": "2026-12-27",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -26,7 +26,9 @@
         "beforeSpend": true,
         "url": "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/"
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Extra 5X applies from 3 working days after registration, on the first HK$100,000 of 2027 spend in the chosen category.",
       "sources": [
         "https://www.hsbc.com.hk/zh-hk/credit-cards/rewards/your-choice/",
@@ -499,11 +501,17 @@
             "goal": "HK$12,000 overseas this quarter",
             "get": "1.5% extra on overseas spending",
             "more": "Up to $225 RewardCash."
-          }
+          },
+          "excludeMerchant": [
+            "suica",
+            "tmoney",
+            "t-money"
+          ]
         }
       ],
       "credit": "Credited by 31 Mar 2027.",
       "sources": [
+        "https://www.redhotoffers.hsbc.com.hk/media/dzzlqx0q/en_tc_2026-em-overseas-promopage.pdf",
         "https://www.redhotoffers.hsbc.com.hk/media/113388652/EN_TC_2026-EM-Overseas-Promopage.pdf",
         "https://www.redhotoffers.hsbc.com.hk/tc/latest-offers/everymile-spending-offer/",
         "https://www.mrmiles.hk/hsbc-everymile-promo/"
@@ -671,6 +679,10 @@
                 [
                   200000,
                   320
+                ],
+                [
+                  300000,
+                  560
                 ]
               ],
               "reward": {
@@ -678,6 +690,38 @@
                 "unit": "RCE"
               },
               "rebate": "$50 RewardCash ($100 at 50k · $120 at 75k · $240 at 100k · $320 at 200k), plus $240 at 300k"
+            },
+            "hsbc-vs": {
+              "tiers": [
+                [
+                  30000,
+                  50
+                ],
+                [
+                  50000,
+                  100
+                ],
+                [
+                  75000,
+                  150
+                ],
+                [
+                  100000,
+                  300
+                ],
+                [
+                  200000,
+                  400
+                ],
+                [
+                  300000,
+                  700
+                ]
+              ],
+              "reward": {
+                "units": 50,
+                "unit": "RC"
+              }
             }
           },
           "say": {
@@ -687,6 +731,7 @@
       ],
       "credit": "Extra RC credited by 31 May 2027.",
       "sources": [
+        "https://www.redhotoffers.hsbc.com.hk/media/1x3f1bqh/en_tc_2026-hsbc-online-tax-payment_261118.pdf",
         "https://www.hsbc.com.hk/content/dam/hsbc/hk/vam/pdf/26taxpayTnC_TC.pdf",
         "https://www.hongkongcard.com/blogs/hk-tax-payment-credit-card-promo",
         "https://www.mrmiles.hk/hsbc-tax/",
@@ -709,7 +754,7 @@
         },
         {
           "who": "tip",
-          "text": "Tax on all your HSBC cards adds up, and the card with the most tax sets the amount. EveryMile's amounts come from Mr Miles' copy of the terms."
+          "text": "Tax on all your HSBC cards adds up, and the card with the most tax sets the tiers and unit (verified against HSBC 2026/27 tax terms cl. 2-4, 7-8; ties follow HSBC card priority)."
         }
       ],
       "checked": {
@@ -1446,7 +1491,9 @@
         "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
         "https://www.mrmiles.hk/hang-seng-student/"
       ],
-      "flags": [],
+      "flags": [
+
+      ],
       "phases": [
         {
           "id": "h1",
@@ -1950,7 +1997,9 @@
         "url": "https://www.dbs.com.hk/personal/promotion/eminent-5percent-cashrebate",
         "nextDay": true
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Extra DBS$ posts after the purchase posts.",
       "sources": [
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2026-en.pdf"
@@ -1997,7 +2046,9 @@
         },
         "nextDay": true
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Extra DBS$ posts after the purchase posts.",
       "sources": [
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/eminent-tnc-5percent-rebate2027-en.pdf",
@@ -2045,7 +2096,9 @@
         "url": "https://www.dbs.com.hk/personal/promotion/black-mc-cvp",
         "nextDay": true
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Needs HK$20,000 of spending in the calendar month. Extra capped at DBS$240 a month.",
       "sources": [
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/BlackMC_CVP_2026_TnC_EN.pdf"
@@ -2091,7 +2144,9 @@
         },
         "nextDay": true
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Needs HK$20,000 of spending in the calendar month. Extra capped at DBS$240 a month.",
       "sources": [
         "https://www.dbs.com.hk/iwov-resources/pdf/creditcards/TNC_Black_MC_Overseas_HKD2_1_Mile_2027_ENG.pdf",
@@ -2298,7 +2353,9 @@
         "required": false,
         "note": "Cathay's page doesn't mention registration."
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Spend HK$8,000 with Cathay and HK Express by 31 Dec 2026: 4,000 miles in all, so HK$2 = 1 mile. Once in the period.",
       "sources": [
         "https://av.sc.com/hk/content/docs/hk-cxuo-bonus-miles-tnc.pdf",
@@ -2339,7 +2396,9 @@
         "required": false,
         "note": "Prepay in HKD through zh.hotels.com/sccxmiles."
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "sources": [
         "https://av.sc.com/hk/content/docs/hk-cc-hotel-cx-tnc-2604.pdf",
         "https://www.sc.com/hk/credit-cards/cathay/social-coupon/"
@@ -2379,7 +2438,9 @@
         "required": false,
         "note": "Prepay in HKD through expedia.com.hk/sccxmiles."
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "sources": [
         "https://av.sc.com/hk/content/docs/hk-cc-expedia-cx-tnc-2607.pdf",
         "https://www.sc.com/hk/credit-cards/cathay/social-coupon/"
@@ -2422,7 +2483,9 @@
         "beforeSpend": true,
         "url": "https://go.amex/CjhSLK"
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Extra points come within 15 working days, or within 90 days of the offer's end.",
       "sources": [
         "https://www.americanexpress.com/content/dam/amex/hk/ch/staticassets/pdf/cards/explorer-credit-card/MRTnC_CHI.pdf",
@@ -2465,7 +2528,9 @@
         "beforeSpend": true,
         "url": "https://go.amex/11FMRb"
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Extra points come within 15 working days, or within 90 days of the offer's end.",
       "sources": [
         "https://www.americanexpress.com/content/dam/amex/hk/ch/staticassets/pdf/cards/explorer-credit-card/MRTnC_CHI.pdf",
@@ -2508,7 +2573,9 @@
         "beforeSpend": true,
         "url": "https://go.amex/5x-offer-cn-d"
       },
-      "requirements": [],
+      "requirements": [
+
+      ],
       "credit": "Extra points come within 15 working days, or within 90 days of the offer's end.",
       "sources": [
         "https://www.americanexpress.com/content/dam/amex/hk/ch/staticassets/pdf/cards/explorer-credit-card/MRTnC_CHI.pdf",
