@@ -16,7 +16,7 @@ Type what you're paying for, e.g. "¥12,000 dinner in Osaka", to see which card 
 
 ## Cards supported
 
-HSBC Red, Visa Signature and Premier · Citi PremierMiles and Rewards · Hang Seng CUHK · DBS Eminent (Signature, Platinum) and Black World · Standard Chartered Cathay
+HSBC Red, Visa Signature, EveryMile and Premier · Amex Explorer · Citi PremierMiles and Rewards · Hang Seng CUHK · DBS Eminent (Signature, Platinum) and Black World · Standard Chartered Cathay
 
 ## How it works
 

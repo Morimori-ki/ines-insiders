@@ -52,6 +52,8 @@ for (const c of set.cases) {
 // card: [reward unit, units that make HK$1 in cash (0 = no cash rate), units that make 1,000 miles (0 = can't be converted)]
 const RATES = {
   "hsbc-red": ["RC", 1, 100], "hsbc-vs": ["RC", 1, 100], "hsbc-premier": ["RC", 1, 100], // $1 = 10 miles
+  "hsbc-everymile": ["RCE", 1, 50], // $1 = 20 miles, on this card only
+  "amex-explorer": ["AEP", 300, 18000], // 3,000 points = HK$10, 18,000 points = 1,000 miles
   "hs-cuhk": ["FUN", 1, 0],
   "citi-pm": ["MILE", 205 / 12, 1000], // counted in miles: 12 points = 1 mile, 205 points = HK$1
   "citi-rewards": ["CPT", 270, 15000], // 15 points = 1 mile, 270 points = HK$1
@@ -211,7 +213,7 @@ for (const c of parseSet.cases) {
 }
 
 // Miles and cash rates: the amounts the banks publish, typed out by hand (read 25 Dec 2026), and a source for every rate.
-const PUBLISHED = { RC: [10, 1], MILE: [1500, 1500], CPT: [1200, 18000], DBSB: [1000, 48], DBSE: [1000, 72], CXM: [1, 1], FUN: [0, 1], SCC: [0, 1], KD: [0, 1] }; // [miles, units]
+const PUBLISHED = { RC: [10, 1], RCE: [20, 1], AEP: [1000, 18000], MILE: [1500, 1500], CPT: [1200, 18000], DBSB: [1000, 48], DBSE: [1000, 72], CXM: [1, 1], FUN: [0, 1], SCC: [0, 1], KD: [0, 1] }; // [miles, units]
 for (const [id, u] of Object.entries(rules.units)) {
   const [miles, units] = PUBLISHED[id] || [];
   check("unit " + id, "miles rate", units > 0 && Math.abs(u.miles * units - miles) < 0.001, "got " + u.miles);
@@ -435,6 +437,80 @@ check("share: totals", "her part, never more than the amount", P.myShare({ amoun
 {
   const fs = require("fs"), path = require("path"), app = (d) => fs.readFileSync(path.join(__dirname, "..", "..", "docs", d, "index.html"), "utf8");
   check("share: apps", "on in her own app, off in the friends' app", app("cash-rebate").includes("const SHARE = true;") && app("friends").includes("const SHARE = false;"));
+
+}
+
+// HSBC EveryMile and Amex Explorer (Agnes, 27 Dec 2026). Every number is worked out by hand from the terms.
+{
+  const D = "2026-12-27", EM = "hsbc-everymile", AX = "amex-explorer", all = { "amex-local-2026": "2026-07-02", "amex-fx-2026": "2026-07-02", "amex-5x-2026": "2026-07-02" };
+  const run = (card, p, st, hist) => E.recommend(rules, Object.assign({ date: D }, p), [card], hist || [], st || {})[0];
+  const is = (label, got, want) => check("new cards", label, Math.abs(got - want) < 0.01, "want " + want + " got " + got);
+  const fx = { currency: "fx", region: "overseas", fxCurrency: "JPY" };
+  // EveryMile: 1% everywhere, 2.5% on the list, 0.4% at Hong Kong supermarkets, bills and Octopus, nothing on tax and e-wallets
+  is("EM dinner 1,000 x 1%", run(EM, { amount: 1000, category: "dining" }).units, 10);
+  is("EM Starbucks 1,000 x 2.5%", run(EM, { amount: 1000, category: "dining", merchant: "Starbucks" }).units, 25);
+  is("EM Starbucks in Japan 1,000 x 1%, less 1.95%", run(EM, Object.assign({ amount: 1000, category: "dining", merchant: "Starbucks" }, fx)).net, -9.5);
+  is("EM Klook online 1,000 x 2.5%", run(EM, { amount: 1000, category: "travel", merchant: "Klook", channel: "online" }).units, 25);
+  is("EM HKeToll is not on the list", run(EM, { amount: 1000, merchant: "HKeToll tunnel" }).units, 10);
+  is("EM Wellcome 1,000 x 0.4%", run(EM, { amount: 1000, category: "supermarket", merchant: "Wellcome" }).units, 4);
+  is("EM supermarket in Japan 1,000 x 1%", run(EM, Object.assign({ amount: 1000, category: "supermarket" }, fx)).units, 10);
+  is("EM insurance 1,000 x 0.4%", run(EM, { amount: 1000, category: "insurance" }).units, 4);
+  is("EM bank bill payment stops at 10,000", run(EM, { amount: 12000, payment: "billpay", category: "bills" }).units, 40);
+  for (const x of [{ category: "tax" }, { payment: "ewallet" }, { payment: "ewallet_topup", wallet: "payme" }]) is("EM earns nothing on " + JSON.stringify(x), run(EM, Object.assign({ amount: 1000 }, x)).net, 0);
+  // Travel Guru: 1% + 6% on 10,000 = 700; the $2,200 limit is shared with Red (Red has used 36,000 of 36,666.67, so 666.67 x 6% = 40 is left)
+  const guru = { choices: { tg: "guru" } }, trip = Object.assign({ amount: 10000 }, fx);
+  is("EM with GURU 7%", run(EM, trip, guru).units, 700);
+  is("EM with GO 4%", run(EM, trip, { choices: { tg: "go" } }).units, 400);
+  is("EM shares the GURU limit with Red", run(EM, trip, guru, [Object.assign({ date: "2026-12-01", card: "hsbc-red" }, trip, { amount: 36000 })]).units, 140);
+  is("EM online overseas gets no Travel Guru", run(EM, Object.assign({}, trip, { channel: "online" }), guru).units, 100);
+  is("EM earns no Rewards of Your Choice extra", run(EM, trip, { choices: { ryc: "world" } }).units, 100);
+  // Overseas offer: 11,000 before + 2,000 now reaches 12,000: 1.5% x 2,000 = 30. After 14,000, 1.5% x 14,000 = 210, so 15 of 225 is left. A new quarter starts again.
+  const O = "hsbc-everymile-overseas-2026", T = (hist, p, regs, w) => E.targetsFor(promos, hist, w || [EM], regs || { [O]: "2026-10-01" }, Object.assign({ date: D }, p), rules);
+  const before = (amount, date, more) => [Object.assign({ date: date || "2026-12-01", card: EM, amount }, fx, more)];
+  const t1 = T(before(11000), Object.assign({}, trip, { amount: 2000 }))[0];
+  check("new cards", "overseas offer reached by this purchase", t1 && t1.gain.reached && t1.gain.units === 30 && t1.gain.unit === "RCE", JSON.stringify(t1));
+  is("overseas offer limit", T(before(14000), Object.assign({}, trip, { amount: 2000 }))[0].gain.units, 15);
+  is("last quarter's spending doesn't carry over", T(before(11000, "2026-09-20"), Object.assign({}, trip, { amount: 2000 }), { [O]: "2026-07-01" })[0].spent, 0);
+  is("spending in Hong Kong doesn't count", T([], { amount: 2000 }).length, 0);
+  is("over on 1 January", T([], Object.assign({}, trip, { date: "2027-01-02" })).length, 0);
+  // Winter Delight leaves EveryMile out, both as a card to use and as spending that counts
+  const W = { "hsbc-winter-2026": "2026-12-01" }, w1 = T(before(9000), Object.assign({}, trip, { amount: 1000 }), W, [EM, "hsbc-red"])[0];
+  check("new cards", "Winter Delight: Red only, EveryMile spending ignored", w1 && w1.cards.join() === "hsbc-red" && w1.spent === 0, JSON.stringify(w1));
+  // Shop offers: same rates, lower limits. SOGO 10,000 x 6% = 600, limit 450. Broadway 12,000 x 6% = 720, limit 600. Mannings Sunday 5,000: 5% = 250, limit 200, + 5% = 250, limit 150
+  const shop = (card, merchant, amount) => { const id = "hsbc-" + merchant.toLowerCase() + "-2026"; return run(card, { amount, merchant, category: "shopping" }, { promos, registrations: { [id]: "2026-12-01" } }).merchantOffers[0]; };
+  is("SOGO on EveryMile", shop(EM, "SOGO", 10000).units, 450); is("SOGO on Red", shop("hsbc-red", "SOGO", 10000).units, 600);
+  is("Broadway on EveryMile", shop(EM, "Broadway", 12000).units, 600); is("Broadway on Red", shop("hsbc-red", "Broadway", 12000).units, 720);
+  is("Mannings on EveryMile", shop(EM, "Mannings", 5000).units, 350); is("Mannings on Red", shop("hsbc-red", "Mannings", 5000).units, 400);
+  // Tax: HK$100,000 pays $240 on EveryMile, $300 on Red
+  const TX = { "hsbc-tax-2026": "2026-11-25" }, tax = (card) => T([{ date: "2026-12-05", card, amount: 15000 }], { amount: 100000, category: "tax", payment: "billpay" }, TX, [card]).map((t) => t.gain.units).join();
+  check("new cards", "tax on EveryMile", tax(EM) === "240", tax(EM)); check("new cards", "tax on Red", tax("hsbc-red") === "300", tax("hsbc-red"));
+  // Tax on both cards adds up; the card with the most tax sets the amount. Red 30k ($50) + EveryMile 70k = 100k on EveryMile $240: +190. Red 120k ($300) + EveryMile 100k = 220k on Red $400: +100
+  const mixed = (red, em) => T([{ date: "2026-12-05", card: "hsbc-red", amount: 15000 }, { date: "2026-12-06", card: "hsbc-red", amount: red, category: "tax", payment: "billpay" }], { amount: em, category: "tax", payment: "billpay" }, TX, ["hsbc-red", EM]).find((t) => t.cards.includes(EM)).gain.units;
+  is("tax: Red 30k then EveryMile 70k", mixed(30000, 70000), 190); is("tax: Red 120k then EveryMile 100k", mixed(120000, 100000), 100);
+  const row = (w) => E.promoStatus(promos, [], w, {}, D).find((o) => o.id === "hsbc-tax-2026").requirements.find((r) => r.id === "tax30k").rebate;
+  check("new cards", "only EveryMile: its own tax amounts", /\$240 at 100k/.test(row([EM])) && /\$300 at 100k/.test(row([EM, "hsbc-red"])) && /\$300 at 100k/.test(row(["hsbc-red"])));
+  // SOGO: all cards add up, and the card with the most spending sets the limit. EveryMile 10,000 is at $450: Red 3,000 adds 0. Red 10,000 = $600: EveryMile 3,000 takes it to the $700 limit, +100
+  const sogo = (first, card, n) => run(card, { amount: n, merchant: "SOGO", category: "shopping" }, { promos, registrations: { "hsbc-sogo-2026": "2026-12-01" } }, [{ date: "2026-12-10", card: first, amount: 10000, merchant: "SOGO", category: "shopping" }]).merchantOffers[0].units;
+  is("SOGO: EveryMile first, then Red", sogo(EM, "hsbc-red", 3000), 0); is("SOGO: Red first, then EveryMile", sogo("hsbc-red", EM, 3000), 100);
+  // HSBC's list counts purchases in Hong Kong only, and MTR only at the gates
+  is("EM Avis in Japan 1,000 x 1%", run(EM, Object.assign({ amount: 1000, merchant: "Avis" }, fx)).units, 10);
+  is("EM MTR at the gate 2.5%", run(EM, { amount: 1000, merchant: "MTR" }).units, 25); is("EM Airport Express 1%", run(EM, { amount: 1000, merchant: "MTR Airport Express" }).units, 10);
+  is("AX Watson's Wine online 8 points", run(AX, { amount: 1000, merchant: "Watson's Wine", channel: "online" }, { registrations: all }).units, 8000); is("AX Watson's Wine shop 6 points", run(AX, { amount: 1000, merchant: "Watson's Wine" }, { registrations: all }).units, 6000);
+  // Explorer: 3 points; 6 registered; 8 at 5X shops; 10.75 in foreign currency. 300 points = HK$1, 2% fee.
+  const reg = { registrations: all };
+  is("AX dinner, not registered: 3,000 points = HK$10", run(AX, { amount: 1000, category: "dining" }).net, 10);
+  is("AX dinner, registered: 6,000 points = HK$20", run(AX, { amount: 1000, category: "dining" }, reg).net, 20);
+  is("AX Wellcome, registered: 8,000 points", run(AX, { amount: 1000, category: "supermarket", merchant: "Wellcome" }, reg).units, 8000);
+  is("AX yen: 10,750 points = 35.83, less 20", run(AX, Object.assign({ amount: 1000 }, fx), reg).net, 15.83);
+  is("AX HK$ limit: 14,000 used, so 1,000 of 2,000 gets the extra", run(AX, { amount: 2000 }, reg, [{ date: "2026-10-05", card: AX, amount: 14000 }]).units, 9000);
+  is("AX limit starts again each quarter", run(AX, { amount: 2000 }, reg, [{ date: "2026-09-05", card: AX, amount: 14000 }]).units, 12000);
+  is("AX foreign limit: 12,000 yen spend = 36,000 + 77,500", run(AX, Object.assign({ amount: 12000 }, fx), reg).units, 113500);
+  is("AX in January: basic only", run(AX, { date: "2027-01-02", amount: 1000 }, reg).units, 3000);
+  is("AX HKTVmall online counts, McDonald's in a shop doesn't", run(AX, { amount: 100, merchant: "HKTVmall", channel: "online" }, reg).units - run(AX, { amount: 100, merchant: "McDonald's", category: "dining" }, reg).units, 200);
+  is("AX Octopus 1,000 x 0.5", run(AX, { amount: 1000, payment: "octopus" }, reg).units, 500);
+  for (const x of [{ category: "tax" }, { category: "bills" }, { payment: "ewallet" }]) is("AX earns nothing on " + JSON.stringify(x), run(AX, Object.assign({ amount: 1000 }, x), reg).units, 0);
+  is("AX DCC abroad earns the HK$ rate and no fee but the shop's markup: 20 - 29.13", run(AX, { amount: 1000, currency: "dcc", region: "overseas" }, reg).net, -9.13);
+  check("new cards", "quarter resets", E.nextReset("2026-12-27", "quarter") === "2027-01-01" && E.nextReset("2026-02-10", "quarter") === "2026-04-01" && E.nextReset("2026-09-30", "quarter") === "2026-10-01");
 }
 
 const summary = {
