@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leftover money counter</title>
+<meta name="claude:search" content="Counts leftover foreign cash from a photo. Take a picture of mixed notes and coins; Claude labels each one on the photo, and the page adds them up by currency and converts the total to your own. Fix a count by hand or tap in notes and coins without a photo. White page with a teal shop cash tray and yellow labels. Also called a coin counter, currency counter or travel money converter.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1719);--ink:light-dark(#10252a,#eaf4f4);--soft:light-dark(#4b6268,#a5bcc0);
+--line:light-dark(#d5dfe0,#2a4247);--edge:light-dark(#6d878c,#6f8b90);--tray:#0b5e6b;--rim:#084854;--go:light-dark(#0b5e6b,#7fd6e0);--on:light-dark(#fff,#06262c);
+--tag:#ffd23f;--tagink:#2b2000;--check:light-dark(#fff3c4,#3b3210)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1040px;margin:auto;padding:20px 16px 48px}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.05;font-weight:800;margin:0 0 8px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:20px;line-height:1.25;font-weight:800;margin:0}
+p{margin:0}.soft{color:var(--soft)}
+[hidden]{display:none!important}
+button,select,input,summary{font:inherit;color:inherit}
+button,.pick{min-height:48px;border-radius:12px;border:1.5px solid var(--edge);background:none;padding:10px 18px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.main{background:var(--go);border-color:var(--go);color:var(--on);width:100%;min-height:56px;font-size:18px}
+.quiet{border-color:transparent;color:var(--go);padding-inline:12px}
+button:active,.pick:active{transform:translateY(1px)}
+:focus-visible,.pick:focus-within{outline:3px solid var(--go);outline-offset:3px}
+.pick input{position:absolute;width:1px;height:1px;opacity:0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.acts>*{flex:1 1 150px}.acts .main{flex-basis:100%}
+.tray{background:var(--tray);border:8px solid var(--rim);border-radius:26px;overflow:hidden;position:relative}
+.tray svg{display:block;width:100%;height:auto}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.shot{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;padding:8px}
+.pic{position:relative;line-height:0}.pic img{max-width:100%;max-height:62vh;border-radius:10px;display:block}
+.tag{position:absolute;transform:translate(-50%,-50%);background:var(--tag);color:var(--tagink);font-size:12px;line-height:18px;font-weight:800;padding:0 5px;border-radius:9px;white-space:nowrap;box-shadow:0 0 0 1.5px #2b2000}
+.picked .tag{opacity:.18}.picked .tag.on{opacity:1;z-index:2;font-size:14px;line-height:22px}
+.status{margin-top:20px}
+.big{font-size:clamp(40px,12vw,60px);line-height:1.05;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+select{min-height:44px;border:1.5px solid var(--edge);border-radius:10px;background:var(--bg);padding:6px 10px;font-size:16px;max-width:100%}
+.note{background:var(--check);border-radius:12px;padding:12px 14px;margin-top:16px}
+.cur{margin-top:28px}.curhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.curhead b{font-size:18px;text-align:right;font-variant-numeric:tabular-nums}
+.curhead small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-height:52px;width:100%;padding:6px 0;text-align:left;justify-content:flex-start;border-radius:0;border-width:0 0 1px;font-weight:400}
+.row .what{flex:1}.row .sum{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.row em{display:block;font-style:normal;font-size:14px;color:var(--soft)}
+.row em.chk{color:var(--ink);font-weight:600}
+.row[aria-pressed=true]{background:var(--check);box-shadow:-8px 0 0 var(--check),8px 0 0 var(--check)}
+.step{display:flex;align-items:center;gap:12px}.step button{width:44px;min-height:44px;padding:0;font-size:22px}.step b{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.add{margin-top:28px;display:grid;gap:12px}.tiles{display:flex;flex-wrap:wrap;gap:12px}
+.tiles button{min-width:60px;min-height:52px;padding:6px 12px;font-variant-numeric:tabular-nums}
+.tiles .coin{border-radius:99px}.tiles .paper{border-radius:6px;min-width:76px}
+details{margin-top:24px;border-top:1px solid var(--line)}summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--go)}
+summary::before{content:"+";width:20px;font-weight:800}details[open] summary::before{content:"–"}
+details p,details li{margin-bottom:8px}details ul{margin:0 0 8px;padding-left:20px}a{color:var(--go)}
+.drag .tray{outline:4px dashed var(--tag);outline-offset:-4px}
+@media(min-width:860px){main{padding-top:40px}.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:start}.two>.tray{position:sticky;top:24px}.home{align-items:center}}
+@media(max-width:859px){.two>div:last-child{margin-top:20px}}
+@media(prefers-reduced-motion:no-preference){.busy .pic::after{content:"";position:absolute;inset:0;border-radius:10px;background:linear-gradient(90deg,transparent,#ffd23f55,transparent);background-size:40% 100%;background-repeat:no-repeat;animation:sweep 2.2s linear infinite}@keyframes sweep{from{background-position:-60% 0}to{background-position:160% 0}}}
+.busy .pic{overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+  <section id="home" class="two home">
+    <div class="tray" id="art" aria-hidden="true"></div>
+    <div>
+      <h1>What’s your leftover money worth?</h1>
+      <p class="soft">Take a photo of your foreign notes and coins. Claude counts them and gives you the total.</p>
+      <div id="err" class="note" role="alert" hidden></div>
+      <div class="acts">
+        <label class="pick main" id="camWrap"><input type="file" id="cam" accept="image/*" capture="environment"><span id="camText">Take a photo</span></label>
+        <label class="pick" id="libWrap"><input type="file" id="lib" accept="image/*">Choose a photo</label>
+        <button id="hand">Count by hand</button>
+      </div>
+      <p class="soft" id="tip" style="margin-top:16px">Spread everything out flat, with nothing overlapping. This page doesn’t keep your photo.</p>
+      <button class="quiet" id="back" hidden>Open my last count</button>
+    </div>
+  </section>
+
+  <section id="busy" class="two busy" hidden>
+    <div class="tray"><div class="shot"><div class="pic"><img id="busyPic" alt="Your photo"></div></div></div>
+    <div class="status"><h2 id="busyText" role="status">Claude is counting your money…</h2>
+      <p class="soft" style="margin-top:6px">This usually takes under a minute.</p>
+      <div class="acts"><button id="stop">Stop counting</button></div></div>
+  </section>
+
+  <section id="result" class="two" hidden>
+    <div class="tray" id="resTray"><div class="shots" id="shots" tabindex="0" aria-label="Your photos, with each note and coin labelled"></div></div>
+    <div>
+      <p class="soft">Worth about</p>
+      <p class="big" id="total" role="status"></p>
+      <p class="soft" id="split" style="margin:6px 0 12px"></p>
+      <select id="homeCur" aria-label="Show the total in"></select>
+      <div id="warn"></div>
+      <div id="rows"></div>
+      <div class="add" id="add" hidden>
+        <h2>Add a note or coin</h2>
+        <select id="addCur" aria-label="Currency to add"></select>
+        <div class="tiles" id="tiles"></div>
+      </div>
+      <div class="acts">
+        <button id="fix">Fix the count</button>
+        <label class="pick" id="moreWrap"><input type="file" id="more" accept="image/*">Add a photo</label>
+      </div>
+      <div id="err2" class="note" role="alert" hidden></div>
+      <details id="how"><summary>How this is worked out</summary><div id="howText"></div></details>
+      <button class="quiet" id="again" style="margin-top:8px;margin-left:-12px">Start a new count</button>
+    </div>
+  </section>
+</main>
+<script src="count.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), C = window.Count;
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const KEY = "leftover-money-v1";
+const store = { get: k => { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch (e) {} } };
+
+let rates = null, ctl = null, fixing = false, picked = "";
+// rows: one line for each kind of note or coin. photos: pictures with their labels, held only while the page is open.
+let rows = [], photos = [], hidden = [], other = [];
+let home = store.get(":home") || C.homeFor(Intl.DateTimeFormat().resolvedOptions().timeZone);
+
+/* ---------- the picture on the first screen ---------- */
+const poly = (n, r, k = 1) => Array.from({ length: n * (k === 1 ? 1 : 2) }, (_, i, m = n * (k === 1 ? 1 : 2)) => {
+  const a = i / m * 2 * Math.PI, q = i % 2 && k !== 1 ? r * k : r; return (q * Math.cos(a)).toFixed(1) + "," + (q * Math.sin(a)).toFixed(1); }).join(" ");
+const metal = { s: ["#dfe5e7", "#9eabb0", "#3d4a4f"], g: ["#f3cf6b", "#b98d2c", "#5a3f07"], b: ["#dd9460", "#9c5526", "#4f260b"] };
+const coin = (x, y, r, m, text, o = {}) => {
+  const [a, b, t] = metal[m], sh = (q, f, s) => o.sides ? `<polygon points="${poly(o.sides, q, o.wave || 1)}" fill="${f}" stroke="${s}" stroke-width="2.5" stroke-linejoin="round"/>` : `<circle r="${q}" fill="${f}" stroke="${s}" stroke-width="2.5"/>`;
+  return `<g transform="translate(${x} ${y}) rotate(${o.turn || 0})"><ellipse cx="3" cy="6" rx="${r}" ry="${r}" fill="#05343c"/>${sh(r, a, b)}${o.ring ? `<circle r="${r * .66}" fill="${metal[o.ring][0]}" stroke="${metal[o.ring][1]}" stroke-width="2"/>` : `<circle r="${r * .84}" fill="none" stroke="${b}" stroke-width="1.5"/>`}${o.hole ? `<circle r="${r * .24}" fill="#0b5e6b" stroke="${b}" stroke-width="2.5"/>` : ""}<text y="${o.hole ? -r * .36 : r * .2}" text-anchor="middle" font-size="${o.hole ? r * .4 : r * .58}" font-weight="800" fill="${o.ring ? metal[o.ring][2] : t}">${text}</text></g>`;
+};
+const paper = (x, y, turn, f, d, text) => `<g transform="translate(${x} ${y}) rotate(${turn})"><rect x="-112" y="-50" width="230" height="112" rx="4" fill="#05343c"/><rect x="-116" y="-57" width="232" height="114" rx="4" fill="${f}"/><rect x="-107" y="-48" width="214" height="96" rx="2" fill="none" stroke="${d}" stroke-width="2"/><path d="M-30-48c26 30 26 66 0 96M-16-48c26 30 26 66 0 96M-2-48c26 30 26 66 0 96" fill="none" stroke="${d}" stroke-width="1.5"/><circle cx="62" r="31" fill="none" stroke="${d}" stroke-width="2"/><path d="M42 24c2-16 10-18 20-18s18 2 20 18M62-20a11 12 0 1 0 .1 0" fill="${d}"/><text x="-97" y="-16" font-size="30" font-weight="800" fill="${d}">${text}</text></g>`;
+$("art").innerHTML = `<svg viewBox="0 0 480 400" font-family="Hanken Grotesk,system-ui,sans-serif"><defs><pattern id="nub" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="2.4" fill="#0f7180"/></pattern></defs><rect width="480" height="400" fill="url(#nub)"/>`
+ + paper(150, 104, -9, "#bcd9ea", "#2f6288", "¥1000") + paper(322, 132, 12, "#f4c6a0", "#9a4a1c", "£10")
+ + coin(84, 226, 40, "g", "5円", { hole: 1 }) + coin(184, 236, 46, "s", "$2", { sides: 12, wave: .9 }) + coin(300, 254, 42, "g", "£1", { sides: 12, ring: "s", turn: 8 })
+ + coin(404, 250, 44, "s", "€1", { ring: "g", turn: -10 }) + coin(128, 334, 34, "b", "2p") + coin(232, 334, 38, "s", "50", { sides: 7, turn: -12 }) + coin(344, 346, 33, "b", "1c") + `</svg>`;
+
+/* ---------- photo in ---------- */
+const load = file => new Promise((ok, no) => { const u = URL.createObjectURL(file), i = new Image(); i.onload = () => ok(i); i.onerror = () => { URL.revokeObjectURL(u); no({ code: "image_rejected" }); }; i.src = u; });
+const cut = (img, x, y, w, h, max) => new Promise((ok, no) => {
+  const k = Math.min(1, max / Math.max(w, h)), c = document.createElement("canvas");
+  c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext("2d").drawImage(img, x, y, w, h, 0, 0, c.width, c.height);
+  c.toBlob(b => b ? ok(b) : no({ code: "image_rejected" }), "image/jpeg", .9);
+});
+// The whole photo, and four overlapping close-ups when it is big enough for them to show more.
+const pictures = async (img, max) => {
+  const W = img.naturalWidth, H = img.naturalHeight, out = [await cut(img, 0, 0, W, H, 1400)];
+  if (max >= 5 && Math.max(W, H) > 1600)
+    for (const [x, y] of [[0, 0], [.42, 0], [0, .42], [.42, .42]]) out.push(await cut(img, x * W, y * H, .58 * W, .58 * H, 1400));
+  return out;
+};
+
+const SAY = { image_rejected: "This photo couldn’t be opened. Try a JPEG or PNG photo.",
+  rate_limited: "You’ve reached your Claude limit for now. Try again later, or count by hand.",
+  session_expired: "Sign in to Claude again, then retry the photo.",
+  refused: "Claude wouldn’t read this photo. Try one that shows only the money.",
+  none: "No money found in this photo. Move closer, use more light and lay everything flat.",
+  off: "Photo counting needs Claude’s permission, and it’s off here. You can still count by hand.",
+  signin: "Photo counting works when you open this page signed in to Claude. You can still count by hand." };
+const OFF = new Set(["not_granted", "sampling_disabled", "not_declared", "capability_disabled", "capability_removed", "images_unavailable"]);
+const show = id => { for (const s of ["home", "busy", "result"]) $(s).hidden = s !== id; };
+const fail = text => { const inRes = rows.length > 0; show(inRes ? "result" : "home"); const e = $(inRes ? "err2" : "err"); e.textContent = text; e.hidden = !text; if (text) e.scrollIntoView({ block: "nearest" }); };
+
+async function count(file) {
+  if (!file || ctl) return;
+  const mine = ctl = new AbortController();
+  $("err").hidden = $("err2").hidden = true;
+  $("busyText").textContent = "Opening your photo…";
+  try {
+    const img = await load(file);
+    $("busyPic").src = img.src; show("busy"); scrollTo(0, 0);
+    const sample = window.claude && await window.claude.use("sample");
+    const lim = sample && await sample.limits().catch(() => null);
+    if (mine.signal.aborted) throw { code: "cancelled" };
+    if (!sample) throw { code: "signin" };
+    if (!lim || !lim.images) throw { code: "images_unavailable" };
+    const images = await pictures(img, lim.images.maxCount);
+    $("busyText").textContent = "Claude is counting your money…";
+    const reply = await sample.json(C.PROMPT(images.length > 1), { images, signal: mine.signal, cache: false,
+      onText: ({ text }) => { const n = (text.match(/"v"\s*:/g) || []).length; if (n) $("busyText").textContent = `Found ${n} so far…`; } });
+    const got = C.clean(reply);
+    if (!got.pieces.length) return fail(SAY.none + (got.other.length ? ` It does show: ${got.other.join(", ")}.` : ""));
+    photos.push({ src: img.src, pieces: got.pieces });
+    for (const p of got.pieces) put(p, 1);
+    if (got.hidden) hidden.push(got.hidden);
+    other.push(...got.other);
+    fixing = false; picked = ""; save(); draw(); show("result"); scrollTo(0, 0);
+    $("shots").scrollTo({ left: 1e6 });
+  } catch (e) {
+    const code = e && e.code;
+    fail(code === "cancelled" ? "" : OFF.has(code) ? SAY.off : SAY[code] || "The count didn’t finish. Check your connection and try the photo again.");
+  } finally { ctl = null; }
+}
+
+/* ---------- the count ---------- */
+function put(p, n) {
+  const k = C.keyOf(p); let r = rows.find(x => C.keyOf(x) === k);
+  if (!r) rows.push(r = { c: p.c, k: p.k, v: p.v, n: 0, check: 0, why: "", old: false });
+  r.n += n;
+  if (p.sure === false) { r.check++; r.why = r.why || p.why; }
+  if (p.old) r.old = true;
+}
+const save = () => store.set("", { rows, hidden, other });
+
+function draw() {
+  if ($("shots").children.length !== photos.length) drawPhotos();
+  const t = C.total(rows, home, rates), many = t.groups.length > 1;
+  $("total").textContent = C.amount(home, t.all);
+  $("split").textContent = t.notes && t.coins ? `${C.amount(home, t.notes)} in notes, ${C.amount(home, t.coins)} in coins.` : "";
+  if (t.coins) $("split").textContent += " Most money changers take notes only.";
+  const warn = [];
+  const unsure = rows.reduce((a, r) => a + (r.n ? Math.min(r.check, r.n) : 0), 0);
+  if (unsure && rows.length > 3) warn.push(`Check ${unsure === 1 ? "1 piece" : unsure + " pieces"} that Claude wasn’t sure about, marked below.`);
+  for (const h of new Set(hidden)) warn.push(h);
+  if (other.length) warn.push("Left out, not money: " + [...new Set(other)].join(", ") + ".");
+  if (t.noRate.length) warn.push(`Not in the total, because there’s no exchange rate: ${t.noRate.map(C.name).join(", ")}.`);
+  $("warn").innerHTML = warn.length ? `<div class="note">${warn.map(w => `<p>${esc(w)}</p>`).join("")}</div>` : "";
+  $("rows").innerHTML = t.groups.map(g => `<section class="cur"><div class="curhead"><h2>${esc(C.name(g.c))}</h2><b>${esc(C.amount(g.c, g.own))}${many && g.home !== null && g.c !== home ? `<small>${esc(C.amount(home, g.home))}</small>` : ""}</b></div>${g.rows.map(r => {
+    const sum = g.rows.length > 1 ? `<span class="sum">${esc(C.amount(r.c, r.v * r.n))}</span>` : ""; // one line: the heading already says it
+    const k = C.keyOf(r), label = `${C.face(r.c, r.v)} ${r.k}`;
+    const extra = (r.check && r.n ? `<em class="chk">Check this${r.why ? ": " + esc(r.why) : ""}</em>` : "") + (r.old ? "<em>Old design. Shops may refuse it, so ask a bank.</em>" : "");
+    return fixing
+      ? `<div class="row"><span class="what">${esc(label)}${extra}</span><span class="step"><button data-k="${esc(k)}" data-d="-1" aria-label="One fewer ${esc(label)}"${r.n ? "" : " disabled"}>−</button><b>${r.n}</b><button data-k="${esc(k)}" data-d="1" aria-label="One more ${esc(label)}">+</button></span></div>`
+      : !r.n ? "" : photos.length
+        ? `<button class="row" data-pick="${esc(k)}" aria-pressed="${picked === k}"><span class="what">${r.n} × ${esc(label)}${extra}</span>${sum}</button>`
+        : `<div class="row"><span class="what">${r.n} × ${esc(label)}${extra}</span>${sum}</div>`;
+  }).join("")}</section>`).join("") + (photos.length && !fixing ? '<p class="soft" style="margin-top:12px">Tap a line to find it on the photo.</p>' : "");
+  $("fix").textContent = fixing ? "Done" : "Fix the count";
+  $("add").hidden = !fixing;
+  $("resTray").hidden = !photos.length; $("result").classList.toggle("two", photos.length > 0);
+  $("result").style.maxWidth = photos.length ? "" : "560px"; $("result").style.marginInline = photos.length ? "" : "auto";
+  $("howText").innerHTML = `<ul>${t.groups.filter(g => g.c !== home && g.home !== null).map(g => { const u = unit(g.c); return `<li>${esc(C.amount(g.c, u))} = ${esc(C.amount(home, C.convert(u, g.c, home, rates)))}</li>`; }).join("")}</ul>
+    <p>Mid-market rates from ${esc(day(rates.date))} (<a href="${esc(rates.source)}">source</a>). Money changers pay less than this, and most don’t take coins (<a href="https://www.leftovercurrency.com/why-bureaux-de-change-dont-exchange-foreign-coins/">why</a>).</p>
+    ${photos.length ? "<p>Claude names each note and coin. This page checks that the value exists, then does the sums.</p>" : ""}`;
+  for (const el of $("shots").querySelectorAll(".tag")) el.classList.toggle("on", el.dataset.k === picked);
+  $("shots").classList.toggle("picked", !!picked);
+}
+const unit = c => { for (const u of [1, 10, 100, 1000, 10000, 100000]) if (C.convert(u, c, home, rates) >= 1) return u; return 100000; };
+const day = d => new Date(d + "T12:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const drawPhotos = () => { $("shots").innerHTML = photos.map((p, i) => `<div class="shot"><div class="pic"><img src="${esc(p.src)}" alt="Photo ${i + 1}">${p.pieces.map(q => q.x === null || q.y === null ? "" : `<span class="tag" data-k="${esc(C.keyOf(q))}" style="left:${q.x * 100}%;top:${q.y * 100}%">${esc(C.face(q.c, q.v))}${q.sure ? "" : "?"}</span>`).join("")}</div></div>`).join(""); };
+const drawTiles = () => { const c = $("addCur").value, m = C.MONEY[c]; const t = (k, cls) => v => `<button class="${cls}" data-add="${k}" data-v="${v}" aria-label="Add a ${esc(C.face(c, v))} ${k}">${esc(C.face(c, v))}</button>`;
+  $("tiles").innerHTML = m[2].map(t("note", "paper")).join("") + m[3].map(t("coin", "coin")).join(""); };
+
+/* ---------- controls ---------- */
+const options = (list, on) => list.map(c => `<option value="${c}"${c === on ? " selected" : ""}>${esc(C.name(c))} (${c})</option>`).join("");
+const byName = l => [...l].sort((a, b) => C.name(a).localeCompare(C.name(b)));
+function openFix() { fixing = true; picked = ""; const g = rows.length && rows[0].c; $("addCur").value = C.MONEY[g] ? g : home === "JPY" ? "GBP" : "JPY"; drawTiles(); draw(); }
+for (const id of ["cam", "lib", "more"]) $(id).onchange = e => { const f = e.target.files[0]; e.target.value = ""; count(f); };
+$("stop").onclick = () => ctl && ctl.abort();
+$("hand").onclick = () => { reset(); openFix(); show("result"); scrollTo(0, 0); };
+$("fix").onclick = () => { if (fixing) { fixing = false; rows = rows.filter(r => r.n); save(); draw(); if (!rows.length) fail(""); } else openFix(); };
+$("homeCur").onchange = e => { home = e.target.value; store.set(":home", home); draw(); };
+$("addCur").onchange = drawTiles;
+$("tiles").onclick = e => { const b = e.target.closest("button"); if (!b) return; put({ c: $("addCur").value, k: b.dataset.add, v: Number(b.dataset.v) }, 1); save(); draw(); };
+$("rows").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.d) { const r = rows.find(x => C.keyOf(x) === b.dataset.k), d = b.dataset.d; r.n = Math.max(0, r.n + Number(d)); r.check = 0; r.why = ""; save(); draw();
+    const again = [...$("rows").querySelectorAll("button")].find(x => x.dataset.k === C.keyOf(r) && x.dataset.d === d); again && again.focus(); return; }
+  picked = picked === b.dataset.pick ? "" : b.dataset.pick; draw();
+  const at = [...$("rows").querySelectorAll("button")].find(x => x.dataset.pick === b.dataset.pick); at && at.focus({ preventScroll: true });
+  const tag = picked && $("shots").querySelector(".tag.on"); if (tag) { const s = tag.closest(".shot"); $("shots").scrollTo({ left: s.offsetLeft - $("shots").offsetLeft }); $("resTray").scrollIntoView({ block: "nearest" }); }
+};
+function reset() { if (rows.length) store.set(":last", { rows, hidden, other }); for (const p of photos) URL.revokeObjectURL(p.src); rows = []; photos = []; hidden = []; other = []; picked = ""; fixing = false; store.set("", null); $("back").hidden = !store.get(":last"); $("err2").hidden = true; }
+$("again").onclick = () => { reset(); show("home"); scrollTo(0, 0); };
+const open = s => { if (!s || !Array.isArray(s.rows) || !s.rows.length) return false; rows = s.rows; hidden = s.hidden || []; other = s.other || []; draw(); show("result"); return true; };
+$("back").onclick = () => { open(store.get(":last")); save(); };
+addEventListener("dragover", e => { e.preventDefault(); document.body.classList.add("drag"); });
+addEventListener("dragleave", e => { if (!e.relatedTarget) document.body.classList.remove("drag"); });
+addEventListener("drop", e => { e.preventDefault(); document.body.classList.remove("drag"); count(e.dataTransfer.files[0]); });
+
+/* ---------- start ---------- */
+if (!matchMedia("(pointer:coarse)").matches) { $("camWrap").hidden = true; $("libWrap").classList.add("main"); }
+const begin = r => { rates = r; const all = Object.keys(r.per); if (!r.per[home]) home = "HKD";
+  $("homeCur").innerHTML = options(byName(all), home); $("addCur").innerHTML = options(byName(Object.keys(C.MONEY)), "JPY");
+  $("back").hidden = !store.get(":last"); open(store.get("")); };
+fetch("rates.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(begin).catch(() => fail("Exchange rates didn’t load. Reload the page to try again."));
+}
+</script>
+</body>
+</html>
