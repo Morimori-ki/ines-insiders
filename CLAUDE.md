@@ -9,6 +9,7 @@
 | Which credit card to use, a purchase to log, card caps, HSBC / Citi / Hang Seng offers and registrations, a card statement, rebates or miles | **Cash rebate** | `playbooks/cash-rebate/CLAUDE.md` |
 | Spending and budget: where money went, monthly totals, budgets | **Finance** *(planned, not built)* | Until built: the purchase log in the Cash Rebate page is the only spending data |
 | Grocery deals, shopping plan, which shops | **Groceries** *(planned, not built)* | Project doc `claude/grocery-agent-brief.md`; the morning brief already covers grocery deals |
+| What leftover foreign cash is worth, a photo of notes and coins to count | **Leftover currency** | `playbooks/leftover-currency/CLAUDE.md` |
 | Anything else | No playbook yet | Answer normally. If it will recur, suggest it as a new playbook. |
 
 When a request needs several playbooks (for example "can I afford this trip, and which card should I book it on?"), follow each one and give a single answer.
@@ -48,5 +49,6 @@ Create `playbooks/<name>/` with its `CLAUDE.md` (the jobs it handles and how to 
 | Playbook | What it does | Page | Status |
 |---|---|---|---|
 | `playbooks/cash-rebate` | Best card per purchase after fees, and one-line expense logging; caps; offers; registration tracking; statement checks (Hong Kong). Also a friends' edition with its own database | [Moolah](https://claude.ai/artifact/BU4NBoQKwWFAknFNTW82yQ) | Live |
+| `playbooks/leftover-currency` | Counts foreign notes and coins from a photo and converts the total | [Leftover money counter](https://claude.ai/artifact/SYZ9gQYnFqHbfAMgnMDD79) | Live |
 | `playbooks/finance` | Spending and budget | — | Planned |
 | `playbooks/groceries` | Grocery deals and shopping plan | — | Planned |

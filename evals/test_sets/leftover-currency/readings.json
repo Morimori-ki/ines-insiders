@@ -1,0 +1,376 @@
+[
+ {
+  "name": "Ten UK pennies, overlapping",
+  "photo": "openimages 36cb321e207bbe51",
+  "reply": {
+   "pieces": [
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.01,
+     "x": 0.2,
+     "y": 0.35,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.01,
+     "x": 0.34,
+     "y": 0.34,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.01,
+     "x": 0.49,
+     "y": 0.34,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.01,
+     "x": 0.62,
+     "y": 0.35,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.01,
+     "x": 0.78,
+     "y": 0.37,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.01,
+     "x": 0.19,
+     "y": 0.68,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.01,
+     "x": 0.33,
+     "y": 0.67,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.01,
+     "x": 0.47,
+     "y": 0.68,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.01,
+     "x": 0.63,
+     "y": 0.69,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.01,
+     "x": 0.79,
+     "y": 0.71,
+     "sure": true,
+     "why": "",
+     "old": false
+    }
+   ],
+   "other": [],
+   "hidden": ""
+  },
+  "pieces": 10,
+  "own": {
+   "GBP": 0.1
+  },
+  "hkd": 1.0
+ },
+ {
+  "name": "Fifteen Olympic 50p coins",
+  "photo": "openimages e73fcaf9b6951644",
+  "reply": {
+   "pieces": [
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.15,
+     "y": 0.21,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.325,
+     "y": 0.21,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.5,
+     "y": 0.21,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.66,
+     "y": 0.21,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.86,
+     "y": 0.21,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.155,
+     "y": 0.535,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.31,
+     "y": 0.535,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.495,
+     "y": 0.535,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.65,
+     "y": 0.535,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.86,
+     "y": 0.535,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.145,
+     "y": 0.82,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.32,
+     "y": 0.82,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.48,
+     "y": 0.82,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.655,
+     "y": 0.82,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "GBP",
+     "k": "coin",
+     "v": 0.5,
+     "x": 0.86,
+     "y": 0.82,
+     "sure": true,
+     "why": "",
+     "old": false
+    }
+   ],
+   "other": [],
+   "hidden": ""
+  },
+  "pieces": 15,
+  "own": {
+   "GBP": 7.5
+  },
+  "hkd": 75.0
+ },
+ {
+  "name": "A US cent and a quarter beside a knife",
+  "photo": "openimages bc857cdddd5c152e",
+  "reply": {
+   "pieces": [
+    {
+     "c": "USD",
+     "k": "coin",
+     "v": 0.01,
+     "x": 0.505,
+     "y": 0.36,
+     "sure": true,
+     "why": "",
+     "old": false
+    },
+    {
+     "c": "USD",
+     "k": "coin",
+     "v": 0.25,
+     "x": 0.49,
+     "y": 0.785,
+     "sure": true,
+     "why": "",
+     "old": false
+    }
+   ],
+   "other": [],
+   "hidden": ""
+  },
+  "pieces": 2,
+  "own": {
+   "USD": 0.26
+  },
+  "hkd": 2.08
+ },
+ {
+  "name": "Greek drachmas: counted, but no rate",
+  "photo": "openimages 48b7b0c1a40b3d11",
+  "reply": {
+   "pieces": [
+    {
+     "c": "GRD",
+     "k": "coin",
+     "v": 20,
+     "x": 0.47,
+     "y": 0.38,
+     "sure": true,
+     "why": "",
+     "old": true
+    },
+    {
+     "c": "GRD",
+     "k": "coin",
+     "v": 2,
+     "x": 0.35,
+     "y": 0.54,
+     "sure": true,
+     "why": "",
+     "old": true
+    },
+    {
+     "c": "GRD",
+     "k": "coin",
+     "v": 10,
+     "x": 0.57,
+     "y": 0.55,
+     "sure": true,
+     "why": "",
+     "old": true
+    },
+    {
+     "c": "GRD",
+     "k": "coin",
+     "v": 5,
+     "x": 0.4,
+     "y": 0.7,
+     "sure": true,
+     "why": "",
+     "old": true
+    }
+   ],
+   "other": [],
+   "hidden": ""
+  },
+  "pieces": 4,
+  "own": {
+   "GRD": 37
+  },
+  "hkd": 0,
+  "noRate": [
+   "GRD"
+  ],
+  "unsure": 4
+ }
+]
