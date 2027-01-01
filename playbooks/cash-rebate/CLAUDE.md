@@ -331,3 +331,10 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 - Diff `cash-rebate` vs `friends` once `cash-rebate` is merged and verified.
 - Optional future feature discussed with Ines (not yet requested for PR): Cash vs. Miles valuation toggle + DBS Eminent Cash vs. Redemption scheme selector.
 - On **1 Jan 2027**: check newly published 2027 terms for HSBC Red, HSBC VS Extra 3X, HSBC Travel Guru, and SC Cathay selected categories.
+
+### 1 Jan 2027 (Claude, card refresh thread)
+- **HSBC Red 4% online and 8% shops:** `valid.to` is now `2027-06-30`, no longer an assumed `2027-12-31`. Mr Miles (1 Jan 2027, https://www.mrmiles.hk/hsbc-red-mastercard/) says both were extended to 30 Jun 2027, caps unchanged. HSBC's reward PDF is blocked to fetchers, and the forms.hsbc.com.hk copy is a stale 2024 edition.
+- **Red 8% list:** added 丸亀製麺 / Marugame and 山牛 / Yamagyu. Mr Miles and Siu C (flyformiles.hk/16321) both list them.
+- **Visa Signature extra 3X:** unchanged, so it still ends 31 Dec 2026. Sources disagree. A Threads post by pointstomiles_hk says it wasn't renewed (2027 max 2.4%). Mr Miles' VS page (1 Jan 2027) still shows 3.6% with no date. HSBC's own page shows no date, and its PDF is blocked. Do not re-add it without HSBC's terms or two sources that agree.
+- **Travel Guru 2027:** one blog post says registration runs 5 Jan–12 Feb 2027 in Reward+, with the same tiers. HSBC's page couldn't be read. The existing red-tg-* rules (to 31 Mar 2027) were left as they are.
+- Evals: 1219/1219.

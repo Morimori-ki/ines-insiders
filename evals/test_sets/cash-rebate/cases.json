@@ -235,8 +235,54 @@
         }
       }
     },
-    {"id": "alipay-topup-fee", "why": "AlipayHK charges 1.5% on Standard Chartered cards and 2.5% on others (alipayhk.com, read 27 Dec 2026): PremierMiles 7.32 - 25; DBS Black 8 - 25; HSBC 0 - 25; Hang Seng 0 - 25; Cathay 0 - 15", "wallet": ["citi-pm", "dbs-black", "hsbc-red", "hs-cuhk", "sc-cathay"], "purchase": {"date": "2026-12-27", "amount": 1000, "payment": "ewallet_topup", "wallet": "alipay"}, "expect": {"net": {"citi-pm": -17.68, "dbs-black": -17, "hsbc-red": -25, "hs-cuhk": -25, "sc-cathay": -15}}},
-    {"id": "wechat-topup-fee", "why": "WeChat Pay HK charges 1.5% to 2.5% (Consumer Council, May 2026); the app takes off at least 1.5%: PremierMiles 7.32 - 15; DBS Black 8 - 15; HSBC 0 - 15", "wallet": ["citi-pm", "dbs-black", "hsbc-red"], "purchase": {"date": "2026-12-27", "amount": 1000, "payment": "ewallet_topup", "wallet": "wechat"}, "expect": {"net": {"citi-pm": -7.68, "dbs-black": -7, "hsbc-red": -15}}},
+    {
+      "id": "alipay-topup-fee",
+      "why": "AlipayHK charges 1.5% on Standard Chartered cards and 2.5% on others (alipayhk.com, read 27 Dec 2026): PremierMiles 7.32 - 25; DBS Black 8 - 25; HSBC 0 - 25; Hang Seng 0 - 25; Cathay 0 - 15",
+      "wallet": [
+        "citi-pm",
+        "dbs-black",
+        "hsbc-red",
+        "hs-cuhk",
+        "sc-cathay"
+      ],
+      "purchase": {
+        "date": "2026-12-27",
+        "amount": 1000,
+        "payment": "ewallet_topup",
+        "wallet": "alipay"
+      },
+      "expect": {
+        "net": {
+          "citi-pm": -17.68,
+          "dbs-black": -17,
+          "hsbc-red": -25,
+          "hs-cuhk": -25,
+          "sc-cathay": -15
+        }
+      }
+    },
+    {
+      "id": "wechat-topup-fee",
+      "why": "WeChat Pay HK charges 1.5% to 2.5% (Consumer Council, May 2026); the app takes off at least 1.5%: PremierMiles 7.32 - 15; DBS Black 8 - 15; HSBC 0 - 15",
+      "wallet": [
+        "citi-pm",
+        "dbs-black",
+        "hsbc-red"
+      ],
+      "purchase": {
+        "date": "2026-12-27",
+        "amount": 1000,
+        "payment": "ewallet_topup",
+        "wallet": "wechat"
+      },
+      "expect": {
+        "net": {
+          "citi-pm": -7.68,
+          "dbs-black": -7,
+          "hsbc-red": -15
+        }
+      }
+    },
     {
       "id": "payme-topup-fee",
       "why": "PayMe charges 1.2% (HK$12) on cards that aren't HSBC's: PremierMiles 7.32 - 12 = -4.68; Citi Rewards 1,000 / 270 = 3.70 - 12 = -8.30; HSBC 0; DBS Black 8 - 12 = -4",
@@ -338,9 +384,9 @@
     },
     {
       "id": "red-8pct-2027",
-      "why": "Red's 8% shops also carry on in 2027: 8% x 1,000 = 80",
+      "why": "Red's 8% shops run to 30 Jun 2027 (Mr Miles, 1 Jan 2027): 8% x 1,000 = 80",
       "purchase": {
-        "date": "2027-12-31",
+        "date": "2027-06-30",
         "amount": 1000,
         "region": "hk",
         "category": "dining",
@@ -350,9 +396,6 @@
         "best": "hsbc-red",
         "net": {
           "hsbc-red": 80
-        },
-        "warning": {
-          "hsbc-red": "assumed to continue in 2027"
         }
       }
     },
@@ -380,9 +423,9 @@
     },
     {
       "id": "red-online-ends-2027",
-      "why": "The assumption stops after 2027: base 0.4% = 4",
+      "why": "Red's 4% online is extended only to 30 Jun 2027: base 0.4% = 4 after that",
       "purchase": {
-        "date": "2028-01-05",
+        "date": "2027-07-05",
         "amount": 1000,
         "channel": "online"
       },
@@ -391,7 +434,7 @@
           "hsbc-red": 4
         },
         "warning": {
-          "hsbc-red": "ended on 31 Dec 2027"
+          "hsbc-red": "ended on 30 Jun 2027"
         }
       }
     },
@@ -3936,6 +3979,22 @@
         },
         "units": {
           "sc-cathay": 200
+        }
+      }
+    },
+    {
+      "id": "red-marugame-2027",
+      "why": "Marugame Seimen joined Red's 8% list and the 8% runs to 30 Jun 2027 (Mr Miles, 1 Jan 2027): 300 x 8% = 24",
+      "purchase": {
+        "date": "2027-01-05",
+        "amount": 300,
+        "category": "dining",
+        "merchant": "丸亀製麺 Marugame Seimen"
+      },
+      "expect": {
+        "best": "hsbc-red",
+        "net": {
+          "hsbc-red": 24
         }
       }
     }

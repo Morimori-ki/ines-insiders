@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-27d",
-  "verifiedOn": "2026-12-27",
+  "version": "2027-01-01",
+  "verifiedOn": "2027-01-01",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
@@ -218,14 +218,14 @@
             "label": "Online 4%"
           },
           "valid": {
-            "to": "2027-12-31",
-            "published": "2026-12-31"
+            "to": "2027-06-30",
+            "published": "2027-01-01"
           },
           "sources": [
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
             "https://www.mrmiles.hk/hsbc-red-mastercard/"
           ],
-          "note": "Online is decided by the merchant's transaction code. Bill payments, insurance, securities, rent and e-wallet transactions are excluded. HSBC has not published 2027 terms: the app assumes the 2026 rate and cap carry on through 2027."
+          "note": "Online is decided by the merchant's transaction code. Bill payments, insurance, securities, rent and e-wallet transactions are excluded. HSBC has not published 2027 terms: the app assumes the 2026 rate and cap carry on through 2027. Extended to 30 Jun 2027 (Mr Miles, 1 Jan 2027; HSBC's PDF couldn't be read)."
         },
         {
           "id": "red-merchants",
@@ -250,7 +250,11 @@
               "sephora",
               "@cosme",
               "cosme store",
-              "3coins"
+              "3coins",
+              "丸亀製麺",
+              "marugame",
+              "山牛",
+              "yamagyu"
             ]
           },
           "cap": {
@@ -260,13 +264,14 @@
             "label": "Designated merchants 8% (HK, Japan, Korea)"
           },
           "valid": {
-            "to": "2027-12-31",
-            "published": "2026-12-31"
+            "to": "2027-06-30",
+            "published": "2027-01-01"
           },
           "sources": [
-            "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
+            "https://www.mrmiles.hk/hsbc-red-mastercard/"
           ],
-          "note": "HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. HSBC has not published 2027 terms: the app assumes the 2026 rate, cap and shops carry on through 2027.",
+          "note": "HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. HSBC has not published 2027 terms: the app assumes the 2026 rate, cap and shops carry on through 2027. Extended to 30 Jun 2027 (Mr Miles, 1 Jan 2027; HSBC's PDF couldn't be read).",
           "priority": 1
         },
         {
@@ -348,13 +353,14 @@
             "pool": "red-merchants"
           },
           "valid": {
-            "to": "2027-12-31",
-            "published": "2026-12-31"
+            "to": "2027-06-30",
+            "published": "2027-01-01"
           },
           "sources": [
-            "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/"
+            "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
+            "https://www.mrmiles.hk/hsbc-red-mastercard/"
           ],
-          "note": "Overseas list from 15 Jul 2026: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. Only Japan/Korea outlets count. The app assumes this carries on through 2027; HSBC has not published 2027 terms.",
+          "note": "Overseas list from 15 Jul 2026: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. Only Japan/Korea outlets count. The app assumes this carries on through 2027; HSBC has not published 2027 terms. Extended to 30 Jun 2027 (Mr Miles, 1 Jan 2027; HSBC's PDF couldn't be read).",
           "priority": 1
         },
         {
