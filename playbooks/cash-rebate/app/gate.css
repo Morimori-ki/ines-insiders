@@ -1,16 +1,16 @@
-#crGate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;padding:12vh 20px 20px;overflow:auto}
-#crGate[hidden]{display:none}
-#crGate form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:8px}
-#crGate .crLogo{display:flex;align-items:center;gap:8px;font-size:20px;margin-bottom:4px}
-#crGate label{font-size:14px;color:var(--mute);margin-top:6px}
-#crGate input{min-height:44px;padding:0 12px;border:1.5px solid var(--edge);border-radius:14px;background:var(--card)}
-#crGate button{margin-top:6px}
-#crGate .link{border:0;background:none;color:var(--ink);text-decoration:underline;min-height:44px;margin-top:14px}
+:is(#crGate,#crPrivGate){position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;padding:12vh 20px 20px;overflow:auto}
+:is(#crGate,#crPrivGate)[hidden]{display:none}
+:is(#crGate,#crPrivGate) form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:8px}
+:is(#crGate,#crPrivGate) .crLogo{display:flex;align-items:center;gap:8px;font-size:20px;margin-bottom:4px}
+:is(#crGate,#crPrivGate) label{font-size:14px;color:var(--mute);margin-top:6px}
+:is(#crGate,#crPrivGate) input{min-height:44px;padding:0 12px;border:1.5px solid var(--edge);border-radius:14px;background:var(--card)}
+:is(#crGate,#crPrivGate) button{margin-top:6px}
+:is(#crGate,#crPrivGate) .link{border:0;background:none;color:var(--ink);text-decoration:underline;min-height:44px;margin-top:14px}
 @media (display-mode: standalone){body{padding-top:env(safe-area-inset-top)}}
 #crInstall{position:fixed;right:16px;top:calc(8px + env(safe-area-inset-top));z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:22px;padding:0 18px}
-#crGate button:disabled{opacity:.6}
+:is(#crGate,#crPrivGate) button:disabled{opacity:.6}
 .crAct{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#crPwForm{display:grid;gap:8px;max-width:360px}#crPwForm[hidden],#crInv[hidden]{display:none}
-#crForgot[hidden],#crForgotMsg:empty{display:none}#crGate #crForgot{margin-top:4px}#crGate #crForgot+p:empty+#crSwap{margin-top:0}#crForgotMsg{margin:0}
+#crForgot[hidden],#crForgotMsg:empty{display:none}:is(#crGate,#crPrivGate) #crForgot{margin-top:4px}:is(#crGate,#crPrivGate) #crForgot+p:empty+#crSwap{margin-top:0}#crForgotMsg{margin:0}
 #crInstall.inWallet{position:static;box-shadow:none;width:100%;min-height:48px;margin-bottom:20px}
 #crFb{margin-left:auto;padding:0 4px}
 #crFbBox,#crAsk{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);color:var(--ink)}#crFbBox::backdrop,#crAsk::backdrop{background:rgba(0,0,0,.45)}
@@ -18,4 +18,14 @@
 #crFbBox textarea{width:100%;box-sizing:border-box;padding:12px;font-size:16px;line-height:1.4;border:1.5px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
 /* Friends' account page: one section for each thing, a line between them */
 .acc{padding:24px 0;border-top:1px solid var(--line)}h2+.acc{border-top:0;padding-top:12px}.acc h3{margin:0 0 6px}.acc p{margin:0 0 12px}.acc p:last-child,.acc p:empty{margin-bottom:0}.acc p:empty{display:none}.acc button+p,.acc .row2+p{margin-top:10px}#crDelete{color:var(--red);border-color:var(--red)}
-#crGate #crSafe{margin:0 0 12px}#crGate #crSafe[hidden]{display:none}#crGate #crCodeHint{margin:6px 0 0}
+:is(#crGate,#crPrivGate) #crSafe{margin:0 0 12px}:is(#crGate,#crPrivGate) #crSafe[hidden]{display:none}:is(#crGate,#crPrivGate) #crCodeHint{margin:6px 0 0}
+/* Keep my data private: the code screens and the account section */
+.crCk{display:grid!important;grid-template-columns:24px minmax(0,1fr);gap:2px 12px;align-items:center;min-height:44px;margin:10px 0 0!important;color:var(--ink)!important;font-size:16px!important;font-weight:700;cursor:pointer}
+:is(#crGate,#crPrivGate) .crCk input{appearance:none;width:24px;height:24px;min-height:0;padding:0;margin:0;border:1.5px solid var(--edge);border-radius:6px;background:var(--card);display:grid;place-items:center}:is(#crGate,#crPrivGate) .crCk input:checked{background:var(--ink);border-color:var(--ink)}.crCk input:checked::after{content:"";width:7px;height:12px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+#crWant[hidden],#crLost[hidden]{display:none}#crWantHint{margin:0 0 8px 36px}
+#crPrivGate{padding-top:6vh}#crPrivGate h1{font-size:24px;margin:10px 0 2px;outline:0}#crPrivGate p{margin:0}#crPrivGate p:empty{display:none}#crLost{display:grid;gap:12px;justify-items:start}
+.crCode{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-evenly;gap:10px 14px;margin:8px 0 4px;padding:18px 12px;background:var(--card);border:1.5px solid var(--edge);border-radius:14px;font:700 20px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;user-select:all;-webkit-user-select:all}#crPriv .crCode{margin:0 0 12px;max-width:360px}
+.crPair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.crErr{color:var(--red);font-weight:700}#crPrivGate .danger{color:var(--red);border-color:var(--red)}
+#crCodeIn{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase}
+.crBar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:4px 0 10px}.crBar i{display:block;height:100%;width:0;background:var(--ink)}#crPriv details.more p{margin:0 0 8px}
+#crPrivGate .crPair+p:empty+p{margin-top:8px}
