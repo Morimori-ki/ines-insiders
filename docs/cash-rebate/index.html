@@ -3612,7 +3612,7 @@ function exEditForm(t) {
 }
 // The month by category, as a wheel: the six biggest, the rest together. A category keeps its colour whatever its size.
 const EXSLOT = { dining: 1, entertainment: 2, personal: 2, shopping: 3, transport: 4, tuition: 4, health: 5, bills: 6, tax: 6, supermarket: 7, travel: 8, insurance: 8 };
-const tripKey = (k) => String(k || "").startsWith("trip:"), exApart = (k) => k === "others" || tripKey(k); // opened rows that aren't a slice of the wheel
+const tripKey = (k) => String(k || "").startsWith("trip:"), exApart = (k) => k === "others" || k === "paid" || tripKey(k); // opened rows that aren't a slice of the wheel
 // Her own categories take colours in turn, in the order she made them
 const slotOf = (c) => { const i = ownCats().findIndex((x) => x.id === c); return i < 0 ? EXSLOT[c] : [5, 2, 8, 4, 6, 3, 7, 1][i % 8]; };
 let exPick = null, exRest = []; // exRest: the categories folded into "Everything else"
@@ -3700,8 +3700,9 @@ function renderExpenses() {
     html += exWheel(sum(catOf), total, spend) +
       // paid on her cards for other people: outside the total, but each one can still be opened and changed
       (shared.length ? '<div class="cat others"><button type="button" class="fold" data-pick="others" aria-expanded="' + (exPick === "others") + '"><span>Paid for others<span class="small mute">Not in your spending. Card rewards still count it.</span></span><span class="num">HK$' + Math.round(shared.reduce((s, t) => s + theirs(t), 0)).toLocaleString("en-HK") + "</span></button>" + (exPick === "others" ? exLogList(shared, true) : "") + "</div>" : "") +
+      // closed until tapped, like a category (Agnes, 2 Jan 2027)
+      (byPay.length ? '<div class="cat paid"><button type="button" class="fold" data-pick="paid" aria-expanded="' + (exPick === "paid") + '"><span>' + (shared.length ? "Your spending by card or wallet" : "Paid with") + "</span></button>" + (exPick === "paid" ? '<ul class="paidby">' + byPay.map(([k, v]) => "<li><span>" + esc(k) + '</span><span class="num">' + "HK$" + Math.round(v).toLocaleString("en-HK") + "</span></li>").join("") + "</ul>" : "") + "</div>" : "") +
       '<div class="exfoot">' +
-      (byPay.length ? "<h3>" + (shared.length ? "Your spending by card or wallet" : "Paid with") + "</h3>" + '<ul class="paidby">' + byPay.map(([k, v]) => "<li><span>" + esc(k) + '</span><span class="num">' + "HK$" + Math.round(v).toLocaleString("en-HK") + "</span></li>").join("") + "</ul>" : "") +
       (tops.length ? '<p class="small mute">Not counted: ' + tops.length + " Octopus / e-wallet top-up" + (tops.length === 1 ? "" : "s") + " by card (" + money(tops.reduce((s, t) => s + (t.amount || 0), 0)) + "). The spending from them is logged on its own.</p>" : "") +
       (tripSoon() ? "" : '<button type="button" class="link edcat" data-exview="trips">' + (trips().length ? "Your trips" : "Track a trip") + "</button>") +
       '<div><button type="button" class="link" data-mo="-1">‹ ' + esc(name(-1)) + "</button>" + (exMonth < now ? '<button type="button" class="link" data-mo="1">' + esc(name(1)) + " ›</button>" : "") + "</div>" + (ownCats().length ? '<button type="button" class="link edcat" data-edcat="1">Edit categories</button>' : "") + "</div>";

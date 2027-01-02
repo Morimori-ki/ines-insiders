@@ -121,6 +121,8 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **Data:** `settings.trips` is `[{id, name, from, to}]`. A purchase's `trip` is a trip's id or `"none"`, saved only when its date doesn't already say it, so changing a trip's days moves the rest. `tripOf` in `src/parse.js` decides; on a day two trips share, the later one wins.
 
+**Paid with** is now one closed line under the categories that opens on tap. Agnes asked: "Do you think we should also collapse the paid with section?"
+
 **Do not revert:** the switch isn't there all year. Agnes: "someone only travel once a year then you have this by trip tab there all around 365 days". Trips don't go back under the month. Agnes, seeing them above "Paid with": "This feels a but weird when you have the paid with at the bottom as well". A trip is never a category, and never identified by its name. Totals add up `share` and leave out top-ups, like the month. The engine never reads `trip`. A statement import keeps the trip of the entry it replaces.
 
 **Known limit:** a Hong Kong bill dated during a trip counts until it's taken out. Totals use the HK$ amount logged, so a card's foreign currency fee isn't in them. UX review: project files `ux-design/reviews/moolah-trips-2027-01-02/`.
