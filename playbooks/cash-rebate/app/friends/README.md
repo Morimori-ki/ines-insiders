@@ -30,6 +30,16 @@ The same app for up to 15 friends, with its own database. A friend needs an invi
 | Totals per friend | `select * from private.usage;` |
 | Read friends' feedback | `select * from private.feedback;` |
 | See cards friends asked for | `select * from private.card_requests;` |
+| Check that card alerts arrive | `select * from private.card_alert_check;` |
+
+## Get an alert for each new card request (once, about 3 minutes)
+
+Claude tells you, reads the card's terms and opens a pull request. Only the card's name leaves the database.
+
+1. At [claude.ai/code/routines](https://claude.ai/code/routines), open **New card request in Moolah** → **Edit** → Trigger **+** → **API** → **Generate token**. Copy it.
+2. In SQL Editor → New query, paste `../supabase/card-alerts.sql`, put the token in the last line and choose Run. A test alert arrives in your Claude project.
+
+To stop the alerts, delete the token in step 1's dialog.
 
 ## Limits
 
