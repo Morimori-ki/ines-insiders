@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-02",
+  "version": "2027-01-02d",
   "verifiedOn": "2027-01-02",
   "market": "HK",
   "notes": [
@@ -177,6 +177,37 @@
         "https://debitbaba.com/ae-explorer/"
       ],
       "checked": "2026-12-27"
+    },
+    "YUU": {
+      "name": "yuu Points",
+      "cash": 0.005,
+      "miles": 0,
+      "milesBasis": "absent",
+      "cashBasis": "bank",
+      "note": "200 yuu Points = HK$1 at yuu shops. They can also be turned into +FUN Dollars in the yuu app.",
+      "limits": "At the till, points come off in steps of 4,000 (HK$20), up to HK$400 a purchase. No way to turn them into miles was found.",
+      "sources": [
+        "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf",
+        "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html",
+        "https://debitbaba.com/hang-seng-enjoy/"
+      ],
+      "checked": "2027-01-02"
+    },
+    "ABP": {
+      "name": "AEON points",
+      "cash": 0.004,
+      "miles": 0.032,
+      "milesBasis": "bank",
+      "cashBasis": "bank",
+      "note": "100,000 AEON Bonus Points = HK$400 off your bill, so 250 points = HK$1. 25,000 points = 800 Asia Miles.",
+      "limits": "Smaller bill rebates pay less: 35,000 points give HK$100. Miles move 25,000 points at a time. Points last 24 months.",
+      "sources": [
+        "https://www.aeon.com.hk/en/privilege/promotion_bpp.html",
+        "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html",
+        "https://www.aeon.com.hk/en/credit-card/bp-catalogue.html",
+        "https://www.aeon.com.hk/en/privilege/promotion_asiamiles_0219.html"
+      ],
+      "checked": "2027-01-02"
     }
   },
   "cards": [
@@ -3887,6 +3918,387 @@
           "text": "Is this tuition? Hang Seng CUHK pays more on it. Tap Edit details, then Category: Tuition.",
           "to": "2026-12-31"
         }
+      ]
+    },
+    {
+      "id": "hs-enjoy",
+      "name": "Hang Seng enJoy",
+      "issuer": "Hang Seng",
+      "network": "Visa",
+      "unit": "YUU",
+      "fxFee": 0.0195,
+      "hkdOverseasFee": 0.01,
+      "earn": [
+        {
+          "id": "ej-base",
+          "kind": "base",
+          "label": "Basic 1 point per HK$1",
+          "rate": 1,
+          "when": {
+            "notPayment": [
+              "billpay"
+            ]
+          },
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf",
+            "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
+          ],
+          "note": "Everywhere else, in Hong Kong and abroad, with no cap. 200 points = HK$1, so 0.5%. yuu Reward terms TC-R8 (08/2026), clause 5."
+        },
+        {
+          "id": "ej-4x",
+          "kind": "bonus",
+          "group": "ej",
+          "label": "Maxim’s, Starbucks, KFC and Pizza Hut 4X",
+          "rate": 3,
+          "when": {
+            "merchant": [
+              "pizza hut",
+              "必勝客",
+              "phd",
+              "kfc",
+              "肯德基",
+              "maxim's",
+              "maxim’s",
+              "maxims",
+              "maxim",
+              "美心",
+              "jade garden",
+              "翠園",
+              "jasmine",
+              "八月花",
+              "the square",
+              "翠玉軒",
+              "shanghai garden",
+              "紫玉蘭",
+              "chiuchow garden",
+              "潮江春",
+              "peking garden",
+              "北京樓",
+              "duck victoria",
+              "m&c duck",
+              "m&c.duck",
+              "can lah",
+              "be my goose",
+              "cafe landmark",
+              "café landmark",
+              "=muses",
+              "=chapter",
+              "curry room",
+              "central table",
+              "wildfire",
+              "simplylife",
+              "simply life",
+              "kikusan",
+              "&you",
+              "&btr",
+              "&tmr",
+              "thai basil",
+              "=exp",
+              "port spot",
+              "minh & kok",
+              "hong kong day",
+              "can.teen",
+              "canteen maxim",
+              "deli-o",
+              "arome",
+              "東海堂",
+              "paper stone bakery",
+              "homebake",
+              "starbucks",
+              "星巴克",
+              "dondonya",
+              "丼丼屋",
+              "uo-show",
+              "魚尚"
+            ],
+            "notMerchant": [
+              "plaza inn"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf",
+            "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
+          ],
+          "note": "2 points from Hang Seng and 2 from the shop. The shop's 2 need the yuu app's QR code or a tap of the physical card (the membership ID online). Jade Garden at Plaza Inn is left out (clause 5). Hang Seng's page also shows chapter, CURRY ROOM and CENTRAL TABLE at 4X. No cap."
+        },
+        {
+          "id": "ej-3x",
+          "kind": "bonus",
+          "group": "ej",
+          "label": "Wellcome, Mannings, 7-Eleven, IKEA and GNC 3X",
+          "rate": 2,
+          "when": {
+            "merchant": [
+              "7-eleven",
+              "7-11",
+              "7 eleven",
+              "ikea",
+              "宜家",
+              "mannings",
+              "萬寧",
+              "wellcome",
+              "惠康",
+              "market place",
+              "pawllywood",
+              "3hreesixty",
+              "oliver's",
+              "oliver’s",
+              "yuu app",
+              "gnc"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf",
+            "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
+          ],
+          "note": "2 points from Hang Seng and 1 from the shop, which needs the yuu app's QR code or a tap of the physical card. Market Place, Pawllywood, 3hreesixty and Oliver's too. No cap."
+        },
+        {
+          "id": "ej-2x",
+          "kind": "bonus",
+          "group": "ej",
+          "label": "Shell and other Maxim’s Group restaurants 2X",
+          "rate": 1,
+          "when": {
+            "merchant": [
+              "shell",
+              "蜆殼",
+              "genki sushi",
+              "元氣壽司",
+              "sen-ryo",
+              "千両",
+              "ippudo",
+              "一風堂",
+              "shake shack",
+              "cheesecake factory",
+              "cova",
+              "lawry's",
+              "lawry’s",
+              "obihiro hageten",
+              "yakiniku kagura",
+              "uoharu",
+              "uo-haru",
+              "nakame no teppen",
+              "yakiniku like",
+              "le-ta-su",
+              "butahage",
+              "metro tonkotsu"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf",
+            "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
+          ],
+          "note": "Shell: the August 2026 terms (clause 5) say 2 points in all, then list 2 from Hang Seng plus 1 from Shell. The August 2025 terms listed 1 plus 1, so 2 is used. Hang Seng's page doesn't show a rate for Shell. It shows the restaurants at 1%."
+        }
+      ],
+      "exclude": [
+        {
+          "payment": [
+            "billpay"
+          ],
+          "rate": 0,
+          "label": "Bills paid through Hang Seng e-Banking earn nothing",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf"
+          ]
+        },
+        {
+          "category": [
+            "tax"
+          ],
+          "rate": 0,
+          "label": "Tax paid through Hang Seng e-Banking earns nothing",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf"
+          ]
+        },
+        {
+          "payment": [
+            "ewallet_topup"
+          ],
+          "rate": 0,
+          "label": "E-wallet and stored-value top-ups earn nothing",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf"
+          ]
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 1,
+          "label": "Octopus auto top-up earns the basic 1 point per HK$1",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf"
+          ]
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
+        }
+      ],
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Hang Seng key facts statement, 11/2026). No annual fee.",
+      "feeSources": [
+        "https://www.hangseng.com/content/dam/hase/config/personal/cards/pdfs/en_HK/terms_enjoy_eng.pdf",
+        "https://www.hangseng.com/en-hk/personal/cards/products/co-branded/enjoy-card/"
+      ],
+      "crediting": {
+        "basis": "round-points",
+        "pointsPerUnit": 1,
+        "note": "The statement shows whole points only; the terms don't say how part points are treated (yuu Reward terms, clause 3). Hang Seng's points and the shop's points are added separately.",
+        "sources": [
+          "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf"
+        ]
+      },
+      "unsure": [
+        {
+          "payment": [
+            "ewallet"
+          ],
+          "text": "Rate not confirmed. With AlipayHK, WeChat Pay or PayMe you may earn nothing."
+        }
+      ],
+      "tips": [
+        {
+          "when": {
+            "merchant": [
+              "pizza hut",
+              "必勝客",
+              "phd",
+              "kfc",
+              "肯德基",
+              "maxim's",
+              "maxim’s",
+              "maxims",
+              "maxim",
+              "美心",
+              "jade garden",
+              "翠園",
+              "jasmine",
+              "八月花",
+              "the square",
+              "翠玉軒",
+              "shanghai garden",
+              "紫玉蘭",
+              "chiuchow garden",
+              "潮江春",
+              "peking garden",
+              "北京樓",
+              "duck victoria",
+              "m&c duck",
+              "m&c.duck",
+              "can lah",
+              "be my goose",
+              "cafe landmark",
+              "café landmark",
+              "=muses",
+              "=chapter",
+              "curry room",
+              "central table",
+              "wildfire",
+              "simplylife",
+              "simply life",
+              "kikusan",
+              "&you",
+              "&btr",
+              "&tmr",
+              "thai basil",
+              "=exp",
+              "port spot",
+              "minh & kok",
+              "hong kong day",
+              "can.teen",
+              "canteen maxim",
+              "deli-o",
+              "arome",
+              "東海堂",
+              "paper stone bakery",
+              "homebake",
+              "starbucks",
+              "星巴克",
+              "dondonya",
+              "丼丼屋",
+              "uo-show",
+              "魚尚"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "text": "Show your yuu app or tap the physical card. With Apple Pay alone, you get 2 points per HK$1, not 4."
+        },
+        {
+          "when": {
+            "merchant": [
+              "7-eleven",
+              "7-11",
+              "7 eleven",
+              "ikea",
+              "宜家",
+              "mannings",
+              "萬寧",
+              "wellcome",
+              "惠康",
+              "market place",
+              "pawllywood",
+              "3hreesixty",
+              "oliver's",
+              "oliver’s",
+              "yuu app",
+              "gnc"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "text": "Show your yuu app or tap the physical card. With Apple Pay alone, you get 2 points per HK$1, not 3."
+        }
+      ],
+      "aliases": [
+        "Hang Seng enJoy Visa Platinum Card",
+        "Hang Seng enJoy Visa Platinum",
+        "Hang Seng enJoy Card",
+        "Hang Seng enJoy",
+        "HS enJoy",
+        "enJoy Visa Platinum",
+        "enJoy Visa",
+        "enJoy Card",
+        "yuu card",
+        "恒生enJoy卡",
+        "恒生 enJoy 卡",
+        "恒生enJoy",
+        "恒生 enJoy",
+        "enJoy卡",
+        "enJoy 卡"
       ]
     },
     {
@@ -8055,6 +8467,679 @@
         "Amex Traveller Explorer",
         "Explorer card",
         "美國運通 Explorer"
+      ]
+    },
+    {
+      "id": "aeon-purple",
+      "name": "AEON Purple",
+      "issuer": "AEON",
+      "network": "Visa",
+      "unit": "ABP",
+      "fxFee": 0.0195,
+      "hkdOverseasFee": 0.01,
+      "networkNote": "For the Visa and Mastercard versions. AEON Purple UnionPay has lower fees and its own overseas offer, and JCB can't pay by phone.",
+      "earn": [
+        {
+          "id": "ap-base",
+          "kind": "base",
+          "label": "Basic 1 point per HK$1",
+          "rate": 1,
+          "when": {},
+          "sources": [
+            "https://www.aeon.com.hk/en/credit-card/bp-catalogue.html"
+          ],
+          "note": "250 points = HK$1, so 0.4%. AEON Bonus Points terms, clause 3."
+        },
+        {
+          "id": "ap-base-live",
+          "kind": "base",
+          "label": "AEON Stores basic 2 points per HK$1",
+          "rate": 2,
+          "when": {
+            "merchant": [
+              "aeon",
+              "aeoncity",
+              "永旺",
+              "daiso",
+              "大創",
+              "大创",
+              "living plaza",
+              "mono mono"
+            ],
+            "notPayment": [
+              "ewallet",
+              "ewallet_topup",
+              "octopus",
+              "billpay",
+              "fps"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "valid": {
+            "from": "2026-09-01",
+            "to": "2027-02-28"
+          },
+          "sources": [
+            "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html"
+          ],
+          "note": "No registration, no cap. Offer terms, clause 4.2(ii)."
+        },
+        {
+          "id": "ap-eat-mobile",
+          "kind": "bonus",
+          "group": "ap",
+          "label": "Hong Kong restaurants 15X by phone",
+          "rate": 14,
+          "when": {
+            "category": [
+              "dining"
+            ],
+            "channel": [
+              "instore"
+            ],
+            "notMerchant": [
+              "foodpanda",
+              "keeta",
+              "deliveroo",
+              "uber eats",
+              "hotel",
+              "酒店",
+              "banquet",
+              "club"
+            ],
+            "notPayment": [
+              "ewallet",
+              "ewallet_topup",
+              "octopus",
+              "billpay",
+              "fps"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ],
+            "mobile": true
+          },
+          "cap": {
+            "spend": 1785.7143,
+            "reward": 25000,
+            "per": "month",
+            "pool": "aeon-eat",
+            "label": "Hong Kong restaurants"
+          },
+          "valid": {
+            "from": "2026-09-01",
+            "to": "2027-02-28"
+          },
+          "registration": "aeon-purple-2026",
+          "registrationMonth": true,
+          "registerWhere": "AEON HK app → Promotion",
+          "sources": [
+            "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html",
+            "https://www.aeon.com.hk/en/pdf/privilege/Eat_Live_Ride_Spending_Category_EN.pdf"
+          ],
+          "note": "Extra points stop at 25,000 a calendar month for this category, per person. AEON goes by merchant code. Food delivery, online orders, banquets, and restaurants in hotels, department stores and clubs don't count (clause 4.1(i)), although AEON's FAQ mentions hotel buffets."
+        },
+        {
+          "id": "ap-eat-card",
+          "kind": "bonus",
+          "group": "ap",
+          "label": "Hong Kong restaurants 5X by card",
+          "rate": 4,
+          "when": {
+            "category": [
+              "dining"
+            ],
+            "channel": [
+              "instore"
+            ],
+            "notMerchant": [
+              "foodpanda",
+              "keeta",
+              "deliveroo",
+              "uber eats",
+              "hotel",
+              "酒店",
+              "banquet",
+              "club"
+            ],
+            "notPayment": [
+              "ewallet",
+              "ewallet_topup",
+              "octopus",
+              "billpay",
+              "fps"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "cap": {
+            "spend": 1785.7143,
+            "reward": 25000,
+            "per": "month",
+            "pool": "aeon-eat",
+            "label": "Hong Kong restaurants",
+            "weight": 0.2857142857142857
+          },
+          "valid": {
+            "from": "2026-09-01",
+            "to": "2027-02-28"
+          },
+          "registration": "aeon-purple-2026",
+          "registrationMonth": true,
+          "registerWhere": "AEON HK app → Promotion",
+          "sources": [
+            "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html",
+            "https://www.aeon.com.hk/en/pdf/privilege/Eat_Live_Ride_Spending_Category_EN.pdf"
+          ],
+          "note": "Shares the 25,000 extra points a month with paying by phone."
+        },
+        {
+          "id": "ap-live-mobile",
+          "kind": "bonus",
+          "group": "ap",
+          "label": "AEON Stores 15X by phone",
+          "rate": 13,
+          "when": {
+            "merchant": [
+              "aeon",
+              "aeoncity",
+              "永旺",
+              "daiso",
+              "大創",
+              "大创",
+              "living plaza",
+              "mono mono"
+            ],
+            "notPayment": [
+              "ewallet",
+              "ewallet_topup",
+              "octopus",
+              "billpay",
+              "fps"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ],
+            "mobile": true
+          },
+          "cap": {
+            "spend": 1923.0769,
+            "reward": 25000,
+            "per": "month",
+            "pool": "aeon-live",
+            "label": "AEON Stores"
+          },
+          "valid": {
+            "from": "2026-09-01",
+            "to": "2027-02-28"
+          },
+          "registration": "aeon-purple-2026",
+          "registrationMonth": true,
+          "registerWhere": "AEON HK app → Promotion",
+          "sources": [
+            "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html",
+            "https://www.aeon.com.hk/en/pdf/privilege/Eat_Live_Ride_Spending_Category_EN.pdf"
+          ],
+          "note": "Extra points stop at 25,000 a calendar month for this category, per person. AEON, AEON STYLE, AEON Supermarket, Daiso Japan, Living PLAZA, Mono Mono and AEONCITY. Gift certificates, Molly Fantasy and in-app payment at AEON Mobile POS Express don't count (clause 4.1(ii))."
+        },
+        {
+          "id": "ap-live-card",
+          "kind": "bonus",
+          "group": "ap",
+          "label": "AEON Stores 5X by card",
+          "rate": 3,
+          "when": {
+            "merchant": [
+              "aeon",
+              "aeoncity",
+              "永旺",
+              "daiso",
+              "大創",
+              "大创",
+              "living plaza",
+              "mono mono"
+            ],
+            "notPayment": [
+              "ewallet",
+              "ewallet_topup",
+              "octopus",
+              "billpay",
+              "fps"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "cap": {
+            "spend": 1923.0769,
+            "reward": 25000,
+            "per": "month",
+            "pool": "aeon-live",
+            "label": "AEON Stores",
+            "weight": 0.23076923076923078
+          },
+          "valid": {
+            "from": "2026-09-01",
+            "to": "2027-02-28"
+          },
+          "registration": "aeon-purple-2026",
+          "registrationMonth": true,
+          "registerWhere": "AEON HK app → Promotion",
+          "sources": [
+            "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html",
+            "https://www.aeon.com.hk/en/pdf/privilege/Eat_Live_Ride_Spending_Category_EN.pdf"
+          ],
+          "note": "Shares the 25,000 extra points a month with paying by phone."
+        },
+        {
+          "id": "ap-ride-mobile",
+          "kind": "bonus",
+          "group": "ap",
+          "label": "Hong Kong transport 15X by phone",
+          "rate": 14,
+          "when": {
+            "merchant": [
+              "uber taxi",
+              "mtr",
+              "港鐵",
+              "港铁",
+              "kmb",
+              "九巴",
+              "citybus",
+              "城巴",
+              "long win",
+              "龍運",
+              "new lantao",
+              "嶼巴",
+              "=bus",
+              "=tram",
+              "tramways",
+              "香港電車",
+              "star ferry",
+              "天星小輪",
+              "sun ferry",
+              "新渡輪",
+              "hong kong & kowloon ferry",
+              "港九小輪",
+              "tunnel",
+              "隧道",
+              "hketoll",
+              "易通行",
+              "high speed rail",
+              "高鐵"
+            ],
+            "notMerchant": [
+              "airport express",
+              "機場快綫",
+              "機場快線",
+              "light rail",
+              "輕鐵",
+              "mtr bus",
+              "港鐵巴士",
+              "mtr mobile",
+              "12306"
+            ],
+            "notPayment": [
+              "ewallet",
+              "ewallet_topup",
+              "octopus",
+              "billpay",
+              "fps"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ],
+            "mobile": true
+          },
+          "cap": {
+            "spend": 1785.7143,
+            "reward": 25000,
+            "per": "month",
+            "pool": "aeon-ride",
+            "label": "Hong Kong transport"
+          },
+          "valid": {
+            "from": "2026-09-01",
+            "to": "2027-02-28"
+          },
+          "registration": "aeon-purple-2026",
+          "registrationMonth": true,
+          "registerWhere": "AEON HK app → Promotion",
+          "sources": [
+            "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html",
+            "https://www.aeon.com.hk/en/pdf/privilege/Eat_Live_Ride_Spending_Category_EN.pdf"
+          ],
+          "note": "Extra points stop at 25,000 a calendar month for this category, per person. Uber Taxi (other Uber rides aren't on the list), MTR gates, KMB, Citybus, Long Win, New Lantao Bus, trams, Star Ferry, Sun Ferry, Hong Kong & Kowloon Ferry, HKeToll, and high speed rail tickets from the West Kowloon counter. Airport Express, Light Rail and MTR Bus don't count."
+        },
+        {
+          "id": "ap-ride-card",
+          "kind": "bonus",
+          "group": "ap",
+          "label": "Hong Kong transport 5X by card",
+          "rate": 4,
+          "when": {
+            "merchant": [
+              "uber taxi",
+              "mtr",
+              "港鐵",
+              "港铁",
+              "kmb",
+              "九巴",
+              "citybus",
+              "城巴",
+              "long win",
+              "龍運",
+              "new lantao",
+              "嶼巴",
+              "=bus",
+              "=tram",
+              "tramways",
+              "香港電車",
+              "star ferry",
+              "天星小輪",
+              "sun ferry",
+              "新渡輪",
+              "hong kong & kowloon ferry",
+              "港九小輪",
+              "tunnel",
+              "隧道",
+              "hketoll",
+              "易通行",
+              "high speed rail",
+              "高鐵"
+            ],
+            "notMerchant": [
+              "airport express",
+              "機場快綫",
+              "機場快線",
+              "light rail",
+              "輕鐵",
+              "mtr bus",
+              "港鐵巴士",
+              "mtr mobile",
+              "12306"
+            ],
+            "notPayment": [
+              "ewallet",
+              "ewallet_topup",
+              "octopus",
+              "billpay",
+              "fps"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "cap": {
+            "spend": 1785.7143,
+            "reward": 25000,
+            "per": "month",
+            "pool": "aeon-ride",
+            "label": "Hong Kong transport",
+            "weight": 0.2857142857142857
+          },
+          "valid": {
+            "from": "2026-09-01",
+            "to": "2027-02-28"
+          },
+          "registration": "aeon-purple-2026",
+          "registrationMonth": true,
+          "registerWhere": "AEON HK app → Promotion",
+          "sources": [
+            "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html",
+            "https://www.aeon.com.hk/en/pdf/privilege/Eat_Live_Ride_Spending_Category_EN.pdf"
+          ],
+          "note": "Shares the 25,000 extra points a month with paying by phone."
+        }
+      ],
+      "exclude": [
+        {
+          "category": [
+            "tax"
+          ],
+          "rate": 0,
+          "label": "Tax earns no points",
+          "sources": [
+            "https://www.aeon.com.hk/en/credit-card/bp-catalogue.html"
+          ]
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
+        }
+      ],
+      "spendLimits": [
+        {
+          "payment": [
+            "billpay",
+            "ewallet",
+            "ewallet_topup",
+            "octopus"
+          ],
+          "spend": 10000,
+          "per": "month",
+          "pool": "aeon-10k",
+          "label": "AEON bill payment, e-wallet and Octopus limit",
+          "note": "AEON Bonus Points terms, clause 3(b): at most 10,000 points a month for online bill payments, Octopus auto top-up, e-wallets and transfers to people, together.",
+          "sources": [
+            "https://www.aeon.com.hk/en/credit-card/bp-catalogue.html"
+          ]
+        }
+      ],
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad, on Visa and Mastercard. No annual fee.",
+      "feeSources": [
+        "https://www.aeon.com.hk/en/useful-info/fee-schedule.html"
+      ],
+      "crediting": {
+        "basis": "round-points",
+        "pointsPerUnit": 1,
+        "note": "The terms give one point for every HK$1 and don't say how cents are treated. Extra points come within 2 calendar months.",
+        "sources": [
+          "https://www.aeon.com.hk/en/credit-card/bp-catalogue.html",
+          "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html"
+        ]
+      },
+      "tips": [
+        {
+          "text": "Pay with Apple Pay or Google Pay. You get 15 points per HK$1, not 5.",
+          "when": {
+            "category": [
+              "dining"
+            ],
+            "channel": [
+              "instore"
+            ],
+            "notMerchant": [
+              "foodpanda",
+              "keeta",
+              "deliveroo",
+              "uber eats",
+              "hotel",
+              "酒店",
+              "banquet",
+              "club"
+            ],
+            "notPayment": [
+              "ewallet",
+              "ewallet_topup",
+              "octopus",
+              "billpay",
+              "fps"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ],
+            "not": {
+              "mobile": true
+            }
+          },
+          "registration": "aeon-purple-2026",
+          "registrationMonth": true,
+          "to": "2027-02-28",
+          "from": "2026-09-01",
+          "pool": "aeon-eat",
+          "upTo": {
+            "rate": 0.06,
+            "max": 107.14
+          }
+        },
+        {
+          "text": "Pay with Apple Pay or Google Pay. You get 15 points per HK$1, not 5.",
+          "when": {
+            "merchant": [
+              "aeon",
+              "aeoncity",
+              "永旺",
+              "daiso",
+              "大創",
+              "大创",
+              "living plaza",
+              "mono mono"
+            ],
+            "notPayment": [
+              "ewallet",
+              "ewallet_topup",
+              "octopus",
+              "billpay",
+              "fps"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ],
+            "not": {
+              "mobile": true
+            }
+          },
+          "registration": "aeon-purple-2026",
+          "registrationMonth": true,
+          "to": "2027-02-28",
+          "from": "2026-09-01",
+          "pool": "aeon-live",
+          "upTo": {
+            "rate": 0.06,
+            "max": 115.38
+          }
+        },
+        {
+          "text": "Pay with Apple Pay or Google Pay. You get 15 points per HK$1, not 5.",
+          "when": {
+            "merchant": [
+              "uber taxi",
+              "mtr",
+              "港鐵",
+              "港铁",
+              "kmb",
+              "九巴",
+              "citybus",
+              "城巴",
+              "long win",
+              "龍運",
+              "new lantao",
+              "嶼巴",
+              "=bus",
+              "=tram",
+              "tramways",
+              "香港電車",
+              "star ferry",
+              "天星小輪",
+              "sun ferry",
+              "新渡輪",
+              "hong kong & kowloon ferry",
+              "港九小輪",
+              "tunnel",
+              "隧道",
+              "hketoll",
+              "易通行",
+              "high speed rail",
+              "高鐵"
+            ],
+            "notMerchant": [
+              "airport express",
+              "機場快綫",
+              "機場快線",
+              "light rail",
+              "輕鐵",
+              "mtr bus",
+              "港鐵巴士",
+              "mtr mobile",
+              "12306"
+            ],
+            "notPayment": [
+              "ewallet",
+              "ewallet_topup",
+              "octopus",
+              "billpay",
+              "fps"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ],
+            "not": {
+              "mobile": true
+            }
+          },
+          "registration": "aeon-purple-2026",
+          "registrationMonth": true,
+          "to": "2027-02-28",
+          "from": "2026-09-01",
+          "pool": "aeon-ride",
+          "upTo": {
+            "rate": 0.06,
+            "max": 107.14
+          }
+        }
+      ],
+      "aliases": [
+        "AEON Card Purple Visa",
+        "AEON Card Purple Mastercard",
+        "AEON Card Purple",
+        "AEON Purple Visa",
+        "AEON Purple Mastercard",
+        "AEON Purple Card",
+        "AEON Purple",
+        "AEON Visa Credit Card",
+        "AEON Visa Card",
+        "AEON Visa",
+        "Purple AEON Card",
+        "Purple AEON",
+        "AEON 紫卡",
+        "AEON紫卡"
       ]
     }
   ],

@@ -6,7 +6,7 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
 
 - **Cards:** HSBC Red (Mastercard) · HSBC Visa Signature (RYC 5X on 賞世界) · Citi PremierMiles (Mastercard) · Hang Seng CUHK card (Visa, confirmed by Ines on 9 Dec 2026).
 - **Asked for on 27 Dec 2026:** HSBC EveryMile (Visa) and Amex Explorer. The app knows both; she adds them in Wallet → + Add a card.
-- **Other cards the app knows** (for friends, or if she gets one): HSBC Premier, DBS Eminent Signature and Platinum, DBS Black World, Citi Rewards, Standard Chartered Cathay, Standard Chartered Simply Cash. They are not in her wallet. A missing wallet falls back to `defaultWallet` in `rules.json`, never to every card.
+- **Other cards the app knows** (for friends, or if she gets one): Hang Seng enJoy, AEON Purple, HSBC Premier, DBS Eminent Signature and Platinum, DBS Black World, Citi Rewards, Standard Chartered Cathay, Standard Chartered Simply Cash. They are not in her wallet. A missing wallet falls back to `defaultWallet` in `rules.json`, never to every card.
 - **Every card read against its T&C (26 Dec 2026):** DBS e-wallets and Octopus earn on the first HK$5,000 a calendar month, per cardholder (`spendLimits`); Eminent's 5% and 1% include e-wallets but not Octopus auto top-up; Citi Rewards' two bonuses share 113,400 extra points a statement (`cap.weight`); Hang Seng's +FUN Dollars terms exclude e-Banking bills and stored-value or e-wallet top-ups, but not Octopus auto top-up. Spending goals (`minStatementSpend`) count local spend and lift earlier foreign spend when crossed; DBS Black's runs by calendar month (`goalPer`). Hang Seng's 2.4% covers university tuition (CUHK included) only through e-Banking, 2.4% in all, capped at $200 a phase; by card it covers only the colleges, exam bodies and bookstores in clause 6 (`card.tips` points to e-Banking, or asks for the school's name). `src/parse.js` reads the school from the whole text and stores one name for it; schools outside clause 6, and courses at exam bodies, earn no 2.4%. `goalWhen` leaves patacas out of DBS Black's goal. Sources and open points: Card source tracker.
 - **DBS 2027 terms (read 26 Dec 2026):** Eminent and Black run on through 2027 with the same rates and caps, but need a new registration (`dbs-eminent-2027`, `dbs-black-2027`): from 17 Dec 2026, counting from 1 Jan if done by 31 Dec, otherwise from the next day. Pet shops, pet food and supplies, and vets join Eminent's 5%. From 1 Feb 2027 e-wallets count on the first HK$3,000 a month: for Eminent that covers all rewards; for Black only the goal and the extra miles, because the DBS$ scheme terms still say HK$5,000. A goal counts its own e-wallet limit even when Octopus has used up the basic one. The app shares Eminent's HK$3,000 across both Eminent cards and keeps it inside the DBS$ scheme's HK$5,000: cautious, the terms don't say. Eminent counts by posting date and Black by transaction date; the app uses the purchase date. "Top up Octopus with Apple Pay" is e-wallet spending, not Octopus auto top-up. `spendLimits` takes `valid`, `registration` and `rule` for this.
 - **Still unpublished for 2027 (26 Dec 2026):** HSBC Red, Visa Signature's extra 3X, Standard Chartered Cathay's HK$4 categories. Not settled by the terms: paying a shop by AlipayHK or WeChat Pay on Standard Chartered cards.
@@ -115,6 +115,61 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 ## Agent Handoff Log (Claude ↔ Gemini)
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
+
+### 2 Jan 2027: Claude (Gemini's review of PR 48)
+
+Each point was checked in the bank's own page or terms before anything changed.
+
+- **Fixed, discount and cap together:** the engine capped points on the full price, then shrank them by the discount. It now works out the card's rewards again on the amount paid. AEON HK$3,000 by phone on the 20th earns 30,700 points, not 29,450. **Do not** go back to scaling.
+- **Fixed, AEON days:** they run past 28 Feb. [AEON Stores' page](https://www.aeonstores.com.hk/thanks_giving_day?lang=en) gives no end date, adds Komeda's Coffee, and lists what doesn't count. The app runs them to 31 Dec 2027.
+- **Fixed, enJoy restaurants:** chapter, CURRY ROOM and CENTRAL TABLE earn 4X, not 2X (logo block on [Hang Seng's page](https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html)). Jade Garden at Plaza Inn no longer gets 4X.
+- **Fixed, Shell's reason:** Hang Seng's page shows no Shell rate. 2X stays, because the 2025 terms list 1 + 1 under the same 2-point headline.
+- **Kept, GNC 6%:** Hang Seng's page lists GNC with Mannings for the 1st and 20th, and the discount terms have a GNC section on page 2. **Do not remove.**
+- **Kept, `tips[].upTo`:** it is the total return, because the page compares it with the best card's total.
+
+### 2 Jan 2027: Claude (AEON Purple)
+
+**What:** a new card, `aeon-purple`, in both apps. **Why:** Agnes: "Also add the Aeon card", then "It's the purple card".
+
+| AEON Purple | Rule | Source |
+|---|---|---|
+| Basic | 1 point per HK$1; 2 at AEON Stores, no registration | [Points terms](https://www.aeon.com.hk/en/credit-card/bp-catalogue.html) cl. 3; [Purple Everyday Rewards](https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html) cl. 4.2 |
+| Extra, registered | Hong Kong restaurants, AEON Stores and transport: 15 points in all by phone, 5 by physical card. Extra points stop at 25,000 a calendar month for each. 1 Sep 2026 to 28 Feb 2027 | same, cl. 2 to 4; [shop list](https://www.aeon.com.hk/en/pdf/privilege/Eat_Live_Ride_Spending_Category_EN.pdf) |
+| Registration | Once, AEON HK app. Counts from the 1st of the month you register (`registrationMonth`) | cl. 3.2 |
+| Value | 250 points = HK$1, at 100,000 points = HK$400 (35,000 points give only HK$100). 25,000 points = 800 Asia Miles | [Bill rebate](https://www.aeon.com.hk/en/privilege/promotion_bpp.html), [Asia Miles](https://www.aeon.com.hk/en/privilege/promotion_asiamiles_0219.html) |
+| Limit | Bills, e-wallets, Octopus top-ups and transfers: 10,000 points a month together. Tax earns nothing | Points terms cl. 3(b), 4 |
+| AEON days | 5% off on the 2nd and 20th, showing the card | [AEON Stores](https://www.aeonstores.com.hk/thanks_giving_day?lang=en) |
+| Fees | 1.95% foreign currency, 1% HKD abroad, no annual fee | [Fee schedule](https://www.aeon.com.hk/en/useful-info/fee-schedule.html) |
+| Welcome offer | Not in the app. New customers: up to 175,000 points, to 28 Feb 2027 | [Welcome terms](https://www.aeon.com.hk/en/privilege/promotion_welcomeoffer_0325.html) |
+
+**Only the Visa and Mastercard versions.** UnionPay has lower fees and its own overseas offer; JCB can't pay by phone. Neither is in the app.
+
+**Do not revert:** a purchase counts as paid by phone only if it says so; otherwise the app shows 5 points with a tip. The tip shows only when registered and under the cap. Hotel restaurants don't count: the terms (cl. 4.1(i)) beat the FAQ.
+
+**Engine:** `registrationMonth`; tips can need a registration, a start date and room under a cap. The spending caps list wrote every cap but Citi's as RewardCash; AEON's now says points. "Uber Taxi" is read apart from "Uber". "AEON card" typed in the log means the AEON card you hold; "AEON" alone is the shop.
+
+**Open (`claude`):** terms after 28 Feb 2027; how cents are treated; whether the 2 basic points at AEON Stores outlast the offer (the app stops them on 28 Feb). Adding a card by typing only "AEON card" picks Purple, the only AEON card in the app.
+
+### 2 Jan 2027: Claude (Hang Seng enJoy)
+
+**What:** a new card, `hs-enjoy`, in both apps. **Why:** Agnes: "Add a new card - Hang Seng Enjoy card. Find all the Enjoy card T&C".
+
+| enJoy | Rule | Source |
+|---|---|---|
+| Points | 1 per HK$1 everywhere; 4X at Maxim's, Starbucks, KFC, Pizza Hut; 3X at Wellcome, Mannings, 7-Eleven, IKEA, GNC; 2X at Shell, Genki Sushi, IPPUDO and others. Hong Kong only, no cap | [yuu Reward terms, TC-R8 08/2026](https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf) cl. 5; [Hang Seng's enJoy page](https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html) |
+| The shop's share | 2 of the 4, or 1 of the 3, needs the yuu app's QR code or a tap of the physical card. The app counts it and says so (`tips`) | same, cl. 5 |
+| Value | 200 yuu Points = HK$1 (`YUU`). No miles: no route found, and debitbaba agrees | same, cl. 8 |
+| Nothing | e-Banking bills, tax by e-Banking, e-wallet top-ups. Octopus auto top-up earns 1X | same, cl. 7 |
+| Discount days | Wellcome group 8% on 3, 13, 23 (HK$100 in store, HK$600 online); Mannings and GNC 6% on 1, 20; 7-Eleven 5% on 8, 18 | [Year-round terms PPL605EN-R28, 2026-2027](https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/enjoy_YRO_2027_TNC_EN.pdf); the page gives the days and percentages |
+| Fees | 1.95% foreign currency, 1% HKD abroad, no annual fee. The sheet covers all Hang Seng cards and doesn't name enJoy; the enJoy page links it as the card's key facts | [Key facts 11/2026](https://www.hangseng.com/content/dam/hase/config/personal/cards/pdfs/en_HK/terms_enjoy_eng.pdf), product page |
+| Winter, tax, insurance and bills | Spending adds up with other Hang Seng cards; $1 +FUN = 200 yuu Points | [Winter terms 11/2026](https://www.hangseng.com/cms/emkt/pmo/grp05/p52/eng/pdf/Winter%20Spending%20Rewards%20TnC%201126.pdf) cl. 2, 3, 13; the tax and bill pages |
+| Welcome offer | Not in the app. 140,000 points (60,000 for existing customers) for HK$5,000 in 60 days and a yuu link, apply by 31 Dec 2027 | [Welcome terms 01/2027](https://www.hangseng.com/content/dam/hase/rwd/personal/cards/pdfs/enjoy_feature.pdf) |
+
+**Use the 2027 files.** Hang Seng's product page still links the 2025-2026 terms; the enJoy offer page links the current ones.
+
+**Engine:** merchant offer type `dayDiscount` (`monthDays`, `min`, `minOnline`, `onlineNeedsCard`). A discount at the till now scales the reward lines too, so the rows add up. `cardTerms` can give a card its own exclusions and reward unit: tuition counts for winter on enJoy, not on CUHK (cl. 5). Tax tiers compare in HK$, because +FUN and yuu differ. "Hang Seng" typed alone now picks the Hang Seng card you hold, or asks if you hold both.
+
+**Open (`claude`):** the August 2026 terms say Shell earns 2 points "including" 2 from Hang Seng and 1 from Shell, so 2 is used. AlipayHK, WeChat Pay and PayMe payments aren't settled by the terms (shown with a warning). Restaurant discounts are listed, not counted in the ranking.
 
 ### 2 Jan 2027: Claude (trips, second version)
 
