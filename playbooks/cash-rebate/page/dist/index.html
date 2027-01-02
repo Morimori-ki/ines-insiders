@@ -528,7 +528,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 .panel button{border:0;background:none;border-radius:6px}.fold{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:0;font-weight:500}.panel .fold:hover{background:none}
 .fold>span:first-of-type{flex:1}.fold .num{font-weight:700}.fold::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 5px 2px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}.fold[aria-expanded=true]::after{transform:rotate(-135deg);margin-bottom:-5px}
 .panel .fold.top:hover{background:var(--card)}.fold.top::after{transform:rotate(-135deg);margin-bottom:-5px}.fold.top[aria-expanded=true]::after{transform:rotate(45deg);margin-bottom:5px}.fold.top{min-height:60px;font-weight:700}.fold.top .num{font-size:18px;font-weight:800}
-#ownChips{display:contents}.chips .newcat{border-style:dashed}#ownNote{margin:8px 0 0}.ic text{stroke:none;fill:#173a2c;font-size:15px;font-weight:800;text-anchor:middle;font-family:inherit}.wheel .ic text{fill:#173a2c}.ic text.two{font-size:13.5px}.panel .trackbtn{width:100%;min-height:50px;margin:12px 0 8px;border:1.5px solid var(--edge);border-radius:16px;font-weight:700;text-align:center;justify-content:center}.panel .exfoot .edcat{display:block;margin-top:2px}
+#ownChips{display:contents}.chips .newcat{border-style:dashed}#ownNote{margin:8px 0 0}.ic text{stroke:none;fill:#173a2c;font-size:15px;font-weight:800;text-anchor:middle;font-family:inherit}.wheel .ic text{fill:#173a2c}.ic text.two{font-size:13.5px}.panel .allbtn{min-height:44px;margin:0 0 14px}.allbuys h3{font-size:15px;font-weight:700;margin:14px 0 6px}.panel .allback{min-height:44px}.panel .trackbtn{width:100%;min-height:50px;margin:12px 0 8px;border:1.5px solid var(--edge);border-radius:16px;font-weight:700;text-align:center;justify-content:center}.panel .exfoot .edcat{display:block;margin-top:2px}
 #catDlg{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);color:var(--ink)}#catDlg::backdrop{background:rgba(0,0,0,.45)}#catDlg h2{margin:0 0 12px;outline:0}#catDlg p{margin:8px 0 0}#catDlg .warn:empty{display:none}#catDlg input{width:100%;box-sizing:border-box}#catDlg .act{display:flex;align-items:center;gap:4px 20px;margin-top:18px}#catDlg .act .primary{padding:0 24px}#catDlg ul{list-style:none;margin:0;padding:0}#catDlg li{display:flex;align-items:center;gap:16px;min-height:56px;border-bottom:1px solid var(--line)}#catDlg li svg{flex:none;width:32px;height:32px}#catDlg li span{flex:1;min-width:0;overflow-wrap:anywhere}
 .exfoot h3{font-size:16px;font-weight:700;margin:20px 0 4px}.paidby{list-style:none;margin:0 0 12px;padding:0}.paidby li{display:flex;gap:12px;align-items:center;min-height:44px;padding-right:28px;border-top:1px solid var(--line)}.paidby li>span:first-child{flex:1}.paidby .num{font-weight:700}
 .cat{border-top:1px solid var(--line)}.cat .fold{min-height:54px}.cat .fold[aria-expanded=true]{font-weight:700}.cat svg{flex:none;width:32px;height:32px}
@@ -3238,8 +3238,9 @@ const paySlot = (k) => { const i = [...profile.wallet.map((id) => "card:" + id),
 const isPay = (k) => !!EXPAY[k] || String(k).startsWith("card:");
 const BY = { category: { key: (t) => catOf(t), name: (k) => catName(k), slot: (k) => slotOf(k) }, card: { key: payKey, name: payName, slot: paySlot } };
 let exPick = null, exRest = []; // exRest: the categories folded into "Everything else"
+const ALLBTN = '<button type="button" class="trackbtn allbtn" data-exview="all">All purchases</button>';
 function exWheel(cats, total, spend, by) {
-  if (!cats.length || !(total > 0)) { if (!exApart(exPick)) exPick = null; return total === 0 && spend.some(theirs) ? '<p class="mute">None of this month’s spending is yours so far.</p>' : '<p class="mute">Nothing logged this month yet.</p>'; }
+  if (!cats.length || !(total > 0)) { if (!exApart(exPick)) exPick = null; return total === 0 && spend.some(theirs) ? '<p class="mute">None of this month’s spending is yours so far.</p>' + ALLBTN : '<p class="mute">Nothing logged this month yet.</p>' + (txs.length ? ALLBTN : ""); }
   const top = cats.filter(([c]) => by.slot(c)).slice(0, cats.length > 6 ? 5 : 6);
   const rest = cats.filter((x) => !top.includes(x)), restV = rest.reduce((s, [, v]) => s + v, 0);
   exRest = rest.map(([c]) => c);
@@ -3259,18 +3260,30 @@ function exWheel(cats, total, spend, by) {
   const icons = parts.filter((x) => x.v / total >= 0.07).map((x) => { const px = 108 + R * Math.cos(x.mid), py = 108 + R * Math.sin(x.mid); return '<g class="ic k' + x.n + '" transform="translate(' + px.toFixed(1) + "," + py.toFixed(1) + ')">' + catMark(x.icon) + "</g>"; }).join("");
   const on = parts.find((x) => x.k === exPick);
   const svg = '<div class="wheel' + (on ? " on" : "") + '"><svg viewBox="0 0 216 216" role="img" aria-label="Spending by ' + (by === BY.card ? "card" : "category") + ': ' + esc(parts.map((x) => x.name + " " + pct(x.v)).join(", ")) + '">' + arcs + icons + (on ? '<text class="c2" x="108" y="115">' + pct(on.v) + "</text>" : "") + "</svg></div>";
-  return svg + parts.sort((a, b) => (a.k === "rest") - (b.k === "rest") || b.v - a.v).map((x) => '<div class="cat"><button type="button" class="fold" data-pick="' + x.k + '" aria-expanded="' + (x === on) + '">' + catIcon(x.icon, x.n) + "<span>" + esc(x.name) + '</span><span class="num">' + m0(x.v) + "</span></button>" + (x === on ? exLogList(spend.filter((t) => (x.k === "rest" ? exRest : [x.k]).includes(by.key(t))), by === BY.card || x.k === "rest" && rest.length > 1, by === BY.card && !(x.k === "rest" && rest.length > 1)) : "") + "</div>").join("");
+  return svg + ALLBTN + parts.sort((a, b) => (a.k === "rest") - (b.k === "rest") || b.v - a.v).map((x) => '<div class="cat"><button type="button" class="fold" data-pick="' + x.k + '" aria-expanded="' + (x === on) + '">' + catIcon(x.icon, x.n) + "<span>" + esc(x.name) + '</span><span class="num">' + m0(x.v) + "</span></button>" + (x === on ? exLogList(spend.filter((t) => (x.k === "rest" ? exRest : [x.k]).includes(by.key(t))), by === BY.card || x.k === "rest" && rest.length > 1, by === BY.card && !(x.k === "rest" && rest.length > 1)) : "") + "</div>").join("");
 }
 // One category's expenses, newest first: ten, then the rest on request. Tap one to change or delete it.
 let exOpen = false, exAll = false;
+// One purchase in a log: tap it to change or delete it. says: what goes under its name
+const exEntry = (t, says) => (t.id === exEditing ? exEditForm(t) : '<button type="button" class="ent" data-exedit="' + esc(t.id) + '" title="Change or delete"><span>' + esc(t.merchant || t.note || "Expense") + '<span class="small mute">' + esc(says.filter(Boolean).join(", ")) + (theirs(t) ? "<br>" + esc((exPick === "others" ? "Your share " + money(mine(t)) : "Your share") + " of " + money(t.amount)) : "") + '</span></span><span class="num">' + money(exPick === "others" ? theirs(t) : mine(t)) + "</span></button>");
+// Every purchase, newest first, by day, whatever the month (Agnes, 2 Jan 2027: "check all trsacktion chronoilogically").
+// Top-ups are here too, though no total counts them: nowhere else shows them one by one.
+let allMax = 50;
+function exAllList() {
+  const all = [...txs].sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.logged || "").localeCompare(a.logged || "")), cut = all.slice(0, allMax), yr = today().slice(0, 4);
+  const day = (d) => { const [y, m, dd] = (d || today()).split("-").map(Number); return d === today() ? "Today" : d === exShiftDay(today(), -1) ? "Yesterday" : new Date(y, m - 1, dd).toLocaleDateString("en-GB", Object.assign({ weekday: "short", day: "numeric", month: "short" }, String(y) === yr ? {} : { year: "numeric" })); };
+  let html = "", at = null;
+  for (const t of cut) { if (t.date !== at) { html += (at === null ? "" : "</ul>") + "<h3>" + esc(day(t.date)) + '</h3><ul class="log">'; at = t.date; } html += "<li>" + exEntry(t, [exPayLabel(t), exIsTopup(t) ? "top-up, not in your spending" : catName(catOf(t))]) + "</li>"; }
+  return '<div class="allbuys">' + (cut.length ? html + "</ul>" : '<p class="mute">Nothing logged yet.</p>') + (all.length > cut.length ? '<button type="button" class="trackbtn" data-allmore="1">Show older purchases</button>' : "") + "</div>";
+}
 function exLogList(list, withCat, noPay) { // noPay: the card is already the heading
   list.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.logged || "").localeCompare(a.logged || ""));
   const cut = exAll ? list : list.slice(0, 10), day = (d) => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
-  return '<ul class="log">' + cut.map((t) => "<li>" + (t.id === exEditing ? exEditForm(t) : '<button type="button" class="ent" data-exedit="' + esc(t.id) + '" title="Change or delete"><span>' + esc(t.merchant || t.note || "Expense") + '<span class="small mute">' + esc(day(t.date) + (noPay ? "" : ", " + exPayLabel(t)) + (withCat ? ", " + catName(catOf(t)) : "")) + (theirs(t) ? "<br>" + esc((exPick === "others" ? "Your share " + money(mine(t)) : "Your share") + " of " + money(t.amount)) : "") + '</span></span><span class="num">' + money(exPick === "others" ? theirs(t) : mine(t)) + "</span></button>") + "</li>").join("") +
+  return '<ul class="log">' + cut.map((t) => "<li>" + exEntry(t, [day(t.date), noPay ? "" : exPayLabel(t), withCat ? catName(catOf(t)) : ""]) + "</li>").join("") +
     (list.length > cut.length ? '<li><button type="button" class="all" data-exall="1">Show all ' + list.length + "</button></li>" : "") + "</ul>";
 }
 // Trips have their own view beside the month (Agnes, 2 Jan 2027: a trip isn't part of January), each with its total. Ten, then the rest. One opens to its split by category and its log.
-let exView = "category"; // or "card" or "trips"
+let exView = "category"; // or "card", "trips" or "all"
 const viewBack = () => { if (tripKey(exPick)) exView = "trips"; else if (exView === "trips") exView = "category"; }; // an undo goes back to where it was done
 let tripEdit = null, tripNode = null, tripsAll = false; // tripEdit: the id of the trip whose form is open, or "new"
 function tripForm(x) {
@@ -3314,11 +3327,12 @@ function renderExpenses() {
   const total = spend.reduce((s, t) => s + mine(t), 0), shared = spend.filter((t) => theirs(t));
   const open = exOpen && mode === "idle", old = $(".sheet .panel"), top = old ? old.scrollTop : 0; // typing a purchase puts the panel away until it's saved
   $("#v-pay").classList.toggle("sheet", open);
-  let html = sceneSvg(open ? (exPick ? "up" : "open") : "") + '<div class="panel' + (open && !old ? " rise" : "") + '"><button type="button" class="fold top" data-exopen="1" aria-expanded="' + open + '"><span>' + (open && exView === "trips" ? "Your trips</span>" : esc(name(0)) + " spending</span>") + (open && exView === "trips" ? "<span>" : '<span class="' + (spend.length ? 'num">HK$' + Math.round(total).toLocaleString("en-HK") : 'mute small">Nothing logged yet')) + "</span></button>";
+  let html = sceneSvg(open ? (exPick || exView === "all" ? "up" : "open") : "") + '<div class="panel' + (open && !old ? " rise" : "") + '"><button type="button" class="fold top" data-exopen="1" aria-expanded="' + open + '"><span>' + (open && exView === "trips" ? "Your trips</span>" : open && exView === "all" ? "All purchases</span>" : esc(name(0)) + " spending</span>") + (open && !BY[exView] ? "<span>" : '<span class="' + (spend.length ? 'num">HK$' + Math.round(total).toLocaleString("en-HK") : 'mute small">Nothing logged yet')) + "</span></button>";
   const tripTab = exView === "trips" || tripSoon();
-  if (open && (spend.length || tripTab)) html += '<div class="seg exview" role="group" aria-label="Show spending by">' + [["category", "Category"], ["card", "Card"], ...(tripTab ? [["trips", "Trip"]] : [])].map(([k, t]) => '<button type="button" data-exview="' + k + '" aria-pressed="' + (k === exView) + '">' + t + "</button>").join("") + "</div>";
+  if (open && exView === "all") html += '<button type="button" class="link allback" data-exview="category">‹ ' + esc(name(0)) + " spending</button>" + exAllList();
+  else if (open && (spend.length || tripTab)) html += '<div class="seg exview" role="group" aria-label="Show spending by">' + [["category", "Category"], ["card", "Card"], ...(tripTab ? [["trips", "Trip"]] : [])].map(([k, t]) => '<button type="button" data-exview="' + k + '" aria-pressed="' + (k === exView) + '">' + t + "</button>").join("") + "</div>";
   if (open && exView === "trips") html += exTrips();
-  else if (open) {
+  else if (open && BY[exView]) {
     const sum = (key) => { const o = {}; for (const t of spend) { const k = key(t); o[k] = (o[k] || 0) + mine(t); } return Object.entries(o).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]); };
     const by = BY[exView];
     html += exWheel(sum(by.key), total, spend, by) +
@@ -3361,13 +3375,14 @@ $("#exMonthBox").addEventListener("click", (e) => {
   const pk = e.target.closest("[data-pick]"); // tap a slice or its line: that category opens to its log
   if (pk) { const k = pk.dataset.pick; exPick = exPick === k ? null : k; exAll = false; exEditing = tripEdit = null; renderExpenses(); const n = $('#exMonthBox button[data-pick="' + k + '"]'); if (n) { n.focus({ preventScroll: true }); const p = $(".panel"); if (exPick) p.scrollTop = n.offsetTop - p.offsetTop - 60; } return; }
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.exview) { exView = b.dataset.exview; exPick = exEditing = tripEdit = null; exAll = false; renderExpenses(); $(".panel").scrollTop = 0; ($('.seg [data-exview="' + exView + '"]') || $("[data-exopen]")).focus({ preventScroll: true }); }
+  if (b.dataset.exview) { exView = b.dataset.exview; allMax = 50; exPick = exEditing = tripEdit = null; exAll = false; renderExpenses(); $(".panel").scrollTop = 0; ($('.seg [data-exview="' + exView + '"]') || $("[data-exopen]")).focus({ preventScroll: true }); }
   else if (b.dataset.tripedit) { tripEdit = b.dataset.tripedit; exEditing = null; if (tripEdit === "new") exPick = null; renderExpenses(); $("#trN").focus({ preventScroll: true }); $(".tripform").scrollIntoView({ block: "center" }); }
   else if (b.dataset.tripcancel) { const id = tripEdit; tripEdit = null; renderExpenses(); $('[data-tripedit="' + CSS.escape(id) + '"]').focus({ preventScroll: true }); }
   else if (b.dataset.tripsall) { tripsAll = true; renderExpenses(); const n = document.querySelectorAll(".trips .fold")[10]; if (n) n.focus({ preventScroll: true }); }
   else if (b.dataset.tripdel) { const was = trips(), x = was.find((y) => y.id === b.dataset.tripdel); tripEdit = exPick = null; saveTrips(was.filter((y) => y !== x)); exToast("Deleted", { merchant: x.name + " trip. Its purchases are still here" }, () => saveTrips([...trips(), x])); }
   else if (b.dataset.exopen) { exOpen = !exOpen; exView = "category"; exPick = exEditing = tripEdit = null; exAll = false; renderExpenses(); const n = $("[data-exopen]"); n.focus({ preventScroll: true }); scrollTo(0, 0); }
   else if (b.dataset.edcat) editCats();
+  else if (b.dataset.allmore) { const i = document.querySelectorAll(".allbuys .ent").length; allMax += 100; renderExpenses(); const n = document.querySelectorAll(".allbuys .ent")[i]; if (n) n.focus({ preventScroll: true }); }
   else if (b.dataset.exall) { exAll = true; const i = document.querySelectorAll(".log .ent").length; renderExpenses(); const n = document.querySelectorAll(".log .ent")[i]; if (n) n.focus({ preventScroll: true }); }
   else if (b.dataset.mo) { exPick = exEditing = null; exAll = false; const [y, m] = exMonth.split("-").map(Number); const d = new Date(y, m - 1 + Number(b.dataset.mo), 1); exMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); renderExpenses(); }
   else if (b.dataset.exdel) { const t = txs.find((x) => x.id === b.dataset.exdel), at = [exMonth, exPick]; exEditing = null; delTx(b.dataset.exdel); if (t) exToast("Deleted", t, () => { [exMonth, exPick] = at; viewBack(); addTx(t); }); }
@@ -3389,7 +3404,7 @@ $("#exMonthBox").addEventListener("click", (e) => {
     if (u.amount !== t.amount && u.currency === "fx") { u.fxAmount = undefined; u.approx = undefined; } // the HK$ figure she typed is the real one
     const same = ["merchant", "amount", "date", "category", "own", "card", "payment", "share", "trip"].every((k) => u[k] === t[k]);
     exEditing = null; if (same) { renderExpenses(); return; }
-    const at = [exMonth, exPick]; if (!tripKey(exPick)) exMonth = date.slice(0, 7); addTx(u);
+    const at = [exMonth, exPick]; if (!tripKey(exPick) && exView !== "all") exMonth = date.slice(0, 7); addTx(u);
     exToast("Changed", u, () => { [exMonth, exPick] = at; viewBack(); addTx(Object.assign({}, t, { edited: new Date().toISOString() })); });
   }
 });
