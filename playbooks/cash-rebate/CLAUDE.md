@@ -99,6 +99,7 @@ node playbooks/cash-rebate/page/embed.js      # copies data/ and src/ into the p
 node evals/checks/cash_rebate.js              # must stay all-pass; add a hand-worked case for every rule change
 node evals/independent/run_blind.js           # independent blind set (disagreements are explained in evals/independent/RESPONSE.md)
 node playbooks/cash-rebate/app/build.js       # builds docs/cash-rebate/ (Ines) and docs/friends/
+node playbooks/cash-rebate/app/test/private.js # after build.js, when host.js or private.js changed: private data, in a browser with a stand-in database
 ```
 
 A new card also needs a line in the page's `UNITS` table if its reward is a new currency. Then update the Claude page at the slug above from `page/dist/index.html`, and open a pull request to `main`. Merging updates both apps through GitHub Pages.
@@ -127,7 +128,33 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **Do not bring back (Agnes saw each and turned it down):** the menu of months and trips at the top, with a tick (PR 46, live for a few minutes, rolled back: "the months and trip one looks werid", "I don't know why there is a tick"); "Date" as the name for All ("you should use All instead"); a Trip tab in the switch ("there all around 365 days"); an All purchases button under the wheel; buttons at the foot of the month.
 
+**Private data:** trips are in `me/profile` and a purchase's `trip` in its own row, so "Keep my data private" seals both. `app/test/private.js` checks it.
+
+**On hold:** a mic in the box, which also picks a trip said in the text. Built and tested in commit `2c30617`, shown in the test copy. Agnes approved trips and the switch only; don't ship it without a yes.
+
 **Known limit:** a Hong Kong bill dated during a trip counts until it's taken out. A future trip with no purchases yet shows only when its month comes. UX review: project files `ux-design/reviews/moolah-trips-2027-01-02/`.
+
+### 2 Jan 2027: Claude ("Keep my data private", in Moolah - Me first)
+
+**What:** an optional setting, off by default, that scrambles saved data on the device so nobody can read it in Supabase. It's under Wallet, "Your data and backup", and a tick box at sign-up. `app/private.js` does the scrambling (AES-GCM, key from a random 24-character recovery code); `app/host.js` has the sync and screens. `privateData: true` in `app/config.js` switches it on for an app. **Why:** a friend asked Agnes for data she can't read; "I want to let people choose". She approved the screens: "okay push the change to Moolah me first".
+
+**How it works:** the readable row `me/private` says it's on and which key. Every other row says for itself whether it's sealed (`data.sealed`), so a switch that stops halfway, or a readable row saved by an older copy of the app, is put right at the next load. Before sending anything, a device reads `me/private`; without the code it holds its changes and asks.
+
+**Do not revert:**
+- The code is asked for once on each device and survives signing out ("Even signal won't ask me to unlock every time?"). It is never sent anywhere.
+- Words: "private" and "recovery code", never "lock" or "unlock".
+- `update … eq(updated_at)` while switching: without it, an edit made on another device is overwritten (the test fails).
+- In the friends' app, `cardRequests` stays readable beside the sealed `me/profile`. `private.card_requests` and the new-card alert read it there. Usage and feedback also stay readable.
+
+**Open, before the friends' app gets it** (Agnes decides when):
+- The code is in `docs/friends/` since the trips release, switched off; the test covers that.
+- `private.usage` and the dashboard count purchases from readable rows, so friends with private data on would show 0. Count logs in the daily tally first.
+- Release it switched off first, so every friend's copy can read sealed rows, then switch it on. An older copy of the app can save over a sealed profile.
+- Rows over 100,000 bytes are refused there, and sealing adds about a third. Check the largest statement check.
+- Not tried on a real iPhone: whether adding to the Home Screen asks for the code again.
+- Claude can't read purchases from the app's database for someone who turns this on.
+
+UX review: `ux-design/reviews/moolah-lock-2027-01-02/review.md`.
 
 ### 2 Jan 2027: Claude (your own categories, in both apps)
 

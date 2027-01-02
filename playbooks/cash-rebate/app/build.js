@@ -48,6 +48,8 @@ function forFriends(html) {
 function make({ dir, edition, src, title }) {
   const out = path.join(root, "docs", dir), config = read(src, "config.js");
   let html = edition === "friends" ? forFriends(page) : page;
+  // Moolah - Me: a line around the private data section, and the same note about backup files as the friends' page
+  if (edition === "ines") html = swap(html, "A backup file holds your cards, offers, purchases and statement checks.", "A backup file holds your cards, offers, purchases and statement checks. Anyone who has the file can read it.");
   const head = [
     '<link rel="manifest" href="manifest.webmanifest">',
     '<meta name="theme-color" content="#eaf4e2" media="(prefers-color-scheme: light)">',
@@ -59,12 +61,12 @@ function make({ dir, edition, src, title }) {
     '<link rel="apple-touch-icon" href="icons/apple-touch-icon-bird.png">',
     '<link rel="icon" href="icons/icon-192-bird.png">',
     ...(edition === "friends" ? ['<meta name="robots" content="noindex">'] : []),
-    "<style>" + read("gate.css") + "</style>",
+    "<style>" + read("gate.css") + (edition === "ines" ? "#crPriv{margin-top:24px;border-bottom:1px solid var(--line)}#crPriv+p{padding-top:16px}" : "") + "</style>",
   ].join("\n");
   html = html.replace("</head>", () => head + "\n</head>");
   html = html.replace(/<meta name="viewport"[^>]*>/, '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">');
   html = swap(html, "<title>Moolah</title>", "<title>" + title + "</title>"); // the sign-in screen shows it too
-  const runtime = '<script src="vendor/supabase.js"></script>\n<script src="config.js"></script>\n<script>' + read("host.js").replace(/<\/script/gi, "<\\/script") + "</script>\n";
+  const runtime = '<script src="vendor/supabase.js"></script>\n<script src="config.js"></script>\n<script>' + read("private.js") + "</script>\n<script>" + read("host.js").replace(/<\/script/gi, "<\\/script") + "</script>\n";
   html = swap(html, '<script type="application/json" id="rulesData">', runtime + '<script type="application/json" id="rulesData">');
 
   if (edition === "friends") {

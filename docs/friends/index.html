@@ -56,19 +56,19 @@ html details.other>summary>span:last-of-type{margin-left:auto}
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-bird.png">
 <link rel="icon" href="icons/icon-192-bird.png">
 <meta name="robots" content="noindex">
-<style>#crGate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;padding:12vh 20px 20px;overflow:auto}
-#crGate[hidden]{display:none}
-#crGate form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:8px}
-#crGate .crLogo{display:flex;align-items:center;gap:8px;font-size:20px;margin-bottom:4px}
-#crGate label{font-size:14px;color:var(--mute);margin-top:6px}
-#crGate input{min-height:44px;padding:0 12px;border:1.5px solid var(--edge);border-radius:14px;background:var(--card)}
-#crGate button{margin-top:6px}
-#crGate .link{border:0;background:none;color:var(--ink);text-decoration:underline;min-height:44px;margin-top:14px}
+<style>:is(#crGate,#crPrivGate){position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:flex-start;justify-content:center;padding:12vh 20px 20px;overflow:auto}
+:is(#crGate,#crPrivGate)[hidden]{display:none}
+:is(#crGate,#crPrivGate) form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:8px}
+:is(#crGate,#crPrivGate) .crLogo{display:flex;align-items:center;gap:8px;font-size:20px;margin-bottom:4px}
+:is(#crGate,#crPrivGate) label{font-size:14px;color:var(--mute);margin-top:6px}
+:is(#crGate,#crPrivGate) input{min-height:44px;padding:0 12px;border:1.5px solid var(--edge);border-radius:14px;background:var(--card)}
+:is(#crGate,#crPrivGate) button{margin-top:6px}
+:is(#crGate,#crPrivGate) .link{border:0;background:none;color:var(--ink);text-decoration:underline;min-height:44px;margin-top:14px}
 @media (display-mode: standalone){body{padding-top:env(safe-area-inset-top)}}
 #crInstall{position:fixed;right:16px;top:calc(8px + env(safe-area-inset-top));z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:22px;padding:0 18px}
-#crGate button:disabled{opacity:.6}
+:is(#crGate,#crPrivGate) button:disabled{opacity:.6}
 .crAct{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}#crPwForm{display:grid;gap:8px;max-width:360px}#crPwForm[hidden],#crInv[hidden]{display:none}
-#crForgot[hidden],#crForgotMsg:empty{display:none}#crGate #crForgot{margin-top:4px}#crGate #crForgot+p:empty+#crSwap{margin-top:0}#crForgotMsg{margin:0}
+#crForgot[hidden],#crForgotMsg:empty{display:none}:is(#crGate,#crPrivGate) #crForgot{margin-top:4px}:is(#crGate,#crPrivGate) #crForgot+p:empty+#crSwap{margin-top:0}#crForgotMsg{margin:0}
 #crInstall.inWallet{position:static;box-shadow:none;width:100%;min-height:48px;margin-bottom:20px}
 #crFb{margin-left:auto;padding:0 4px}
 #crFbBox,#crAsk{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);color:var(--ink)}#crFbBox::backdrop,#crAsk::backdrop{background:rgba(0,0,0,.45)}
@@ -76,7 +76,17 @@ html details.other>summary>span:last-of-type{margin-left:auto}
 #crFbBox textarea{width:100%;box-sizing:border-box;padding:12px;font-size:16px;line-height:1.4;border:1.5px solid var(--edge);border-radius:14px;background:var(--card);color:var(--ink);resize:vertical}
 /* Friends' account page: one section for each thing, a line between them */
 .acc{padding:24px 0;border-top:1px solid var(--line)}h2+.acc{border-top:0;padding-top:12px}.acc h3{margin:0 0 6px}.acc p{margin:0 0 12px}.acc p:last-child,.acc p:empty{margin-bottom:0}.acc p:empty{display:none}.acc button+p,.acc .row2+p{margin-top:10px}#crDelete{color:var(--red);border-color:var(--red)}
-#crGate #crSafe{margin:0 0 12px}#crGate #crSafe[hidden]{display:none}#crGate #crCodeHint{margin:6px 0 0}
+:is(#crGate,#crPrivGate) #crSafe{margin:0 0 12px}:is(#crGate,#crPrivGate) #crSafe[hidden]{display:none}:is(#crGate,#crPrivGate) #crCodeHint{margin:6px 0 0}
+/* Keep my data private: the code screens and the account section */
+.crCk{display:grid!important;grid-template-columns:24px minmax(0,1fr);gap:2px 12px;align-items:center;min-height:44px;margin:10px 0 0!important;color:var(--ink)!important;font-size:16px!important;font-weight:700;cursor:pointer}
+:is(#crGate,#crPrivGate) .crCk input{appearance:none;width:24px;height:24px;min-height:0;padding:0;margin:0;border:1.5px solid var(--edge);border-radius:6px;background:var(--card);display:grid;place-items:center}:is(#crGate,#crPrivGate) .crCk input:checked{background:var(--ink);border-color:var(--ink)}.crCk input:checked::after{content:"";width:7px;height:12px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+#crWant[hidden],#crLost[hidden]{display:none}#crWantHint{margin:0 0 8px 36px}
+#crPrivGate{padding-top:6vh}#crPrivGate h1{font-size:24px;margin:10px 0 2px;outline:0}#crPrivGate p{margin:0}#crPrivGate p:empty{display:none}#crLost{display:grid;gap:12px;justify-items:start}
+.crCode{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-evenly;gap:10px 14px;margin:8px 0 4px;padding:18px 12px;background:var(--card);border:1.5px solid var(--edge);border-radius:14px;font:700 20px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;user-select:all;-webkit-user-select:all}#crPriv .crCode{margin:0 0 12px;max-width:360px}
+.crPair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.crErr{color:var(--red);font-weight:700}#crPrivGate .danger{color:var(--red);border-color:var(--red)}
+#crCodeIn{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-transform:uppercase}
+.crBar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin:4px 0 10px}.crBar i{display:block;height:100%;width:0;background:var(--ink)}#crPriv details.more p{margin:0 0 8px}
+#crPrivGate .crPair+p:empty+p{margin-top:8px}
 </style>
 </head>
 <body>
@@ -622,6 +632,40 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script>/*
+ * "Keep my data private": scrambles each saved item on the device before it's sent, so the database holds only text
+ * nobody can read without the recovery code. host.js decides when; this file only does the scrambling.
+ * The code is 24 random characters (120 bits) made here and never sent. HKDF turns it into an AES-GCM key. Each item
+ * is tied to its account and path, so a copy can't be passed off as another item.
+ */
+(function (root) {
+  const ABC = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"; // no I, L, O or U, which are easy to misread
+  const C = root.crypto, enc = new TextEncoder(), dec = new TextDecoder();
+  const b64 = (buf) => { const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode(...u.subarray(i, i + 8192)); return btoa(s); };
+  const bytes = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const random = (n) => Array.from(C.getRandomValues(new Uint8Array(n)), (b) => ABC[b & 31]).join("");
+  const api = {
+    ok: !!(C && C.subtle),
+    newCode: () => random(24),
+    newId: () => random(8),
+    clean: (t) => String(t).toUpperCase().replace(/O/g, "0").replace(/[IL]/g, "1").replace(/[^0-9A-Z]/g, ""),
+    groups: (code) => code.match(/.{1,4}/g) || [],
+    isSealed: (d) => !!(d && typeof d === "object" && d.sealed === 1 && d.iv && d.ct),
+    async key(code, userId) {
+      const k = await C.subtle.importKey("raw", enc.encode(code), "HKDF", false, ["deriveKey"]);
+      return C.subtle.deriveKey({ name: "HKDF", hash: "SHA-256", salt: enc.encode(userId), info: enc.encode("moolah private data v1") }, k, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    },
+    async seal(key, id, where, data) {
+      const iv = C.getRandomValues(new Uint8Array(12));
+      const ct = await C.subtle.encrypt({ name: "AES-GCM", iv, additionalData: enc.encode(where) }, key, enc.encode(JSON.stringify(data)));
+      return { sealed: 1, key: id, iv: b64(iv), ct: b64(ct) };
+    },
+    async open(key, where, d) { return JSON.parse(dec.decode(await C.subtle.decrypt({ name: "AES-GCM", iv: bytes(d.iv), additionalData: enc.encode(where) }, key, bytes(d.ct)))); },
+  };
+  root.CR_PRIVATE = api;
+  if (typeof module !== "undefined") module.exports = api;
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>/*
  * Moolah app runtime. Stands in for the Claude page runtime (window.claude), so the same UI runs as a
  * web app and as an app installed on the phone.
  *
@@ -641,7 +685,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   const NAME = document.title;
   // Both editions are served from one address, so each keeps its own keys on the device.
   const pre = FRIENDS ? "crf-" : "cr-";
-  const K_CACHE = pre + "cache-v1", K_OUT = pre + "outbox-v1", K_MODE = pre + "mode-v1", K_USER = pre + "user", K_KEEP = pre + "before-sign-in", K_CATS = pre + "merchant-cats", K_DEV = pre + "device";
+  const K_CACHE = pre + "cache-v1", K_OUT = pre + "outbox-v1", K_MODE = pre + "mode-v1", K_USER = pre + "user", K_KEEP = pre + "before-sign-in", K_CATS = pre + "merchant-cats", K_DEV = pre + "device", K_CODES = pre + "recovery", K_MARK = pre + "private", K_WANT = pre + "want-private";
   const ls = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (_) { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} },
@@ -674,19 +718,115 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   // Usage counts aren't the friend's own changes, so they never show as waiting or as a save problem
   const waiting = () => outbox.filter((x) => !x.path.startsWith("me/usage/")).length;
 
+  // ---------- "Keep my data private" (config.js: privateData). Scrambling is in private.js ----------
+  // One readable row, me/private, says it's on: { on, id, check }. Every other private row says for itself whether it's
+  // sealed, so a switch that stops halfway carries on at the next load, and so does a row an older copy of the app saved.
+  // The recovery code stays on each device that has it, by account and key id, and survives signing out.
+  const PV = window.CR_PRIVATE, CAN = !!(CFG.privateData && PV && PV.ok), MARK = "me/private";
+  const isPrivate = (p) => p !== MARK && !p.startsWith("me/usage/") && !p.startsWith("me/feedback/");
+  let mark = CAN ? ls.get(K_MARK) : null, job = null, jobErr = "", sweeping = null;
+  const keys = new Map(); // key id -> CryptoKey
+  const where = (p) => user.id + "|" + p;
+  // Friends' card requests stay readable beside the sealed profile: Agnes needs them (private.card_requests in supabase/friends.sql)
+  const sealed = async (k, path, data) => Object.assign(await PV.seal(k, mark.id, where(path), data), FRIENDS && path === "me/profile" && data.cardRequests ? { cardRequests: data.cardRequests } : {});
+  const codeFor = (id) => ((ls.get(K_CODES) || {})[user.id] || {})[id];
+  function keepCode(id, code) { const all = ls.get(K_CODES) || {}; all[user.id] = Object.assign({}, all[user.id], { [id]: code }); ls.set(K_CODES, all); return codeFor(id) === code; }
+  async function keyFor(id) {
+    if (keys.has(id)) return keys.get(id);
+    const code = codeFor(id); if (!code) return null;
+    const k = await PV.key(code, user.id); keys.set(id, k); return k;
+  }
+  const setMark = (m) => { mark = m || null; if (mark) ls.set(K_MARK, mark); else ls.del(K_MARK); };
+  async function readMark() { // throws when the account can't be reached: nothing may be sent without knowing
+    const { data, error } = await sb.from("ines_docs").select("data").eq("app", APP).eq("path", MARK);
+    if (error) throw error;
+    setMark(data[0] && data[0].data);
+  }
+  async function opened(r) { // a saved row's readable data; undefined when this device can't read it
+    if (!PV || !PV.isSealed(r.data)) return r.data;
+    const k = CAN && await keyFor(r.data.key); if (!k) return undefined;
+    try { return await PV.open(k, where(r.path), r.data); } catch (e) { console.warn(e); return undefined; }
+  }
+  async function fetchRows(cols) {
+    const rows = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error } = await sb.from("ines_docs").select(cols).eq("app", APP).order("path").range(from, from + 999);
+      if (error) throw error;
+      rows.push(...data); if (data.length < 1000) return rows;
+    }
+  }
+  const misfit = (r) => isPrivate(r.path) && (mark && mark.on ? !(PV.isSealed(r.data) && r.data.key === mark.id) : PV.isSealed(r.data));
+  // Brings every saved row to what the mark says. A row changed meanwhile on another device is left for the next round.
+  function sweep() { return sweeping || (sweeping = sweepAll().finally(() => { sweeping = null; job = null; status(); })); }
+  async function sweepAll() {
+    jobErr = "";
+    try {
+      for (let round = 0; round < 6; round++) {
+        await readMark();
+        const sealing = !!(mark && mark.on), k = mark && await keyFor(mark.id);
+        if (mark && !k) return askCode();
+        const rows = await fetchRows("path,data,updated_at"), priv = rows.filter((r) => isPrivate(r.path)), todo = priv.filter(misfit);
+        if (!todo.length) {
+          if (mark && !mark.on) { const { error } = await sb.from("ines_docs").delete().eq("app", APP).eq("path", MARK); if (error) throw error; setMark(null); }
+          return;
+        }
+        job = { on: sealing, n: priv.length - todo.length, of: priv.length }; status();
+        for (let i = 0; i < todo.length; i += 6) await Promise.all(todo.slice(i, i + 6).map(async (r) => {
+          const plain = await opened(r); if (plain === undefined) throw new Error("can't read " + r.path);
+          const data = sealing ? await sealed(k, r.path, plain) : plain;
+          const { error } = await sb.from("ines_docs").update({ data }).eq("user_id", user.id).eq("app", APP).eq("path", r.path).eq("updated_at", r.updated_at);
+          if (error) throw error;
+          job.n++; status();
+        }));
+      }
+      throw new Error("rows kept changing");
+    } catch (e) { console.warn(e); jobErr = "Not finished yet. Check your internet, then try again. Nothing you saved is lost."; }
+  }
+  async function turnOn(code) { // returns what to say if it couldn't start
+    await flush(); if (waiting() || !navigator.onLine) return "Connect to the internet, then try again.";
+    try {
+      await readMark(); if (mark) { hideCode(); pull(); return ""; } // turned on from another device meanwhile
+      const id = PV.newId(); if (!keepCode(id, code)) return "This phone or computer can’t remember the code. Free up some space, then try again.";
+      const m = { on: true, id, check: await PV.seal(await keyFor(id), id, where(MARK), "moolah") };
+      const { error } = await sb.from("ines_docs").insert({ user_id: user.id, app: APP, path: MARK, data: m });
+      if (error) { if (error.code === "23505") { hideCode(); pull(); return ""; } throw error; }
+      setMark(m);
+    } catch (e) { return "Couldn’t turn this on. " + fix(e); }
+    if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); // ask the browser not to clear the code
+    await flush(); sweep(); return "";
+  }
+  async function turnOff() {
+    await flush(); if (waiting() || !navigator.onLine) { jobErr = "Connect to the internet, then try again."; return status(); }
+    try {
+      await readMark(); if (!mark) return status();
+      const m = Object.assign({}, mark, { on: false });
+      const { error } = await sb.from("ines_docs").update({ data: m }).eq("user_id", user.id).eq("app", APP).eq("path", MARK);
+      if (error) throw error;
+      setMark(m);
+    } catch (e) { jobErr = "Couldn’t turn this off. " + fix(e); return status(); }
+    await sweep();
+  }
+
   // One flush at a time: two at once would each take the first change off the queue and lose one.
   let flushing = null;
   function flush() { return flushing || (flushing = flushAll().finally(() => { flushing = null; })); }
   async function flushAll() {
     if (mode !== "cloud" || !user || !navigator.onLine) return;
+    const late = FRIENDS ? "Not saved to your account yet. Your changes are safe on this device, and the app will try again." : "Not synced yet. Your changes are safe on this device and will be sent again.";
+    let k = null;
+    if (CAN && outbox.some((x) => isPrivate(x.path))) { // another device may have turned private data on since
+      try { await readMark(); } catch (_) { if (waiting()) warn(late); return status(); }
+      if (mark && !(k = await keyFor(mark.id))) return askCode(); // held here until the code is entered
+    }
     while (outbox.length) {
       const op = outbox[0];
+      const body = op.op === "set" && k && mark && mark.on && isPrivate(op.path) ? await sealed(k, op.path, op.data) : op.data;
       const q = op.op === "set"
-        ? sb.from("ines_docs").upsert({ user_id: user.id, app: APP, path: op.path, data: op.data }, { onConflict: "user_id,app,path" })
+        ? sb.from("ines_docs").upsert({ user_id: user.id, app: APP, path: op.path, data: body }, { onConflict: "user_id,app,path" })
         : sb.from("ines_docs").delete().eq("app", APP).eq("path", op.path);
       const { error } = await q;
       if (error && error.code === "23514") { warn("One change was too big to save and was left out."); outbox.shift(); persist(); continue; } // it would block everything after it
-      if (error) { if (waiting()) warn(FRIENDS ? "Not saved to your account yet. Your changes are safe on this device, and the app will try again." : "Not synced yet. Your changes are safe on this device and will be sent again."); status(); return; }
+      if (error) { if (waiting()) warn(late); status(); return; }
       outbox.shift(); persist();
     }
     warn("");
@@ -696,16 +836,23 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   function warn(t) { const b = document.getElementById("saveBanner"); if (b && (t || b.textContent === warned)) { b.textContent = t; b.hidden = !t; } warned = window.CR_WARN = t; }
   async function pull() {
     if (mode !== "cloud" || !user || !navigator.onLine) return;
-    const at = user.id, rows = [];
-    for (let from = 0; ; from += 1000) {
-      const { data, error } = await sb.from("ines_docs").select("path,data").eq("app", APP).range(from, from + 999);
-      if (error) { loadMsg = "Couldn’t load your saved data. " + fix(error); status(loadMsg); return; }
-      rows.push(...data); if (data.length < 1000) break;
-    }
+    if (sweeping) { await sweeping; if (jobErr) return; }
+    const at = user.id, next = {}; let rows, unread = 0;
+    try { rows = await fetchRows("path,data"); } catch (error) { loadMsg = "Couldn’t load your saved data. " + fix(error); status(loadMsg); return; }
     if (!user || user.id !== at) return; // signed out meanwhile
+    if (CAN) {
+      const m = rows.find((r) => r.path === MARK); setMark(m && m.data);
+      if (mark && !(await keyFor(mark.id))) return askCode();
+      hideCode();
+    }
     loadMsg = "";
-    const next = {};
-    for (const r of rows) next[r.path] = r.data;
+    for (const r of rows) {
+      if (r.path === MARK) continue;
+      const d = await opened(r);
+      if (d !== undefined) next[r.path] = d; else { unread++; if (cache[r.path] !== undefined) next[r.path] = cache[r.path]; }
+    }
+    if (!user || user.id !== at) return;
+    if (unread) loadMsg = unread + (unread === 1 ? " saved item" : " saved items") + " couldn’t be read on this device.";
     for (const op of outbox) { if (op.op === "set") next[op.path] = op.data; else delete next[op.path]; } // keep unsent local changes
     const changed = JSON.stringify(next) !== JSON.stringify(cache);
     cache = next; persist();
@@ -713,6 +860,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     const keep = ls.get(K_KEEP);
     if (keep) { for (const p of Object.keys(keep)) if (cache[p] === undefined) { cache[p] = keep[p]; outbox.push({ op: "set", path: p, data: keep[p] }); } ls.del(K_KEEP); persist(); flush(); }
     if (changed || keep) notifyAll();
+    if (CAN && !unread && ((mark && !mark.on) || rows.some(misfit))) sweep(); // finish a switch that stopped halfway
   }
   let pullTimer = null;
   const pullSoon = () => { clearTimeout(pullTimer); pullTimer = setTimeout(() => flush().then(pull), 400); };
@@ -770,7 +918,94 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     return count + (total ? ", saved to your account." : ".");
   }
 
+  // ---------- Private data: the code screens and the account section ----------
+  const codeBox = (code) => '<div class="crCode">' + PV.groups(code).map((g) => "<span>" + g + "</span>").join("") + "</div>";
+  function codeScreen(html) { // covers the app, like the sign-in screen
+    hideCode(); const g = document.createElement("div"); g.id = "crPrivGate"; g.innerHTML = '<form novalidate>' + html + "</form>";
+    document.body.appendChild(g); for (const el of document.querySelectorAll("main,.bar")) el.inert = true;
+    g.querySelector("h1").focus(); return g;
+  }
+  function hideCode() { const g = document.getElementById("crPrivGate"); if (!g) return; g.remove(); for (const el of document.querySelectorAll("main,.bar")) el.inert = false; }
+  function newCode(joining) {
+    const code = PV.newCode(), shown = PV.groups(code).join("-");
+    const g = codeScreen('<h1 tabindex="-1">Save your recovery code</h1><p>This phone or computer remembers the code, even after you sign out. You’ll enter it once on a new one, or if you delete Moolah or clear its data.</p>' + codeBox(code) +
+      '<div class="crPair"><button type="button" data-copy>Copy code</button><button type="button" data-file>Save as file</button></div><p class="small mute" role="status" data-msg></p>' +
+      '<p><strong>Nobody can get this code back for you, not even the person who runs Moolah.</strong> If you lose it and none of your devices remembers it, everything saved in your account is gone for good.</p>' +
+      '<label class="crCk" for="crSaved"><input type="checkbox" id="crSaved">I’ve saved my code somewhere safe</label><p class="small crErr" role="alert"></p>' +
+      '<button class="primary" type="submit">Keep my data private</button><button type="button" class="link" data-x>' + (joining ? "Continue without this" : "Cancel") + "</button>");
+    const q = (s) => g.querySelector(s), say = (t) => { q("[data-msg]").textContent = t; }, err = (t) => { q(".crErr").textContent = t; };
+    q("[data-copy]").onclick = async () => { try { await navigator.clipboard.writeText(shown); say("Code copied. Paste it into your notes or password app."); } catch (_) { say("Couldn’t copy the code. Write it down or save it as a file."); } };
+    q("[data-file]").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([NAME + " recovery code for " + user.email + "\n\n" + shown + "\n"], { type: "text/plain" })); a.download = "moolah-recovery-code.txt"; document.body.appendChild(a); a.click(); a.remove(); say("Check your downloads for the file, then move it somewhere other than this phone or computer."); };
+    q("#crSaved").onchange = () => err("");
+    q("[data-x]").onclick = hideCode;
+    q("form").onsubmit = async (e) => {
+      e.preventDefault(); if (!q("#crSaved").checked) return err("Save your code, then tick the box above.");
+      const b = q(".primary"); b.disabled = true; const no = await turnOn(code); b.disabled = false;
+      if (no) return err(no);
+      hideCode(); if (joining) return; const s = document.getElementById("crPriv"); if (s) s.scrollIntoView({ block: "center" });
+    };
+  }
+  function askCode() {
+    if (document.querySelector("#crPrivGate #crCodeIn")) return; // already asking: leave what's typed
+    const g = codeScreen('<h1 tabindex="-1">Enter your recovery code</h1><p>Your data is private, and this phone or computer doesn’t have your code yet. Enter it once and it will be remembered here. It isn’t your password' + (FRIENDS ? " or invite code" : "") + '.</p>' +
+      '<label for="crCodeIn">Recovery code (24 letters and numbers)</label><input id="crCodeIn" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="crCodeErr"><p class="small crErr" id="crCodeErr" role="alert"></p>' +
+      '<button class="primary" type="submit">Open my data</button><button type="button" class="link" data-lost aria-expanded="false" aria-controls="crLost">I can’t find my recovery code</button>' +
+      '<div id="crLost" hidden><p><strong>Used Moolah on another phone or computer?</strong> Open Moolah there and go to Wallet, then ' + (FRIENDS ? "Account and backup" : "Your data and backup") + ', then See recovery code.</p><p>If not, nobody can open this data. You can delete it and start again with the same account. If you have a backup file, you can restore it afterwards.</p><button type="button" class="danger" data-again>Delete my data and start again</button></div>' +
+      '<button type="button" class="link" data-out>Sign out</button>');
+    const q = (s) => g.querySelector(s), err = (t) => { q("#crCodeErr").textContent = t; };
+    q("form").onsubmit = async (e) => {
+      e.preventDefault(); const code = PV.clean(q("#crCodeIn").value); if (!code) return err("Enter your recovery code.");
+      const b = q(".primary"); b.disabled = true;
+      try {
+        await readMark(); if (!mark) { hideCode(); return pull(); } // turned off from another device meanwhile
+        const k = await PV.key(code, user.id);
+        try { await PV.open(k, where(MARK), mark.check); } catch (_) { return err("That code doesn’t match. Check all 24 letters and numbers against the code you saved."); }
+        keepCode(mark.id, code); keys.set(mark.id, k); hideCode(); await flush(); await pull();
+      } catch (x) { err("Couldn’t open your data. " + fix(x)); } finally { b.disabled = false; }
+    };
+    q("[data-lost]").onclick = (e) => { const o = q("#crLost").hidden; q("#crLost").hidden = !o; e.currentTarget.setAttribute("aria-expanded", o); };
+    q("[data-again]").onclick = async () => {
+      if (!(await ask({ title: "Delete your data?", text: "This permanently deletes your cards, purchases, offers and statement checks. You can’t undo it. Your account stays, with private data turned off.", go: "Delete my data", danger: true }))) return;
+      // the mark goes last, so a delete that stops halfway still asks for the code
+      const mine = () => sb.from("ines_docs").delete().eq("app", APP);
+      let { error } = await mine().not("path", "like", "me/usage/%").not("path", "like", "me/feedback/%").neq("path", MARK);
+      if (!error) ({ error } = await mine().eq("path", MARK));
+      if (error) return err("Couldn’t delete your data. " + fix(error));
+      const u = user.id; cache = {}; outbox = []; setMark(null); ls.del(K_KEEP); ls.del(K_CATS); persist(); ls.set(K_USER, u); location.reload();
+    };
+    q("[data-out]").onclick = async () => {
+      if (waiting() && !(await ask({ title: "Sign out now?", text: unsaved() + " If you sign out now, you’ll lose " + (waiting() > 1 ? "them." : "it."), go: "Sign out", danger: true }))) return;
+      await sb.auth.signOut({ scope: "local" }); wipe(); location.reload();
+    };
+  }
+  let privWas = "";
+  function renderPrivate() {
+    const acc = document.getElementById("account"); if (!CAN || !acc || mode !== "cloud" || !user) return;
+    let el = document.getElementById("crPriv"); if (!el) { el = document.createElement("section"); el.id = "crPriv"; el.className = "acc"; acc.after(el); privWas = ""; }
+    const code = mark && codeFor(mark.id), view = job ? "job" + job.on : mark && (jobErr || !mark.on) ? "stuck" + mark.on : mark ? "on" : "off";
+    if (view !== privWas) { // only when it changes, so an opened part stays open
+      privWas = view;
+      const what = '<details class="more"><summary>What’s private and what isn’t</summary><p class="small mute">Private: your cards, purchases, offers and statement checks.</p><p class="small mute">The person who runs Moolah can still see: your email' + (FRIENDS ? ", how often you use Moolah and which parts, how many items you save and when, feedback you send and cards you ask for." : ", and how many items you save and when.") + '</p><p class="small mute">They also make the app’s updates, so you’re still trusting them to keep your data private.</p></details>';
+      const err = '<p class="small crErr" role="alert"></p>';
+      el.innerHTML = job ? "<h3>" + (job.on ? "Making your data private…" : "Turning off private data…") + '</h3><div class="crBar"><i></i></div><p class="small mute" role="status"></p>'
+        : view.startsWith("stuck") ? "<h3>" + (mark.on ? "Making your data private" : "Turning off private data") + "</h3>" + err + '<button type="button" data-do="again">Try again</button>'
+        : mark ? '<h3>Your data is private</h3><p class="small mute">Only you can read it. This phone or computer remembers your recovery code. A new one will ask for it once.</p><div data-see></div><p class="crAct"><button type="button" data-do="see" aria-expanded="false">See recovery code</button><button type="button" class="link" data-do="off">Turn off private data</button></p>' + what
+        : '<h3>Keep your data private</h3><p class="small mute">Nobody else can read what you save, not even the person who runs Moolah. This includes what you’ve already saved. You’ll get a recovery code to enter once on each of your other devices.</p>' + err + '<button type="button" data-do="on">Keep my data private</button>' + what;
+    }
+    const e = el.querySelector(".crErr"); if (e) e.textContent = jobErr || (view.startsWith("stuck") ? "Not finished yet. Moolah will carry on when you’re online." : "");
+    if (job) { el.querySelector("i").style.width = (job.of ? job.n / job.of * 100 : 100) + "%"; el.querySelector("[role=status]").textContent = "Keep Moolah open. " + job.n + " of " + job.of + " items done."; }
+    el.onclick = async (ev) => {
+      const b = ev.target.closest("[data-do]"); if (!b) return;
+      const d = b.dataset.do;
+      if (d === "on") { jobErr = navigator.onLine ? "" : "Connect to the internet, then try again."; renderPrivate(); if (navigator.onLine) newCode(false); }
+      if (d === "again") sweep().then(pull);
+      if (d === "see") { const s = el.querySelector("[data-see]"), o = !s.innerHTML; s.innerHTML = o ? codeBox(codeFor(mark.id) || code) : ""; b.textContent = o ? "Hide recovery code" : "See recovery code"; b.setAttribute("aria-expanded", o); }
+      if (d === "off" && await ask({ title: "Turn off private data?", text: "The person who runs Moolah could then read what you’ve saved. If you turn it on again, you’ll get a new recovery code.", go: "Turn off private data" })) { b.disabled = true; await turnOff(); b.disabled = false; }
+    };
+  }
+
   function status(msg) {
+    renderPrivate();
     const el = document.getElementById("saveState");
     if (FRIENDS) { if (el && (msg || loadMsg || total !== null)) el.textContent = msg || loadMsg || savedLine(); return renderAccount(); }
     const pending = waiting() ? " · " + waiting() + " change" + (waiting() > 1 ? "s" : "") + " waiting to sync" : "";
@@ -804,6 +1039,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
       if (!(await ask({ title: "Delete your account?", text: "This permanently deletes your account and everything saved in it. You can’t undo it. Save a backup first if you want to keep your data.", go: "Delete account", danger: true }))) return;
       const { error } = await sb.rpc("delete_my_account");
       if (error) return say("Couldn’t delete your account. " + fix(error), "crDelMsg");
+      const codes = ls.get(K_CODES); if (codes) { delete codes[user.id]; ls.set(K_CODES, codes); }
       await sb.auth.signOut({ scope: "local" }).catch(() => {}); wipe(); location.reload();
     });
   }
@@ -827,7 +1063,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     document.addEventListener("click", (e) => { for (const q in taps) if (e.target.closest(q)) countUp(taps[q]); }, true);
     document.addEventListener("change", (e) => { if (e.target.id === "stmtFile") countUp("import"); }, true);
   }
-  function wipe() { cache = {}; outbox = []; user = null; for (const k of [K_CACHE, K_OUT, K_MODE, K_USER, K_KEEP, K_CATS, K_DEV]) ls.del(k); }
+  function wipe() { cache = {}; outbox = []; user = null; for (const k of [K_CACHE, K_OUT, K_MODE, K_USER, K_KEEP, K_CATS, K_DEV, K_MARK, K_WANT]) ls.del(k); mark = null; } // not the recovery codes: signing in here again shouldn't ask
   const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
   async function startCloud(u) {
@@ -836,10 +1072,12 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     const last = ls.get(K_USER);
     if (last !== u.id) { // another account's copy is never shown; what was logged before any sign-in is kept and added
       if (!last && Object.keys(cache).length) ls.set(K_KEEP, cache); else ls.del(K_KEEP);
-      cache = {}; outbox = []; ls.set(K_USER, u.id); persist();
+      cache = {}; outbox = []; setMark(null); ls.set(K_USER, u.id); persist();
     }
+    if (CAN && !Object.keys(cache).length) { try { await readMark(); if (mark && !(await keyFor(mark.id))) askCode(); } catch (_) {} } // a new device: ask before showing an empty app
     hideGate(); resolveDb(db); status(); feedback();
     await flush(); await pull(); startCounting();
+    if (CAN && ls.get(K_WANT)) { ls.del(K_WANT); if (!mark) newCode(true); }
     sb.channel("ines_docs").on("postgres_changes", { event: "*", schema: "public", table: "ines_docs" }, pullSoon).subscribe();
     addEventListener("online", pullSoon);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) pullSoon(); });
@@ -882,6 +1120,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
         '<label for="crEmail">Email</label><input id="crEmail" type="email" autocomplete="username" required>' +
         '<label for="crPw" id="crPwL">Password</label><input id="crPw" type="password" autocomplete="current-password" minlength="8" required>' +
         (FRIENDS ? '<div id="crInv"><label for="crCode">Invite code</label><input id="crCode" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="crCodeHint"><p class="small mute" id="crCodeHint">' + (code ? "Filled in from your invite link." : "You need an invite to join. The code is in the invite you were sent.") + '</p></div>' : "") +
+        (CAN ? '<div id="crWant"><label class="crCk" for="crWantBox"><input type="checkbox" id="crWantBox" aria-describedby="crWantHint">Keep my data private (optional)</label><p class="small mute" id="crWantHint">Nobody else can read the cards and purchases you save, not even the person who runs Moolah. You’ll get a recovery code to enter once on each new phone or computer.</p></div>' : "") +
         '<button class="primary" type="submit" id="crGo"></button><p id="crMsg" class="small" role="status"></p>' +
         (FRIENDS ? '<button type="button" id="crForgot" class="link" aria-expanded="false" aria-controls="crForgotMsg">Forgot password?</button><p id="crForgotMsg" role="status"></p>' : "") + '<button type="button" id="crSwap" class="link"></button>' +
         (FRIENDS ? "" : '<button type="button" id="crLocal" class="link">Use on this device only</button>') + "</form>";
@@ -895,6 +1134,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
         g.querySelector("#crSwap").textContent = j ? "I already have an account" : "Create an account";
         g.querySelector("#crPw").autocomplete = j ? "new-password" : "current-password";
         g.querySelector("#crPwL").textContent = j ? "Password (8 characters or more)" : "Password";
+        if (CAN) g.querySelector("#crWant").hidden = !j;
         if (FRIENDS) { g.querySelector("#crSafe").hidden = !j; g.querySelector("#crForgot").hidden = j; forgot(false);
           g.querySelector("#crInv").hidden = !j; g.querySelector("#crCode").required = j; }
         msgSet("");
@@ -913,6 +1153,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
           }
           const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname, data: FRIENDS ? { invite: val("crCode") } : {} } });
           if (error) return msgSet(/database error/i.test(error.message) && FRIENDS ? "That invite code doesn’t work. It may have been used already. Ask the person who invited you for a new one." : /already registered/i.test(error.message) ? "This email already has an account. Sign in instead." : "Couldn’t create your account. " + fix(error));
+          if (CAN && document.getElementById("crWantBox").checked) ls.set(K_WANT, true); else ls.del(K_WANT);
           if (data.session) { if (FRIENDS) location.hash = "wallet"; return startCloud(data.user); }
           msgSet("Check your email and tap the confirmation link, then come back and sign in.");
         } catch (err) { msgSet("Couldn’t connect. Check your internet and try again."); }
@@ -951,7 +1192,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
     let fresh = false, touched = 0;
     const had = !!navigator.serviceWorker.controller;
-    const idle = () => { const t = document.getElementById("fText"), v = document.getElementById("v-pay"), g = document.getElementById("crGate"); return t && !t.value.trim() && v && !v.hidden && !(g && !g.hidden) && Date.now() - touched > 60000; };
+    const idle = () => { const t = document.getElementById("fText"), v = document.getElementById("v-pay"), g = document.getElementById("crGate"); return t && !t.value.trim() && v && !v.hidden && !(g && !g.hidden) && !document.getElementById("crPrivGate") && !job && Date.now() - touched > 60000; };
     const swap = () => { if (fresh && idle()) { fresh = false; location.reload(); } };
     for (const ev of ["input", "change", "submit"]) addEventListener(ev, () => { touched = Date.now(); }, true);
     navigator.serviceWorker.addEventListener("controllerchange", () => { if (had) { fresh = true; swap(); } });
