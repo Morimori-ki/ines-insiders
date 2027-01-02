@@ -117,11 +117,11 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 ### 2 Jan 2027: Claude (trips)
 
-**What:** a trip has a name, a first day and a last day. Purchases on those days count in it; any other purchase (a flight paid earlier) can be put in, and any can be taken out, in its edit form. Trips are listed under the month's categories, each with its total in HK$, its split by category and its log. Logging offers a Trip menu only for trips that are coming up, on now, or ended in the last 30 days. **Why:** Agnes: "I don't mind entering them as usual trasactions but I want to be able to call them out and know how much I spent", and "I may go to Taiwan twice a year or even a month".
+**What:** a trip has a name, a first day and a last day. Purchases on those days count in it; any other purchase (a flight paid earlier) can be put in, and any can be taken out, in its edit form. The opened spending panel has two views, **By month** and **By trip**; By trip lists each trip with its total in HK$, its split by category and its log. Logging offers a Trip menu only for trips that are coming up, on now, or ended in the last 30 days. **Why:** Agnes: "I don't mind entering them as usual trasactions but I want to be able to call them out and know how much I spent", and "I may go to Taiwan twice a year or even a month".
 
 **Data:** `settings.trips` is `[{id, name, from, to}]`. A purchase's `trip` is a trip's id or `"none"`, saved only when its date doesn't already say it, so changing a trip's days moves the rest. `tripOf` in `src/parse.js` decides; on a day two trips share, the later one wins.
 
-**Do not revert:** a trip is never a category, and never identified by its name. Totals add up `share` and leave out top-ups, like the month. The engine never reads `trip`. A statement import keeps the trip of the entry it replaces.
+**Do not revert:** trips don't go back under the month. Agnes, seeing them above "Paid with": "This feels a but weird when you have the paid with at the bottom as well". A trip is never a category, and never identified by its name. Totals add up `share` and leave out top-ups, like the month. The engine never reads `trip`. A statement import keeps the trip of the entry it replaces.
 
 **Known limit:** a Hong Kong bill dated during a trip counts until it's taken out. Totals use the HK$ amount logged, so a card's foreign currency fee isn't in them. UX review: project files `ux-design/reviews/moolah-trips-2027-01-02/`.
 

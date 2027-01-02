@@ -4,7 +4,7 @@
 
 ## 2 Jan 2027: trips
 
-A Trips list under the month's categories, a Trip menu while logging, in Edit details and in a logged entry's form. Not yet on the Claude page: publish after the pull request merges.
+By month and By trip views in the spending panel, a Trip menu while logging, in Edit details and in a logged entry's form. Not yet on the Claude page: publish after the pull request merges.
 
 ## 27 Dec 2026: Offers with a tracker, and clearer words
 
