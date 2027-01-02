@@ -19,7 +19,7 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
 - **Two front ends, same screens:** the Claude page (below) and the installable app (`app/`, synced through Ines' own Supabase project, see `app/README.md`). Chat can't read the app's Supabase data yet; if she uses the app, ask her for a backup export (Wallet → Export backup).
 - **Her data** in the Claude page lives in the page's database. The slug is `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`; read and write it with the artifact database tools.
   - `me/profile`: `wallet`, `settings` (`statementDates` ({card id: day}) and `lastStatements` ({card id: "YYYY-MM-DD"}, the date picked under the card in Wallet; the day drives the engine, and a day with no date shows as "about"; `citiStatementDate` is the older form); `mileValue`, `dccMarkup` and `networkSpread` may exist in old profiles and are ignored: the app uses `fees` in `rules.json`; `choices.tg`; `choices.ryc`: `dining`, `home`, `shopping`, `lifestyle` or `world`; HSBC also allows a split such as 3X + 2X, which the app can't hold yet), `registrations` ({offer id: "YYYY-MM-DD"}), `settings.offerStart` (spent on an offer before logging began; see the handoff log of 27 Dec 2026) and `customOffers` (offers she added herself: tracked, never counted in the ranking).
-  - `me/profile/tx/<id>`: one purchase, `{date, card, amount (HKD), currency: hkd|fx|dcc, fxCurrency, fxAmount, region: hk|overseas, channel: instore|online, category, merchant, payment: card|ewallet|ewallet_topup|octopus|billpay, mobile: true for Apple/Google/Samsung Pay, source, share}`. `share` (HK$) is there only when part of the payment is her own spending; no `share` = all of it. **Spending totals add up `share`; cards, caps, offers and statement checks always use `amount`** (`myShare` in `src/parse.js`). `own` = the id of her own category, from `settings.cats` (`[{id: "my-…", name}]`); list spending under it when it's there, and never use it for cards, caps or offers, which read `category`. No `card` = paid another way (`cash`, `octopus_spend`, `ewallet`, `uk_chase`).
+  - `me/profile/tx/<id>`: one purchase, `{date, card, amount (HKD), currency: hkd|fx|dcc, fxCurrency, fxAmount, region: hk|overseas, channel: instore|online, category, merchant, payment: card|ewallet|ewallet_topup|octopus|billpay, mobile: true for Apple/Google/Samsung Pay, source, share}`. `trip` is a trip's id or `"none"` (see the handoff log of 2 Jan 2027). `share` (HK$) is there only when part of the payment is her own spending; no `share` = all of it. **Spending totals add up `share`; cards, caps, offers and statement checks always use `amount`** (`myShare` in `src/parse.js`). `own` = the id of her own category, from `settings.cats` (`[{id: "my-…", name}]`); list spending under it when it's there, and never use it for cards, caps or offers, which read `category`. No `card` = paid another way (`cash`, `octopus_spend`, `ewallet`, `uk_chase`).
   - `me/profile/recon/<id>`: statement checks (predicted vs credited).
   - `config/rules`, `config/promos`, `config/fxrates`: the shared rule data. (`config/flags` is no longer shown: open source questions live in the [Card source tracker](https://claude.ai/artifact/386vggq6Lwz9XUT1jVefU7).) The page uses whichever is newer, this repo's copy or the database's.
 - **HK$ value of a reward (Ines, 26 Dec 2026):** each card counts at its own bank's cash rate (`units.*.cash`): RewardCash, DBS$, +FUN and CashBack $1 = HK$1, PremierMiles 205 points = HK$1, Citi Rewards 270 points = HK$1, Amex Explorer 300 points = HK$1. Standard Chartered Cathay's miles have no cash rate: show miles, count HK$0 when ranking by cash, and never estimate a HK$ value (Ines: "don't make up stuff"). Never use one bank's rate for another.
@@ -116,6 +116,24 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 2 Jan 2027: Claude (trips, second version)
+
+**What:** a trip has a name, a first day and a last day. Purchases on those days count in it; any other purchase (a flight paid earlier) can be put in, and any taken out, with the Trip menu in Edit details and in a logged entry's form. "+ New trip" is last in that menu, like "+ New category". A month that has a trip's days or purchases lists it under **Trips**, below the categories, with the whole trip's total. Tap it for the trip's own screen (same wheel and switch as a month, back arrow, "Edit trip"). Agnes: "I don't mind entering them as usual trasactions but I want to be able to call them out and know how much I spent".
+
+**Switch:** **Category** / **Card** / **All**. Card replaces the "Paid with" list. All lists every purchase in every month, newest first, by day; in a trip, all of that trip's. Top-ups are in it, marked as not in the spending.
+
+**Words:** "How this is worked out" under the card pick is now "How this works" (Agnes asked).
+
+**Data:** `settings.trips` is `[{id, name, from, to}]`. A purchase's `trip` is a trip's id or `"none"`, saved only when its date doesn't already say it. `tripOf` in `src/parse.js` decides; on a day two trips share, the later one wins. The engine never reads `trip`. Totals add up `share` and leave out top-ups, like the month.
+
+**Do not bring back (Agnes saw each and turned it down):** the menu of months and trips at the top, with a tick (PR 46, live for a few minutes, rolled back: "the months and trip one looks werid", "I don't know why there is a tick"); "Date" as the name for All ("you should use All instead"); a Trip tab in the switch ("there all around 365 days"); an All purchases button under the wheel; buttons at the foot of the month.
+
+**Private data:** trips are in `me/profile` and a purchase's `trip` in its own row, so "Keep my data private" seals both. `app/test/private.js` checks it.
+
+**On hold:** a mic in the box, which also picks a trip said in the text. Built and tested in commit `2c30617`, shown in the test copy. Agnes approved trips and the switch only; don't ship it without a yes.
+
+**Known limit:** a Hong Kong bill dated during a trip counts until it's taken out. A future trip with no purchases yet shows only when its month comes. UX review: project files `ux-design/reviews/moolah-trips-2027-01-02/`.
+
 ### 2 Jan 2027: Claude ("Keep my data private", in Moolah - Me first)
 
 **What:** an optional setting, off by default, that scrambles saved data on the device so nobody can read it in Supabase. It's under Wallet, "Your data and backup", and a tick box at sign-up. `app/private.js` does the scrambling (AES-GCM, key from a random 24-character recovery code); `app/host.js` has the sync and screens. `privateData: true` in `app/config.js` switches it on for an app. **Why:** a friend asked Agnes for data she can't read; "I want to let people choose". She approved the screens: "okay push the change to Moolah me first".
@@ -129,7 +147,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 - In the friends' app, `cardRequests` stays readable beside the sealed `me/profile`. `private.card_requests` and the new-card alert read it there. Usage and feedback also stay readable.
 
 **Open, before the friends' app gets it** (Agnes decides when):
-- This pull request leaves `docs/friends/` as it was. The next build adds the code there, switched off; the test covers that.
+- The code is in `docs/friends/` since the trips release, switched off; the test covers that.
 - `private.usage` and the dashboard count purchases from readable rows, so friends with private data on would show 0. Count logs in the daily tally first.
 - Release it switched off first, so every friend's copy can read sealed rows, then switch it on. An older copy of the app can save over a sealed profile.
 - Rows over 100,000 bytes are refused there, and sealing adds about a third. Check the largest statement check.
@@ -137,14 +155,6 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 - Claude can't read purchases from the app's database for someone who turns this on.
 
 UX review: `ux-design/reviews/moolah-lock-2027-01-02/review.md`.
-
-### 2 Jan 2027: Claude (trips rolled back)
-
-**What:** PR 46 (trips, spending by card or date, the month's name as a menu) was live for a few minutes and is taken out of both apps and the Claude page. The spending panel is as it was after the custom categories. **Why:** Agnes: "I think the Jan and devemeber drop down looks super werid - sorry please roll back 46". PR 44's 2027 rates and PR 45's categories stay.
-
-**Saved data:** nothing was deleted. A trip someone added stays in `settings.trips`, and `trip` stays on a purchase; the page ignores both and keeps them when it saves.
-
-**Do not bring back** the menu of months and trips at the top of the panel. Agnes also turned down a list of trips above "Paid with", a trip tab all year, an All purchases button under the wheel, and two buttons at the foot of the month. Trip totals are still wanted: show a picture of a new design before building it.
 
 ### 2 Jan 2027: Claude (your own categories, in both apps)
 

@@ -162,6 +162,7 @@ details.other{border-bottom:1px solid var(--line)}details.other>summary{cursor:p
           <option value="card">Card / Apple Pay / Google Pay</option><option value="ewallet">Alipay, WeChat Pay or PayMe</option><option value="ewallet_topup">E-wallet top-up</option><option value="octopus">Octopus auto top-up</option><option value="billpay">Bank bill payment</option></select></div>
       </div>
       <div id="share" hidden></div>
+      <div id="tripRow" hidden><label for="fTrip">Trip</label><select id="fTrip"></select></div>
 </div></details>
     <div id="exPreview" aria-live="polite"></div>
     <div class="exopts" id="exWhen" hidden><label for="exDate">Date</label><input type="date" id="exDate"></div>
@@ -568,9 +569,9 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 .panel button{border:0;background:none;border-radius:6px}.fold{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:0;font-weight:500}.panel .fold:hover{background:none}
 .fold>span:first-of-type{flex:1}.fold .num{font-weight:700}.fold::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 5px 2px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}.fold[aria-expanded=true]::after{transform:rotate(-135deg);margin-bottom:-5px}
 .panel .fold.top:hover{background:var(--card)}.fold.top::after{transform:rotate(-135deg);margin-bottom:-5px}.fold.top[aria-expanded=true]::after{transform:rotate(45deg);margin-bottom:5px}.fold.top{min-height:60px;font-weight:700}.fold.top .num{font-size:18px;font-weight:800}
-#ownChips{display:contents}.chips .newcat{border-style:dashed}#ownNote{margin:8px 0 0}.ic text{stroke:none;fill:#173a2c;font-size:15px;font-weight:800;text-anchor:middle;font-family:inherit}.wheel .ic text{fill:#173a2c}.panel .exfoot .edcat{display:block;margin-top:2px}
+#ownChips{display:contents}.chips .newcat{border-style:dashed}#ownNote{margin:8px 0 0}.ic text{stroke:none;fill:#173a2c;font-size:15px;font-weight:800;text-anchor:middle;font-family:inherit}.wheel .ic text{fill:#173a2c}.ic text.two{font-size:13.5px}.bydate h3,.mtrips h3{font-size:15px;font-weight:700;margin:14px 0 6px}.bydate h3:first-child{margin-top:0}.panel .exfoot .edcat{display:block;margin-top:2px}
 #catDlg{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);color:var(--ink)}#catDlg::backdrop{background:rgba(0,0,0,.45)}#catDlg h2{margin:0 0 12px;outline:0}#catDlg p{margin:8px 0 0}#catDlg .warn:empty{display:none}#catDlg input{width:100%;box-sizing:border-box}#catDlg .act{display:flex;align-items:center;gap:4px 20px;margin-top:18px}#catDlg .act .primary{padding:0 24px}#catDlg ul{list-style:none;margin:0;padding:0}#catDlg li{display:flex;align-items:center;gap:16px;min-height:56px;border-bottom:1px solid var(--line)}#catDlg li svg{flex:none;width:32px;height:32px}#catDlg li span{flex:1;min-width:0;overflow-wrap:anywhere}
-.exfoot h3{font-size:16px;font-weight:700;margin:20px 0 4px}.paidby{list-style:none;margin:0 0 12px;padding:0}.paidby li{display:flex;gap:12px;align-items:center;min-height:44px;padding-right:28px;border-top:1px solid var(--line)}.paidby li>span:first-child{flex:1}.paidby .num{font-weight:700}
+.exfoot h3{font-size:16px;font-weight:700;margin:20px 0 4px}
 .cat{border-top:1px solid var(--line)}.cat .fold{min-height:54px}.cat .fold[aria-expanded=true]{font-weight:700}.cat svg{flex:none;width:32px;height:32px}
 .log{list-style:none;margin:0 -8px 12px;padding:4px 12px;background:light-dark(#eef6e8,#23392d);border-radius:14px}.log li+li{border-top:1px solid var(--line)}
 .panel .log .ent{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:6px 0;text-align:left;font-size:16px;line-height:1.35}.panel .log .ent:hover{background:none;text-decoration:underline}.ent>span:first-child{flex:1;overflow-wrap:anywhere}.ent .small{display:block;font-weight:500}
@@ -590,7 +591,13 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 /* registration date and what was already spent, one form on the offer */
 .ostart{margin:6px 0 0}.regform{display:grid;gap:14px;background:var(--card);border-radius:18px;padding:16px;margin:12px 0 4px}.regform fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:12px}.regform legend{font-weight:700;font-size:16px;padding:0;margin:0 0 4px}.regform legend .mute{font-weight:500;font-size:14px}.regform p{margin:0}.regform .small{font-size:14px;line-height:1.45}
 .regform label{display:block;margin:0 0 6px;font-size:15px;line-height:1.35;color:var(--ink)}.regform input{width:100%;min-height:48px;box-sizing:border-box;border:1.5px solid var(--edge);border-radius:12px;background:var(--card);padding:0 12px;font-size:16px}.regform #rg-hint{margin-top:6px}.regform #rg-hint:empty{display:none}.regform input[aria-invalid]{border-color:var(--red);border-width:2px}.regform input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.regform [hidden]{display:none}
-#parseMsg.warn{color:var(--red);font-weight:600}.shbox{display:flex;flex-direction:column;gap:8px}#v-pay .shbox .hk input{padding-left:50px}.shby{display:flex;align-items:center;gap:8px}.shby>span{font-size:15px;margin-right:auto}.shby button,.panel .shby button{width:48px;min-height:48px;padding:0;border:1.5px solid var(--edge);border-radius:14px;background:var(--card);justify-content:center;text-align:center;font-size:22px;line-height:1}.shby output{min-width:32px;text-align:center;font-size:18px;font-weight:700}.shby.off>span,.shby button:disabled{opacity:.45}.shbox p,.shset{margin:0}.shset{margin-top:2px}.shbox p:empty,#exeErr:empty{display:none}.shbox p.warn,.shset.warn{color:var(--red);font-weight:600}.exedit .shbox,.exedit #exeErr{grid-column:1/-1;margin:0}.others .small{display:block;font-weight:500}
+#parseMsg.warn{color:var(--red);font-weight:600}.shbox{display:flex;flex-direction:column;gap:8px}#v-pay .shbox .hk input{padding-left:50px}.shby{display:flex;align-items:center;gap:8px}.shby>span{font-size:15px;margin-right:auto}.shby button,.panel .shby button{width:48px;min-height:48px;padding:0;border:1.5px solid var(--edge);border-radius:14px;background:var(--card);justify-content:center;text-align:center;font-size:22px;line-height:1}.shby output{min-width:32px;text-align:center;font-size:18px;font-weight:700}.shby.off>span,.shby button:disabled{opacity:.45}.shbox p,.shset{margin:0}.shset{margin-top:2px}.shbox p:empty,#exeErr:empty{display:none}.shbox p.warn,.shset.warn{color:var(--red);font-weight:600}.exedit .wide,.exedit .shbox,.exedit #exeErr{grid-column:1/-1;margin:0}.others .small{display:block;font-weight:500}
+/* the switch under the month's or trip's name */
+.exview{display:flex;flex-wrap:nowrap;gap:0;margin:2px 0 14px;border:1.5px solid var(--edge);border-radius:14px;overflow:hidden}.panel .exview button{flex:1 1 0;padding:0 8px;min-height:44px;border-radius:0;font-size:15px;font-weight:700;justify-content:center;text-align:center}.panel .exview button[aria-pressed=true]{background:var(--blue);color:var(--bg)}.exview button:focus-visible{outline-offset:-4px}.panel .tact{min-height:44px;color:var(--blue);font-weight:700;padding:0;font-size:16px}
+/* a trip: a row under the month's categories, and its own screen with a way back */
+.panel div.fold.top::after{display:none}.panel div.fold.top>.num,.panel div.fold.top>.mute{flex:none;padding-right:26px}.panel .back{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:52px;padding:0;font-weight:700;font-size:inherit;text-align:left}.back::before{content:"";flex:none;width:9px;height:9px;margin-left:4px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}.back>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.back .small{display:block;font-weight:500;white-space:normal}
+.mtrips{border-top:1px solid var(--line);padding:4px 0 10px}.mtrips .per+.per{border-top:1px solid var(--line);border-radius:0}.panel .per{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:4px 0;text-align:left;font-size:16px;font-weight:500}.per>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.per .small{display:block;font-weight:500}.per .num{font-weight:700}.per::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 0 0;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg)}
+#catDlg .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:0 14px;margin-top:10px}#catDlg .act{flex-wrap:wrap}#catDlg .act button{white-space:nowrap}#catDlg .act .del{margin-left:auto;color:var(--red)}
 .hk{position:relative;display:block}.hk>span{position:absolute;left:12px;top:0;line-height:48px;color:var(--mute);font-size:16px}.regform .hk input{padding-left:50px}.regform #rg-err:empty{display:none}.regform .ownbtn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}.regform .ownbtn .primary{padding:0 28px}.regform .link{margin:0}
 .pbar{height:12px;border-radius:6px;background:var(--card);box-shadow:0 0 0 1px var(--edge);margin:8px 1px 6px!important}.pbar i{border-radius:6px;background:light-dark(#2f7a55,#5bbd86)!important}
 .drop{border:1.5px solid var(--edge);border-radius:18px;background:var(--card);padding:16px}
@@ -2456,6 +2463,15 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   // Her own part of a saved purchase, in HK$. No `share` = all of it. A refund's share is negative, like its amount.
   const myShare = (t) => { const a = t.amount || 0; return typeof t.share !== "number" ? a : a > 0 ? Math.min(a, Math.max(0, t.share)) : Math.max(a, Math.min(0, t.share)); };
 
+  // ---------- trips (Agnes, 2 Jan 2027) ----------
+  // A trip is { id, name, from, to }. A purchase dated inside it belongs to it, unless the purchase says otherwise:
+  // `trip` is a trip's id (a flight paid weeks before) or "none" (a Hong Kong bill paid while away).
+  // On a day two trips share, the one that starts later wins. A removed trip's id counts as nothing said.
+  const tripOn = (date, trips) => (trips || []).filter((x) => x.from <= date && date <= x.to).sort((a, b) => b.from.localeCompare(a.from))[0] || null;
+  const tripOf = (t, trips) => t.trip === "none" ? null : (trips || []).find((x) => x.id === t.trip) || tripOn(t.date || "", trips);
+  // What to save for a picked trip ("" = no trip): nothing when the date already says it, so changing the trip's days still works.
+  const tripSaid = (id, date, trips) => { const on = tripOn(date, trips); return id === (on ? on.id : "") ? undefined : id || "none"; };
+
   const HEADS = /^\s*(people|persons?|ppl|pax|friends|個人|个人|人|位)(?![a-z])/i, CUR_NEXT = /^\s*(won|yen|jpy|krw|usd|twd|ntd|thb|baht|sgd|aud|cad|nzd|euros?|eur|gbp|mop|rmb|cny)(?![a-z])/i;
   // The amount in one item of the log: a $-marked number if there is one, otherwise the last stand-alone number ("7-11 23" → 23).
   function itemAmount(seg) {
@@ -2480,7 +2496,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     return { amount: Math.round(pick.v * 100) / 100, rest: seg.slice(0, pick.s) + " " + seg.slice(pick.e) };
   }
 
-  const api = { quickParse, dateIn, shareIn, itemAmount, myShare, APPROX };
+  const api = { quickParse, dateIn, shareIn, itemAmount, myShare, tripOn, tripOf, tripSaid, APPROX };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuickParse = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -2703,6 +2719,27 @@ $("#share").addEventListener("click", (e) => { const b = e.target.closest("[data
 $("#share").addEventListener("input", (e) => sharePick(shareTyped(e.target)));
 $("#share").addEventListener("focusout", () => setTimeout(renderShare, 0));
 $("#share").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.id === "shHk") { e.preventDefault(); e.target.blur(); } }); // Enter here must not send the form
+// ----- trips (Agnes, 2 Jan 2027): "how much I spent" on one trip, while purchases are logged as usual -----
+// Each trip has its own id, name and days, so two Taiwan trips in one month stay apart. Which purchases are in it: tripOf in src/parse.js.
+const trips = () => (Array.isArray(profile.settings.trips) ? profile.settings.trips : []).filter((x) => x && x.id && x.name && x.from && x.to).sort((a, b) => b.from.localeCompare(a.from));
+const tripOf = (t) => exIsTopup(t) ? null : window.QuickParse.tripOf(t, trips());
+const tripOnId = (date) => (window.QuickParse.tripOn(date, trips()) || { id: "" }).id;
+const tripDays = (x) => { const d = (s, o) => { const [y, m, dd] = s.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString("en-GB", o); }, yr = x.to.slice(0, 4) === today().slice(0, 4) ? "" : " " + x.to.slice(0, 4), dm = { day: "numeric", month: "short" };
+  return (x.from === x.to ? "" : d(x.from, x.from.slice(0, 7) === x.to.slice(0, 7) ? { day: "numeric" } : x.from.slice(0, 4) === x.to.slice(0, 4) ? dm : Object.assign({ year: "numeric" }, dm)) + "–") + d(x.to, dm) + yr; };
+// While logging, only trips that are coming up, on now or ended in the last 30 days are offered
+const tripsNear = (id) => trips().filter((x) => x.to >= exShiftDay(today(), -30) || x.id === id);
+const tripOpts = (list, id) => '<option value="">No trip</option>' + list.map((x) => '<option value="' + esc(x.id) + '"' + (x.id === id ? " selected" : "") + ">" + esc(x.name + ", " + tripDays(x)) + "</option>").join("") + '<option value="+">+ New trip</option>';
+const tripSave = (id, date) => id === undefined ? undefined : window.QuickParse.tripSaid(id, date, trips());
+let tripPicks = {}; // picked while comparing, by purchase, like a share
+const tripNow = (p) => { const k = tripPicks[pickKey()]; return TOPUPS.includes(p.payment) ? "" : k === undefined ? tripOnId(p.date) : k; };
+const tripLine = (id) => { const x = id && trips().find((y) => y.id === id); return x ? '<p class="small mute shset">' + esc(x.name) + " trip</p>" : ""; };
+function renderTripRow() {
+  const p = purchase(), id = tripNow(p), near = tripsNear(id), show = mode === "compare" && !!p.amount && !isList() && !TOPUPS.includes(p.payment);
+  $("#tripRow").hidden = !show; if (show) $("#fTrip").innerHTML = tripOpts(near, id);
+}
+$("#fTrip").addEventListener("change", (e) => { const key = pickKey(), set = (id) => { tripPicks[key] = id; renderSum(); renderTripRow(); }; if (e.target.value === "+") tripMenu(e.target, tripNow(purchase()), set); else set(e.target.value); });
+// Said after logging, so it's clear where the purchase went
+const tripLogged = (list) => { const n = [...new Set(list.map(tripOf).filter(Boolean).map((x) => x.name))]; return n.length ? " Counted in your " + n.join(" and ") + " trip" + (n.length > 1 ? "s." : ".") : ""; };
 // Opens Edit details on a share that is too big. True = don't log yet.
 function shareBad(p) {
   const w = whoseNow(p); if (!whoseRead(w, p.amount).err) return false;
@@ -2722,7 +2759,7 @@ $("#sum").addEventListener("click", (e) => {
 let mode = "idle"; // "idle" | "compare" | "log"
 function readText() {
   const text = $("#fText").value;
-  if (!text.trim()) picks = {};
+  if (!text.trim()) picks = tripPicks = {};
   exRead();
   mode = !text.trim() ? "idle" : exSaid ? "log" : "compare";
   $("#howTo").hidden = mode !== "idle";
@@ -2847,7 +2884,7 @@ function renderSum() {
   const amtTxt = p.amount ? money(p.amount) : "Amount?";
   const fxTxt = p.currency === "fx" && fxInfo.amount ? (p.fxCurrency || "") + " " + fxInfo.amount.toLocaleString() + (fxInfo.approx ? " ≈ " + amtTxt + " (approx. rate)" : " = " + amtTxt) : amtTxt;
   // Show only the amount (with the conversion); every other field is in Edit details.
-  box.innerHTML = '<p class="sumamt">' + (p.amount ? esc(fxTxt) + (p.currency === "dcc" ? " · charged in HK$ abroad" : "") : '<span class="mute">Amount not found</span>') + '<button type="button" class="chk" data-det="1">' + ($("#det").open ? "Hide details" : "Edit details") + "</button></p>" + (SHARE && p.amount && !$("#det").open ? shareLine(whoseNow(p), p.amount) : "") +
+  box.innerHTML = '<p class="sumamt">' + (p.amount ? esc(fxTxt) + (p.currency === "dcc" ? " · charged in HK$ abroad" : "") : '<span class="mute">Amount not found</span>') + '<button type="button" class="chk" data-det="1">' + ($("#det").open ? "Hide details" : "Edit details") + "</button></p>" + (SHARE && p.amount && !$("#det").open ? shareLine(whoseNow(p), p.amount) : "") + (p.amount && !isList() && !$("#det").open ? tripLine(tripNow(p)) : "") +
     (near && p.amount && !isList() ? '<p class="small near">Did you mean <button type="button" data-near="' + esc(near) + '">' + esc(near) + "</button>?</p>" : "") +
     (p.amount && sample && profile.wallet.length ? '<p class="sumv"><button type="submit" class="chk" title="Have Claude double-check the details">Validate</button></p>' : "");
 }
@@ -2892,7 +2929,7 @@ const CATICON = {
   other: "M-6 0V.1M0 0V.1M6 0V.1",
 };
 // Her own category shows its first letter
-const catMark = (c) => ownCat(c) ? '<circle r="13"/><text y="5.5">' + esc([...ownCat(c).name][0].toUpperCase()) + "</text>" : '<circle r="13"/><path d="' + (CATICON[c] || CATICON.other) + '" transform="scale(.82)"/>';
+const catMark = (c) => isPay(c) ? '<circle r="13"/><text class="two" y="4.8">' + esc(payTwo(c)) + "</text>" : ownCat(c) ? '<circle r="13"/><text y="5.5">' + esc([...ownCat(c).name][0].toUpperCase()) + "</text>" : '<circle r="13"/><path d="' + (CATICON[c] || CATICON.other) + '" transform="scale(.82)"/>';
 const catIcon = (c, slot) => '<svg class="ic k' + slot + '" aria-hidden="true" viewBox="-18 -18 36 36"><rect x="-18" y="-18" width="36" height="36" rx="10" fill="var(--k)"/>' + catMark(c) + "</svg>";
 const BIRD = '<path d="M16 4 47 -15Q53 -17 53 -11L24 16Z" fill="#3a3440"/><path d="M-9 20V29M5 20V29" stroke="#3a3440" stroke-width="2.6" stroke-linecap="round"/><path d="M-27 1C-27 -17 -15 -26 -1 -26C14 -26 27 -16 27 1C27 16 15 23 0 23S-27 16 -27 1Z" fill="#fff"/><path d="M8 -5C20 -9 30 -2 31 9C21 14 9 10 8 -5Z" fill="#8d7f86"/><g fill="#2b2630"><circle cx="-15" cy="-6" r="2.7"/><circle cx="1" cy="-6" r="2.7"/><path d="M-10 -3.5H-4L-7 1Z"/></g>';
 const SPROUT = '<ellipse rx="25" ry="6.5" fill="#8a5f42"/><ellipse cy="-2" rx="19.5" ry="5" fill="#a3734f"/><g transform="scale(.95)"><path d="M0 -4V-20" stroke="#2f7a55" stroke-width="3" stroke-linecap="round"/><path d="M0 -17Q2 -29 15 -29Q14 -16 0 -17ZM0 -13Q-2 -23 -13 -23Q-12 -12 0 -13Z" fill="#4c9b6b"/></g>';
@@ -2960,7 +2997,7 @@ let suggested = null, cmpT = 0, compared = false;
 const comparing = () => { clearTimeout(cmpT); if (!compared) cmpT = setTimeout(comparedNow, 1200); };
 const comparedNow = () => { clearTimeout(cmpT); if (!compared) { compared = true; count("compare"); } };
 function renderLedger() {
-  renderShare();
+  renderShare(); renderTripRow();
   const p = purchase();
   const L = $("#ledger");
   if ($("#v-pay").classList.contains("sheet") !== (exOpen && mode === "idle")) renderExpenses();
@@ -3102,7 +3139,7 @@ function renderLedger() {
     return Object.values(by).map((o) => "<li><strong>" + esc(o.title) + "</strong>" + (o.reg ? "" : ' <span class="warn">— not registered yet</span>') + "<ul>" + o.reqs.map((q) => "<li>" + esc(q) + "</li>").join("") + "</ul></li>").join("");
   };
   const checked = (r) => { const us = ((RULES.units[r.unit] || {}).sources || [])[0], c = RULES.cards.find((x) => x.id === r.card), src = c && c.earn.map((e) => (e.sources || [])[0]).find((u) => /^https:/.test(u || "")); return '<p class="small mute">Checked ' + esc(exNiceDate(RULES.verifiedOn).replace(/^\w+, /, "")) + (src ? ' · <a href="' + esc(src) + '" target="_blank" rel="noopener">Rates</a>' : "") + (us ? ' · <a href="' + esc(us) + '" target="_blank" rel="noopener">Reward terms</a>' : "") + "</p>"; };
-  const more = (body) => '<details class="more"><summary>How this is worked out</summary>' + body + "</details>";
+  const more = (body) => '<details class="more"><summary>How this works</summary>' + body + "</details>";
 
   // The big number: what you get after fees, plus any spend-target bonus this purchase earns with this card.
   const tgMine = bestPer(tg.filter((t) => t.cards.includes(w.card) && t.gain && worth(t) > 0));
@@ -3251,10 +3288,10 @@ function renderList(L) {
 function logWith(card) {
   const p = purchase(); if (!p.amount || !card) return;
   if (shareBad(p)) return;
-  const t = Object.assign(p, { share: whoseRead(whoseNow(p), p.amount).share, card, source: "manual", note: $("#fText").value.trim().slice(0, 120), logged: new Date().toISOString() });
+  const t = Object.assign(p, { share: whoseRead(whoseNow(p), p.amount).share, trip: tripSave(tripPicks[pickKey()], p.date), card, source: "manual", note: $("#fText").value.trim().slice(0, 120), logged: new Date().toISOString() });
   paidAfter("card:" + card); addTx(t);
-  resetText(); exMonth = t.date.slice(0, 7); renderExpenses();
-  sayLogged("Logged " + money(t.amount) + (t.merchant ? " at " + t.merchant : "") + " on " + cardName(card) + "." + (t.share === undefined ? "" : " Your share: " + money(t.share) + "."));
+  resetText(); exFollow([t]); renderExpenses();
+  sayLogged("Logged " + money(t.amount) + (t.merchant ? " at " + t.merchant : "") + " on " + cardName(card) + "." + (t.share === undefined ? "" : " Your share: " + money(t.share) + ".") + tripLogged([t]));
   $("#fText").focus();
 }
 $("#ledger").addEventListener("click", (e) => { const b = e.target.closest("[data-log]"); if (b) logWith(b.dataset.log); });
@@ -3265,7 +3302,7 @@ $("#ledger").addEventListener("change", (e) => {
   if (!isList() && v.startsWith("card:")) return logWith(v.slice(5));
   if (!isList()) { // cash, Octopus or a wallet: log it with the amount and date on screen
     const p = purchase(), x = exItems.find((i) => i.amount != null) || { desc: p.merchant || "Expense", category: exCatOf(p.category), src: $("#fText").value.trim() };
-    paidAfter(v); exLog([Object.assign({}, x, { own: p.own, amount: p.amount, date: p.date, payment: v, whose: whoseNow(p), fx: p.currency === "fx" && p.fxCurrency && fxInfo.amount ? { cur: p.fxCurrency, amt: fxInfo.amount } : null })]); return;
+    paidAfter(v); exLog([Object.assign({}, x, { own: p.own, amount: p.amount, date: p.date, payment: v, whose: whoseNow(p), trip: tripPicks[pickKey()], fx: p.currency === "fx" && p.fxCurrency && fxInfo.amount ? { cur: p.fxCurrency, amt: fxInfo.amount } : null })]); return;
   }
   exLog(exItems.filter((x) => x.amount != null).map((x) => Object.assign({}, x, { payment: v === "best" ? "card:" + x.best : v })));
 });
@@ -3709,7 +3746,7 @@ function exRead() {
     const w0 = it.desc.toLowerCase() + "|" + it.raw + "|" + JSON.stringify(it.said || ""), wkey = w0 + "|" + (seen[w0] = (seen[w0] || 0) + 1);
     const top = SHARE && (ed.payment || it.payment || "").startsWith("card:") && TOPUPS.includes(window.QuickParse.quickParse(it.clean || "").payment);
     const own = ed.category ? (ownCat(ed.category) ? ed.category : undefined) : ownFor("", window.QuickParse.quickParse(it.clean || it.desc));
-    return Object.assign(it, { own, wkey, top, whose: top ? whoseOf(it.amount) : picks[wkey] || whoseSaid(it.said, it.amount, it.fx && it.fx.amt, it.fx && it.fx.cur), key: k, category: cat, payment: ed.payment || it.payment, dup, on: ed.on !== undefined ? ed.on : !dup && it.amount != null });
+    return Object.assign(it, { own, wkey, top, whose: top ? whoseOf(it.amount) : picks[wkey] || whoseSaid(it.said, it.amount, it.fx && it.fx.amt, it.fx && it.fx.cur), key: k, category: cat, payment: ed.payment || it.payment, trip: ed.trip, dup, on: ed.on !== undefined ? ed.on : !dup && it.amount != null });
   });
   exRenderPreview();
   clearTimeout(exAiT); if (exSaid) exAiT = setTimeout(exAskClaude, 700);
@@ -3725,7 +3762,7 @@ function exRenderPreview() {
   box.innerHTML = (exDate !== today() && !exItems.some((x) => x.date) ? '<p class="small mute exday">For ' + esc(exNiceDate(exDate)) + "</p>" : "") + exItems.map((x, i) => x.amount == null ? "" :
     '<div class="exrow' + (x.on || x.amount == null ? "" : " off") + '">' + (x.amount == null ? '<span class="exck" style="width:20px"></span>' : '<label class="exck"><input type="checkbox" data-i="' + i + '" data-f="on"' + (x.on ? " checked" : "") + ' aria-label="Include ' + esc(x.desc) + '"></label>') +
     '<div class="exd"><div class="exn">' + esc(x.desc) + (x.date && x.date !== today() ? ' <span class="small mute">· ' + esc(exNiceDate(x.date)) + "</span>" : "") + "</div>" +
-    '<div class="exmeta"><select data-i="' + i + '" data-f="category" aria-label="Category">' + catOptions(catOf(x)) + '</select><select data-i="' + i + '" data-f="payment" aria-label="Paid with"' + (x.payment ? "" : ' class="ask"') + ">" + payOpts(x.payment) + "</select>" + (SHARE ? shareLine(x.whose, x.amount) : "") + "</div>" +
+    '<div class="exmeta"><select data-i="' + i + '" data-f="category" aria-label="Category">' + catOptions(catOf(x)) + '</select><select data-i="' + i + '" data-f="payment" aria-label="Paid with"' + (x.payment ? "" : ' class="ask"') + ">" + payOpts(x.payment) + "</select>" + (x.top || !tripsNear().length ? "" : '<select data-i="' + i + '" data-f="trip" aria-label="Trip">' + tripOpts(tripsNear(tripIn(x)), tripIn(x)) + "</select>") + (SHARE ? shareLine(x.whose, x.amount) : "") + "</div>" +
     (x.dup ? '<div class="small warn">Already logged: ' + esc(x.dup.merchant || x.dup.note || "an entry") + " · " + esc(money(x.dup.amount)) + " · " + esc(exPayLabel(x.dup)) + " on " + esc(exNiceDate(x.dup.date)) + ". Tick to log it again.</div>" : "") +
     (x.amount == null ? '<div class="small mute">Now add the amount, e.g. “' + esc(x.desc.toLowerCase()) + ' 50”</div>' : "") +
     '</div><div class="exa num">' + (x.amount == null ? "—" : esc(exAmtTxt(x))) + "</div></div>").join("");
@@ -3754,6 +3791,7 @@ $("#exPreview").addEventListener("change", (e) => {
     if (el.value === "+") catMenu(el, catOf(x), set); else set(el.value);
     return;
   }
+  if (f === "trip" && el.value === "+") { tripMenu(el, tripIn(x), (id) => { (exEdits[x.key] = exEdits[x.key] || {}).trip = id; exRead(); }); return; }
   { const ed = exEdits[x.key] = exEdits[x.key] || {}; ed[f] = el.type === "checkbox" ? el.checked : el.value; }
   exRead();
 });
@@ -3771,7 +3809,7 @@ async function exLog(go) {
   if (bad) { shareErr((go.length > 1 ? bad.desc + ": " : "") + whoseRead(bad.whose, bad.amount).err); return; }
   const now = new Date().toISOString(), ids = [], list = [], when = exDate;
   for (const x of go) {
-    const t = { id: uid(), date: x.date || when, amount: x.amount, share: whoseRead(x.whose, x.amount).share, currency: "hkd", region: "hk", channel: "instore", category: x.category, own: x.own, merchant: x.desc.slice(0, 80), payment: x.payment.startsWith("card:") ? "card" : x.payment, card: x.payment.startsWith("card:") ? x.payment.slice(5) : undefined, source: "chat", note: x.src.slice(0, 120), logged: now };
+    const t = { id: uid(), date: x.date || when, amount: x.amount, share: whoseRead(x.whose, x.amount).share, trip: tripSave(x.trip, x.date || when), currency: "hkd", region: "hk", channel: "instore", category: x.category, own: x.own, merchant: x.desc.slice(0, 80), payment: x.payment.startsWith("card:") ? "card" : x.payment, card: x.payment.startsWith("card:") ? x.payment.slice(5) : undefined, source: "chat", note: x.src.slice(0, 120), logged: now };
     if (x.fx) Object.assign(t, { currency: "fx", region: "overseas", fxCurrency: x.fx.cur, fxAmount: x.fx.amt });
     // A card purchase: read online / overseas / top-up the way the comparison does, so caps and offers count it right
     if (t.card) {
@@ -3782,15 +3820,15 @@ async function exLog(go) {
       if (q.mobile) t.mobile = true;
       if (q.currency === "dcc") t.currency = "dcc";
       if (q.category === "hoteldining" && t.category === "dining") t.category = "hoteldining";
-      if (exIsTopup(t)) t.share = undefined;
+      if (exIsTopup(t)) t.share = t.trip = undefined;
     }
     ids.push(t.id); list.push(t);
   }
   resetText(); // clear first, so a second Enter can't log it twice
-  exMonth = (go[go.length - 1].date || when).slice(0, 7);
+  exFollow(list);
   for (const t of list) await addTx(t);
   const tot = go.reduce((s, x) => s + x.amount, 0), own = list.reduce((s, t) => s + mine(t), 0);
-  sayLogged("Logged " + (go.length === 1 ? money(tot) + " for " + go[0].desc + ", " + exPayLabel(list[0]) : go.length + " expenses, " + money(tot)) + "." + (list.some((t) => t.share !== undefined) ? " Your share: " + money(own) + "." : ""));
+  sayLogged("Logged " + (go.length === 1 ? money(tot) + " for " + go[0].desc + ", " + exPayLabel(list[0]) : go.length + " expenses, " + money(tot)) + "." + (list.some((t) => t.share !== undefined) ? " Your share: " + money(own) + "." : "") + tripLogged(list));
   $("#fText").focus();
 }
 function resetText() {
@@ -3810,26 +3848,33 @@ function exEditForm(t) {
     '<label>Amount (HK$)<input id="exeA" class="num" inputmode="decimal" value="' + esc(t.amount ?? "") + '"></label>' +
     '<label>Date<input id="exeD" type="date" max="' + today() + '" value="' + esc(t.date || today()) + '"></label>' +
     '<label>Paid with<select id="exeP">' + opts + "</select></label><label>Category<select id=\"exeC\">" + catOptions(catOf(t)) + "</select></label>" +
-    (SHARE && !exIsTopup(t) ? shareHtml("exeH") : "") + '<p class="small warn" id="exeErr" role="alert"></p>' +
+    (!exIsTopup(t) ? '<label class="wide">Trip<select id="exeT">' + tripOpts(trips(), (tripOf(t) || {}).id) + "</select></label>" : "") + (SHARE && !exIsTopup(t) ? shareHtml("exeH") : "") + '<p class="small warn" id="exeErr" role="alert"></p>' +
     '<div class="exebtn"><button type="button" class="primary" data-exsave="' + esc(t.id) + '">Save</button><button type="button" class="link" data-excancel="1">Cancel</button><button type="button" class="link del" data-exdel="' + esc(t.id) + '">Delete</button></div></div>';
 }
 // The month by category, as a wheel: the six biggest, the rest together. A category keeps its colour whatever its size.
 const EXSLOT = { dining: 1, entertainment: 2, personal: 2, shopping: 3, transport: 4, tuition: 4, health: 5, bills: 6, tax: 6, supermarket: 7, travel: 8, insurance: 8 };
 // Her own categories take colours in turn, in the order she made them
 const slotOf = (c) => { const i = ownCats().findIndex((x) => x.id === c); return i < 0 ? EXSLOT[c] : [5, 2, 8, 4, 6, 3, 7, 1][i % 8]; };
+// The wheel by category or by card (Agnes, 2 Jan 2027: "add a toggle at top caegory/card"). By card also covers cash, Octopus and wallets.
+const payKey = (t) => t.card ? "card:" + t.card : EXPAY[t.payment] ? t.payment : "cash";
+const payName = (k) => k.startsWith("card:") ? cardName(k.slice(5)) : EXPAY[k];
+const payTwo = (k) => { const w = payName(k).replace(/ card$/i, "").split(/[^A-Za-z0-9]+/).filter(Boolean); return w.length > 1 ? w[0][0] + w[w.length - 1][0] : w[0].slice(0, 2); }; // "HR" for HSBC Red
+const paySlot = (k) => { const i = [...profile.wallet.map((id) => "card:" + id), ...Object.keys(EXPAY)].indexOf(k); return [4, 3, 1, 6, 8, 2, 7, 5][(i < 0 ? 7 : i) % 8]; };
+const isPay = (k) => !!EXPAY[k] || String(k).startsWith("card:");
+const BY = { category: { key: (t) => catOf(t), name: (k) => catName(k), slot: (k) => slotOf(k) }, card: { key: payKey, name: payName, slot: paySlot } };
 let exPick = null, exRest = []; // exRest: the categories folded into "Everything else"
-function exWheel(cats, total, spend) {
-  if (!cats.length || !(total > 0)) { if (exPick !== "others") exPick = null; return total === 0 && spend.some(theirs) ? '<p class="mute">None of this month’s spending is yours so far.</p>' : '<p class="mute">Nothing logged this month yet.</p>'; }
-  const top = cats.filter(([c]) => slotOf(c)).slice(0, cats.length > 6 ? 5 : 6);
+function exWheel(cats, total, spend, by) {
+  if (!cats.length || !(total > 0)) { if (exPick !== "others") exPick = null; return total === 0 && spend.some(theirs) ? '<p class="mute">None of this spending is yours so far.</p>' : '<p class="mute">' + exNone() + "</p>"; }
+  const top = cats.filter(([c]) => by.slot(c)).slice(0, cats.length > 6 ? 5 : 6);
   const rest = cats.filter((x) => !top.includes(x)), restV = rest.reduce((s, [, v]) => s + v, 0);
   exRest = rest.map(([c]) => c);
   // Slices go round in colour order, so neighbours are easy to tell apart; the names beside them go by size. Two that share a colour: the smaller turns grey.
   const used = new Set();
   // Her own categories give way to Moolah's: if the colour is taken, they use one that's free.
   const built = new Set(top.map(([c]) => EXSLOT[c]));
-  const slot = (c) => { let n = slotOf(c); if (!EXSLOT[c] && (built.has(n) || used.has(n))) n = [5, 2, 8, 4, 6, 3, 7, 1].find((x) => !built.has(x) && !used.has(x)) || 9; const o = used.has(n) ? 9 : n; used.add(n); return o; };
-  const parts = top.map(([c, v]) => ({ k: c, n: slot(c), name: catName(c), icon: c, v })).sort((a, b) => a.n - b.n);
-  if (restV) parts.push({ k: "rest", n: 0, name: rest.length === 1 ? catName(rest[0][0]) : "Everything else", icon: rest.length === 1 ? rest[0][0] : "other", v: restV });
+  const slot = (c) => { let n = by.slot(c); if (!EXSLOT[c] && (built.has(n) || used.has(n))) n = [5, 2, 8, 4, 6, 3, 7, 1].find((x) => !built.has(x) && !used.has(x)) || 9; const o = used.has(n) ? 9 : n; used.add(n); return o; };
+  const parts = top.map(([c, v]) => ({ k: c, n: slot(c), name: by.name(c), icon: c, v })).sort((a, b) => a.n - b.n);
+  if (restV) parts.push({ k: "rest", n: 0, name: rest.length === 1 ? by.name(rest[0][0]) : "Everything else", icon: rest.length === 1 ? rest[0][0] : "other", v: restV });
   const pct = (v) => { const x = v / total * 100; return x < 1 ? "<1%" : Math.round(x) + "%"; };
   const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
   const R = 86, C = 2 * Math.PI * R, gap = parts.length > 1 ? 2.5 : 0; let at0 = 0;
@@ -3838,37 +3883,93 @@ function exWheel(cats, total, spend) {
   // Each slice that has room carries the icon from its line in the list, so a slice never depends on colour alone.
   const icons = parts.filter((x) => x.v / total >= 0.07).map((x) => { const px = 108 + R * Math.cos(x.mid), py = 108 + R * Math.sin(x.mid); return '<g class="ic k' + x.n + '" transform="translate(' + px.toFixed(1) + "," + py.toFixed(1) + ')">' + catMark(x.icon) + "</g>"; }).join("");
   const on = parts.find((x) => x.k === exPick);
-  const svg = '<div class="wheel' + (on ? " on" : "") + '"><svg viewBox="0 0 216 216" role="img" aria-label="Spending by category: ' + esc(parts.map((x) => x.name + " " + pct(x.v)).join(", ")) + '">' + arcs + icons + (on ? '<text class="c2" x="108" y="115">' + pct(on.v) + "</text>" : "") + "</svg></div>";
-  return svg + parts.sort((a, b) => (a.k === "rest") - (b.k === "rest") || b.v - a.v).map((x) => '<div class="cat"><button type="button" class="fold" data-pick="' + x.k + '" aria-expanded="' + (x === on) + '">' + catIcon(x.icon, x.n) + "<span>" + esc(x.name) + '</span><span class="num">' + m0(x.v) + "</span></button>" + (x === on ? exLogList(spend.filter((t) => (x.k === "rest" ? exRest : [x.k]).includes(catOf(t))), x.k === "rest" && rest.length > 1) : "") + "</div>").join("");
+  const svg = '<div class="wheel' + (on ? " on" : "") + '"><svg viewBox="0 0 216 216" role="img" aria-label="Spending by ' + (by === BY.card ? "card" : "category") + ': ' + esc(parts.map((x) => x.name + " " + pct(x.v)).join(", ")) + '">' + arcs + icons + (on ? '<text class="c2" x="108" y="115">' + pct(on.v) + "</text>" : "") + "</svg></div>";
+  return svg + parts.sort((a, b) => (a.k === "rest") - (b.k === "rest") || b.v - a.v).map((x) => '<div class="cat"><button type="button" class="fold" data-pick="' + x.k + '" aria-expanded="' + (x === on) + '">' + catIcon(x.icon, x.n) + "<span>" + esc(x.name) + '</span><span class="num">' + m0(x.v) + "</span></button>" + (x === on ? exLogList(spend.filter((t) => (x.k === "rest" ? exRest : [x.k]).includes(by.key(t))), by === BY.card || x.k === "rest" && rest.length > 1, by === BY.card && !(x.k === "rest" && rest.length > 1)) : "") + "</div>").join("");
 }
 // One category's expenses, newest first: ten, then the rest on request. Tap one to change or delete it.
 let exOpen = false, exAll = false;
-function exLogList(list, withCat) {
+// One purchase in a log: tap it to change or delete it. says: what goes under its name
+const exEntry = (t, says) => (t.id === exEditing ? exEditForm(t) : '<button type="button" class="ent" data-exedit="' + esc(t.id) + '" title="Change or delete"><span>' + esc(t.merchant || t.note || "Expense") + '<span class="small mute">' + esc(says.filter(Boolean).join(", ")) + (theirs(t) ? "<br>" + esc((exPick === "others" ? "Your share " + money(mine(t)) : "Your share") + " of " + money(t.amount)) : "") + '</span></span><span class="num">' + money(exPick === "others" ? theirs(t) : mine(t)) + "</span></button>");
+// All: every purchase, newest first, by day, whatever the month (Agnes, 2 Jan 2027: "check all trsacktion chronoilogically"). In a trip: all of that trip's.
+// Top-ups are here too, though no total counts them: nowhere else shows them one by one.
+let allMax = 50;
+const exNone = () => exTrip ? "No purchases on these days yet." : "Nothing logged this month yet.";
+function exAllList(rows) {
+  const all = [...rows].sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.logged || "").localeCompare(a.logged || "")), cut = all.slice(0, allMax), yr = today().slice(0, 4);
+  const day = (d) => { const [y, m, dd] = (d || today()).split("-").map(Number); return d === today() ? "Today" : d === exShiftDay(today(), -1) ? "Yesterday" : new Date(y, m - 1, dd).toLocaleDateString("en-GB", Object.assign({ weekday: "short", day: "numeric", month: "short" }, String(y) === yr ? {} : { year: "numeric" })); };
+  let html = "", at = null;
+  for (const t of cut) { if (t.date !== at) { html += (at === null ? "" : "</ul>") + "<h3>" + esc(day(t.date)) + '</h3><ul class="log">'; at = t.date; } html += "<li>" + exEntry(t, [exPayLabel(t), exIsTopup(t) ? "top-up, not in your spending" : catName(catOf(t))]) + "</li>"; }
+  return '<div class="bydate">' + (cut.length ? html + "</ul>" : '<p class="mute">' + exNone() + "</p>") + (all.length > cut.length ? '<button type="button" class="tact" data-older="1">Show older purchases</button>' : "") + "</div>";
+}
+function exLogList(list, withCat, noPay) { // noPay: the card is already the heading
   list.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.logged || "").localeCompare(a.logged || ""));
   const cut = exAll ? list : list.slice(0, 10), day = (d) => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
-  return '<ul class="log">' + cut.map((t) => "<li>" + (t.id === exEditing ? exEditForm(t) : '<button type="button" class="ent" data-exedit="' + esc(t.id) + '" title="Change or delete"><span>' + esc(t.merchant || t.note || "Expense") + '<span class="small mute">' + esc(day(t.date) + ", " + exPayLabel(t) + (withCat ? ", " + catName(catOf(t)) : "")) + (theirs(t) ? "<br>" + esc((exPick === "others" ? "Your share " + money(mine(t)) : "Your share") + " of " + money(t.amount)) : "") + '</span></span><span class="num">' + money(exPick === "others" ? theirs(t) : mine(t)) + "</span></button>") + "</li>").join("") +
+  return '<ul class="log">' + cut.map((t) => "<li>" + exEntry(t, [day(t.date), noPay ? "" : exPayLabel(t), withCat ? catName(catOf(t)) : ""]) + "</li>").join("") +
     (list.length > cut.length ? '<li><button type="button" class="all" data-exall="1">Show all ' + list.length + "</button></li>" : "") + "</ul>";
 }
+// The panel is one month. A trip with days or purchases in that month is a row under the categories; it opens on the same screen, with its own total.
+// There is no list of months and trips, and no button to add a trip: "+ New trip" is in a purchase's Trip menu, like "+ New category" (Agnes, 2 Jan 2027: "the months and trip one looks werid").
+let exTrip = null, exBack = "category"; // the open trip's id, and the month's view to go back to
+let exView = "category"; // or "card" or "all"
+const exAt = () => { const a = [exMonth, exTrip, exPick, exView]; return () => { [exMonth, exTrip, exPick, exView] = a; }; }; // an undo goes back to where it was done
+const exFollow = (list) => { exMonth = list[list.length - 1].date.slice(0, 7); if (exTrip && !list.some((t) => (tripOf(t) || {}).id === exTrip)) { exTrip = null; exView = exBack; } }; // show what was just logged
+const exWhole = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
+// Adds or changes a trip, in the same dialog as categories. Gives back its id, or null if nothing was saved.
+function tripDlg(x) {
+  return new Promise((done) => {
+    let out = null;
+    catDlg('<form novalidate autocomplete="off"><h2 id="catDlgH">' + (x ? "Edit trip" : "New trip") + '</h2><label for="trN">Name</label><input id="trN" maxlength="40" placeholder="Taiwan" aria-describedby="trErr" value="' + esc(x ? x.name : "") + '"><div class="days"><div><label for="trF">First day</label><input id="trF" type="date" value="' + esc(x ? x.from : "") + '"></div><div><label for="trT">Last day</label><input id="trT" type="date" value="' + esc(x ? x.to : "") + '"></div></div><p class="small warn" id="trErr" role="alert"></p>' +
+      '<p class="small mute">Purchases on these days count in the trip. ' + (x ? "To put in a flight paid earlier, or take something out, change the trip on that purchase." : "So does this purchase, even if you paid earlier.") + '</p><div class="act"><button type="submit" class="primary">' + (x ? "Save trip" : "Add trip") + '</button><button type="button" class="link">Cancel</button>' + (x ? '<button type="button" class="link del">Delete trip</button>' : "") + "</div></form>", (d) => {
+      const bad = (el, t) => { $("#trErr").textContent = t; $(el).focus(); };
+      d.querySelector("form").addEventListener("submit", (e) => {
+        e.preventDefault(); const name = $("#trN").value.replace(/\s+/g, " ").trim(), from = $("#trF").value, to = $("#trT").value;
+        if (!name) return bad("#trN", "Type a name, like Taiwan.");
+        if (!from || !to) return bad(from ? "#trT" : "#trF", "Choose the first and last day.");
+        if (to < from) return bad("#trT", "Choose a last day on or after " + exNiceDate(from) + ".");
+        out = x ? x.id : uid(); saveTrips([...trips().filter((y) => y.id !== out), { id: out, name, from, to }]); d.close();
+      });
+      d.addEventListener("input", () => { $("#trErr").textContent = ""; });
+      $("#trF").addEventListener("change", (e) => { const t = $("#trT"); t.min = e.target.value; if (!t.value) t.value = e.target.value; });
+      d.querySelector(".link").addEventListener("click", () => d.close());
+      const del = d.querySelector(".del"); if (del) del.addEventListener("click", () => {
+        const back = exAt(); d.close(); exPick = exTrip = null; exView = exBack; saveTrips(trips().filter((y) => y.id !== x.id)); const n = $("[data-exopen]"); if (n) n.focus({ preventScroll: true });
+        exToast("Deleted", { merchant: x.name + " trip. Its purchases are still here" }, () => { back(); saveTrips([...trips(), x]); });
+      });
+      d.addEventListener("close", () => { d.remove(); done(out); });
+    });
+  });
+}
+const tripIn = (x) => x.trip === undefined ? tripOnId(x.date || exDate) : x.trip; // the trip of a purchase being logged
+async function tripMenu(sel, was, set) { sel.value = was || ""; const id = await tripDlg(null); if (id) set(id); else sel.focus(); }
+// The month's trips: their days or any of their purchases fall in it. The amount is the whole trip's.
+function exTripRows(rows) {
+  const ids = new Set(rows.map((t) => (tripOf(t) || {}).id)), list = trips().filter((x) => ids.has(x.id) || (x.from.slice(0, 7) <= exMonth && x.to.slice(0, 7) >= exMonth));
+  return !list.length ? "" : '<div class="mtrips"><h3>Trips</h3>' + list.map((x) => '<button type="button" class="per" data-trip="' + esc(x.id) + '"><span>' + esc(x.name) + '<span class="small mute">' + esc(tripDays(x)) + '</span></span><span class="num">' + exWhole(txs.filter((t) => (tripOf(t) || {}).id === x.id).reduce((s, t) => s + mine(t), 0)) + "</span></button>").join("") + "</div>";
+}
+const monthName = (m) => { const [y, n] = m.split("-").map(Number); return new Date(y, n - 1, 1).toLocaleDateString("en-GB", String(y) === today().slice(0, 4) ? { month: "long" } : { month: "long", year: "numeric" }); };
+function saveTrips(list) { profile.settings = Object.assign({}, profile.settings, { trips: list }); render(); saveProfile(); }
 function renderExpenses() {
   const box = $("#exMonthBox"); if (!box) return;
-  const [y, m] = exMonth.split("-").map(Number), now = today().slice(0, 7);
-  const name = (d) => new Date(y, m - 1 + d, 1).toLocaleDateString("en-GB", new Date(y, m - 1 + d, 1).getFullYear() === +now.slice(0, 4) ? { month: "long" } : { month: "long", year: "numeric" });
-  const rows = txs.filter((t) => (t.date || "").startsWith(exMonth));
+  const trip = exTrip && trips().find((x) => x.id === exTrip); if (!trip) exTrip = null;
+  const rows = txs.filter(trip ? (t) => (tripOf(t) || {}).id === trip.id : (t) => (t.date || "").startsWith(exMonth));
   const spend = rows.filter((t) => !exIsTopup(t)), tops = rows.filter(exIsTopup);
   const total = spend.reduce((s, t) => s + mine(t), 0), shared = spend.filter((t) => theirs(t));
   const open = exOpen && mode === "idle", old = $(".sheet .panel"), top = old ? old.scrollTop : 0; // typing a purchase puts the panel away until it's saved
   $("#v-pay").classList.toggle("sheet", open);
-  let html = sceneSvg(open ? (exPick ? "up" : "open") : "") + '<div class="panel' + (open && !old ? " rise" : "") + '"><button type="button" class="fold top" data-exopen="1" aria-expanded="' + open + '"><span>' + esc(name(0)) + " spending</span>" + '<span class="' + (spend.length ? 'num">HK$' + Math.round(total).toLocaleString("en-HK") : 'mute small">Nothing logged yet') + "</span></button>";
+  const amount = '<span class="' + (spend.length ? 'num">' + exWhole(total) : 'mute small">Nothing logged yet') + "</span>", all = open && exView === "all", now = today().slice(0, 7);
+  const near = (d) => { const [y, m] = exMonth.split("-").map(Number), x = new Date(y, m - 1 + d, 1); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0"); };
+  let html = sceneSvg(open ? (exPick || all ? "up" : "open") : "") + '<div class="panel' + (open && !old ? " rise" : "") + '">' + (open && trip ?
+    '<div class="fold top"><button type="button" class="back" data-tripback="1" aria-label="' + esc("Back to " + monthName(exMonth) + " from " + trip.name + ", " + tripDays(trip)) + '"><span>' + esc(trip.name) + '<span class="small mute">' + esc(tripDays(trip)) + "</span></span></button>" + amount + "</div>" :
+    '<button type="button" class="fold top" data-exopen="1" aria-expanded="' + open + '"><span>' + (all ? "All purchases</span>" : esc(monthName(exMonth)) + " spending</span>" + amount) + "</button>");
   if (open) {
+    if (trip ? rows.length : txs.length) html += '<div class="seg exview" role="group" aria-label="Show spending by">' + [["category", "Category"], ["card", "Card"], ["all", "All"]].map(([k, t]) => '<button type="button" data-exview="' + k + '" aria-pressed="' + (k === exView) + '">' + t + "</button>").join("") + "</div>";
     const sum = (key) => { const o = {}; for (const t of spend) { const k = key(t); o[k] = (o[k] || 0) + mine(t); } return Object.entries(o).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]); };
-    const byPay = sum((t) => t.card ? cardName(t.card) : EXPAY[t.payment] || "Cash");
-    html += exWheel(sum(catOf), total, spend) +
+    const by = BY[exView];
+    html += !by ? exAllList(trip ? rows : txs) : exWheel(sum(by.key), total, spend, by) +
       // paid on her cards for other people: outside the total, but each one can still be opened and changed
-      (shared.length ? '<div class="cat others"><button type="button" class="fold" data-pick="others" aria-expanded="' + (exPick === "others") + '"><span>Paid for others<span class="small mute">Not in your spending. Card rewards still count it.</span></span><span class="num">HK$' + Math.round(shared.reduce((s, t) => s + theirs(t), 0)).toLocaleString("en-HK") + "</span></button>" + (exPick === "others" ? exLogList(shared, true) : "") + "</div>" : "") +
-      '<div class="exfoot">' +
-      (byPay.length ? "<h3>" + (shared.length ? "Your spending by card or wallet" : "Paid with") + "</h3>" + '<ul class="paidby">' + byPay.map(([k, v]) => "<li><span>" + esc(k) + '</span><span class="num">' + "HK$" + Math.round(v).toLocaleString("en-HK") + "</span></li>").join("") + "</ul>" : "") +
-      (tops.length ? '<p class="small mute">Not counted: ' + tops.length + " Octopus / e-wallet top-up" + (tops.length === 1 ? "" : "s") + " by card (" + money(tops.reduce((s, t) => s + (t.amount || 0), 0)) + "). The spending from them is logged on its own.</p>" : "") +
-      '<div><button type="button" class="link" data-mo="-1">‹ ' + esc(name(-1)) + "</button>" + (exMonth < now ? '<button type="button" class="link" data-mo="1">' + esc(name(1)) + " ›</button>" : "") + "</div>" + (ownCats().length ? '<button type="button" class="link edcat" data-edcat="1">Edit categories</button>' : "") + "</div>";
+      (shared.length ? '<div class="cat others"><button type="button" class="fold" data-pick="others" aria-expanded="' + (exPick === "others") + '"><span>Paid for others<span class="small mute">Not in your spending. Card rewards still count it.</span></span><span class="num">HK$' + Math.round(shared.reduce((s, t) => s + theirs(t), 0)).toLocaleString("en-HK") + "</span></button>" + (exPick === "others" ? exLogList(shared, true) : "") + "</div>" : "") + (trip ? "" : exTripRows(rows));
+    const foot = (by && tops.length ? '<p class="small mute">Not counted: ' + tops.length + " Octopus / e-wallet top-up" + (tops.length === 1 ? "" : "s") + " by card (" + money(tops.reduce((s, t) => s + (t.amount || 0), 0)) + "). The spending from them is logged on its own.</p>" : "") + (trip ? '<button type="button" class="link edcat" data-tripedit="' + esc(trip.id) + '">Edit trip</button>' : !by ? "" : '<div><button type="button" class="link" data-mo="' + near(-1) + '">‹ ' + esc(monthName(near(-1))) + "</button>" + (exMonth < now ? '<button type="button" class="link" data-mo="' + near(1) + '">' + esc(monthName(near(1))) + " ›</button>" : "") + "</div>" + (by === BY.category && ownCats().length ? '<button type="button" class="link edcat" data-edcat="1">Edit categories</button>' : ""));
+    if (foot) html += '<div class="exfoot">' + foot + "</div>";
   }
   // An open form keeps what was typed in it when the log is drawn again (another device saved something) or is put away for a moment
   exForm = box.querySelector(".exedit") || exForm; if (exForm && exForm.dataset.id !== exEditing) exForm = null;
@@ -3880,7 +3981,7 @@ function renderExpenses() {
   if (top && open) $(".panel").scrollTop = top;
 }
 // Swipe the panel's title down, or press Escape, to close it.
-const exClose = () => { exOpen = false; exPick = exEditing = null; exAll = false; renderExpenses(); $("[data-exopen]").focus({ preventScroll: true }); };
+const exClose = () => { exOpen = false; exView = "category"; exTrip = exPick = exEditing = null; exAll = false; allMax = 50; renderExpenses(); $("[data-exopen]").focus({ preventScroll: true }); };
 let exY = null;
 $("#exMonthBox").addEventListener("touchstart", (e) => { exY = exOpen && e.target.closest(".fold.top") ? e.touches[0].clientY : null; }, { passive: true });
 $("#exMonthBox").addEventListener("touchend", (e) => { if (exY != null && e.changedTouches[0].clientY - exY > 40) { e.preventDefault(); exClose(); } exY = null; });
@@ -3889,7 +3990,7 @@ let exToastT = 0;
 function exToast(did, t, undo) {
   let b = $("#exToast"); if (!b) { b = document.createElement("div"); b.id = "exToast"; b.setAttribute("role", "status"); document.body.append(b); }
   const hide = () => { clearTimeout(exToastT); b.hidden = true; };
-  b.innerHTML = "<span>" + did + " " + esc(t.merchant || t.note || "expense") + ", " + money(t.amount || 0) + '</span><button type="button" class="undo">Undo</button>'; b.hidden = false;
+  b.innerHTML = "<span>" + did + " " + esc(t.merchant || t.note || "expense") + (t.amount === undefined ? "" : ", " + money(t.amount)) + '</span><button type="button" class="undo">Undo</button>'; b.hidden = false;
   b.querySelector(".undo").onclick = () => { hide(); undo(); };
   clearTimeout(exToastT); exToastT = setTimeout(hide, 5000);
 }
@@ -3897,11 +3998,17 @@ $("#exMonthBox").addEventListener("click", (e) => {
   const pk = e.target.closest("[data-pick]"); // tap a slice or its line: that category opens to its log
   if (pk) { const k = pk.dataset.pick; exPick = exPick === k ? null : k; exAll = false; exEditing = null; renderExpenses(); const n = $('#exMonthBox button[data-pick="' + k + '"]'); if (n) { n.focus({ preventScroll: true }); const p = $(".panel"); if (exPick) p.scrollTop = n.offsetTop - p.offsetTop - 60; } return; }
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.exopen) { exOpen = !exOpen; exPick = exEditing = null; exAll = false; renderExpenses(); const n = $("[data-exopen]"); n.focus({ preventScroll: true }); scrollTo(0, 0); }
+  const go = () => { exPick = exEditing = null; exAll = false; allMax = 50; renderExpenses(); $(".panel").scrollTop = 0; };
+  if (b.dataset.exview) { exView = b.dataset.exview; go(); $('[data-exview="' + exView + '"]').focus({ preventScroll: true }); }
+  else if (b.dataset.mo) { exMonth = b.dataset.mo; go(); $("[data-exopen]").focus({ preventScroll: true }); }
+  else if (b.dataset.trip) { exTrip = b.dataset.trip; exBack = exView; go(); $("[data-tripback]").focus({ preventScroll: true }); }
+  else if (b.dataset.tripback) { const id = exTrip; exTrip = null; exView = exBack; go(); const n = $('[data-trip="' + CSS.escape(id) + '"]') || $("[data-exopen]"); n.focus({ preventScroll: true }); n.scrollIntoView({ block: "center" }); }
+  else if (b.dataset.tripedit) tripDlg(trips().find((x) => x.id === b.dataset.tripedit)).then(() => { const n = $("[data-tripedit]"); if (n) n.focus({ preventScroll: true }); });
+  else if (b.dataset.exopen) { exOpen = !exOpen; exView = "category"; exTrip = exPick = exEditing = null; exAll = false; allMax = 50; renderExpenses(); const n = $("[data-exopen]"); n.focus({ preventScroll: true }); scrollTo(0, 0); }
   else if (b.dataset.edcat) editCats();
+  else if (b.dataset.older) { const i = document.querySelectorAll(".bydate .ent").length; allMax += 50; renderExpenses(); const n = document.querySelectorAll(".bydate .ent")[i]; if (n) n.focus({ preventScroll: true }); }
   else if (b.dataset.exall) { exAll = true; const i = document.querySelectorAll(".log .ent").length; renderExpenses(); const n = document.querySelectorAll(".log .ent")[i]; if (n) n.focus({ preventScroll: true }); }
-  else if (b.dataset.mo) { exPick = exEditing = null; exAll = false; const [y, m] = exMonth.split("-").map(Number); const d = new Date(y, m - 1 + Number(b.dataset.mo), 1); exMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); renderExpenses(); }
-  else if (b.dataset.exdel) { const t = txs.find((x) => x.id === b.dataset.exdel), at = [exMonth, exPick]; exEditing = null; delTx(b.dataset.exdel); if (t) exToast("Deleted", t, () => { [exMonth, exPick] = at; addTx(t); }); }
+  else if (b.dataset.exdel) { const t = txs.find((x) => x.id === b.dataset.exdel), back = exAt(); exEditing = null; delTx(b.dataset.exdel); if (t) exToast("Deleted", t, () => { back(); addTx(t); }); }
   else if (b.dataset.by) { exeW = shareStep(exeW, Number(b.dataset.by)); exePaint(); }
   else if (b.dataset.exedit) { exEditing = b.dataset.exedit; const t = txs.find((x) => x.id === exEditing); exeW = t && whoseOf(t.amount, t.share); renderExpenses(); exePaint(); const n = $("#exeN"); if (n) n.focus(); }
   else if (b.dataset.excancel) { exEditing = null; renderExpenses(); }
@@ -3913,19 +4020,25 @@ $("#exMonthBox").addEventListener("click", (e) => {
     const own = $("#exeH") ? whoseRead(exeW, amt) : { share: t.share };
     if (own.err) { $("#exeH").focus(); exePaint(true); return; }
     const u = Object.assign({}, t, { share: own.share, merchant: $("#exeN").value.trim().slice(0, 80) || t.merchant, amount: amt, date, edited: new Date().toISOString() });
+    if ($("#exeT")) u.trip = tripSave($("#exeT").value, date);
     const c = $("#exeC").value;
     if (c !== catOf(t)) { u.own = ownCat(c) ? c : undefined; if (!u.own && c !== exCatOf(t.category)) u.category = c; const q = window.QuickParse.quickParse(t.merchant || ""); if (q.merchantGuess && q.merchant) rememberOwn(q.merchant, u.own); }
     if (pay.startsWith("card:")) { u.card = pay.slice(5); if (!t.card) u.payment = "card"; } else { u.card = undefined; u.payment = pay; }
     if (u.amount !== t.amount && u.currency === "fx") { u.fxAmount = undefined; u.approx = undefined; } // the HK$ figure she typed is the real one
-    const same = ["merchant", "amount", "date", "category", "own", "card", "payment", "share"].every((k) => u[k] === t[k]);
+    const same = ["merchant", "amount", "date", "category", "own", "card", "payment", "share", "trip"].every((k) => u[k] === t[k]);
     exEditing = null; if (same) { renderExpenses(); return; }
-    const at = [exMonth, exPick]; exMonth = date.slice(0, 7); addTx(u);
-    exToast("Changed", u, () => { [exMonth, exPick] = at; addTx(Object.assign({}, t, { edited: new Date().toISOString() })); });
+    const back = exAt(), m = date.slice(0, 7); if (!exTrip && exView !== "all") exMonth = m; addTx(u);
+    exToast("Changed", u, () => { back(); addTx(Object.assign({}, t, { edited: new Date().toISOString() })); });
   }
 });
 const exePaint = (said) => { const t = $("#exeH") && txs.find((x) => x.id === exEditing); if (t) sharePaint($("#exMonthBox .shbox"), exeW, exeAmt(t) || 0, said, $("#exeP").value.startsWith("card:")); };
 $("#exMonthBox").addEventListener("input", (e) => { if (e.target.id === "exeH") exeW = shareTyped(e.target); else if (e.target.id !== "exeA") return; exePaint(); });
-$("#exMonthBox").addEventListener("change", (e) => { if (e.target.id === "exeP") exePaint(); else if (e.target.id === "exeC") { const el = e.target; if (el.value !== "+") el.dataset.was = el.value; else catMenu(el, el.dataset.was || catOf(txs.find((t) => t.id === exEditing) || {}), (k) => { const now = $("#exeC"); if (!now) return; now.innerHTML = catOptions(k); now.dataset.was = k; now.focus(); }); } });
+$("#exMonthBox").addEventListener("change", (e) => { if (e.target.id === "exeP") exePaint(); else if (e.target.id === "exeC") { const el = e.target; if (el.value !== "+") el.dataset.was = el.value; else catMenu(el, el.dataset.was || catOf(txs.find((t) => t.id === exEditing) || {}), (k) => { const now = $("#exeC"); if (!now) return; now.innerHTML = catOptions(k); now.dataset.was = k; now.focus(); }); }
+  // a new date moves the trip with it, unless a trip was picked for this purchase
+  const s = $("#exeT"), t = s && txs.find((x) => x.id === exEditing); if (e.target === s && s.value === "+") { tripMenu(s, s.dataset.was ?? ((t && tripOf(t)) || { id: "" }).id, (id) => { const n = $("#exeT"); if (!n) return; n.innerHTML = tripOpts(trips(), id); n.dataset.was = id; n.dataset.picked = "1"; n.focus(); }); return; }
+  if (e.target === s) { s.dataset.picked = "1"; s.dataset.was = s.value; }
+  if (t && e.target.id === "exeD" && !s.dataset.picked && t.trip === undefined) { s.value = tripOnId(e.target.value); s.dataset.was = s.value; }
+});
 $("#exMonthBox").addEventListener("focusout", (e) => { if (e.target.id === "exeH") setTimeout(exePaint, 0); });
 $("#exMonthBox").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest(".exedit") && e.target.tagName === "INPUT") { e.preventDefault(); const s = $("[data-exsave]"); if (s) s.click(); } else if (e.key === "Escape" && exEditing) { exEditing = null; renderExpenses(); } else if (e.key === "Escape" && exOpen) exClose(); });
 
@@ -4133,7 +4246,7 @@ $("#stmtFile").addEventListener("change", async (e) => {
       $("#impGo").addEventListener("click", async () => {
         const c = $("#impCard").value;
         const m = matchAll(c);
-        for (let i = 0; i < pending.length; i++) { const t = pending[i]; if (alreadyIn(t, c)) continue; await addTx(Object.assign({}, t, { id: m[i] ? m[i].id : undefined, share: m[i] ? m[i].share : undefined, own: m[i] ? m[i].own : undefined, card: c, source: "statement", logged: new Date().toISOString() })); }
+        for (let i = 0; i < pending.length; i++) { const t = pending[i]; if (alreadyIn(t, c)) continue; await addTx(Object.assign({}, t, { id: m[i] ? m[i].id : undefined, share: m[i] ? m[i].share : undefined, own: m[i] ? m[i].own : undefined, trip: m[i] ? m[i].trip : undefined, card: c, source: "statement", logged: new Date().toISOString() })); }
         const per = r.period && r.period.from && r.period.to ? { from: String(r.period.from).slice(0, 10), to: String(r.period.to).slice(0, 10) } : { from: pending.map((t) => t.date).sort()[0], to: pending.map((t) => t.date).sort().slice(-1)[0] };
         const n = pending.length; pending = [];
         showRecon(box, c, per, r.rewards || null, n);

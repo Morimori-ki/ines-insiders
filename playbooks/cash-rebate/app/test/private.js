@@ -38,10 +38,11 @@ function makeDb() {
   return db;
 }
 const tx = (n) => ({ id: "t" + n, amount: 100 + n, merchant: "Secretshop" + n, category: "dining", date: "2027-01-0" + (1 + n % 2), card: "hsbc_red", region: "hk", channel: "instore", currency: "hkd", source: "manual", logged: "2027-01-01T04:00:00Z" });
-const seed = (db, n = 12) => { db.put("me/profile", { wallet: ["hsbc_red"], settings: { note: "Secretsetting" }, registrations: {}, cardRequests: [{ name: "AEON", requested: "2027-01-02" }], customOffers: [] }); db.put("me/merchants", { cats: { secretshop1: "dining" } }); for (let i = 0; i < n; i++) db.put("me/profile/tx/t" + i, tx(i)); };
+const TRIP = { id: "trip1", name: "Secrettrip", from: "2027-01-01", to: "2027-01-01" }; // t1 is put in by hand: 2 January isn't one of its days
+const seed = (db, n = 12) => { db.put("me/profile", { wallet: ["hsbc_red"], settings: { note: "Secretsetting", trips: [TRIP] }, registrations: {}, cardRequests: [{ name: "AEON", requested: "2027-01-02" }], customOffers: [] }); db.put("me/merchants", { cats: { secretshop1: "dining" } }); for (let i = 0; i < n; i++) db.put("me/profile/tx/t" + i, i === 1 ? Object.assign(tx(1), { trip: "trip1" }) : tx(i)); };
 const isPriv = (p) => p !== "me/private" && !/^me\/(usage|feedback)\//.test(p);
 const priv = (db) => [...db.rows.values()].filter((r) => isPriv(r.path)), allSealed = (db) => priv(db).every((r) => r.data.sealed === 1), noneSealed = (db) => priv(db).every((r) => !r.data.sealed);
-const leaks = (db) => /Secret/i.test(JSON.stringify([...db.rows.values()].map((r) => r.data)));
+const leaks = (db) => /Secret|"trips?"|"from"/i.test(JSON.stringify([...db.rows.values()].map((r) => r.data)));
 const plainOf = (db) => Object.fromEntries([...db.rows].filter(([p]) => isPriv(p)).map(([p, r]) => [p, r.data]));
 const until = async (f, what) => { for (let i = 0; i < 100; i++) { if (await f()) return; await new Promise((r) => setTimeout(r, 50)); } throw new Error("waited too long: " + what); };
 
@@ -50,13 +51,13 @@ const until = async (f, what) => { for (let i = 0; i < 100; i++) { if (await f()
   const server = http.createServer((q, s) => { const f = path.join(docs, decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/\/$/, "/index.html")); if (!f.startsWith(docs) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { "content-type": types[path.extname(f)] || "text/plain" }); s.end(fs.readFileSync(f)); });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const home = "http://localhost:" + server.address().port, browser = await chromium.launch(), errors = [];
-  async function device(db, { app = "cash-rebate", width = 390, dark = false, friendsOn = false } = {}) {
+  async function device(db, { app = "cash-rebate", width = 390, dark = false, friendsOn = false, at } = {}) {
     const c = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: shots ? 2 : 1, colorScheme: dark ? "dark" : "light", serviceWorkers: "block", ignoreHTTPSErrors: true });
     await c.route(/supabase\.co/, db.handle); await c.routeWebSocket(/supabase\.co/, () => {});
     if (!shots) await c.route(/fonts\.(googleapis|gstatic)/, (r) => r.abort());
     if (friendsOn) await c.route(/friends\/config\.js/, async (r) => r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(path.join(docs, "friends", "config.js"), "utf8").replace('edition: "friends",', 'edition: "friends", privateData: true,') }));
     const p = await c.newPage(); p.on("pageerror", (e) => { if (!/reading 'update'/.test(e.message)) errors.push(e.message); }); p.ctx = c; // service workers are blocked here, so register() gives nothing to update
-    await p.goto(home + "/" + app + "/"); return p;
+    if (at) await p.clock.setFixedTime(new Date(at)); await p.goto(home + "/" + app + "/"); return p;
   }
   const signIn = async (p) => { await p.fill("#crEmail", EMAIL); await p.fill("#crPw", "made-up-one"); await p.click("#crGo"); await p.waitForFunction(() => document.getElementById("crGate").hidden); };
   const settings = (p) => p.evaluate(() => { location.hash = "settings"; });
@@ -81,6 +82,13 @@ const until = async (f, what) => { for (let i = 0; i < 100; i++) { if (await f()
       await a.evaluate(async () => (await window.claude.use("db")).doc("me/profile/tx/t0").delete()); await until(() => !db.rows.has("me/profile/tx/t0"), "delete");
       // signing out and in again on the same device doesn't ask
       await a.click("#crSignOut"); await a.waitForSelector("#crEmail"); assert.deepEqual(await cached(a), {}); await signIn(a); await until(async () => (await cached(a))["me/profile/tx/new1"], "reload"); assert.equal(await a.locator("#crPrivGate").count(), 0);
+    },
+    async "a trip works the same with private data on, here and on a new device"() {
+      const db = makeDb(); seed(db); const a = await device(db, { at: "2027-01-02T12:00:00+08:00" }); await signIn(a); await until(async () => (await cached(a))["me/profile/tx/t3"], "load");
+      const trip = async (p) => { await p.evaluate(() => { location.hash = ""; }); if (!(await p.$(".mtrips"))) await p.click("[data-exopen]"); await p.waitForSelector(".mtrips [data-trip]"); return (await p.textContent(".mtrips [data-trip]")).trim(); };
+      const open = await trip(a); assert.match(open, /Secrettrip/); assert.match(open, /731/); // t0, t2, t4, t6, t8 and t10 by date, t1 by hand
+      const code = await turnOn(a); await heading(a, "Your data is private"); assert(allSealed(db) && !leaks(db), "the trip's name and dates are sealed"); assert.equal(await trip(a), open);
+      const b = await device(db, { at: "2027-01-02T12:00:00+08:00" }); await signIn(b); await b.fill("#crCodeIn", code); await b.click("#crPrivGate .primary"); await b.waitForSelector("#crPrivGate", { state: "detached" }); assert.equal(await trip(b), open);
     },
     async "a new device asks once, and refuses a wrong code"() {
       const db = makeDb(); seed(db); const a = await device(db); await signIn(a); const code = await turnOn(a); await heading(a, "Your data is private");
