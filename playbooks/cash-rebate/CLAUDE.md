@@ -189,6 +189,16 @@ Each point was checked in the bank's own page or terms before anything changed.
 
 **Known limit:** a Hong Kong bill dated during a trip counts until it's taken out. A future trip with no purchases yet shows only when its month comes. UX review: project files `ux-design/reviews/moolah-trips-2027-01-02/`.
 
+### 2 Jan 2027: Claude ("Keep my data private", in the friends' app too)
+
+**What:** `privateData: true` in `app/friends/config.js`, off by default for each friend. **Why:** Agnes: "Push keep my data safe there". No change to the friends' database.
+
+**Dashboard:** in the friends' app a sealed purchase keeps `source`, `logged` and whether it was `edited` readable (`readable()` in `host.js`), and a sealed profile keeps `cardRequests`. The views in `friends.sql` read exactly those, so they give the same numbers with private data on or off (compared on a copy of the schema). Before a view reads another field, add it there and to "What's private and what isn't".
+
+**Do not revert:**
+- `mark.done` and `fromOldCopy()`: a copy of the app from before 2 Jan reads a sealed profile as an empty one and could save over it. The next up-to-date device that has the real profile puts it back.
+- `zip` in `private.js`: items over 60,000 bytes are shrunk first, because that database refuses more than 100,000.
+
 ### 2 Jan 2027: Claude ("Keep my data private", in Moolah - Me first)
 
 **What:** an optional setting, off by default, that scrambles saved data on the device so nobody can read it in Supabase. It's under Wallet, "Your data and backup", and a tick box at sign-up. `app/private.js` does the scrambling (AES-GCM, key from a random 24-character recovery code); `app/host.js` has the sync and screens. `privateData: true` in `app/config.js` switches it on for an app. **Why:** a friend asked Agnes for data she can't read; "I want to let people choose". She approved the screens: "okay push the change to Moolah me first".
@@ -201,13 +211,7 @@ Each point was checked in the bank's own page or terms before anything changed.
 - `update … eq(updated_at)` while switching: without it, an edit made on another device is overwritten (the test fails).
 - In the friends' app, `cardRequests` stays readable beside the sealed `me/profile`. `private.card_requests` and the new-card alert read it there. Usage and feedback also stay readable.
 
-**Open, before the friends' app gets it** (Agnes decides when):
-- The code is in `docs/friends/` since the trips release, switched off; the test covers that.
-- `private.usage` and the dashboard count purchases from readable rows, so friends with private data on would show 0. Count logs in the daily tally first.
-- Release it switched off first, so every friend's copy can read sealed rows, then switch it on. An older copy of the app can save over a sealed profile.
-- Rows over 100,000 bytes are refused there, and sealing adds about a third. Check the largest statement check.
-- Not tried on a real iPhone: whether adding to the Home Screen asks for the code again.
-- Claude can't read purchases from the app's database for someone who turns this on.
+**Open:** not tried on a real iPhone (whether adding to the Home Screen asks for the code again). Claude can't read purchases from the app's database for someone who turns this on.
 
 UX review: `ux-design/reviews/moolah-lock-2027-01-02/review.md`.
 
