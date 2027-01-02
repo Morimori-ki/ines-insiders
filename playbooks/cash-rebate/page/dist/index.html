@@ -114,7 +114,7 @@ details.other{border-bottom:1px solid var(--line)}details.other>summary{cursor:p
       <div><label>Shop is</label><div class="seg" data-k="region"><button type="button" data-v="hk">In Hong Kong</button><button type="button" data-v="overseas">Overseas / China / Macau</button></div></div>
       <div><label>Bought</label><div class="seg" data-k="channel"><button type="button" data-v="instore">In store</button><button type="button" data-v="online">Online</button></div></div>
       <div><label>Category</label><div class="chips" data-k="category">
-        <button type="button" data-v="dining">Dining</button><button type="button" data-v="hoteldining">Hotel restaurant</button><button type="button" data-v="supermarket">Supermarket</button><button type="button" data-v="shopping">Shopping</button><button type="button" data-v="travel">Travel</button><button type="button" data-v="tuition">Tuition</button><button type="button" data-v="bills">Bills</button><button type="button" data-v="insurance">Insurance</button><button type="button" data-v="tax">Tax</button><button type="button" data-v="other">Other</button></div></div>
+        <button type="button" data-v="dining">Dining</button><button type="button" data-v="hoteldining">Hotel restaurant</button><button type="button" data-v="supermarket">Supermarket</button><button type="button" data-v="shopping">Shopping</button><button type="button" data-v="travel">Travel</button><button type="button" data-v="tuition">Tuition</button><button type="button" data-v="bills">Bills</button><button type="button" data-v="insurance">Insurance</button><button type="button" data-v="tax">Tax</button><button type="button" data-v="transport">Transport</button><button type="button" data-v="entertainment">Fun</button><button type="button" data-v="health">Health</button><button type="button" data-v="personal">Personal care</button><button type="button" data-v="other">Other</button><span id="ownChips"></span></div><p class="small mute" id="ownNote" aria-live="polite" hidden></p></div>
       <div class="row2">
         <div><label for="fMerchant">Shop</label><input id="fMerchant" placeholder="Sushiro, HKTVmall…"></div>
         <div><label for="fPay">Paid with</label><select id="fPay">
@@ -527,6 +527,8 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 .panel button{border:0;background:none;border-radius:6px}.fold{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:0;font-weight:500}.panel .fold:hover{background:none}
 .fold>span:first-of-type{flex:1}.fold .num{font-weight:700}.fold::after{content:"";flex:none;width:8px;height:8px;margin:0 4px 5px 2px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}.fold[aria-expanded=true]::after{transform:rotate(-135deg);margin-bottom:-5px}
 .panel .fold.top:hover{background:var(--card)}.fold.top::after{transform:rotate(-135deg);margin-bottom:-5px}.fold.top[aria-expanded=true]::after{transform:rotate(45deg);margin-bottom:5px}.fold.top{min-height:60px;font-weight:700}.fold.top .num{font-size:18px;font-weight:800}
+#ownChips{display:contents}.chips .newcat{border-style:dashed}#ownNote{margin:8px 0 0}.ic text{stroke:none;fill:#173a2c;font-size:15px;font-weight:800;text-anchor:middle;font-family:inherit}.wheel .ic text{fill:#173a2c}.panel .exfoot .edcat{display:block;margin-top:2px}
+#catDlg{width:min(440px,calc(100vw - 32px));border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);color:var(--ink)}#catDlg::backdrop{background:rgba(0,0,0,.45)}#catDlg h2{margin:0 0 12px;outline:0}#catDlg p{margin:8px 0 0}#catDlg .warn:empty{display:none}#catDlg input{width:100%;box-sizing:border-box}#catDlg .act{display:flex;align-items:center;gap:4px 20px;margin-top:18px}#catDlg .act .primary{padding:0 24px}#catDlg ul{list-style:none;margin:0;padding:0}#catDlg li{display:flex;align-items:center;gap:16px;min-height:56px;border-bottom:1px solid var(--line)}#catDlg li svg{flex:none;width:32px;height:32px}#catDlg li span{flex:1;min-width:0;overflow-wrap:anywhere}
 .exfoot h3{font-size:16px;font-weight:700;margin:20px 0 4px}.paidby{list-style:none;margin:0 0 12px;padding:0}.paidby li{display:flex;gap:12px;align-items:center;min-height:44px;padding-right:28px;border-top:1px solid var(--line)}.paidby li>span:first-child{flex:1}.paidby .num{font-weight:700}
 .cat{border-top:1px solid var(--line)}.cat .fold{min-height:54px}.cat .fold[aria-expanded=true]{font-weight:700}.cat svg{flex:none;width:32px;height:32px}
 .log{list-style:none;margin:0 -8px 12px;padding:4px 12px;background:light-dark(#eef6e8,#23392d);border-radius:14px}.log li+li{border-top:1px solid var(--line)}
@@ -1937,16 +1939,25 @@ const state = { currency: "hkd", region: "hk", channel: "instore", category: "ot
 // ---------- form ----------
 $("#fDate").value = today();
 function syncSegs() {
-  document.querySelectorAll("[data-k]").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(state[g.dataset.k] === b.dataset.v))));
+  document.querySelectorAll("[data-k]").forEach((g) => g.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(g.dataset.k === "category" && state.own ? state.own === b.dataset.v : state[g.dataset.k] === b.dataset.v))));
+  const as = state.own && state.category !== "other" && (CATN[state.category] || EXCAT[state.category]);
+  $("#ownNote").hidden = !as; $("#ownNote").textContent = as ? "Your cards still count this as " + as.toLowerCase() + "." : "";
 }
 document.querySelectorAll("[data-k]").forEach((g) => g.addEventListener("click", (e) => {
   const b = e.target.closest("button[data-v]"); if (!b) return;
+  if (b.dataset.v === "+") { newCat().then((k) => { if (k) pickCat(k); }); return; }
+  if (g.dataset.k === "category") { pickCat(b.dataset.v); return; }
   state[g.dataset.k] = b.dataset.v;
   if (g.dataset.k === "currency" && b.dataset.v !== "hkd") state.region = "overseas";
-  // she corrected the category of a name the page guessed: remember it for next time
-  if (g.dataset.k === "category") { const r = window.QuickParse.quickParse(textOnly($("#fText").value)); if (r.merchantGuess && r.merchant) rememberCat(r.merchant, b.dataset.v); }
   syncSegs(); render();
 }));
+function pickCat(k) {
+  if (ownCat(k)) state.own = k; else { state.category = k; state.own = undefined; }
+  // she corrected the category of a name the page guessed: remember it for next time
+  const r = window.QuickParse.quickParse(textOnly($("#fText").value));
+  if (r.merchantGuess && r.merchant) { if (!state.own) rememberCat(r.merchant, k); rememberOwn(r.merchant, state.own); }
+  syncSegs(); render();
+}
 ["#fAmt", "#fDate", "#fMerchant", "#fPay", "#fFx"].forEach((s) => $(s).addEventListener("input", () => { if (s === "#fAmt") fxInfo.approx = false; render(); }));
 
 // ----- description → fields -----
@@ -1962,7 +1973,7 @@ function unsay() { const m = $("#parseMsg"); clearTimeout(saidT); m.textContent 
 let dateFromText = false;
 function applyParse(r, src) {
   // the description is the source of truth: reset, then fill what was found
-  Object.assign(state, { currency: "hkd", region: "hk", channel: "instore", category: "other", mobile: !!r.mobile, wallet: r.wallet });
+  Object.assign(state, { currency: "hkd", region: "hk", channel: "instore", category: "other", mobile: !!r.mobile, wallet: r.wallet, own: r.own });
   $("#fAmt").value = r.amount != null ? r.amount : "";
   $("#fMerchant").value = r.merchant ? String(r.merchant).slice(0, 80) : "";
   $("#fPay").value = [...$("#fPay").options].some((o) => o.value === r.payment) ? r.payment : "card";
@@ -2113,6 +2124,7 @@ function quickRead(text) {
   const r = window.QuickParse.quickParse(textOnly(text));
   const known = r.merchantGuess && mcat[mkey(r.merchant)];
   if (known && known !== "other" && (!r.category || r.categoryGuess)) { r.category = known; r.categoryGuess = false; r.found.push("category"); }
+  r.own = ownFor(text, r);
   return r;
 }
 let ct = null;
@@ -2132,6 +2144,70 @@ function lookUpName(text, r) {
       m.textContent = String((a && a.name) || r.merchant).slice(0, 60) + ": " + CATN[cat].toLowerCase() + ". Not right? Tap Edit details.";
     } catch (e) { if ($("#fText").value === text && !r.category) m.textContent = ""; }
   }, 700);
+}
+
+// ----- her own categories (Agnes, 2 Jan 2027) -----
+// A purchase keeps `category`, the kind of shop, which the cards, caps and offers read, and gets `own`, the id of her category, which only
+// the month's totals read. So "Date night" still earns as dining. The list is profile.settings.cats: [{ id: "my-…", name }].
+const ownCats = () => (Array.isArray(profile.settings.cats) ? profile.settings.cats : []).filter((c) => c && /^my-/.test(c.id) && typeof c.name === "string");
+const ownCat = (k) => ownCats().find((c) => c.id === k);
+const catOf = (t) => (ownCat(t.own) ? t.own : exCatOf(t.category)); // the category a purchase is listed under
+const catName = (k) => { const c = ownCat(k); return c ? c.name : EXCAT[k] || EXCAT.other; };
+const saveCats = (cats) => { profile.settings = Object.assign({}, profile.settings, { cats }); saveProfile(); drawOwnChips(); render(); };
+const sameName = (a, b) => mkey(a) === mkey(b);
+// A name that is already a category: that one's key
+const catNamed = (n) => { const c = ownCats().find((x) => sameName(x.name, n)); if (c) return c.id; const e = [EXCAT, CATN].flatMap(Object.entries).find(([k, v]) => k !== "other" && sameName(v, n)); return e && e[0]; };
+const rememberOwn = (name, k) => { const key = "own:" + name; if (k || mcat[mkey(key)]) rememberCat(key, k || ""); };
+// The category she gave this name before, or one she typed by name ("pets 300")
+const ownFor = (text, r) => { const n = r.merchantGuess && r.merchant; if (!n) return undefined; const c = ownCats().find((x) => sameName(x.name, n)) || ownCat(mcat[mkey("own:" + n)]); return c && c.id; };
+function drawOwnChips() {
+  $("#ownChips").innerHTML = ownCats().map((c) => '<button type="button" data-v="' + esc(c.id) + '">' + esc(c.name) + "</button>").join("") + '<button type="button" class="newcat" data-v="+">+ New category</button>';
+  syncSegs();
+}
+const catOptions = (k) => Object.entries(EXCAT).concat(ownCats().map((c) => [c.id, c.name])).map(([v, n]) => '<option value="' + esc(v) + '"' + (v === k ? " selected" : "") + ">" + esc(n) + "</option>").join("") + '<option value="+">+ New category</option>';
+function catDlg(html, ready) {
+  const d = document.createElement("dialog"); d.id = "catDlg"; d.setAttribute("aria-labelledby", "catDlgH"); d.innerHTML = html;
+  document.body.appendChild(d); ready(d); d.showModal(); return d;
+}
+// Asks for a name. check(name) returns what's wrong with it, if anything.
+function askName(title, value, go, hint, check) {
+  return new Promise((done) => {
+    let out = null;
+    catDlg('<form><h2 id="catDlgH">' + esc(title) + '</h2><label for="catNm">Name</label><input id="catNm" maxlength="24" autocomplete="off" aria-describedby="catErr' + (hint ? " catHint" : "") + '" value="' + esc(value) + '"><p class="small warn" id="catErr" role="alert"></p>' + (hint ? '<p class="small mute" id="catHint">' + esc(hint) + "</p>" : "") + '<div class="act"><button type="submit" class="primary">' + esc(go) + '</button><button type="button" class="link">Cancel</button></div></form>', (d) => {
+      d.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); const n = $("#catNm").value.replace(/\s+/g, " ").trim(), bad = n ? check(n) : "Type a name, like Pets."; if (bad) { $("#catErr").textContent = bad; $("#catNm").focus(); return; } out = n; d.close(); });
+      $("#catNm").addEventListener("input", () => { $("#catErr").textContent = ""; });
+      d.querySelector(".link").addEventListener("click", () => d.close());
+      d.addEventListener("close", () => { d.remove(); done(out); });
+    });
+  });
+}
+// Returns the new category's key, or the existing one with that name
+async function newCat() {
+  const n = await askName("New category", "", "Add category", "This groups your spending. It doesn’t change what your cards earn.", (x) => (!catNamed(x) && ownCats().length >= 20 ? "You have 20 of your own, the most there can be. Remove one first." : ""));
+  if (!n) return null;
+  const old = catNamed(n); if (old) return old;
+  const c = { id: "my-" + uid(), name: n }; saveCats([...ownCats(), c]); return c.id;
+}
+// A menu with "+ New category": asks for the name, then picks it. Cancel puts the old choice back.
+async function catMenu(sel, was, set) { sel.value = was; const k = await newCat(); if (k) set(EXCAT[k] ? k : ownCat(k) ? k : exCatOf(k)); else sel.focus(); }
+function editCats() {
+  const rows = ownCats(); if (!rows.length) { const b = $("[data-exopen]"); if (b) b.focus(); return; }
+  catDlg('<h2 id="catDlgH">Your categories</h2><ul>' + rows.map((c) => "<li>" + catIcon(c.id, slotOf(c.id)) + "<span>" + esc(c.name) + '</span><button type="button" class="link" data-ren="' + esc(c.id) + '" aria-label="Rename ' + esc(c.name) + '">Rename</button><button type="button" class="link" data-rem="' + esc(c.id) + '" aria-label="Remove ' + esc(c.name) + '">Remove</button></li>').join("") + '</ul><div class="act"><button type="button" class="primary">Done</button></div>', (d) => {
+    let next = null;
+    d.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; next = b.dataset; d.close(); });
+    d.addEventListener("close", async () => {
+      d.remove(); const c = next && ownCat(next.ren || next.rem);
+      if (!c) { const b = $("[data-edcat]"); if (b) b.focus({ preventScroll: true }); return; }
+      if (next.ren) {
+        const n = await askName("Rename " + c.name, c.name, "Save name", "", (x) => { const k = catNamed(x); return k && k !== c.id ? "You already have a category called " + x + "." : ""; });
+        if (n) saveCats(ownCats().map((x) => (x.id === c.id ? { id: c.id, name: n } : x)));
+      } else {
+        const k = txs.filter((t) => t.own === c.id).length;
+        if (await sure("Remove " + c.name + "?", k ? (k === 1 ? "Its purchase stays" : "Its " + k + " purchases stay") + " in your log, under the category Moolah would have picked." : "It has no purchases.", "Remove category", true)) saveCats(ownCats().filter((x) => x.id !== c.id));
+      }
+      editCats();
+    });
+  });
 }
 
 const CATN = { dining: "Dining", hoteldining: "Hotel restaurant", supermarket: "Supermarket", shopping: "Shopping", travel: "Travel", tuition: "Tuition", bills: "Bills", tax: "Tax", other: "No category" };
@@ -2189,7 +2265,8 @@ const CATICON = {
   insurance: "M0 -8L7 -5.5V0Q7 5.5 0 8Q-7 5.5 -7 0V-5.5Z",
   other: "M-6 0V.1M0 0V.1M6 0V.1",
 };
-const catMark = (c) => '<circle r="13"/><path d="' + (CATICON[c] || CATICON.other) + '" transform="scale(.82)"/>';
+// Her own category shows its first letter
+const catMark = (c) => ownCat(c) ? '<circle r="13"/><text y="5.5">' + esc([...ownCat(c).name][0].toUpperCase()) + "</text>" : '<circle r="13"/><path d="' + (CATICON[c] || CATICON.other) + '" transform="scale(.82)"/>';
 const catIcon = (c, slot) => '<svg class="ic k' + slot + '" aria-hidden="true" viewBox="-18 -18 36 36"><rect x="-18" y="-18" width="36" height="36" rx="10" fill="var(--k)"/>' + catMark(c) + "</svg>";
 const BIRD = '<path d="M16 4 47 -15Q53 -17 53 -11L24 16Z" fill="#3a3440"/><path d="M-9 20V29M5 20V29" stroke="#3a3440" stroke-width="2.6" stroke-linecap="round"/><path d="M-27 1C-27 -17 -15 -26 -1 -26C14 -26 27 -16 27 1C27 16 15 23 0 23S-27 16 -27 1Z" fill="#fff"/><path d="M8 -5C20 -9 30 -2 31 9C21 14 9 10 8 -5Z" fill="#8d7f86"/><g fill="#2b2630"><circle cx="-15" cy="-6" r="2.7"/><circle cx="1" cy="-6" r="2.7"/><path d="M-10 -3.5H-4L-7 1Z"/></g>';
 const SPROUT = '<ellipse rx="25" ry="6.5" fill="#8a5f42"/><ellipse cy="-2" rx="19.5" ry="5" fill="#a3734f"/><g transform="scale(.95)"><path d="M0 -4V-20" stroke="#2f7a55" stroke-width="3" stroke-linecap="round"/><path d="M0 -17Q2 -29 15 -29Q14 -16 0 -17ZM0 -13Q-2 -23 -13 -23Q-12 -12 0 -13Z" fill="#4c9b6b"/></g>';
@@ -2562,7 +2639,7 @@ $("#ledger").addEventListener("change", (e) => {
   if (!isList() && v.startsWith("card:")) return logWith(v.slice(5));
   if (!isList()) { // cash, Octopus or a wallet: log it with the amount and date on screen
     const p = purchase(), x = exItems.find((i) => i.amount != null) || { desc: p.merchant || "Expense", category: exCatOf(p.category), src: $("#fText").value.trim() };
-    paidAfter(v); exLog([Object.assign({}, x, { amount: p.amount, date: p.date, payment: v, whose: whoseNow(p), fx: p.currency === "fx" && p.fxCurrency && fxInfo.amount ? { cur: p.fxCurrency, amt: fxInfo.amount } : null })]); return;
+    paidAfter(v); exLog([Object.assign({}, x, { own: p.own, amount: p.amount, date: p.date, payment: v, whose: whoseNow(p), fx: p.currency === "fx" && p.fxCurrency && fxInfo.amount ? { cur: p.fxCurrency, amt: fxInfo.amount } : null })]); return;
   }
   exLog(exItems.filter((x) => x.amount != null).map((x) => Object.assign({}, x, { payment: v === "best" ? "card:" + x.best : v })));
 });
@@ -3001,11 +3078,12 @@ function exRead() {
   const seen = {};
   exItems = r.items.map((it) => {
     const k = exKey(it), ed = exEdits[k] || {};
-    const cat = ed.category || (it.category === "other" && exAiCat[it.desc.toLowerCase()]) || it.category;
+    const cat = (!ownCat(ed.category) && ed.category) || (it.category === "other" && exAiCat[it.desc.toLowerCase()]) || it.category;
     const dup = exDupOf(it, it.date || r.date);
     const w0 = it.desc.toLowerCase() + "|" + it.raw + "|" + JSON.stringify(it.said || ""), wkey = w0 + "|" + (seen[w0] = (seen[w0] || 0) + 1);
     const top = SHARE && (ed.payment || it.payment || "").startsWith("card:") && TOPUPS.includes(window.QuickParse.quickParse(it.clean || "").payment);
-    return Object.assign(it, { wkey, top, whose: top ? whoseOf(it.amount) : picks[wkey] || whoseSaid(it.said, it.amount, it.fx && it.fx.amt, it.fx && it.fx.cur), key: k, category: cat, payment: ed.payment || it.payment, dup, on: ed.on !== undefined ? ed.on : !dup && it.amount != null });
+    const own = ed.category ? (ownCat(ed.category) ? ed.category : undefined) : ownFor("", window.QuickParse.quickParse(it.clean || it.desc));
+    return Object.assign(it, { own, wkey, top, whose: top ? whoseOf(it.amount) : picks[wkey] || whoseSaid(it.said, it.amount, it.fx && it.fx.amt, it.fx && it.fx.cur), key: k, category: cat, payment: ed.payment || it.payment, dup, on: ed.on !== undefined ? ed.on : !dup && it.amount != null });
   });
   exRenderPreview();
   clearTimeout(exAiT); if (exSaid) exAiT = setTimeout(exAskClaude, 700);
@@ -3015,14 +3093,13 @@ function exRenderPreview() {
   $("#exWhen").hidden = !exSaid || !exItems.some((x) => x.amount != null);
   if (!exSaid) { box.innerHTML = ""; return; }
   if (!exItems.some((x) => x.amount != null)) { box.innerHTML = '<p class="small mute">Add the amount to log it.</p>'; return; }
-  const catOpts = (c) => Object.entries(EXCAT).map(([k, v]) => '<option value="' + k + '"' + (k === c ? " selected" : "") + ">" + esc(v) + "</option>").join("");
   const payOpts = (p) => (p ? "" : '<option value="" selected>Paid with?</option>') + exPayList(p).map(([k, v]) => '<option value="' + k + '"' + (k === p ? " selected" : "") + ">" + esc(v) + "</option>").join("");
   const on = exItems.filter((x) => x.on && x.amount != null);
   const tot = on.reduce((s, x) => s + x.amount, 0);
   box.innerHTML = (exDate !== today() && !exItems.some((x) => x.date) ? '<p class="small mute exday">For ' + esc(exNiceDate(exDate)) + "</p>" : "") + exItems.map((x, i) => x.amount == null ? "" :
     '<div class="exrow' + (x.on || x.amount == null ? "" : " off") + '">' + (x.amount == null ? '<span class="exck" style="width:20px"></span>' : '<label class="exck"><input type="checkbox" data-i="' + i + '" data-f="on"' + (x.on ? " checked" : "") + ' aria-label="Include ' + esc(x.desc) + '"></label>') +
     '<div class="exd"><div class="exn">' + esc(x.desc) + (x.date && x.date !== today() ? ' <span class="small mute">· ' + esc(exNiceDate(x.date)) + "</span>" : "") + "</div>" +
-    '<div class="exmeta"><select data-i="' + i + '" data-f="category" aria-label="Category">' + catOpts(x.category) + '</select><select data-i="' + i + '" data-f="payment" aria-label="Paid with"' + (x.payment ? "" : ' class="ask"') + ">" + payOpts(x.payment) + "</select>" + (SHARE ? shareLine(x.whose, x.amount) : "") + "</div>" +
+    '<div class="exmeta"><select data-i="' + i + '" data-f="category" aria-label="Category">' + catOptions(catOf(x)) + '</select><select data-i="' + i + '" data-f="payment" aria-label="Paid with"' + (x.payment ? "" : ' class="ask"') + ">" + payOpts(x.payment) + "</select>" + (SHARE ? shareLine(x.whose, x.amount) : "") + "</div>" +
     (x.dup ? '<div class="small warn">Already logged: ' + esc(x.dup.merchant || x.dup.note || "an entry") + " · " + esc(money(x.dup.amount)) + " · " + esc(exPayLabel(x.dup)) + " on " + esc(exNiceDate(x.dup.date)) + ". Tick to log it again.</div>" : "") +
     (x.amount == null ? '<div class="small mute">Now add the amount, e.g. “' + esc(x.desc.toLowerCase()) + ' 50”</div>' : "") +
     '</div><div class="exa num">' + (x.amount == null ? "—" : esc(exAmtTxt(x))) + "</div></div>").join("");
@@ -3046,6 +3123,11 @@ $("#exPreview").addEventListener("change", (e) => {
   const el = e.target.closest("[data-i]"); if (!el) return;
   const x = exItems[+el.dataset.i]; if (!x) return;
   const f = el.dataset.f;
+  if (f === "category") {
+    const set = (k) => { (exEdits[x.key] = exEdits[x.key] || {}).category = k; const q = window.QuickParse.quickParse(x.clean || x.desc); if (q.merchantGuess && q.merchant) rememberOwn(q.merchant, ownCat(k) && k); exRead(); };
+    if (el.value === "+") catMenu(el, catOf(x), set); else set(el.value);
+    return;
+  }
   { const ed = exEdits[x.key] = exEdits[x.key] || {}; ed[f] = el.type === "checkbox" ? el.checked : el.value; }
   exRead();
 });
@@ -3063,7 +3145,7 @@ async function exLog(go) {
   if (bad) { shareErr((go.length > 1 ? bad.desc + ": " : "") + whoseRead(bad.whose, bad.amount).err); return; }
   const now = new Date().toISOString(), ids = [], list = [], when = exDate;
   for (const x of go) {
-    const t = { id: uid(), date: x.date || when, amount: x.amount, share: whoseRead(x.whose, x.amount).share, currency: "hkd", region: "hk", channel: "instore", category: x.category, merchant: x.desc.slice(0, 80), payment: x.payment.startsWith("card:") ? "card" : x.payment, card: x.payment.startsWith("card:") ? x.payment.slice(5) : undefined, source: "chat", note: x.src.slice(0, 120), logged: now };
+    const t = { id: uid(), date: x.date || when, amount: x.amount, share: whoseRead(x.whose, x.amount).share, currency: "hkd", region: "hk", channel: "instore", category: x.category, own: x.own, merchant: x.desc.slice(0, 80), payment: x.payment.startsWith("card:") ? "card" : x.payment, card: x.payment.startsWith("card:") ? x.payment.slice(5) : undefined, source: "chat", note: x.src.slice(0, 120), logged: now };
     if (x.fx) Object.assign(t, { currency: "fx", region: "overseas", fxCurrency: x.fx.cur, fxAmount: x.fx.amt });
     // A card purchase: read online / overseas / top-up the way the comparison does, so caps and offers count it right
     if (t.card) {
@@ -3101,22 +3183,27 @@ function exEditForm(t) {
   return '<div class="exitem exedit" data-id="' + esc(t.id) + '"><label>Name<input id="exeN" value="' + esc(t.merchant || t.note || "") + '"></label>' +
     '<label>Amount (HK$)<input id="exeA" class="num" inputmode="decimal" value="' + esc(t.amount ?? "") + '"></label>' +
     '<label>Date<input id="exeD" type="date" max="' + today() + '" value="' + esc(t.date || today()) + '"></label>' +
-    '<label>Paid with<select id="exeP">' + opts + "</select></label><label>Category<select id=\"exeC\">" + Object.entries(EXCAT).map(([k, v]) => '<option value="' + k + '"' + (k === exCatOf(t.category) ? " selected" : "") + ">" + esc(v) + "</option>").join("") + "</select></label>" +
+    '<label>Paid with<select id="exeP">' + opts + "</select></label><label>Category<select id=\"exeC\">" + catOptions(catOf(t)) + "</select></label>" +
     (SHARE && !exIsTopup(t) ? shareHtml("exeH") : "") + '<p class="small warn" id="exeErr" role="alert"></p>' +
     '<div class="exebtn"><button type="button" class="primary" data-exsave="' + esc(t.id) + '">Save</button><button type="button" class="link" data-excancel="1">Cancel</button><button type="button" class="link del" data-exdel="' + esc(t.id) + '">Delete</button></div></div>';
 }
 // The month by category, as a wheel: the six biggest, the rest together. A category keeps its colour whatever its size.
 const EXSLOT = { dining: 1, entertainment: 2, personal: 2, shopping: 3, transport: 4, tuition: 4, health: 5, bills: 6, tax: 6, supermarket: 7, travel: 8, insurance: 8 };
+// Her own categories take colours in turn, in the order she made them
+const slotOf = (c) => { const i = ownCats().findIndex((x) => x.id === c); return i < 0 ? EXSLOT[c] : [5, 2, 8, 4, 6, 3, 7, 1][i % 8]; };
 let exPick = null, exRest = []; // exRest: the categories folded into "Everything else"
 function exWheel(cats, total, spend) {
   if (!cats.length || !(total > 0)) { if (exPick !== "others") exPick = null; return total === 0 && spend.some(theirs) ? '<p class="mute">None of this month’s spending is yours so far.</p>' : '<p class="mute">Nothing logged this month yet.</p>'; }
-  const top = cats.filter(([c]) => EXSLOT[c]).slice(0, cats.length > 6 ? 5 : 6);
+  const top = cats.filter(([c]) => slotOf(c)).slice(0, cats.length > 6 ? 5 : 6);
   const rest = cats.filter((x) => !top.includes(x)), restV = rest.reduce((s, [, v]) => s + v, 0);
   exRest = rest.map(([c]) => c);
   // Slices go round in colour order, so neighbours are easy to tell apart; the names beside them go by size. Two that share a colour: the smaller turns grey.
   const used = new Set();
-  const parts = top.map(([c, v]) => { const n = EXSLOT[c], o = used.has(n) ? 9 : n; used.add(n); return { k: c, n: o, name: EXCAT[c], icon: c, v }; }).sort((a, b) => a.n - b.n);
-  if (restV) parts.push({ k: "rest", n: 0, name: rest.length === 1 ? EXCAT[rest[0][0]] : "Everything else", icon: rest.length === 1 ? rest[0][0] : "other", v: restV });
+  // Her own categories give way to Moolah's: if the colour is taken, they use one that's free.
+  const built = new Set(top.map(([c]) => EXSLOT[c]));
+  const slot = (c) => { let n = slotOf(c); if (!EXSLOT[c] && (built.has(n) || used.has(n))) n = [5, 2, 8, 4, 6, 3, 7, 1].find((x) => !built.has(x) && !used.has(x)) || 9; const o = used.has(n) ? 9 : n; used.add(n); return o; };
+  const parts = top.map(([c, v]) => ({ k: c, n: slot(c), name: catName(c), icon: c, v })).sort((a, b) => a.n - b.n);
+  if (restV) parts.push({ k: "rest", n: 0, name: rest.length === 1 ? catName(rest[0][0]) : "Everything else", icon: rest.length === 1 ? rest[0][0] : "other", v: restV });
   const pct = (v) => { const x = v / total * 100; return x < 1 ? "<1%" : Math.round(x) + "%"; };
   const m0 = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
   const R = 86, C = 2 * Math.PI * R, gap = parts.length > 1 ? 2.5 : 0; let at0 = 0;
@@ -3126,14 +3213,14 @@ function exWheel(cats, total, spend) {
   const icons = parts.filter((x) => x.v / total >= 0.07).map((x) => { const px = 108 + R * Math.cos(x.mid), py = 108 + R * Math.sin(x.mid); return '<g class="ic k' + x.n + '" transform="translate(' + px.toFixed(1) + "," + py.toFixed(1) + ')">' + catMark(x.icon) + "</g>"; }).join("");
   const on = parts.find((x) => x.k === exPick);
   const svg = '<div class="wheel' + (on ? " on" : "") + '"><svg viewBox="0 0 216 216" role="img" aria-label="Spending by category: ' + esc(parts.map((x) => x.name + " " + pct(x.v)).join(", ")) + '">' + arcs + icons + (on ? '<text class="c2" x="108" y="115">' + pct(on.v) + "</text>" : "") + "</svg></div>";
-  return svg + parts.sort((a, b) => (a.k === "rest") - (b.k === "rest") || b.v - a.v).map((x) => '<div class="cat"><button type="button" class="fold" data-pick="' + x.k + '" aria-expanded="' + (x === on) + '">' + catIcon(x.icon, x.n) + "<span>" + esc(x.name) + '</span><span class="num">' + m0(x.v) + "</span></button>" + (x === on ? exLogList(spend.filter((t) => (x.k === "rest" ? exRest : [x.k]).includes(exCatOf(t.category))), x.k === "rest" && rest.length > 1) : "") + "</div>").join("");
+  return svg + parts.sort((a, b) => (a.k === "rest") - (b.k === "rest") || b.v - a.v).map((x) => '<div class="cat"><button type="button" class="fold" data-pick="' + x.k + '" aria-expanded="' + (x === on) + '">' + catIcon(x.icon, x.n) + "<span>" + esc(x.name) + '</span><span class="num">' + m0(x.v) + "</span></button>" + (x === on ? exLogList(spend.filter((t) => (x.k === "rest" ? exRest : [x.k]).includes(catOf(t))), x.k === "rest" && rest.length > 1) : "") + "</div>").join("");
 }
 // One category's expenses, newest first: ten, then the rest on request. Tap one to change or delete it.
 let exOpen = false, exAll = false;
 function exLogList(list, withCat) {
   list.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.logged || "").localeCompare(a.logged || ""));
   const cut = exAll ? list : list.slice(0, 10), day = (d) => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
-  return '<ul class="log">' + cut.map((t) => "<li>" + (t.id === exEditing ? exEditForm(t) : '<button type="button" class="ent" data-exedit="' + esc(t.id) + '" title="Change or delete"><span>' + esc(t.merchant || t.note || "Expense") + '<span class="small mute">' + esc(day(t.date) + ", " + exPayLabel(t) + (withCat ? ", " + EXCAT[exCatOf(t.category)] : "")) + (theirs(t) ? "<br>" + esc((exPick === "others" ? "Your share " + money(mine(t)) : "Your share") + " of " + money(t.amount)) : "") + '</span></span><span class="num">' + money(exPick === "others" ? theirs(t) : mine(t)) + "</span></button>") + "</li>").join("") +
+  return '<ul class="log">' + cut.map((t) => "<li>" + (t.id === exEditing ? exEditForm(t) : '<button type="button" class="ent" data-exedit="' + esc(t.id) + '" title="Change or delete"><span>' + esc(t.merchant || t.note || "Expense") + '<span class="small mute">' + esc(day(t.date) + ", " + exPayLabel(t) + (withCat ? ", " + catName(catOf(t)) : "")) + (theirs(t) ? "<br>" + esc((exPick === "others" ? "Your share " + money(mine(t)) : "Your share") + " of " + money(t.amount)) : "") + '</span></span><span class="num">' + money(exPick === "others" ? theirs(t) : mine(t)) + "</span></button>") + "</li>").join("") +
     (list.length > cut.length ? '<li><button type="button" class="all" data-exall="1">Show all ' + list.length + "</button></li>" : "") + "</ul>";
 }
 function renderExpenses() {
@@ -3149,13 +3236,13 @@ function renderExpenses() {
   if (open) {
     const sum = (key) => { const o = {}; for (const t of spend) { const k = key(t); o[k] = (o[k] || 0) + mine(t); } return Object.entries(o).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]); };
     const byPay = sum((t) => t.card ? cardName(t.card) : EXPAY[t.payment] || "Cash");
-    html += exWheel(sum((t) => exCatOf(t.category)), total, spend) +
+    html += exWheel(sum(catOf), total, spend) +
       // paid on her cards for other people: outside the total, but each one can still be opened and changed
       (shared.length ? '<div class="cat others"><button type="button" class="fold" data-pick="others" aria-expanded="' + (exPick === "others") + '"><span>Paid for others<span class="small mute">Not in your spending. Card rewards still count it.</span></span><span class="num">HK$' + Math.round(shared.reduce((s, t) => s + theirs(t), 0)).toLocaleString("en-HK") + "</span></button>" + (exPick === "others" ? exLogList(shared, true) : "") + "</div>" : "") +
       '<div class="exfoot">' +
       (byPay.length ? "<h3>" + (shared.length ? "Your spending by card or wallet" : "Paid with") + "</h3>" + '<ul class="paidby">' + byPay.map(([k, v]) => "<li><span>" + esc(k) + '</span><span class="num">' + "HK$" + Math.round(v).toLocaleString("en-HK") + "</span></li>").join("") + "</ul>" : "") +
       (tops.length ? '<p class="small mute">Not counted: ' + tops.length + " Octopus / e-wallet top-up" + (tops.length === 1 ? "" : "s") + " by card (" + money(tops.reduce((s, t) => s + (t.amount || 0), 0)) + "). The spending from them is logged on its own.</p>" : "") +
-      '<div><button type="button" class="link" data-mo="-1">‹ ' + esc(name(-1)) + "</button>" + (exMonth < now ? '<button type="button" class="link" data-mo="1">' + esc(name(1)) + " ›</button>" : "") + "</div></div>";
+      '<div><button type="button" class="link" data-mo="-1">‹ ' + esc(name(-1)) + "</button>" + (exMonth < now ? '<button type="button" class="link" data-mo="1">' + esc(name(1)) + " ›</button>" : "") + "</div>" + (ownCats().length ? '<button type="button" class="link edcat" data-edcat="1">Edit categories</button>' : "") + "</div>";
   }
   // An open form keeps what was typed in it when the log is drawn again (another device saved something) or is put away for a moment
   exForm = box.querySelector(".exedit") || exForm; if (exForm && exForm.dataset.id !== exEditing) exForm = null;
@@ -3185,6 +3272,7 @@ $("#exMonthBox").addEventListener("click", (e) => {
   if (pk) { const k = pk.dataset.pick; exPick = exPick === k ? null : k; exAll = false; exEditing = null; renderExpenses(); const n = $('#exMonthBox button[data-pick="' + k + '"]'); if (n) { n.focus({ preventScroll: true }); const p = $(".panel"); if (exPick) p.scrollTop = n.offsetTop - p.offsetTop - 60; } return; }
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.exopen) { exOpen = !exOpen; exPick = exEditing = null; exAll = false; renderExpenses(); const n = $("[data-exopen]"); n.focus({ preventScroll: true }); scrollTo(0, 0); }
+  else if (b.dataset.edcat) editCats();
   else if (b.dataset.exall) { exAll = true; const i = document.querySelectorAll(".log .ent").length; renderExpenses(); const n = document.querySelectorAll(".log .ent")[i]; if (n) n.focus({ preventScroll: true }); }
   else if (b.dataset.mo) { exPick = exEditing = null; exAll = false; const [y, m] = exMonth.split("-").map(Number); const d = new Date(y, m - 1 + Number(b.dataset.mo), 1); exMonth = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); renderExpenses(); }
   else if (b.dataset.exdel) { const t = txs.find((x) => x.id === b.dataset.exdel), at = [exMonth, exPick]; exEditing = null; delTx(b.dataset.exdel); if (t) exToast("Deleted", t, () => { [exMonth, exPick] = at; addTx(t); }); }
@@ -3199,10 +3287,11 @@ $("#exMonthBox").addEventListener("click", (e) => {
     const own = $("#exeH") ? whoseRead(exeW, amt) : { share: t.share };
     if (own.err) { $("#exeH").focus(); exePaint(true); return; }
     const u = Object.assign({}, t, { share: own.share, merchant: $("#exeN").value.trim().slice(0, 80) || t.merchant, amount: amt, date, edited: new Date().toISOString() });
-    if ($("#exeC").value !== exCatOf(t.category)) u.category = $("#exeC").value;
+    const c = $("#exeC").value;
+    if (c !== catOf(t)) { u.own = ownCat(c) ? c : undefined; if (!u.own && c !== exCatOf(t.category)) u.category = c; const q = window.QuickParse.quickParse(t.merchant || ""); if (q.merchantGuess && q.merchant) rememberOwn(q.merchant, u.own); }
     if (pay.startsWith("card:")) { u.card = pay.slice(5); if (!t.card) u.payment = "card"; } else { u.card = undefined; u.payment = pay; }
     if (u.amount !== t.amount && u.currency === "fx") { u.fxAmount = undefined; u.approx = undefined; } // the HK$ figure she typed is the real one
-    const same = ["merchant", "amount", "date", "category", "card", "payment", "share"].every((k) => u[k] === t[k]);
+    const same = ["merchant", "amount", "date", "category", "own", "card", "payment", "share"].every((k) => u[k] === t[k]);
     exEditing = null; if (same) { renderExpenses(); return; }
     const at = [exMonth, exPick]; exMonth = date.slice(0, 7); addTx(u);
     exToast("Changed", u, () => { [exMonth, exPick] = at; addTx(Object.assign({}, t, { edited: new Date().toISOString() })); });
@@ -3210,7 +3299,7 @@ $("#exMonthBox").addEventListener("click", (e) => {
 });
 const exePaint = (said) => { const t = $("#exeH") && txs.find((x) => x.id === exEditing); if (t) sharePaint($("#exMonthBox .shbox"), exeW, exeAmt(t) || 0, said, $("#exeP").value.startsWith("card:")); };
 $("#exMonthBox").addEventListener("input", (e) => { if (e.target.id === "exeH") exeW = shareTyped(e.target); else if (e.target.id !== "exeA") return; exePaint(); });
-$("#exMonthBox").addEventListener("change", (e) => { if (e.target.id === "exeP") exePaint(); });
+$("#exMonthBox").addEventListener("change", (e) => { if (e.target.id === "exeP") exePaint(); else if (e.target.id === "exeC") { const el = e.target; if (el.value !== "+") el.dataset.was = el.value; else catMenu(el, el.dataset.was || catOf(txs.find((t) => t.id === exEditing) || {}), (k) => { const now = $("#exeC"); if (!now) return; now.innerHTML = catOptions(k); now.dataset.was = k; now.focus(); }); } });
 $("#exMonthBox").addEventListener("focusout", (e) => { if (e.target.id === "exeH") setTimeout(exePaint, 0); });
 $("#exMonthBox").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest(".exedit") && e.target.tagName === "INPUT") { e.preventDefault(); const s = $("[data-exsave]"); if (s) s.click(); } else if (e.key === "Escape" && exEditing) { exEditing = null; renderExpenses(); } else if (e.key === "Escape" && exOpen) exClose(); });
 
@@ -3249,7 +3338,7 @@ async function delTx(id) {
   if (!db) { exReady = true; render(); clearTimeout(timer); $("#saveState").textContent = "Saving is unavailable here."; saveErr("You may be signed out, so what you log won’t be saved. Sign in, then open this again."); return; }
   let gotProfile = false, gotTx = false;
   const done = () => { if (gotProfile && gotTx) { clearTimeout(timer); saveErr(""); $("#saveState").textContent = txs.length + (txs.length === 1 ? " purchase" : " purchases") + " logged. " + (window.CR_SAVED_TEXT || "Saved privately to this page."); } };
-  db.doc("me/profile").onSnapshot((s) => { if (s.exists) { profile = toProfile(s.data()); } gotProfile = true; renderWallet(); render(); done(); }, (e) => { saveErr("Couldn’t load your settings. Check your internet and open the app again."); });
+  db.doc("me/profile").onSnapshot((s) => { if (s.exists) { profile = toProfile(s.data()); drawOwnChips(); } gotProfile = true; renderWallet(); render(); done(); }, (e) => { saveErr("Couldn’t load your settings. Check your internet and open the app again."); });
   db.doc("me/merchants").onSnapshot((s) => { if (s.exists && s.data().cats) mcat = Object.assign({}, s.data().cats, mcat); }, () => {});
   db.collection("me/profile/recon").onSnapshot((s) => { recons = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); renderRecons(); }, () => {});
   db.collection("me/profile/tx").onSnapshot((s) => { txs = s.docs.map((d) => Object.assign({}, d.data(), { id: d.id })); gotTx = exReady = true; render(); done(); }, (e) => { saveErr("Couldn’t load your purchases. Check your internet and open the app again."); });
@@ -3285,8 +3374,9 @@ $("#bkFile").addEventListener("change", async (e) => {
     const have = new Set(txs.map((t) => t.id));
     const add = (b.tx || []).filter((t) => t.id && !have.has(t.id));
     if (!(await sure("Import this backup?", "It " + (add.length ? "adds " + add.length + (add.length === 1 ? " new purchase" : " new purchases") + " and " : "") + "replaces your cards, settings and offers.", "Import backup"))) { e.target.value = ""; return; }
-    profile = toProfile(b.profile);
-    await saveProfile();
+    const had = ownCats(); profile = toProfile(b.profile);
+    const more = had.filter((c) => !ownCat(c.id)); if (more.length) profile.settings.cats = [...ownCats(), ...more]; // purchases already here may use them
+    drawOwnChips(); await saveProfile();
     for (const t of add) await addTx(Object.assign({}, t));
     const rhave = new Set(recons.map((r) => r.id));
     for (const r of (b.recon || []).filter((r) => r.id && !rhave.has(r.id))) { recons.push(r); if (db) try { await db.doc("me/profile/recon/" + r.id).set(r); } catch (_) {} }
@@ -3417,7 +3507,7 @@ $("#stmtFile").addEventListener("change", async (e) => {
       $("#impGo").addEventListener("click", async () => {
         const c = $("#impCard").value;
         const m = matchAll(c);
-        for (let i = 0; i < pending.length; i++) { const t = pending[i]; if (alreadyIn(t, c)) continue; await addTx(Object.assign({}, t, { id: m[i] ? m[i].id : undefined, share: m[i] ? m[i].share : undefined, card: c, source: "statement", logged: new Date().toISOString() })); }
+        for (let i = 0; i < pending.length; i++) { const t = pending[i]; if (alreadyIn(t, c)) continue; await addTx(Object.assign({}, t, { id: m[i] ? m[i].id : undefined, share: m[i] ? m[i].share : undefined, own: m[i] ? m[i].own : undefined, card: c, source: "statement", logged: new Date().toISOString() })); }
         const per = r.period && r.period.from && r.period.to ? { from: String(r.period.from).slice(0, 10), to: String(r.period.to).slice(0, 10) } : { from: pending.map((t) => t.date).sort()[0], to: pending.map((t) => t.date).sort().slice(-1)[0] };
         const n = pending.length; pending = [];
         showRecon(box, c, per, r.rewards || null, n);
@@ -3436,7 +3526,7 @@ function route() {
   if (t === "pay") $("#fText").focus({ preventScroll: true });
 }
 addEventListener("hashchange", route);
-syncSegs(); renderWallet(); render(); renderRecons(); route();
+drawOwnChips(); renderWallet(); render(); renderRecons(); route();
 }
 </script>
 </body>

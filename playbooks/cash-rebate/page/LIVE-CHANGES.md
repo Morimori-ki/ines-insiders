@@ -2,6 +2,10 @@
 
 `page/dist/index.html` is a copy of the live Moolah page (called Ines finance until 27 Dec 2026) (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685859-06c2` on 19 Dec 2026, and to `1797742008-d71c` on 20 Dec 2026 for the cha chaan teng restyle and its UX review fixes; `1798032541-19b0` on 23 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
+## 2 Jan 2027: your own categories
+
+"+ New category" in Edit details and both category menus; "Edit categories" at the foot of the month. Edit details also lists Transport, Fun, Health and Personal care. Saved as `own` on a purchase and `settings.cats`; cards ignore both. Not yet on the Claude page: publish after the pull request merges.
+
 ## 27 Dec 2026: Offers with a tracker, and clearer words
 
 Each offer is one row that opens on tap. Registered offers show what's left to spend, by when, what it gets, and a bar. Words were reviewed across the page, and browser pop-ups were replaced with the page's own. Not yet on the Claude page: publish after the pull request merges.
