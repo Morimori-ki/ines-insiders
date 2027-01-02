@@ -4,7 +4,7 @@
 
 ## 2 Jan 2027: trips
 
-By month and By trip views in the spending panel, a Trip menu while logging, in Edit details and in a logged entry's form. Not yet on the Claude page: publish after the pull request merges.
+A Category / Card / Trip switch in the spending panel (Card replaces Paid with), a Trip menu while logging, in Edit details and in a logged entry's form. Not yet on the Claude page: publish after the pull request merges.
 
 ## 2 Jan 2027: your own categories
 
