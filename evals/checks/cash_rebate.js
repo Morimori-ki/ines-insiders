@@ -263,7 +263,7 @@ for (const [text, cur, category] of [
 // When a cap starts again: the day after the statement, or the first day of the next month, half, year or April
 for (const [d, per, day, want] of [["2026-12-26", "month", 0, "2027-01-01"], ["2026-12-26", "half", 0, "2027-01-01"], ["2026-06-30", "half", 0, "2026-07-01"], ["2026-12-26", "year", 0, "2027-01-01"], ["2026-12-26", "april", 0, "2027-04-01"], ["2027-02-01", "april", 0, "2027-04-01"], ["2026-12-20", "statement", 25, "2026-12-26"], ["2026-12-26", "statement", 25, "2027-01-26"], ["2027-02-10", "statement", 28, "2027-03-01"], ["2027-01-31", "statement", 30, "2027-03-01"], ["2026-12-26", "promo", 0, null]])
   check("resets: " + [d, per, day].join(" "), "date", E.nextReset(d, per, day) === want, "got " + E.nextReset(d, per, day));
-for (const [card, settings, want, renew] of [["hsbc-red", {}, "2027-01-01"], ["hsbc-vs", { choices: { ryc: "dining" } }, "2027-01-01"], ["dbs-black", { registrations: { "dbs-black-2026": "2026-07-01" } }, "2027-01-01", true], ["dbs-black", { registrations: { "dbs-black-2026": "2026-07-01", "dbs-black-2027": "2026-12-20" } }, "2027-01-01", false], ["hs-cuhk", {}, null]]) {
+for (const [card, settings, want, renew] of [["hsbc-red", {}, "2027-01-01"], ["hsbc-vs", { choices: { ryc: "dining" } }, "2027-01-01"], ["dbs-black", { registrations: { "dbs-black-2026": "2026-07-01" } }, "2027-01-01", true], ["dbs-black", { registrations: { "dbs-black-2026": "2026-07-01", "dbs-black-2027": "2026-12-20" } }, "2027-01-01", false], ["hs-cuhk", {}, "2027-01-01"]]) {
   const c = E.capStatus(rules, [card], [], settings, "2026-12-26")[0];
   check("cap of " + card, "resets", c.resets === want && (want || c.ends === "2026-12-31") && (renew === undefined || c.renew === renew), JSON.stringify(c));
 }

@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-27e",
-  "verifiedOn": "2026-12-27",
+  "version": "2027-01-02",
+  "verifiedOn": "2027-01-02",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
     "Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.",
@@ -2323,6 +2323,59 @@
           "You get the extra miles once."
         ]
       }
+    },
+    {
+      "id": "sc-cathay-cx-2027",
+      "bank": "Standard Chartered",
+      "title": "Standard Chartered Cathay × Cathay and HK Express: 2,667 extra miles",
+      "cards": [
+        "sc-cathay"
+      ],
+      "period": {
+        "from": "2027-01-01",
+        "to": "2027-06-30"
+      },
+      "register": {
+        "required": false,
+        "note": "Cathay's page doesn't mention registration."
+      },
+      "requirements": [],
+      "credit": "Spend HK$8,000 with Cathay and HK Express in 1 Jan–31 Mar or 1 Apr–30 Jun 2027: 2,667 extra miles, 4,000 in all (HK$2 = 1 mile). Once across both phases.",
+      "sources": [
+        "https://av.sc.com/hk/content/docs/hk-cxuo-bonus-miles-tnc.pdf",
+        "https://www.cathaypacific.com/content/cx/en_HK/offers/current/CX_UO.html",
+        "https://www.sc.com/hk/credit-cards/asiamiles/",
+        "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
+      ],
+      "flags": [
+        {
+          "who": "tip",
+          "text": "Standard Chartered terms hk-cxuo-bonus-miles-tnc (01/2027), per Gemini's reading of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment posted from Agnes's account); not yet read by Claude, whose fetcher is blocked. Spending posts by 15 Apr (phase 1) or 15 Jul (phase 2)."
+        }
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2027-01-02"
+      },
+      "page": {
+        "name": "Cathay and HK Express 2027",
+        "get": "2,667 extra miles once you spend HK$8,000 with them by 30 Jun 2027",
+        "notes": [
+          "You get the extra miles once."
+        ]
+      },
+      "phases": [
+        {
+          "id": "p1",
+          "from": "2027-01-01",
+          "to": "2027-03-31"
+        },
+        {
+          "id": "p2",
+          "from": "2027-04-01",
+          "to": "2027-06-30"
+        }
+      ]
     },
     {
       "id": "sc-hotels-2027",
