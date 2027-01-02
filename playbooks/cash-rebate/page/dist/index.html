@@ -100,8 +100,7 @@ details.other{border-bottom:1px solid var(--line)}details.other>summary{cursor:p
 <section class="view" id="v-pay" data-view="pay"><div class="col">
   <form id="askForm" autocomplete="off" role="search">
     <label for="fText" class="ql">What are you paying for?</label>
-    <div class="say"><input id="fText" enterkeyhint="go"><button type="button" id="micBtn" aria-label="Say a purchase" title="Say a purchase" hidden><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button><button type="submit" id="parseBtn" title="Have Claude double-check">Check</button></div>
-    <p class="small mute" id="micMsg" role="status"></p>
+    <div class="say"><input id="fText" enterkeyhint="go"><button type="submit" id="parseBtn" title="Have Claude double-check">Check</button></div>
     <p class="small mute" id="howTo">Try “dinner 300”. Already paid? “dinner 300 cash”.</p>
     <div class="sum" id="sum" aria-live="polite"></div>
     <p class="small mute" id="parseMsg" role="status"></p>
@@ -557,8 +556,6 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
 /* a trip: a row under the month's categories, and its own screen with a way back */
 .panel div.fold.top::after{display:none}.panel div.fold.top>.num,.panel div.fold.top>.mute{flex:none;padding-right:26px}.panel .back{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:52px;padding:0;font-weight:700;font-size:inherit;text-align:left}.back::before{content:"";flex:none;width:9px;height:9px;margin-left:4px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg)}.back>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.back .small{display:block;font-weight:500;white-space:normal}
 .mtrips{border-top:1px solid var(--line);padding:4px 0 10px}.mtrips .per+.per{border-top:1px solid var(--line);border-radius:0}.panel .per{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:4px 0;text-align:left;font-size:16px;font-weight:500}.per>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}.per .small{display:block;font-weight:500}.per .num{font-weight:700}.per::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 0 0;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg)}
-/* voice: a quiet mic inside the box; filled while it listens */
-.say #micBtn{flex:none;display:flex;align-items:center;justify-content:center;width:50px;min-height:50px;padding:0;border:0;background:none;color:var(--ink);letter-spacing:0}.say #micBtn[hidden]{display:none}.say #micBtn:hover{background:none;opacity:1}.say #micBtn.on,.say #micBtn.on:hover{background:var(--blue);color:var(--bg)}#micMsg{margin:6px 0 0;font-size:14px}#micMsg:empty{display:none}#micMsg:not(:empty)~#howTo{display:none}#micMsg.warn{color:var(--ink);font-weight:600}
 #catDlg .days{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:0 14px;margin-top:10px}#catDlg .act{flex-wrap:wrap}#catDlg .act button{white-space:nowrap}#catDlg .act .del{margin-left:auto;color:var(--red)}
 .hk{position:relative;display:block}.hk>span{position:absolute;left:12px;top:0;line-height:48px;color:var(--mute);font-size:16px}.regform .hk input{padding-left:50px}.regform #rg-err:empty{display:none}.regform .ownbtn{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}.regform .ownbtn .primary{padding:0 28px}.regform .link{margin:0}
 .pbar{height:12px;border-radius:6px;background:var(--card);box-shadow:0 0 0 1px var(--edge);margin:8px 1px 6px!important}.pbar i{border-radius:6px;background:light-dark(#2f7a55,#5bbd86)!important}
@@ -1849,23 +1846,6 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
   // What to save for a picked trip ("" = no trip): nothing when the date already says it, so changing the trip's days still works.
   const tripSaid = (id, date, trips) => { const on = tripOn(date, trips); return id === (on ? on.id : "") ? undefined : id || "none"; };
 
-  // "taiwan trip 300 twd", "flight 2140 trip to Japan", "台灣旅行 晚餐 300": the trip said in the text. A trip that is on, coming up or ended in the
-  // last 30 days; of two with one name, the nearest. Gives back { phrase, id } or, if there is no such trip yet, { phrase, name }.
-  const NOT_TRIP = /^(?:my|our|the|a|an|this|that|last|next|business|work|day|round|school|field|road|boat|ski|weekend|family|hk|one|two|return|for|on|in|from|with|and)$/i;
-  function tripNamed(text, trips, date) {
-    const t = String(text || ""), E = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"), days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
-    const far = (x) => (date < x.from ? days(date, x.from) : date > x.to ? days(x.to, date) : 0);
-    const near = (trips || []).filter((x) => days(x.to, date) <= 30).sort((a, b) => b.name.length - a.name.length || far(a) - far(b) || b.from.localeCompare(a.from));
-    for (const x of near) {
-      const n = E(x.name.replace(/\s+trip$/i, "")), m = t.match(new RegExp("(?<![\\p{L}\\d])(?:" + n + "\\s*(?:trip(?![\\p{L}.])|旅行|之旅)|trip\\s+to\\s+" + n + "(?![\\p{L}\\d]))", "iu"));
-      if (m) return { phrase: m[0], id: x.id };
-    }
-    const m = t.match(/(?<![\p{L}\d.])([a-z][a-z'-]+)\s+trip(?![\p{L}.])/iu) || t.match(/(?<![\p{L}\d])trip\s+to\s+([a-z][a-z'-]+)/iu) || t.match(/([\u4e00-\u9fff]{2,3}?)(?:旅行|之旅)/);
-    return m && !NOT_TRIP.test(m[1]) ? { phrase: m[0], name: m[1][0].toUpperCase() + m[1].slice(1) } : null;
-  }
-  // The name of a purchase without the trip said beside it ("Taiwan trip eslite": eslite). A name that is only the trip stays.
-  const tripLess = (name, said) => { const s = String(name || ""), i = said ? s.toLowerCase().indexOf(said.phrase.toLowerCase()) : -1; if (i < 0) return s; const r = (s.slice(0, i) + " " + s.slice(i + said.phrase.length)).replace(/\s+/g, " ").replace(/^[\s,;:-]+|[\s,;:-]+$/g, ""); return /\p{L}/u.test(r) ? r[0].toUpperCase() + r.slice(1) : s; };
-
   const HEADS = /^\s*(people|persons?|ppl|pax|friends|個人|个人|人|位)(?![a-z])/i, CUR_NEXT = /^\s*(won|yen|jpy|krw|usd|twd|ntd|thb|baht|sgd|aud|cad|nzd|euros?|eur|gbp|mop|rmb|cny)(?![a-z])/i;
   // The amount in one item of the log: a $-marked number if there is one, otherwise the last stand-alone number ("7-11 23" → 23).
   function itemAmount(seg) {
@@ -1890,7 +1870,7 @@ details.other{border-color:var(--line)}details.other>summary{min-height:52px}htm
     return { amount: Math.round(pick.v * 100) / 100, rest: seg.slice(0, pick.s) + " " + seg.slice(pick.e) };
   }
 
-  const api = { quickParse, dateIn, shareIn, itemAmount, myShare, tripOn, tripOf, tripSaid, tripNamed, tripLess, APPROX };
+  const api = { quickParse, dateIn, shareIn, itemAmount, myShare, tripOn, tripOf, tripSaid, APPROX };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuickParse = api;
 })(typeof window !== "undefined" ? window : globalThis);
@@ -2125,13 +2105,7 @@ const tripsNear = (id) => trips().filter((x) => x.to >= exShiftDay(today(), -30)
 const tripOpts = (list, id) => '<option value="">No trip</option>' + list.map((x) => '<option value="' + esc(x.id) + '"' + (x.id === id ? " selected" : "") + ">" + esc(x.name + ", " + tripDays(x)) + "</option>").join("") + '<option value="+">+ New trip</option>';
 const tripSave = (id, date) => id === undefined ? undefined : window.QuickParse.tripSaid(id, date, trips());
 let tripPicks = {}; // picked while comparing, by purchase, like a share
-let tripMade = { text: "", id: "" }; // a trip added from the line under the amount, for the text it was said in
-const tripHeard = () => { const text = $("#fText").value, s = window.QuickParse.tripNamed(text, trips(), today()); return s && !s.id && tripMade.text === text && trips().some((x) => x.id === tripMade.id) ? { phrase: s.phrase, id: tripMade.id } : s; };
-const tripPick = (k = tripPicks[pickKey()]) => k === undefined ? (tripHeard() || {}).id : k; // what was picked, or else what was said; undefined: the date decides
-// "Taiwan trip" said, but there is none: offer to add it
-const tripOffer = () => { const s = tripHeard(); return s && s.name && tripPicks[pickKey()] === undefined ? '<p class="small shset"><button type="button" class="chk" data-addtrip="' + esc(s.name) + '">+ Add ' + esc(s.name) + " trip</button></p>" : ""; };
-document.addEventListener("click", (e) => { const b = e.target.closest("[data-addtrip]"); if (!b) return; const text = $("#fText").value; tripDlg(null, b.dataset.addtrip).then((id) => { if (id) { tripMade = { text, id }; readText(); } }); });
-const tripNow = (p) => { const k = tripPick(); return TOPUPS.includes(p.payment) ? "" : k === undefined ? tripOnId(p.date) : k; };
+const tripNow = (p) => { const k = tripPicks[pickKey()]; return TOPUPS.includes(p.payment) ? "" : k === undefined ? tripOnId(p.date) : k; };
 const tripLine = (id) => { const x = id && trips().find((y) => y.id === id); return x ? '<p class="small mute shset">' + esc(x.name) + " trip</p>" : ""; };
 function renderTripRow() {
   const p = purchase(), id = tripNow(p), near = tripsNear(id), show = mode === "compare" && !!p.amount && !isList() && !TOPUPS.includes(p.payment);
@@ -2184,8 +2158,7 @@ function rememberCat(name, cat) {
   if (db) db.doc("me/merchants").set({ cats: mcat }).catch(() => {});
 }
 function quickRead(text) {
-  const r = window.QuickParse.quickParse(textOnly(text)), said = tripHeard();
-  if (said && r.merchant) r.merchant = window.QuickParse.tripLess(r.merchant, said);
+  const r = window.QuickParse.quickParse(textOnly(text));
   const known = r.merchantGuess && mcat[mkey(r.merchant)];
   if (known && known !== "other" && (!r.category || r.categoryGuess)) { r.category = known; r.categoryGuess = false; r.found.push("category"); }
   r.own = ownFor(text, r);
@@ -2285,7 +2258,7 @@ function renderSum() {
   const amtTxt = p.amount ? money(p.amount) : "Amount?";
   const fxTxt = p.currency === "fx" && fxInfo.amount ? (p.fxCurrency || "") + " " + fxInfo.amount.toLocaleString() + (fxInfo.approx ? " ≈ " + amtTxt + " (approx. rate)" : " = " + amtTxt) : amtTxt;
   // Show only the amount (with the conversion); every other field is in Edit details.
-  box.innerHTML = '<p class="sumamt">' + (p.amount ? esc(fxTxt) + (p.currency === "dcc" ? " · charged in HK$ abroad" : "") : '<span class="mute">Amount not found</span>') + '<button type="button" class="chk" data-det="1">' + ($("#det").open ? "Hide details" : "Edit details") + "</button></p>" + (SHARE && p.amount && !$("#det").open ? shareLine(whoseNow(p), p.amount) : "") + (p.amount && !isList() && !$("#det").open ? tripLine(tripNow(p)) + tripOffer() : "") +
+  box.innerHTML = '<p class="sumamt">' + (p.amount ? esc(fxTxt) + (p.currency === "dcc" ? " · charged in HK$ abroad" : "") : '<span class="mute">Amount not found</span>') + '<button type="button" class="chk" data-det="1">' + ($("#det").open ? "Hide details" : "Edit details") + "</button></p>" + (SHARE && p.amount && !$("#det").open ? shareLine(whoseNow(p), p.amount) : "") + (p.amount && !isList() && !$("#det").open ? tripLine(tripNow(p)) : "") +
     (near && p.amount && !isList() ? '<p class="small near">Did you mean <button type="button" data-near="' + esc(near) + '">' + esc(near) + "</button>?</p>" : "") +
     (p.amount && sample && profile.wallet.length ? '<p class="sumv"><button type="submit" class="chk" title="Have Claude double-check the details">Validate</button></p>' : "");
 }
@@ -2689,7 +2662,7 @@ function renderList(L) {
 function logWith(card) {
   const p = purchase(); if (!p.amount || !card) return;
   if (shareBad(p)) return;
-  const t = Object.assign(p, { share: whoseRead(whoseNow(p), p.amount).share, trip: tripSave(tripPick(), p.date), card, source: "manual", note: $("#fText").value.trim().slice(0, 120), logged: new Date().toISOString() });
+  const t = Object.assign(p, { share: whoseRead(whoseNow(p), p.amount).share, trip: tripSave(tripPicks[pickKey()], p.date), card, source: "manual", note: $("#fText").value.trim().slice(0, 120), logged: new Date().toISOString() });
   paidAfter("card:" + card); addTx(t);
   resetText(); exFollow([t]); renderExpenses();
   sayLogged("Logged " + money(t.amount) + (t.merchant ? " at " + t.merchant : "") + " on " + cardName(card) + "." + (t.share === undefined ? "" : " Your share: " + money(t.share) + ".") + tripLogged([t]));
@@ -2703,7 +2676,7 @@ $("#ledger").addEventListener("change", (e) => {
   if (!isList() && v.startsWith("card:")) return logWith(v.slice(5));
   if (!isList()) { // cash, Octopus or a wallet: log it with the amount and date on screen
     const p = purchase(), x = exItems.find((i) => i.amount != null) || { desc: p.merchant || "Expense", category: exCatOf(p.category), src: $("#fText").value.trim() };
-    paidAfter(v); exLog([Object.assign({}, x, { own: p.own, amount: p.amount, date: p.date, payment: v, whose: whoseNow(p), trip: tripPick(), fx: p.currency === "fx" && p.fxCurrency && fxInfo.amount ? { cur: p.fxCurrency, amt: fxInfo.amount } : null })]); return;
+    paidAfter(v); exLog([Object.assign({}, x, { own: p.own, amount: p.amount, date: p.date, payment: v, whose: whoseNow(p), trip: tripPicks[pickKey()], fx: p.currency === "fx" && p.fxCurrency && fxInfo.amount ? { cur: p.fxCurrency, amt: fxInfo.amount } : null })]); return;
   }
   exLog(exItems.filter((x) => x.amount != null).map((x) => Object.assign({}, x, { payment: v === "best" ? "card:" + x.best : v })));
 });
@@ -3139,16 +3112,15 @@ function exRead() {
   const base = $("#exDate").value || today();
   const r = exParse($("#fText").value, "", base);
   exDate = r.date; exSaid = r.said;
-  const seen = {}, heard = tripHeard();
+  const seen = {};
   exItems = r.items.map((it) => {
-    if (heard) it.desc = window.QuickParse.tripLess(it.desc, heard);
     const k = exKey(it), ed = exEdits[k] || {};
     const cat = (!ownCat(ed.category) && ed.category) || (it.category === "other" && exAiCat[it.desc.toLowerCase()]) || it.category;
     const dup = exDupOf(it, it.date || r.date);
     const w0 = it.desc.toLowerCase() + "|" + it.raw + "|" + JSON.stringify(it.said || ""), wkey = w0 + "|" + (seen[w0] = (seen[w0] || 0) + 1);
     const top = SHARE && (ed.payment || it.payment || "").startsWith("card:") && TOPUPS.includes(window.QuickParse.quickParse(it.clean || "").payment);
     const own = ed.category ? (ownCat(ed.category) ? ed.category : undefined) : ownFor("", window.QuickParse.quickParse(it.clean || it.desc));
-    return Object.assign(it, { own, wkey, top, whose: top ? whoseOf(it.amount) : picks[wkey] || whoseSaid(it.said, it.amount, it.fx && it.fx.amt, it.fx && it.fx.cur), key: k, category: cat, payment: ed.payment || it.payment, trip: ed.trip === undefined ? (heard || {}).id : ed.trip, dup, on: ed.on !== undefined ? ed.on : !dup && it.amount != null });
+    return Object.assign(it, { own, wkey, top, whose: top ? whoseOf(it.amount) : picks[wkey] || whoseSaid(it.said, it.amount, it.fx && it.fx.amt, it.fx && it.fx.cur), key: k, category: cat, payment: ed.payment || it.payment, trip: ed.trip, dup, on: ed.on !== undefined ? ed.on : !dup && it.amount != null });
   });
   exRenderPreview();
   clearTimeout(exAiT); if (exSaid) exAiT = setTimeout(exAskClaude, 700);
@@ -3168,7 +3140,6 @@ function exRenderPreview() {
     (x.dup ? '<div class="small warn">Already logged: ' + esc(x.dup.merchant || x.dup.note || "an entry") + " · " + esc(money(x.dup.amount)) + " · " + esc(exPayLabel(x.dup)) + " on " + esc(exNiceDate(x.dup.date)) + ". Tick to log it again.</div>" : "") +
     (x.amount == null ? '<div class="small mute">Now add the amount, e.g. “' + esc(x.desc.toLowerCase()) + ' 50”</div>' : "") +
     '</div><div class="exa num">' + (x.amount == null ? "—" : esc(exAmtTxt(x))) + "</div></div>").join("");
-  box.insertAdjacentHTML("beforeend", tripOffer());
   if (on.length) box.insertAdjacentHTML("beforeend", '<p class="exlog"><button type="submit" class="primary">Log ' + (on.length === 1 ? "" : on.length + " · ") + esc(money(tot)) + '</button><span class="small mute">or press Enter</span></p>');
 }
 const exNiceDate = (d) => { const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd).toLocaleDateString("en-HK", { weekday: "short", day: "numeric", month: "short" }); };
@@ -3235,7 +3206,6 @@ async function exLog(go) {
   $("#fText").focus();
 }
 function resetText() {
-  micStop("quiet"); micSay("");
   $("#fText").value = ""; $("#det").open = false; exEdits = {}; $("#exDate").value = today();
   readText();
 }
@@ -3319,10 +3289,10 @@ const exAt = () => { const a = [exMonth, exTrip, exPick, exView]; return () => {
 const exFollow = (list) => { exMonth = list[list.length - 1].date.slice(0, 7); if (exTrip && !list.some((t) => (tripOf(t) || {}).id === exTrip)) { exTrip = null; exView = exBack; } }; // show what was just logged
 const exWhole = (n) => "HK$" + Math.round(n).toLocaleString("en-HK");
 // Adds or changes a trip, in the same dialog as categories. Gives back its id, or null if nothing was saved.
-function tripDlg(x, name) {
+function tripDlg(x) {
   return new Promise((done) => {
     let out = null;
-    catDlg('<form novalidate autocomplete="off"><h2 id="catDlgH">' + (x ? "Edit trip" : "New trip") + '</h2><label for="trN">Name</label><input id="trN" maxlength="40" placeholder="Taiwan" aria-describedby="trErr" value="' + esc(x ? x.name : name || "") + '"><div class="days"><div><label for="trF">First day</label><input id="trF" type="date" value="' + esc(x ? x.from : "") + '"></div><div><label for="trT">Last day</label><input id="trT" type="date" value="' + esc(x ? x.to : "") + '"></div></div><p class="small warn" id="trErr" role="alert"></p>' +
+    catDlg('<form novalidate autocomplete="off"><h2 id="catDlgH">' + (x ? "Edit trip" : "New trip") + '</h2><label for="trN">Name</label><input id="trN" maxlength="40" placeholder="Taiwan" aria-describedby="trErr" value="' + esc(x ? x.name : "") + '"><div class="days"><div><label for="trF">First day</label><input id="trF" type="date" value="' + esc(x ? x.from : "") + '"></div><div><label for="trT">Last day</label><input id="trT" type="date" value="' + esc(x ? x.to : "") + '"></div></div><p class="small warn" id="trErr" role="alert"></p>' +
       '<p class="small mute">Purchases on these days count in the trip. ' + (x ? "To put in a flight paid earlier, or take something out, change the trip on that purchase." : "So does this purchase, even if you paid earlier.") + '</p><div class="act"><button type="submit" class="primary">' + (x ? "Save trip" : "Add trip") + '</button><button type="button" class="link">Cancel</button>' + (x ? '<button type="button" class="link del">Delete trip</button>' : "") + "</div></form>", (d) => {
       const bad = (el, t) => { $("#trErr").textContent = t; $(el).focus(); };
       d.querySelector("form").addEventListener("submit", (e) => {
@@ -3531,59 +3501,6 @@ $("#bkFile").addEventListener("change", async (e) => {
 
 // ---------- Claude: describe a purchase, read a statement ----------
 let sample = null;
-// ----- voice (Agnes, 2 Jan 2027: "If someone say taiwan trip 300 twd u should be able to do dictation?") -----
-// It only fills in the box: what was heard is read like typed text, and nothing is logged until a button is pressed.
-// On the Claude page Claude listens ("dictation"); in the app the browser does ("speech", from app/host.js). Without either there is no mic.
-let claudeEar = null, webEar = null, ear = null, earOff = false; // ear: what is listening now, { stop, base }
-const micSay = (text, warn) => { const m = $("#micMsg"); m.textContent = text || ""; m.classList.toggle("warn", !!warn); };
-const micPaint = () => { const b = $("#micBtn"); b.hidden = !(claudeEar || webEar); b.setAttribute("aria-label", ear ? "Stop listening" : "Say a purchase"); b.title = ear ? "Stop listening" : "Say a purchase"; b.classList.toggle("on", !!ear); };
-// "T W D" is how some phones write it; a full stop at the end is the phone's, not hers
-const heardText = (s) => String(s || "").replace(/\bt\.?\s?w\.?\s?d\b\.?/gi, "TWD").replace(/\bn\.?\s?t\.?\s?d\b\.?/gi, "NTD").replace(/\bh\.?\s?k\.?\s?d\b\.?/gi, "HKD").replace(/\s+/g, " ").replace(/[\s.。]+$/, "").trim();
-function micHeard(text, settled) {
-  const t = heardText(text); if (!ear || !t) return;
-  ear.got = true; clearTimeout(ear.t); $("#fText").value = (ear.base ? ear.base + " " : "") + t;
-  if (settled) { unsay(); clearTimeout(qt); clearTimeout(ct); readText(); }
-}
-function micEnd(problem) {
-  const e = ear; if (!e) return; ear = null; clearTimeout(e.t); micPaint();
-  if ($("#fText").value !== e.base) { clearTimeout(qt); readText(); }
-  const touch = matchMedia("(pointer:coarse)").matches, other = touch ? "Tap the mic on your keyboard instead." : "You can type it instead.";
-  if (problem === "no") { earOff = true; micSay("Moolah can’t use the microphone here. " + other, true); }
-  else if (problem === "broken") { earOff = true; micSay("Voice doesn’t work here. " + other, true); }
-  else if (problem === "offline") micSay("Voice needs an internet connection. " + other, true);
-  else micSay(e.got || problem === "quiet" ? "" : "Didn’t hear anything. Tap the mic to try again.");
-}
-const micStop = (why) => { const e = ear; if (!e) return; micEnd(why); try { e.stop(); } catch (_) {} };
-function micStart() {
-  const f = $("#fText"); micSay("");
-  if (earOff) { f.focus(); micSay(matchMedia("(pointer:coarse)").matches ? "Tap the mic on your keyboard, then speak." : "Voice doesn’t work here. You can type it instead.", true); return; }
-  const me = ear = { base: f.value.trim(), got: false, stop: () => {} }, mine = (fn) => (...a) => { if (ear === me) fn(...a); };
-  const quiet = () => { clearTimeout(me.t); me.t = setTimeout(mine(() => micStop()), 10000); }; // some phones never say that they heard nothing
-  micPaint(); micSay("Listening… Try “Taiwan trip dinner 300 TWD”.");
-  if (claudeEar) {
-    me.stop = () => claudeEar.stop(); me.done = ""; quiet();
-    claudeEar.start().catch(mine((e) => micEnd(e && e.code === "dismissed" ? "quiet" : e && e.code === "not_granted" ? "no" : "broken")));
-    return;
-  }
-  me.t = setTimeout(mine(() => micStop("broken")), 15000); // an iPhone home screen app can accept start() and never listen; 15 s leaves time to answer the permission question
-  try {
-    const r = new webEar(); r.lang = navigator.language || "en-HK"; r.interimResults = true; r.maxAlternatives = 1; me.stop = () => r.abort();
-    r.onaudiostart = mine(quiet);
-    r.onresult = mine((e) => { const all = [...e.results]; micHeard(all.map((x) => x[0].transcript).join(" "), all.every((x) => x.isFinal)); quiet(); });
-    r.onerror = mine((e) => micEnd({ "not-allowed": "no", "service-not-allowed": "broken", "audio-capture": "no", "language-not-supported": "broken", network: "offline", aborted: "quiet" }[e.error]));
-    r.onend = mine(() => micEnd()); r.start();
-  } catch (_) { micEnd("broken"); }
-}
-$("#micBtn").addEventListener("click", () => (ear ? micStop("quiet") : micStart()));
-$("#fText").addEventListener("input", () => { micStop("quiet"); micSay(""); }); // typing takes over
-document.addEventListener("visibilitychange", () => { if (document.hidden) micStop("quiet"); });
-claude.use("speech").then((s) => { webEar = s; micPaint(); }).catch(() => {});
-claude.use("dictation").then((d) => {
-  if (!d) return; claudeEar = d; micPaint();
-  d.onPartial(({ text }) => { if (ear) micHeard(ear.done + " " + text); });
-  d.onFinal(({ text }) => { if (ear) { ear.done += " " + text; micHeard(ear.done, true); } });
-  d.onState(({ state }) => { if (state === "idle" && ear) micEnd(); });
-}).catch(() => {});
 claude.use("sample").then((s) => { sample = s; if (!s) $("#parseBtn").hidden = true; }).catch(() => { $("#parseBtn").hidden = true; });
 const FIELDS = 'Fields: amount (number, in HKD; convert foreign amounts at a typical current rate), currency ("hkd", "fx" = charged in a foreign currency, or "dcc" = an overseas merchant charged in HKD), fxCurrency (ISO code like JPY if fx), region ("hk" or "overseas" incl. mainland China and Macau; on a statement the country code at the end of the merchant line decides, e.g. "AGODA.COM ... HK" is hk), channel ("instore" or "online"), category (one of dining, hoteldining = a restaurant inside a hotel, supermarket, shopping, travel, tuition, bills, insurance, tax, other), merchant (short name), payment (card, ewallet = paying with Alipay/WeChat Pay/PayMe, ewallet_topup, octopus, billpay).';
 $("#askForm").addEventListener("submit", async (e) => {

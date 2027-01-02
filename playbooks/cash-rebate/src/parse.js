@@ -339,23 +339,6 @@
   // What to save for a picked trip ("" = no trip): nothing when the date already says it, so changing the trip's days still works.
   const tripSaid = (id, date, trips) => { const on = tripOn(date, trips); return id === (on ? on.id : "") ? undefined : id || "none"; };
 
-  // "taiwan trip 300 twd", "flight 2140 trip to Japan", "台灣旅行 晚餐 300": the trip said in the text. A trip that is on, coming up or ended in the
-  // last 30 days; of two with one name, the nearest. Gives back { phrase, id } or, if there is no such trip yet, { phrase, name }.
-  const NOT_TRIP = /^(?:my|our|the|a|an|this|that|last|next|business|work|day|round|school|field|road|boat|ski|weekend|family|hk|one|two|return|for|on|in|from|with|and)$/i;
-  function tripNamed(text, trips, date) {
-    const t = String(text || ""), E = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"), days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
-    const far = (x) => (date < x.from ? days(date, x.from) : date > x.to ? days(x.to, date) : 0);
-    const near = (trips || []).filter((x) => days(x.to, date) <= 30).sort((a, b) => b.name.length - a.name.length || far(a) - far(b) || b.from.localeCompare(a.from));
-    for (const x of near) {
-      const n = E(x.name.replace(/\s+trip$/i, "")), m = t.match(new RegExp("(?<![\\p{L}\\d])(?:" + n + "\\s*(?:trip(?![\\p{L}.])|旅行|之旅)|trip\\s+to\\s+" + n + "(?![\\p{L}\\d]))", "iu"));
-      if (m) return { phrase: m[0], id: x.id };
-    }
-    const m = t.match(/(?<![\p{L}\d.])([a-z][a-z'-]+)\s+trip(?![\p{L}.])/iu) || t.match(/(?<![\p{L}\d])trip\s+to\s+([a-z][a-z'-]+)/iu) || t.match(/([\u4e00-\u9fff]{2,3}?)(?:旅行|之旅)/);
-    return m && !NOT_TRIP.test(m[1]) ? { phrase: m[0], name: m[1][0].toUpperCase() + m[1].slice(1) } : null;
-  }
-  // The name of a purchase without the trip said beside it ("Taiwan trip eslite": eslite). A name that is only the trip stays.
-  const tripLess = (name, said) => { const s = String(name || ""), i = said ? s.toLowerCase().indexOf(said.phrase.toLowerCase()) : -1; if (i < 0) return s; const r = (s.slice(0, i) + " " + s.slice(i + said.phrase.length)).replace(/\s+/g, " ").replace(/^[\s,;:-]+|[\s,;:-]+$/g, ""); return /\p{L}/u.test(r) ? r[0].toUpperCase() + r.slice(1) : s; };
-
   const HEADS = /^\s*(people|persons?|ppl|pax|friends|個人|个人|人|位)(?![a-z])/i, CUR_NEXT = /^\s*(won|yen|jpy|krw|usd|twd|ntd|thb|baht|sgd|aud|cad|nzd|euros?|eur|gbp|mop|rmb|cny)(?![a-z])/i;
   // The amount in one item of the log: a $-marked number if there is one, otherwise the last stand-alone number ("7-11 23" → 23).
   function itemAmount(seg) {
@@ -380,7 +363,7 @@
     return { amount: Math.round(pick.v * 100) / 100, rest: seg.slice(0, pick.s) + " " + seg.slice(pick.e) };
   }
 
-  const api = { quickParse, dateIn, shareIn, itemAmount, myShare, tripOn, tripOf, tripSaid, tripNamed, tripLess, APPROX };
+  const api = { quickParse, dateIn, shareIn, itemAmount, myShare, tripOn, tripOf, tripSaid, APPROX };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuickParse = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -110,8 +110,7 @@
 
   // ---------- sign-in gate ----------
   let resolveDb; const dbReady = new Promise((r) => (resolveDb = r));
-  // "speech": the browser's own speech recognition, for the mic beside the box
-  window.claude = { use: (what) => (what === "db" ? dbReady : Promise.resolve(what === "speech" ? window.SpeechRecognition || window.webkitSpeechRecognition || null : null)) };
+  window.claude = { use: (what) => (what === "db" ? dbReady : Promise.resolve(null)) };
 
   // What went wrong, as the next thing to do. The system's own message is for developers, so it goes to the console.
   function fix(e) {

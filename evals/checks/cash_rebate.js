@@ -556,12 +556,6 @@ for (const [text, near] of [["600 Uniqlue in store", "Uniqlo"], ["300 unqilo", "
     ["a day two trips share goes to the later one", { date: "2027-01-07" }, "jp"], ["flight paid before", { date: "2026-11-20", trip: "tw1" }, "tw1"], ["taken out", { date: "2027-01-04", trip: "none" }, ""],
     ["picked over its date", { date: "2027-01-07", trip: "tw1" }, "tw1"], ["its trip was deleted", { date: "2026-11-20", trip: "gone" }, ""], ["no date", {}, ""]])
     check("trips: " + name, "which trip", at(t) === want, at(t) + " vs " + want);
-  const T2 = [{ id: "old", name: "Taiwan", from: "2026-06-01", to: "2026-06-05" }, ...trips];
-  check("trips: said", "the nearest trip of that name", ["taiwan trip 300 twd", "flight 2000 trip to Taiwan", "Taiwan trip dinner 300 TWD"].every((s) => (P.tripNamed(s, [{ id: "a", name: "Taiwan", from: "2027-01-22", to: "2027-01-25" }, { id: "b", name: "Taiwan", from: "2027-03-01", to: "2027-03-05" }], "2027-01-23") || {}).id === "a"));
-  check("trips: said, none yet", "offers the name", P.tripNamed("taiwan trip 300 twd", [], "2027-01-23").name === "Taiwan" && P.tripNamed("台灣旅行 300", [], "2027-01-23").name === "台灣" && P.tripNamed("taiwan trip 300", [T2[0]], "2027-01-23").name === "Taiwan");
-  check("trips: not said", "a shop or an ordinary word isn't a trip", ["trip.com 300", "taiwan dinner 300", "business trip lunch 80", "day trip ferry 90", "tripod 400"].every((s) => P.tripNamed(s, trips, "2027-01-04") === null));
-  check("trips: the name without the trip", "Eslite", P.tripLess("taiwan trip eslite", { phrase: "taiwan trip" }) === "Eslite" && P.tripLess("taiwan trip", { phrase: "taiwan trip" }) === "taiwan trip");
-  { const r = P.quickParse("taiwan trip 300 twd"); check("trips: amount", "NT$300 at the approximate rate", r.amount === 72 && r.currency === "fx"); }
   check("trips: saved", "only what the date doesn't say", P.tripSaid("tw1", "2027-01-04", trips) === undefined && P.tripSaid("", "2027-01-04", trips) === "none" && P.tripSaid("tw1", "2026-11-20", trips) === "tw1" && P.tripSaid("", "2026-11-20", trips) === undefined);
   check("trips: none set up", "nothing changes", P.tripOf({ date: "2027-01-04" }, []) === null && P.tripOf({ date: "2027-01-04" }, undefined) === null);
 }

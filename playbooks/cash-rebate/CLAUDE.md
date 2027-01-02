@@ -129,14 +129,6 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **Known limit:** a Hong Kong bill dated during a trip counts until it's taken out. A future trip with no purchases yet shows only when its month comes. UX review: project files `ux-design/reviews/moolah-trips-2027-01-02/`.
 
-### 2 Jan 2027: Claude (voice, and trips said in the text)
-
-**What:** a mic inside the box. What it hears is put in the box and read like typed text; nothing is logged until a button is pressed (keep it that way: a misheard amount must be seen first). "Taiwan trip 300 TWD", typed or said, picks the nearest Taiwan trip (`tripNamed` in `src/parse.js`); if there is none, "+ Add Taiwan trip" is offered. Agnes: "If someone say taiwan trip 300 twd u should be able to do dictation?"
-
-**Who listens:** in the apps the browser's `SpeechRecognition`, handed over by `app/host.js` as `claude.use("speech")`; on the Claude page the `dictation` capability, which has to be declared on the artifact. Without either, no mic.
-
-**Known limits:** WebKit said in 2021 that speech recognition isn't available to apps on the iPhone home screen ([bug 225298](https://bugs.webkit.org/show_bug.cgi?id=225298), closed as LATER), so there the page may give up after 15 seconds and point to the keyboard's own mic, which does the same job. It listens in the phone's own language. The browser may send the sound to Apple or Google to turn it into text. Checked only with a pretend listener, not on a real phone.
-
 ### 2 Jan 2027: Claude (your own categories, in both apps)
 
 **What:** "+ New category" is last in Edit details and in the category menus of the log preview and the edit form. One dialog (`#catDlg`) asks for the name everywhere; a name that already exists picks that category. "Edit categories", at the foot of the month, renames or removes them. Edit details also gains Transport, Fun, Health and Personal care, which only the log's menu had. **Why:** Agnes: "Allow people to add new catehory when the transcations they entered doesn't fit the category we provide". She saw the screens first and said "This is good Push it to both apps".
