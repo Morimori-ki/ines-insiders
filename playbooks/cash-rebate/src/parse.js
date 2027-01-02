@@ -334,6 +334,15 @@
   // Her own part of a saved purchase, in HK$. No `share` = all of it. A refund's share is negative, like its amount.
   const myShare = (t) => { const a = t.amount || 0; return typeof t.share !== "number" ? a : a > 0 ? Math.min(a, Math.max(0, t.share)) : Math.max(a, Math.min(0, t.share)); };
 
+  // ---------- trips (Agnes, 2 Jan 2027) ----------
+  // A trip is { id, name, from, to }. A purchase dated inside it belongs to it, unless the purchase says otherwise:
+  // `trip` is a trip's id (a flight paid weeks before) or "none" (a Hong Kong bill paid while away).
+  // On a day two trips share, the one that starts later wins. A removed trip's id counts as nothing said.
+  const tripOn = (date, trips) => (trips || []).filter((x) => x.from <= date && date <= x.to).sort((a, b) => b.from.localeCompare(a.from))[0] || null;
+  const tripOf = (t, trips) => t.trip === "none" ? null : (trips || []).find((x) => x.id === t.trip) || tripOn(t.date || "", trips);
+  // What to save for a picked trip ("" = no trip): nothing when the date already says it, so changing the trip's days still works.
+  const tripSaid = (id, date, trips) => { const on = tripOn(date, trips); return id === (on ? on.id : "") ? undefined : id || "none"; };
+
   const HEADS = /^\s*(people|persons?|ppl|pax|friends|個人|个人|人|位)(?![a-z])/i, CUR_NEXT = /^\s*(won|yen|jpy|krw|usd|twd|ntd|thb|baht|sgd|aud|cad|nzd|euros?|eur|gbp|mop|rmb|cny)(?![a-z])/i;
   // The amount in one item of the log: a $-marked number if there is one, otherwise the last stand-alone number ("7-11 23" → 23).
   function itemAmount(seg) {
@@ -358,7 +367,7 @@
     return { amount: Math.round(pick.v * 100) / 100, rest: seg.slice(0, pick.s) + " " + seg.slice(pick.e) };
   }
 
-  const api = { quickParse, dateIn, shareIn, itemAmount, myShare, APPROX };
+  const api = { quickParse, dateIn, shareIn, itemAmount, myShare, tripOn, tripOf, tripSaid, APPROX };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.QuickParse = api;
 })(typeof window !== "undefined" ? window : globalThis);

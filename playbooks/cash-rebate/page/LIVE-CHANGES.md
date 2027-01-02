@@ -10,6 +10,10 @@ A new card in AEON points, with its offer, AEON days and monthly caps. Spending 
 
 A new card in yuu Points, with its discount days and restaurant offers. "Hang Seng" typed alone picks the Hang Seng card you hold. Not on the Claude page yet.
 
+## 2 Jan 2027: trips, second version
+
+A Category / Card / All switch (Card replaces Paid with). Trips are lines under the month's categories, each opening its own screen; "+ New trip" is in the Trip menu of a purchase. "How this is worked out" became "How this works". Not yet on the Claude page: publish after the pull request merges.
+
 ## 2 Jan 2027: your own categories
 
 "+ New category" in Edit details and both category menus; "Edit categories" at the foot of the month. Edit details also lists Transport, Fun, Health and Personal care. Saved as `own` on a purchase and `settings.cats`; cards ignore both. On the Claude page since 2 Jan 2027.

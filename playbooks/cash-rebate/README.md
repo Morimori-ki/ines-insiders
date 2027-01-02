@@ -7,7 +7,8 @@ Type what you're paying for, e.g. "¥12,000 dinner in Osaka", to see which card 
 ## Features
 
 - **Best card for each purchase:** in HK$ first, then miles, net of foreign-currency fees, cross-border fees, DCC and Visa/Mastercard exchange rates.
-- **Spending by month:** a wheel by category, from one-line entries.
+- **Spending by month:** a wheel by category or card, from one-line entries.
+- **Trips:** see what a whole trip cost, flights paid earlier included.
 - **Caps tracking:** knows how much of each bonus cap you've used this month or year.
 - **Bank offers:** seasonal and single-shop offers from the five banks below, with registration reminders and progress. Add your own offers too.
 - **Statement check:** import a statement to compare the rewards you got with what you should have got.
