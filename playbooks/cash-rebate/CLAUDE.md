@@ -374,3 +374,4 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 - **Verified by fetch myself:** Hang Seng tuition PDF and Travel Guru 2027 PDF. HSBC VS/RYC/Red and SC PDFs are blocked to the fetcher; relied on Gemini's browser reading (not Agnes's own check). Re-read them when a fetch works, or ask Agnes to glance at VS page footnote 3.
 - **Do not revert:** VS 3X 2027 and Travel Guru to 31 Dec 2027.
 - **Open:** SC Priority tiers (HK$3/HK$2 overseas) not modelled; Travel Guru remind Ines to enrol 5 Jan–12 Feb if she isn't a member.
+- **Update 2 Jan 2027:** Agnes confirmed on HSBC's Visa Signature page that footnote 3 says the 3X is extended to 31 Dec 2027, and approved merging PR #44. Red to 30 Jun 2027 (Gemini plus Mr Miles) and SC Cathay HK$4 to 31 Dec 2027 (Gemini only) are still unconfirmed by Claude or Agnes.
