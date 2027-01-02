@@ -441,6 +441,15 @@ check("share: totals", "her part, never more than the amount", P.myShare({ amoun
 {
   const fs = require("fs"), path = require("path"), app = (d) => fs.readFileSync(path.join(__dirname, "..", "..", "docs", d, "index.html"), "utf8");
   check("share: apps", "on in both apps", ["cash-rebate", "friends"].every((d) => app(d).includes("const SHARE = true;")));
+  check("own categories: apps", "in both apps", ["cash-rebate", "friends"].every((d) => app(d).includes("+ New category</button>") && app(d).includes("const ownCats = ")));
+}
+// Her own categories (2 Jan 2027): `own` only groups spending. Cards, caps and offers give the same answer with and without it.
+{
+  const wallet = ["hsbc-red", "hsbc-vs", "citi-pm", "hs-cuhk"], regs = {}; for (const o of promos.promos) regs[o.id] = "2026-12-01";
+  const plain = [{ id: "a", date: "2026-12-10", amount: 900, currency: "hkd", region: "hk", channel: "instore", category: "dining", payment: "card", card: "hsbc-vs" }], next = { date: "2026-12-20", amount: 500, currency: "hkd", region: "hk", channel: "instore", category: "dining", merchant: "", payment: "card" };
+  const named = (t) => Object.assign({}, t, { own: "my-1" });
+  const all = (h, n) => JSON.stringify([E.recommend(rules, n, wallet, h, { promos, registrations: regs }), E.capStatus(rules, wallet, h, {}, "2026-12-20"), E.promoStatus(promos, h, wallet, regs, "2026-12-20"), E.targetsFor(promos, h, wallet, regs, n, rules)]);
+  check("own categories: cards", "a dinner under Date night still counts as dining", all(plain, next) === all(plain.map(named), named(next)));
 
 }
 

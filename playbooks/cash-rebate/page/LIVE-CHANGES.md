@@ -6,6 +6,10 @@
 
 By month and By trip views in the spending panel, a Trip menu while logging, in Edit details and in a logged entry's form. Not yet on the Claude page: publish after the pull request merges.
 
+## 2 Jan 2027: your own categories
+
+"+ New category" in Edit details and both category menus; "Edit categories" at the foot of the month. Edit details also lists Transport, Fun, Health and Personal care. Saved as `own` on a purchase and `settings.cats`; cards ignore both. Not yet on the Claude page: publish after the pull request merges.
+
 ## 27 Dec 2026: Offers with a tracker, and clearer words
 
 Each offer is one row that opens on tap. Registered offers show what's left to spend, by when, what it gets, and a bar. Words were reviewed across the page, and browser pop-ups were replaced with the page's own. Not yet on the Claude page: publish after the pull request merges.
