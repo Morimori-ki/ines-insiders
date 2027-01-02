@@ -117,13 +117,13 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 ### 2 Jan 2027: Claude (trips)
 
-**What:** a trip has a name, a first day and a last day. Purchases on those days count in it; any other purchase (a flight paid earlier) can be put in, and any can be taken out, in its edit form. The opened spending panel has one switch: **Category**, **Card** and, around a trip, **Trip**. Trip shows only from 30 days before a trip to 30 days after; the rest of the year a button at the foot of the month ("+ Track a trip", or "Your trips"; not a link, so it doesn't look like "‹ December") opens the same view. It lists each trip with its total in HK$, its split by category and its log. Logging offers a Trip menu only for trips that are coming up, on now, or ended in the last 30 days. **Why:** Agnes: "I don't mind entering them as usual trasactions but I want to be able to call them out and know how much I spent", and "I may go to Taiwan twice a year or even a month".
+**What:** a trip has a name, a first day and a last day. Purchases on those days count in it; any other purchase (a flight paid earlier) can be put in, and any can be taken out, in its edit form. The opened spending panel has one switch: **Category**, **Card**, **Date** and, around a trip, **Trip**. Trip shows only from 30 days before a trip to 30 days after; the rest of the year a button at the foot of the month ("+ Track a trip", or "Your trips"; not a link, so it doesn't look like "‹ December") opens the same view. It lists each trip with its total in HK$, its split by category and its log. Logging offers a Trip menu only for trips that are coming up, on now, or ended in the last 30 days. **Why:** Agnes: "I don't mind entering them as usual trasactions but I want to be able to call them out and know how much I spent", and "I may go to Taiwan twice a year or even a month".
 
 **Data:** `settings.trips` is `[{id, name, from, to}]`. A purchase's `trip` is a trip's id or `"none"`, saved only when its date doesn't already say it, so changing a trip's days moves the rest. `tripOf` in `src/parse.js` decides; on a day two trips share, the later one wins.
 
 **Card** replaces the "Paid with" list: the wheel, its rows and their logs are then by card, cash, Octopus or wallet (`BY` in the page). Agnes: "you just add a toggle at top caegory/card - when people select the toggle the dashboard changes"
 
-**All purchases**, a button under the wheel, lists every purchase in every month, newest first, by day (`exAllList`). Top-ups are in it, marked as not in the spending. Agnes: "add a button which let me check all trsacktion chronoilogically".
+**Date**, in the same switch, lists every purchase in every month, newest first, by day (`exAllList`). Top-ups are in it, marked as not in the spending. Agnes: "add a button which let me check all trsacktion chronoilogically". A full-width button under the wheel was tried first; Agnes: "This looks werid and takes up too much space". Don't bring it back.
 
 **Words:** "How this is worked out" under the card pick is now **"How this works"** (Agnes asked). Older entries below use the old words.
 
