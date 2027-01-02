@@ -5,4 +5,5 @@ window.CR_CONFIG = {
   edition: "friends",
   supabaseUrl: "https://kxlxjppmmmjtwhttshdj.supabase.co",
   supabaseKey: "sb_publishable_QfQNrY1YQgtYrPqEdkIuxA_C01Dqhl6",
+  privateData: true, // "Keep my data private" can be turned on
 };

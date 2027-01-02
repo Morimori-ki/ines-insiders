@@ -60,8 +60,18 @@
   let mark = CAN ? ls.get(K_MARK) : null, job = null, jobErr = "", sweeping = null;
   const keys = new Map(); // key id -> CryptoKey
   const where = (p) => user.id + "|" + p;
-  // Friends' card requests stay readable beside the sealed profile: Agnes needs them (private.card_requests in supabase/friends.sql)
-  const sealed = async (k, path, data) => Object.assign(await PV.seal(k, mark.id, where(path), data), FRIENDS && path === "me/profile" && data.cardRequests ? { cardRequests: data.cardRequests } : {});
+  // In the friends' app a few facts stay readable beside the sealed data, and "What's private and what isn't" says so:
+  // cards asked for, and when a purchase was logged or corrected. The views in supabase/friends.sql count those. Never amounts, shops or cards.
+  function readable(path, d) {
+    if (!FRIENDS || !d) return {};
+    if (path === "me/profile" && d.cardRequests) return { cardRequests: d.cardRequests };
+    if (path.startsWith("me/profile/tx/") && (d.source === "manual" || d.source === "chat") && d.logged) return Object.assign({ source: d.source, logged: d.logged }, "edited" in d ? { edited: true } : {});
+    return {};
+  }
+  const sealed = async (k, path, data) => Object.assign(await PV.seal(k, mark.id, where(path), data), readable(path, data));
+  // Once everything is sealed (mark.done), a readable profile can only come from an older copy of the app, which couldn't
+  // read the real one and started from an empty one. What this device has is kept instead.
+  const fromOldCopy = (r) => !!(mark && mark.on && mark.done && (r.path === "me/profile" || r.path === "me/merchants") && !PV.isSealed(r.data) && cache[r.path] !== undefined);
   const codeFor = (id) => ((ls.get(K_CODES) || {})[user.id] || {})[id];
   function keepCode(id, code) { const all = ls.get(K_CODES) || {}; all[user.id] = Object.assign({}, all[user.id], { [id]: code }); ls.set(K_CODES, all); return codeFor(id) === code; }
   async function keyFor(id) {
@@ -100,12 +110,16 @@
         if (mark && !k) return askCode();
         const rows = await fetchRows("path,data,updated_at"), priv = rows.filter((r) => isPrivate(r.path)), todo = priv.filter(misfit);
         if (!todo.length) {
+          if (mark && mark.on && !mark.done) { // unless another device has just changed the mark
+            const was = rows.find((r) => r.path === MARK), m = Object.assign({}, mark, { done: true });
+            if (was) { const { error } = await sb.from("ines_docs").update({ data: m }).eq("user_id", user.id).eq("app", APP).eq("path", MARK).eq("updated_at", was.updated_at); if (error) throw error; }
+          }
           if (mark && !mark.on) { const { error } = await sb.from("ines_docs").delete().eq("app", APP).eq("path", MARK); if (error) throw error; setMark(null); }
           return;
         }
         job = { on: sealing, n: priv.length - todo.length, of: priv.length }; status();
         for (let i = 0; i < todo.length; i += 6) await Promise.all(todo.slice(i, i + 6).map(async (r) => {
-          const plain = await opened(r); if (plain === undefined) throw new Error("can't read " + r.path);
+          const plain = fromOldCopy(r) ? cache[r.path] : await opened(r); if (plain === undefined) throw new Error("can't read " + r.path);
           const data = sealing ? await sealed(k, r.path, plain) : plain;
           const { error } = await sb.from("ines_docs").update({ data }).eq("user_id", user.id).eq("app", APP).eq("path", r.path).eq("updated_at", r.updated_at);
           if (error) throw error;
@@ -181,7 +195,7 @@
     loadMsg = "";
     for (const r of rows) {
       if (r.path === MARK) continue;
-      const d = await opened(r);
+      const d = CAN && fromOldCopy(r) ? cache[r.path] : await opened(r);
       if (d !== undefined) next[r.path] = d; else { unread++; if (cache[r.path] !== undefined) next[r.path] = cache[r.path]; }
     }
     if (!user || user.id !== at) return;
@@ -193,7 +207,7 @@
     const keep = ls.get(K_KEEP);
     if (keep) { for (const p of Object.keys(keep)) if (cache[p] === undefined) { cache[p] = keep[p]; outbox.push({ op: "set", path: p, data: keep[p] }); } ls.del(K_KEEP); persist(); flush(); }
     if (changed || keep) notifyAll();
-    if (CAN && !unread && ((mark && !mark.on) || rows.some(misfit))) sweep(); // finish a switch that stopped halfway
+    if (CAN && !unread && ((mark && !(mark.on && mark.done)) || rows.some(misfit))) sweep(); // finish a switch that stopped halfway
   }
   let pullTimer = null;
   const pullSoon = () => { clearTimeout(pullTimer); pullTimer = setTimeout(() => flush().then(pull), 400); };
@@ -318,7 +332,7 @@
     const code = mark && codeFor(mark.id), view = job ? "job" + job.on : mark && (jobErr || !mark.on) ? "stuck" + mark.on : mark ? "on" : "off";
     if (view !== privWas) { // only when it changes, so an opened part stays open
       privWas = view;
-      const what = '<details class="more"><summary>What’s private and what isn’t</summary><p class="small mute">Private: your cards, purchases, offers and statement checks.</p><p class="small mute">The person who runs Moolah can still see: your email' + (FRIENDS ? ", how often you use Moolah and which parts, how many items you save and when, feedback you send and cards you ask for." : ", and how many items you save and when.") + '</p><p class="small mute">They also make the app’s updates, so you’re still trusting them to keep your data private.</p></details>';
+      const what = '<details class="more"><summary>What’s private and what isn’t</summary><p class="small mute">Private: your cards, purchases, offers and statement checks.</p><p class="small mute">The person who runs Moolah can still see: your email' + (FRIENDS ? ", how often you use Moolah and which parts, how many items you save or correct and when, feedback you send and cards you ask for." : ", and how many items you save and when.") + '</p><p class="small mute">They also make the app’s updates, so you’re still trusting them to keep your data private.</p></details>';
       const err = '<p class="small crErr" role="alert"></p>';
       el.innerHTML = job ? "<h3>" + (job.on ? "Making your data private…" : "Turning off private data…") + '</h3><div class="crBar"><i></i></div><p class="small mute" role="status"></p>'
         : view.startsWith("stuck") ? "<h3>" + (mark.on ? "Making your data private" : "Turning off private data") + "</h3>" + err + '<button type="button" data-do="again">Try again</button>'

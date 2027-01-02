@@ -51,11 +51,10 @@ const until = async (f, what) => { for (let i = 0; i < 100; i++) { if (await f()
   const server = http.createServer((q, s) => { const f = path.join(docs, decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/\/$/, "/index.html")); if (!f.startsWith(docs) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); } s.writeHead(200, { "content-type": types[path.extname(f)] || "text/plain" }); s.end(fs.readFileSync(f)); });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const home = "http://localhost:" + server.address().port, browser = await chromium.launch(), errors = [];
-  async function device(db, { app = "cash-rebate", width = 390, dark = false, friendsOn = false, at } = {}) {
+  async function device(db, { app = "cash-rebate", width = 390, dark = false, at } = {}) {
     const c = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: shots ? 2 : 1, colorScheme: dark ? "dark" : "light", serviceWorkers: "block", ignoreHTTPSErrors: true });
     await c.route(/supabase\.co/, db.handle); await c.routeWebSocket(/supabase\.co/, () => {});
     if (!shots) await c.route(/fonts\.(googleapis|gstatic)/, (r) => r.abort());
-    if (friendsOn) await c.route(/friends\/config\.js/, async (r) => r.fulfill({ contentType: "text/javascript", body: fs.readFileSync(path.join(docs, "friends", "config.js"), "utf8").replace('edition: "friends",', 'edition: "friends", privateData: true,') }));
     const p = await c.newPage(); p.on("pageerror", (e) => { if (!/reading 'update'/.test(e.message)) errors.push(e.message); }); p.ctx = c; // service workers are blocked here, so register() gives nothing to update
     if (at) await p.clock.setFixedTime(new Date(at)); await p.goto(home + "/" + app + "/"); return p;
   }
@@ -110,6 +109,8 @@ const until = async (f, what) => { for (let i = 0; i < 100; i++) { if (await f()
       await turnOn(a); await heading(a, "Making your data private"); await snap(a, "stopped"); assert(!allSealed(db) && !noneSealed(db)); assert.equal((await cached(a))["me/profile/tx/t19"].merchant, "Secretshop19");
       db.fail = null; await a.reload(); await until(() => allSealed(db), "carried on"); await settings(a); await heading(a, "Your data is private"); assert.equal(Object.keys(await cached(a)).length, 22);
       db.put("me/profile/tx/old1", Object.assign(tx(2), { id: "old1" })); await wake(a); await until(() => allSealed(db), "old copy's row");
+      // an older copy reads a sealed profile as an empty one: saving over it must not lose the cards
+      db.put("me/profile", { wallet: [], settings: {}, registrations: {}, cardRequests: [], customOffers: [] }); await wake(a); await until(() => allSealed(db), "old copy's profile"); await a.reload(); await until(async () => (await cached(a))["me/profile"], "profile"); assert.deepEqual((await cached(a))["me/profile"].wallet, ["hsbc_red"]);
     },
     async "a purchase edited on another device while switching isn't lost"() {
       const db = makeDb(); seed(db); const a = await device(db); await signIn(a); let done = false;
@@ -132,14 +133,24 @@ const until = async (f, what) => { for (let i = 0; i < 100; i++) { if (await f()
     async "offline: it can't be switched on, and the app still opens"() {
       const db = makeDb(); seed(db); const a = await device(db); await signIn(a); await settings(a); await heading(a, "Keep your data private"); await a.ctx.setOffline(true); await a.click('[data-do="on"]'); assert.match(await a.textContent("#crPriv .crErr"), /Connect to the internet/); assert(!db.rows.has("me/private"));
     },
+    async "a very long statement check still fits"() {
+      const db = makeDb(); seed(db, 2); const big = { id: "r1", lines: Array.from({ length: 900 }, (_, i) => Object.assign(tx(i), { amount: i * 1.37 })) }; while (JSON.stringify(big).length > 99000) big.lines.pop(); db.put("me/profile/recon/r1", big);
+      const a = await device(db); await signIn(a); await turnOn(a); await heading(a, "Your data is private"); assert(allSealed(db)); assert(JSON.stringify(db.rows.get("me/profile/recon/r1").data).length < 99000); await a.reload(); await until(async () => (await cached(a))["me/profile/recon/r1"], "load"); assert.deepEqual((await cached(a))["me/profile/recon/r1"], big);
+    },
+    async "the friends' sign-up offers it, off by default"() {
+      const db = makeDb(), a = await device(db, { app: "friends" }); await a.click("#crSwap"); assert(!(await a.isChecked("#crWantBox"))); await a.fill("#crCode", "TEST1234"); await snap(a, "friends-sign-up"); await a.check("#crWantBox"); await a.fill("#crEmail", EMAIL); await a.fill("#crPw", "made-up-one"); await a.click("#crGo"); await a.waitForSelector("#crSaved"); await snap(a, "friends-code");
+      await a.click("#crPrivGate [data-x]"); await settings(a); await heading(a, "Keep your data private"); await snap(a, "friends-off"); assert(!db.rows.has("me/private"), "changed their mind");
+    },
     async "the choice at sign-up"() {
       const db = makeDb(), a = await device(db); await a.click("#crSwap"); assert(!(await a.isChecked("#crWantBox")), "off by default"); await snap(a, "sign-up"); await a.check("#crWantBox"); await a.fill("#crEmail", EMAIL); await a.fill("#crPw", "made-up-one"); await a.click("#crGo");
       await a.waitForSelector("#crSaved"); assert.match(await a.textContent("#crPrivGate [data-x]"), /Continue without this/); await a.check("#crSaved"); await a.click("#crPrivGate .primary"); await until(() => db.rows.has("me/private"), "on"); await log(a, "first"); await until(() => db.rows.has("me/profile/tx/first"), "first"); assert(allSealed(db) && !leaks(db));
     },
-    async "the friends' app: nothing to see while it's off there; card requests, usage and feedback stay readable when it's on"() {
-      const db = makeDb(); seed(db); const a = await device(db, { app: "friends" }); await signIn(a); await settings(a); await until(async () => (await cached(a, "crf"))["me/profile/tx/t3"], "load"); await log(a, "f1"); await until(() => db.rows.has("me/profile/tx/f1"), "log"); assert.equal(await a.locator("#crPriv,#crWant").count(), 0); assert(noneSealed(db));
-      const b = await device(db, { app: "friends", friendsOn: true }); await signIn(b); await turnOn(b); await heading(b, "Your data is private"); const pr = db.rows.get("me/profile").data;
-      assert(pr.sealed && pr.cardRequests[0].name === "AEON"); assert(allSealed(db) && !leaks(db)); await until(() => [...db.rows.keys()].some((p) => p.startsWith("me/usage/")), "usage"); assert([...db.rows.values()].filter((r) => r.path.startsWith("me/usage/")).every((r) => !r.data.sealed));
+    async "the friends' app: readable until it's turned on; then card requests, log times and usage stay readable, and nothing else"() {
+      const db = makeDb(); seed(db); db.put("me/profile/tx/st", Object.assign(tx(3), { id: "st", source: "statement" })); db.rows.get("me/profile/tx/t2").data.edited = "2027-01-02T01:00:00Z"; const a = await device(db, { app: "friends" }); await signIn(a); await settings(a); await until(async () => (await cached(a, "crf"))["me/profile/tx/t3"], "load"); await log(a, "f1"); await until(() => db.rows.has("me/profile/tx/f1"), "log"); assert(noneSealed(db)); await a.ctx.close();
+      const b = await device(db, { app: "friends" }); await signIn(b); await turnOn(b); await heading(b, "Your data is private"); const pr = db.rows.get("me/profile").data;
+      assert(pr.sealed && pr.cardRequests[0].name === "AEON"); const shown = (p) => Object.keys(db.rows.get(p).data).filter((k) => !["sealed", "key", "iv", "ct"].includes(k)).sort().join(); assert.equal(shown("me/profile"), "cardRequests"); assert.equal(shown("me/profile/tx/t1"), "logged,source"); assert.equal(shown("me/profile/tx/t2"), "edited,logged,source"); assert.equal(shown("me/profile/tx/st"), ""); assert.equal(shown("me/merchants"), "");
+      if (process.env.ROWS) fs.writeFileSync(process.env.ROWS, JSON.stringify([...db.rows.values()]));
+      await b.locator("#crPriv").scrollIntoViewIfNeeded(); await b.click("#crPriv summary"); await snap(b, "friends-on"); assert(allSealed(db) && !leaks(db)); await until(() => [...db.rows.keys()].some((p) => p.startsWith("me/usage/")), "usage"); assert([...db.rows.values()].filter((r) => r.path.startsWith("me/usage/")).every((r) => !r.data.sealed));
     },
   };
   let bad = 0;

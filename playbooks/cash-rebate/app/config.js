@@ -5,5 +5,5 @@
 window.CR_CONFIG = {
   supabaseUrl: "https://uhpsegdohqlmlrmuwnmg.supabase.co",
   supabaseKey: "sb_publishable_a6hYefVIFJnf98SY7sky4w_8gBxjqFL",
-  privateData: true, // "Keep my data private" can be turned on. Not in the friends' app yet (app/friends/config.js).
+  privateData: true, // "Keep my data private" can be turned on
 };

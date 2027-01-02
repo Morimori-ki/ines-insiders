@@ -36,4 +36,5 @@ The same app for up to 15 friends, with its own database. A friend needs an invi
 - A free Supabase project pauses after a week with no use. Restore it from the dashboard.
 - The free plan has no backups. Friends can export their own under Account and backup.
 - Usage is counted per day: opens, card checks, which parts of the app are used, and whether friends paid with the suggested card. Never amounts, shops or card names.
-- Whoever runs the Supabase project can open friends' data there. The app doesn't say so (Agnes, 27 Dec 2026), so tell friends yourself. Add a privacy notice before opening it to the public.
+- Whoever runs the Supabase project can open friends' data there, unless the friend turns on **Keep my data private** (Wallet → Account and backup). Add a privacy notice before opening it to the public.
+- With private data on, you still see emails, usage counts, when purchases were logged, feedback and card requests. A temporary password still works, but nobody can replace a lost recovery code.
