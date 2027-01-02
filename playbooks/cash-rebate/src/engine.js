@@ -403,7 +403,7 @@
     const results = rules.cards
       .filter((c) => !wallet || wallet.includes(c.id))
       .map((c) => evaluateCard(rules, c, p, { used, acc, goals, settings }));
-    applyMerchantOffers(rules, settings.promos, results, p, history, settings.registrations);
+    applyMerchantOffers(rules, settings.promos, results, p, history, settings.registrations, (c, q) => evaluateCard(rules, c, q, { used, acc, goals, settings }));
     const miles = (r) => r.units * ((rules.units[r.unit] || {}).miles || 0); // the same HK$: the card with more miles first
     results.sort((a, b) => b.net - a.net || b.value - a.value || miles(b) - miles(a));
     return results;
@@ -632,25 +632,22 @@
     return out;
   }
 
-  function applyMerchantOffers(rules, promos, results, p, history, registrations) {
+  // rerun(card, purchase): the card's own rewards again, for the amount left after a discount at the till. Caps and limits count
+  // what is paid, so never scale rewards that were already capped (Gemini, PR 48).
+  function applyMerchantOffers(rules, promos, results, p, history, registrations, rerun) {
     if (!promos || !promos.merchantOffers) return;
     const cards = Object.fromEntries(rules.cards.map((c) => [c.id, c]));
     for (const r of results) {
-      r.merchantOffers = [];
-      for (const mo of promos.merchantOffers) {
-        if (mo.unconfirmed) continue;
-        const o = merchantOfferFor(mo, cards[r.card], p, history, (registrations || {})[mo.id], rules);
-        if (!o) continue;
-        r.merchantOffers.push(o);
+      const found = promos.merchantOffers.filter((mo) => !mo.unconfirmed)
+        .map((mo) => ({ mo, o: merchantOfferFor(mo, cards[r.card], p, history, (registrations || {})[mo.id], rules) })).filter((x) => x.o);
+      const off = found.reduce((s, { o }) => s + (o.registered ? o.hkd : 0), 0);
+      if (off && p.amount) Object.assign(r, rerun(cards[r.card], Object.assign({}, p, { amount: Math.max(0, p.amount - off) })));
+      r.merchantOffers = found.map((x) => x.o);
+      for (const { mo, o } of found) {
         if (!o.registered) continue; // shown as "if you register", not counted
         const v = o.hkd + o.units * (o.unit === "HKD" ? 1 : unitValue(rules, o.unit));
         if (!v) continue;
         if (o.units) { r.units = round2(r.units + o.units); r.unitsExact += o.units; }
-        if (o.hkd && p.amount) { // rewards accrue on the amount paid after the discount
-          const k = (p.amount - o.hkd) / p.amount, cut = r.value * (1 - k);
-          r.units = round2(r.units * k); r.unitsExact *= k; r.value = round2(r.value - cut); r.net = round2(r.net - cut);
-          r.lines = r.lines.map((l) => (l.merchantOffer ? l : Object.assign({}, l, { units: l.units * k, spend: l.spend * k })));
-        }
         r.value = round2(r.value + v); r.net = round2(r.net + v);
         r.netRate = p.amount ? r.net / p.amount : 0;
         r.lines.push({ id: "mo:" + mo.id, label: mo.title + (o.hkd ? " (HK$ off at the till)" : ""), units: o.units, hkd: o.hkd, spend: p.amount, merchantOffer: true, credit: o.credit });

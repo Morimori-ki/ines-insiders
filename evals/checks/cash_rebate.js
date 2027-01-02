@@ -472,6 +472,8 @@ for (const [text, near] of [["600 Uniqlue in store", "Uniqlo"], ["300 unqilo", "
   spend("Maxim's 4X", { merchant: "Maxim's", category: "dining", amount: 500 }, 2000, 10);
   spend("KFC online 4X", { merchant: "KFC", category: "dining", channel: "online", amount: 100 }, 400, 2);
   spend("Wellcome 3X", { merchant: "Wellcome", category: "supermarket", amount: 600 }, 1800, 9);
+  spend("CENTRAL TABLE 4X", { merchant: "Central Table", category: "dining", amount: 300 }, 1200, 6);
+  spend("Jade Garden at Plaza Inn is left out of 4X", { merchant: "Jade Garden Plaza Inn", category: "dining", amount: 300 }, 300, 1.5);
   spend("Genki Sushi 2X", { merchant: "Genki Sushi", category: "dining", amount: 300 }, 600, 3);
   spend("Shell 2X", { merchant: "Shell", amount: 500 }, 1000, 5);
   spend("overseas 1X less 1.95%", { merchant: "Starbucks", category: "dining", region: "overseas", currency: "fx", fxCurrency: "GBP", amount: 1000 }, 1000, -14.5); // 5 - 19.50; the 4X is Hong Kong only
@@ -489,6 +491,7 @@ for (const [text, near] of [["600 Uniqlue in store", "Uniqlo"], ["300 unqilo", "
   day("Wellcome online HK$500 on the 23rd", "2027-01-23", Object.assign({ amount: 500, channel: "online" }, W), 7.5);
   day("Wellcome online HK$600 on the 23rd", "2027-01-23", Object.assign({ amount: 600, channel: "online" }, W), 56.28); // 48 + 552 x 0.015
   day("Mannings on the 20th", "2027-01-20", { merchant: "Mannings", category: "shopping", amount: 200 }, 14.82); // 12 + 188 x 0.015
+  day("GNC on the 1st", "2027-02-01", { merchant: "GNC", category: "shopping", amount: 200 }, 14.82); // 12 + 188 x 0.015
   day("7-Eleven on the 8th", "2027-01-08", { merchant: "7-Eleven", amount: 100 }, 6.425); // 5 + 95 x 0.015
   day("7-Eleven online by Apple Pay on the 8th", "2027-01-08", { merchant: "7-Eleven", channel: "online", mobile: true, amount: 100 }, 1.5);
   const hint = (run(Object.assign({ amount: 500 }, W)).merchantOffers.find((o) => o.id === "hs-enjoy-wellcome-2027") || {}).hint;
@@ -535,6 +538,12 @@ for (const [text, near] of [["600 Uniqlue in store", "Uniqlo"], ["300 unqilo", "
   check("AEON", "overseas HK$1,000: 4 less 19.50", Math.abs(run({ amount: 1000, region: "overseas", currency: "fx", fxCurrency: "GBP" }).net + 15.5) < 0.01);
   // The 20th: HK$500 at AEON, 25 off, 475 x 15 = 7,125 points = 28.50
   check("AEON", "5% off on the 20th", Math.abs(run(Object.assign({ merchant: "AEON", category: "supermarket", amount: 500, date: "2027-01-20" }, ph)).net - 53.5) < 0.01);
+  // Discount and cap together (Gemini, PR 48): the cap counts what is paid, and the discount never shrinks it
+  const on20 = (amount) => run(Object.assign({ merchant: "AEON", category: "supermarket", amount, date: "2027-01-20" }, ph));
+  u("20th, HK$3,000: 2,850 x 2 + 25,000", on20(3000), 30700);
+  u("20th, HK$2,000: 1,900 x 15, still under the cap", on20(2000), 28500);
+  check("AEON", "20th, HK$3,000 in HK$", Math.abs(on20(3000).net - 272.8) < 0.01); // 150 off + 122.80
+  check("AEON", "AEON days go on after the offer ends", Math.abs(run({ merchant: "AEON", amount: 100, date: "2027-03-02" }).net - 5.38) < 0.01); // 5 + 95 x 0.004
   const tips = (p, st, hh) => run(p, st, hh).tips.length;
   check("AEON", "phone tip only when it pays", tips(eat) === 1 && tips(Object.assign({}, eat, ph)) === 0 && tips(eat, {}) === 0 && tips({ merchant: "Uniqlo", amount: 100 }) === 0 && tips(eat, undefined, [Object.assign({}, h[0], { amount: 2000 })]) === 0);
   check("AEON", "Uber Taxi is read", P.quickParse("uber taxi 80").merchant === "Uber Taxi" && P.quickParse("uber 80").merchant === "Uber");

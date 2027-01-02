@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-02c",
+  "version": "2027-01-02d",
   "verifiedOn": "2027-01-02",
   "market": "HK",
   "notes": [
@@ -3983,6 +3983,9 @@
               "cafe landmark",
               "café landmark",
               "=muses",
+              "=chapter",
+              "curry room",
+              "central table",
               "wildfire",
               "simplylife",
               "simply life",
@@ -4009,6 +4012,9 @@
               "uo-show",
               "魚尚"
             ],
+            "notMerchant": [
+              "plaza inn"
+            ],
             "region": [
               "hk"
             ],
@@ -4020,7 +4026,7 @@
             "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf",
             "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
           ],
-          "note": "2 points from Hang Seng and 2 from the shop. The shop's 2 need the yuu app's QR code or a tap of the physical card (the membership ID online). Jade Garden at Plaza Inn is left out. No cap."
+          "note": "2 points from Hang Seng and 2 from the shop. The shop's 2 need the yuu app's QR code or a tap of the physical card (the membership ID online). Jade Garden at Plaza Inn is left out (clause 5). Hang Seng's page also shows chapter, CURRY ROOM and CENTRAL TABLE at 4X. No cap."
         },
         {
           "id": "ej-3x",
@@ -4081,9 +4087,6 @@
               "cova",
               "lawry's",
               "lawry’s",
-              "=chapter",
-              "curry room",
-              "central table",
               "obihiro hageten",
               "yakiniku kagura",
               "uoharu",
@@ -4105,7 +4108,7 @@
             "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf",
             "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
           ],
-          "note": "The August 2026 terms say 2 points in all at Shell, then list 2 from Hang Seng plus 1 from Shell. Hang Seng's page shows 1%, so 2 is used. The other restaurants are in footnote 4 of Hang Seng's page."
+          "note": "Shell: the August 2026 terms (clause 5) say 2 points in all, then list 2 from Hang Seng plus 1 from Shell. The August 2025 terms listed 1 plus 1, so 2 is used. Hang Seng's page doesn't show a rate for Shell. It shows the restaurants at 1%."
         }
       ],
       "exclude": [
@@ -4212,6 +4215,9 @@
               "cafe landmark",
               "café landmark",
               "=muses",
+              "=chapter",
+              "curry room",
+              "central table",
               "wildfire",
               "simplylife",
               "simply life",
@@ -9004,7 +9010,7 @@
           "pool": "aeon-eat",
           "upTo": {
             "rate": 0.06,
-            "max": 110
+            "max": 107.14
           }
         },
         {
@@ -9044,7 +9050,7 @@
           "pool": "aeon-live",
           "upTo": {
             "rate": 0.06,
-            "max": 110
+            "max": 115.38
           }
         },
         {
@@ -9115,7 +9121,7 @@
           "pool": "aeon-ride",
           "upTo": {
             "rate": 0.06,
-            "max": 110
+            "max": 107.14
           }
         }
       ],

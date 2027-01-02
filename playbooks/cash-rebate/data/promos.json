@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-02c",
+  "version": "2027-01-02d",
   "verifiedOn": "2027-01-02",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered, AEON.",
@@ -3619,7 +3619,8 @@
         "大創",
         "大创",
         "living plaza",
-        "mono mono"
+        "mono mono",
+        "komeda"
       ],
       "cards": [
         "aeon-purple"
@@ -3627,7 +3628,7 @@
       "unit": "ABP",
       "period": {
         "from": "2027-01-01",
-        "to": "2027-02-28"
+        "to": "2027-12-31"
       },
       "register": {
         "required": false
@@ -3641,11 +3642,15 @@
       "min": 0,
       "credit": null,
       "sources": [
-        "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html",
-        "https://www.aeon.com.hk/en/privilege/creditcard-purple.html",
-        "https://kuyijourney.com/credit-card/aeon-credit-cards-comparison-guide/"
+        "https://www.aeonstores.com.hk/thanks_giving_day?lang=en",
+        "https://www.aeon.com.hk/en/privilege/creditcard-purple.html"
       ],
-      "flags": [],
+      "flags": [
+        {
+          "who": "claude",
+          "text": "AEON gives no end date for the 2nd and 20th. Recheck before 2028."
+        }
+      ],
       "checked": {
         "source": "bank page",
         "on": "2027-01-02"
@@ -3654,8 +3659,10 @@
         "name": "AEON Stores and Daiso",
         "get": "5% off on the 2nd and 20th of each month",
         "notes": [
-          "Mono Mono and Living PLAZA count too.",
-          "Food courts, franchise counters and some goods don’t count."
+          "Show your AEON card.",
+          "Mono Mono, Living PLAZA and Komeda’s Coffee count too.",
+          "Licensee shops, some deli counters and redemption items don’t count.",
+          "You can’t use it with other discounts or coupons."
         ]
       }
     }

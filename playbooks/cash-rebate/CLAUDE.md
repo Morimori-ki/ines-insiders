@@ -115,6 +115,17 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
 
+### 2 Jan 2027: Claude (Gemini's review of PR 48)
+
+Each point was checked in the bank's own page or terms before anything changed.
+
+- **Fixed, discount and cap together:** the engine capped points on the full price, then shrank them by the discount. It now works out the card's rewards again on the amount paid. AEON HK$3,000 by phone on the 20th earns 30,700 points, not 29,450. **Do not** go back to scaling.
+- **Fixed, AEON days:** they run past 28 Feb. [AEON Stores' page](https://www.aeonstores.com.hk/thanks_giving_day?lang=en) gives no end date, adds Komeda's Coffee, and lists what doesn't count. The app runs them to 31 Dec 2027.
+- **Fixed, enJoy restaurants:** chapter, CURRY ROOM and CENTRAL TABLE earn 4X, not 2X (logo block on [Hang Seng's page](https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html)). Jade Garden at Plaza Inn no longer gets 4X.
+- **Fixed, Shell's reason:** Hang Seng's page shows no Shell rate. 2X stays, because the 2025 terms list 1 + 1 under the same 2-point headline.
+- **Kept, GNC 6%:** Hang Seng's page lists GNC with Mannings for the 1st and 20th, and the discount terms have a GNC section on page 2. **Do not remove.**
+- **Kept, `tips[].upTo`:** it is the total return, because the page compares it with the best card's total.
+
 ### 2 Jan 2027: Claude (AEON Purple)
 
 **What:** a new card, `aeon-purple`, in both apps. **Why:** Agnes: "Also add the Aeon card", then "It's the purple card".
@@ -126,7 +137,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 | Registration | Once, AEON HK app. Counts from the 1st of the month you register (`registrationMonth`) | cl. 3.2 |
 | Value | 250 points = HK$1, at 100,000 points = HK$400 (35,000 points give only HK$100). 25,000 points = 800 Asia Miles | [Bill rebate](https://www.aeon.com.hk/en/privilege/promotion_bpp.html), [Asia Miles](https://www.aeon.com.hk/en/privilege/promotion_asiamiles_0219.html) |
 | Limit | Bills, e-wallets, Octopus top-ups and transfers: 10,000 points a month together. Tax earns nothing | Points terms cl. 3(b), 4 |
-| AEON days | 5% off on the 2nd and 20th | AEON's card page. What doesn't count comes from a blog, [Kuyi Journey](https://kuyijourney.com/credit-card/aeon-credit-cards-comparison-guide/) |
+| AEON days | 5% off on the 2nd and 20th, showing the card | [AEON Stores](https://www.aeonstores.com.hk/thanks_giving_day?lang=en) |
 | Fees | 1.95% foreign currency, 1% HKD abroad, no annual fee | [Fee schedule](https://www.aeon.com.hk/en/useful-info/fee-schedule.html) |
 | Welcome offer | Not in the app. New customers: up to 175,000 points, to 28 Feb 2027 | [Welcome terms](https://www.aeon.com.hk/en/privilege/promotion_welcomeoffer_0325.html) |
 
@@ -144,7 +155,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 | enJoy | Rule | Source |
 |---|---|---|
-| Points | 1 per HK$1 everywhere; 4X at Maxim's, Starbucks, KFC, Pizza Hut; 3X at Wellcome, Mannings, 7-Eleven, IKEA, GNC; 2X at Shell and other Maxim's Group restaurants. Hong Kong only, no cap | [yuu Reward terms, TC-R8 08/2026](https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf) cl. 5; [Hang Seng's enJoy page](https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html) |
+| Points | 1 per HK$1 everywhere; 4X at Maxim's, Starbucks, KFC, Pizza Hut; 3X at Wellcome, Mannings, 7-Eleven, IKEA, GNC; 2X at Shell, Genki Sushi, IPPUDO and others. Hong Kong only, no cap | [yuu Reward terms, TC-R8 08/2026](https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf) cl. 5; [Hang Seng's enJoy page](https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html) |
 | The shop's share | 2 of the 4, or 1 of the 3, needs the yuu app's QR code or a tap of the physical card. The app counts it and says so (`tips`) | same, cl. 5 |
 | Value | 200 yuu Points = HK$1 (`YUU`). No miles: no route found, and debitbaba agrees | same, cl. 8 |
 | Nothing | e-Banking bills, tax by e-Banking, e-wallet top-ups. Octopus auto top-up earns 1X | same, cl. 7 |
@@ -157,7 +168,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **Engine:** merchant offer type `dayDiscount` (`monthDays`, `min`, `minOnline`, `onlineNeedsCard`). A discount at the till now scales the reward lines too, so the rows add up. `cardTerms` can give a card its own exclusions and reward unit: tuition counts for winter on enJoy, not on CUHK (cl. 5). Tax tiers compare in HK$, because +FUN and yuu differ. "Hang Seng" typed alone now picks the Hang Seng card you hold, or asks if you hold both.
 
-**Open (`claude`):** the August 2026 terms say Shell earns 2 points "including" 2 from Hang Seng and 1 from Shell; the page says 1%, so 2 is used. AlipayHK, WeChat Pay and PayMe payments aren't settled by the terms (shown with a warning). Restaurant discounts are listed, not counted in the ranking.
+**Open (`claude`):** the August 2026 terms say Shell earns 2 points "including" 2 from Hang Seng and 1 from Shell, so 2 is used. AlipayHK, WeChat Pay and PayMe payments aren't settled by the terms (shown with a warning). Restaurant discounts are listed, not counted in the ranking.
 
 ### 2 Jan 2027: Claude (trips rolled back)
 
