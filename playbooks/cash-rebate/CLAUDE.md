@@ -126,7 +126,7 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 | Value | 200 yuu Points = HK$1 (`YUU`). No miles: no route found, and debitbaba agrees | same, cl. 8 |
 | Nothing | e-Banking bills, tax by e-Banking, e-wallet top-ups. Octopus auto top-up earns 1X | same, cl. 7 |
 | Discount days | Wellcome group 8% on 3, 13, 23 (HK$100 in store, HK$600 online); Mannings and GNC 6% on 1, 20; 7-Eleven 5% on 8, 18 | [Year-round terms PPL605EN-R28, 2026-2027](https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/enjoy_YRO_2027_TNC_EN.pdf); the page gives the days and percentages |
-| Fees | 1.95% foreign currency, 1% HKD abroad, no annual fee | [Key facts 11/2026](https://www.hangseng.com/content/dam/wpb/hase/rwd/resources/important-documents/cards/pdfs/PPL2026B_Card_KFS_1126_EN.pdf), product page |
+| Fees | 1.95% foreign currency, 1% HKD abroad, no annual fee. The sheet covers all Hang Seng cards and doesn't name enJoy; the enJoy page links it as the card's key facts | [Key facts 11/2026](https://www.hangseng.com/content/dam/hase/config/personal/cards/pdfs/en_HK/terms_enjoy_eng.pdf), product page |
 | Winter, tax, insurance and bills | Spending adds up with other Hang Seng cards; $1 +FUN = 200 yuu Points | [Winter terms 11/2026](https://www.hangseng.com/cms/emkt/pmo/grp05/p52/eng/pdf/Winter%20Spending%20Rewards%20TnC%201126.pdf) cl. 2, 3, 13; the tax and bill pages |
 | Welcome offer | Not in the app. 140,000 points (60,000 for existing customers) for HK$5,000 in 60 days and a yuu link, apply by 31 Dec 2027 | [Welcome terms 01/2027](https://www.hangseng.com/content/dam/hase/rwd/personal/cards/pdfs/enjoy_feature.pdf) |
 
