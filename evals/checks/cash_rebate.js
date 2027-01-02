@@ -548,6 +548,18 @@ for (const [text, near] of [["600 Uniqlue in store", "Uniqlo"], ["300 unqilo", "
   for (const o of promos.promos) for (const r of o.requirements.filter((x) => !x.inRates)) check("offers page", o.id + " " + r.id + " says its goal in plain words", !!(r.say && (r.say.goal || r.say.steps || r.say.of && r.tiers)), "no say.goal");
 }
 
+// Trips (2 Jan 2027): a purchase belongs to the trip its date is in, unless it says otherwise. Two trips to one place stay apart.
+{
+  const trips = [{ id: "tw1", name: "Taiwan", from: "2027-01-03", to: "2027-01-07" }, { id: "tw2", name: "Taiwan", from: "2027-01-22", to: "2027-01-25" }, { id: "jp", name: "Japan", from: "2027-01-07", to: "2027-01-10" }];
+  const at = (t) => (P.tripOf(t, trips) || { id: "" }).id;
+  for (const [name, t, want] of [["first day", { date: "2027-01-03" }, "tw1"], ["last day", { date: "2027-01-25" }, "tw2"], ["second Taiwan trip that month", { date: "2027-01-23" }, "tw2"], ["between trips", { date: "2027-01-15" }, ""],
+    ["a day two trips share goes to the later one", { date: "2027-01-07" }, "jp"], ["flight paid before", { date: "2026-11-20", trip: "tw1" }, "tw1"], ["taken out", { date: "2027-01-04", trip: "none" }, ""],
+    ["picked over its date", { date: "2027-01-07", trip: "tw1" }, "tw1"], ["its trip was deleted", { date: "2026-11-20", trip: "gone" }, ""], ["no date", {}, ""]])
+    check("trips: " + name, "which trip", at(t) === want, at(t) + " vs " + want);
+  check("trips: saved", "only what the date doesn't say", P.tripSaid("tw1", "2027-01-04", trips) === undefined && P.tripSaid("", "2027-01-04", trips) === "none" && P.tripSaid("tw1", "2026-11-20", trips) === "tw1" && P.tripSaid("", "2026-11-20", trips) === undefined);
+  check("trips: none set up", "nothing changes", P.tripOf({ date: "2027-01-04" }, []) === null && P.tripOf({ date: "2027-01-04" }, undefined) === null);
+}
+
 const summary = {
   playbook: "cash-rebate",
   rulesVersion: rules.version,
