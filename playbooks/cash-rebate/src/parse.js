@@ -43,7 +43,7 @@
     [/agoda/i, "Agoda", "travel", "online", true], [/booking\.com|\bbooking\b/i, "Booking.com", "travel", "online", true], [/airbnb/i, "Airbnb", "travel", "online", true],
     [/expedia/i, "Expedia", "travel", "online", true], [/hotels\.com/i, "Hotels.com", "travel", "online", true], [/kkday/i, "KKday", "travel", "online"],
     [/trip\.com|攜程/i, "Trip.com", "travel", "online"], [/klook/i, "Klook", "travel", "online"], [/cathay|國泰/i, "Cathay Pacific", "travel"], [/hk ?express|香港快運/i, "HK Express", "travel"],
-    [/\buber/i, "Uber", "travel", "online", true], [/netflix/i, "Netflix", "shopping", "online", true], [/spotify/i, "Spotify", "shopping", "online", true],
+    [/\buber ?taxi/i, "Uber Taxi", "travel", "online", true], [/\buber/i, "Uber", "travel", "online", true], [/netflix/i, "Netflix", "shopping", "online", true], [/spotify/i, "Spotify", "shopping", "online", true],
     [/disney\+|disney ?plus/i, "Disney+", "shopping", "online", true], [/youtube ?(premium|music)/i, "YouTube Premium", "shopping", "online", true],
     [/icloud/i, "iCloud", "shopping", "online", true], [/chatgpt|openai/i, "ChatGPT", "shopping", "online", true], [/\bclaude\b|anthropic/i, "Claude", "shopping", "online", true], [/app ?store/i, "App Store", "shopping", "online", true],
     [/xiaomi|小米/i, "Xiaomi", "shopping"], [/sogo|崇光/i, "SOGO", "shopping"],

@@ -6,7 +6,7 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
 
 - **Cards:** HSBC Red (Mastercard) · HSBC Visa Signature (RYC 5X on 賞世界) · Citi PremierMiles (Mastercard) · Hang Seng CUHK card (Visa, confirmed by Ines on 9 Dec 2026).
 - **Asked for on 27 Dec 2026:** HSBC EveryMile (Visa) and Amex Explorer. The app knows both; she adds them in Wallet → + Add a card.
-- **Other cards the app knows** (for friends, or if she gets one): Hang Seng enJoy, HSBC Premier, DBS Eminent Signature and Platinum, DBS Black World, Citi Rewards, Standard Chartered Cathay, Standard Chartered Simply Cash. They are not in her wallet. A missing wallet falls back to `defaultWallet` in `rules.json`, never to every card.
+- **Other cards the app knows** (for friends, or if she gets one): Hang Seng enJoy, AEON Purple, HSBC Premier, DBS Eminent Signature and Platinum, DBS Black World, Citi Rewards, Standard Chartered Cathay, Standard Chartered Simply Cash. They are not in her wallet. A missing wallet falls back to `defaultWallet` in `rules.json`, never to every card.
 - **Every card read against its T&C (26 Dec 2026):** DBS e-wallets and Octopus earn on the first HK$5,000 a calendar month, per cardholder (`spendLimits`); Eminent's 5% and 1% include e-wallets but not Octopus auto top-up; Citi Rewards' two bonuses share 113,400 extra points a statement (`cap.weight`); Hang Seng's +FUN Dollars terms exclude e-Banking bills and stored-value or e-wallet top-ups, but not Octopus auto top-up. Spending goals (`minStatementSpend`) count local spend and lift earlier foreign spend when crossed; DBS Black's runs by calendar month (`goalPer`). Hang Seng's 2.4% covers university tuition (CUHK included) only through e-Banking, 2.4% in all, capped at $200 a phase; by card it covers only the colleges, exam bodies and bookstores in clause 6 (`card.tips` points to e-Banking, or asks for the school's name). `src/parse.js` reads the school from the whole text and stores one name for it; schools outside clause 6, and courses at exam bodies, earn no 2.4%. `goalWhen` leaves patacas out of DBS Black's goal. Sources and open points: Card source tracker.
 - **DBS 2027 terms (read 26 Dec 2026):** Eminent and Black run on through 2027 with the same rates and caps, but need a new registration (`dbs-eminent-2027`, `dbs-black-2027`): from 17 Dec 2026, counting from 1 Jan if done by 31 Dec, otherwise from the next day. Pet shops, pet food and supplies, and vets join Eminent's 5%. From 1 Feb 2027 e-wallets count on the first HK$3,000 a month: for Eminent that covers all rewards; for Black only the goal and the extra miles, because the DBS$ scheme terms still say HK$5,000. A goal counts its own e-wallet limit even when Octopus has used up the basic one. The app shares Eminent's HK$3,000 across both Eminent cards and keeps it inside the DBS$ scheme's HK$5,000: cautious, the terms don't say. Eminent counts by posting date and Black by transaction date; the app uses the purchase date. "Top up Octopus with Apple Pay" is e-wallet spending, not Octopus auto top-up. `spendLimits` takes `valid`, `registration` and `rule` for this.
 - **Still unpublished for 2027 (26 Dec 2026):** HSBC Red, Visa Signature's extra 3X, Standard Chartered Cathay's HK$4 categories. Not settled by the terms: paying a shop by AlipayHK or WeChat Pay on Standard Chartered cards.
@@ -114,6 +114,29 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 ## Agent Handoff Log (Claude ↔ Gemini)
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
+
+### 2 Jan 2027: Claude (AEON Purple)
+
+**What:** a new card, `aeon-purple`, in both apps. **Why:** Agnes: "Also add the Aeon card", then "It's the purple card".
+
+| AEON Purple | Rule | Source |
+|---|---|---|
+| Basic | 1 point per HK$1; 2 at AEON Stores, no registration | [Points terms](https://www.aeon.com.hk/en/credit-card/bp-catalogue.html) cl. 3; [Purple Everyday Rewards](https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html) cl. 4.2 |
+| Extra, registered | Hong Kong restaurants, AEON Stores and transport: 15 points in all by phone, 5 by physical card. Extra points stop at 25,000 a calendar month for each. 1 Sep 2026 to 28 Feb 2027 | same, cl. 2 to 4; [shop list](https://www.aeon.com.hk/en/pdf/privilege/Eat_Live_Ride_Spending_Category_EN.pdf) |
+| Registration | Once, AEON HK app. Counts from the 1st of the month you register (`registrationMonth`) | cl. 3.2 |
+| Value | 250 points = HK$1, at 100,000 points = HK$400 (35,000 points give only HK$100). 25,000 points = 800 Asia Miles | [Bill rebate](https://www.aeon.com.hk/en/privilege/promotion_bpp.html), [Asia Miles](https://www.aeon.com.hk/en/privilege/promotion_asiamiles_0219.html) |
+| Limit | Bills, e-wallets, Octopus top-ups and transfers: 10,000 points a month together. Tax earns nothing | Points terms cl. 3(b), 4 |
+| AEON days | 5% off on the 2nd and 20th | AEON's card page. What doesn't count comes from a blog, [Kuyi Journey](https://kuyijourney.com/credit-card/aeon-credit-cards-comparison-guide/) |
+| Fees | 1.95% foreign currency, 1% HKD abroad, no annual fee | [Fee schedule](https://www.aeon.com.hk/en/useful-info/fee-schedule.html) |
+| Welcome offer | Not in the app. New customers: up to 175,000 points, to 28 Feb 2027 | [Welcome terms](https://www.aeon.com.hk/en/privilege/promotion_welcomeoffer_0325.html) |
+
+**Only the Visa and Mastercard versions.** UnionPay has lower fees and its own overseas offer; JCB can't pay by phone. Neither is in the app.
+
+**Do not revert:** a purchase counts as paid by phone only if it says so; otherwise the app shows 5 points with a tip. The tip shows only when registered and under the cap. Hotel restaurants don't count: the terms (cl. 4.1(i)) beat the FAQ.
+
+**Engine:** `registrationMonth`; tips can need a registration, a start date and room under a cap. The spending caps list wrote every cap but Citi's as RewardCash; AEON's now says points. "Uber Taxi" is read apart from "Uber". "AEON card" typed in the log means the AEON card you hold; "AEON" alone is the shop.
+
+**Open (`claude`):** terms after 28 Feb 2027; how cents are treated; whether the 2 basic points at AEON Stores outlast the offer (the app stops them on 28 Feb). Adding a card by typing only "AEON card" picks Purple, the only AEON card in the app.
 
 ### 2 Jan 2027: Claude (Hang Seng enJoy)
 

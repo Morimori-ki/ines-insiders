@@ -1,8 +1,8 @@
 {
-  "version": "2027-01-02b",
+  "version": "2027-01-02c",
   "verifiedOn": "2027-01-02",
   "notes": [
-    "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
+    "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered, AEON.",
     "Each requirement is tracked from logged purchases. Spend made before registration usually does not count: log the date you registered.",
     "flags lists anything sources disagree on or that could not be confirmed."
   ],
@@ -2819,6 +2819,51 @@
           "IKEA: free delivery on the 1st and 3rd Wednesday when you spend HK$3,500 in store."
         ]
       }
+    },
+    {
+      "id": "aeon-purple-2026",
+      "bank": "AEON",
+      "title": "AEON Purple Everyday Rewards",
+      "cards": [
+        "aeon-purple"
+      ],
+      "period": {
+        "from": "2026-09-01",
+        "to": "2027-02-28"
+      },
+      "register": {
+        "required": true,
+        "where": "AEON HK app → Promotion",
+        "by": "2027-02-28",
+        "beforeSpend": false,
+        "url": "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html",
+        "month": true
+      },
+      "requirements": [],
+      "credit": "Extra points come within 2 calendar months.",
+      "sources": [
+        "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html",
+        "https://www.aeon.com.hk/en/pdf/privilege/Eat_Live_Ride_Spending_Category_EN.pdf"
+      ],
+      "flags": [
+        {
+          "who": "tip",
+          "text": "Register once in the AEON HK app. It counts from the start of the month you register. If you registered for an earlier round, register again."
+        }
+      ],
+      "checked": {
+        "source": "bank terms",
+        "on": "2027-01-02"
+      },
+      "page": {
+        "name": "Purple Everyday Rewards",
+        "get": "15 points per HK$1 by phone, or 5 by card, at Hong Kong restaurants, AEON Stores and transport",
+        "notes": [
+          "Register once. It counts from the start of that month.",
+          "Extra points stop at 25,000 (HK$100) a month for each of the three.",
+          "Hotel restaurants, food delivery, AlipayHK, WeChat Pay and PayMe don’t count."
+        ]
+      }
     }
   ],
   "watch": [
@@ -3561,6 +3606,58 @@
         ]
       },
       "onlineNeedsCard": true
+    },
+    {
+      "id": "aeon-thanksgiving-2027",
+      "bank": "AEON",
+      "title": "5% off on AEON days",
+      "merchant": [
+        "aeon",
+        "aeoncity",
+        "永旺",
+        "daiso",
+        "大創",
+        "大创",
+        "living plaza",
+        "mono mono"
+      ],
+      "cards": [
+        "aeon-purple"
+      ],
+      "unit": "ABP",
+      "period": {
+        "from": "2027-01-01",
+        "to": "2027-02-28"
+      },
+      "register": {
+        "required": false
+      },
+      "type": "dayDiscount",
+      "rate": 0.05,
+      "monthDays": [
+        2,
+        20
+      ],
+      "min": 0,
+      "credit": null,
+      "sources": [
+        "https://www.aeon.com.hk/en/privilege/promotion_purplepremium.html",
+        "https://www.aeon.com.hk/en/privilege/creditcard-purple.html",
+        "https://kuyijourney.com/credit-card/aeon-credit-cards-comparison-guide/"
+      ],
+      "flags": [],
+      "checked": {
+        "source": "bank page",
+        "on": "2027-01-02"
+      },
+      "page": {
+        "name": "AEON Stores and Daiso",
+        "get": "5% off on the 2nd and 20th of each month",
+        "notes": [
+          "Mono Mono and Living PLAZA count too.",
+          "Food courts, franchise counters and some goods don’t count."
+        ]
+      }
     }
   ]
 }

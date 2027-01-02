@@ -56,6 +56,7 @@ const RATES = {
   "amex-explorer": ["AEP", 300, 18000], // 3,000 points = HK$10, 18,000 points = 1,000 miles
   "hs-cuhk": ["FUN", 1, 0],
   "hs-enjoy": ["YUU", 200, 0], // 200 yuu Points = HK$1, no miles
+  "aeon-purple": ["ABP", 250, 31250], // 100,000 points = HK$400, 25,000 points = 800 miles
   "citi-pm": ["MILE", 205 / 12, 1000], // counted in miles: 12 points = 1 mile, 205 points = HK$1
   "citi-rewards": ["CPT", 270, 15000], // 15 points = 1 mile, 270 points = HK$1
   "dbs-black": ["DBSB", 1, 48], "dbs-eminent-vs": ["DBSE", 1, 72], "dbs-eminent-pt": ["DBSE", 1, 72],
@@ -214,7 +215,7 @@ for (const c of parseSet.cases) {
 }
 
 // Miles and cash rates: the amounts the banks publish, typed out by hand (read 25 Dec 2026), and a source for every rate.
-const PUBLISHED = { RC: [10, 1], RCE: [20, 1], AEP: [1000, 18000], MILE: [1500, 1500], CPT: [1200, 18000], DBSB: [1000, 48], DBSE: [1000, 72], CXM: [1, 1], FUN: [0, 1], YUU: [0, 200], SCC: [0, 1], KD: [0, 1] }; // [miles, units]
+const PUBLISHED = { RC: [10, 1], RCE: [20, 1], AEP: [1000, 18000], MILE: [1500, 1500], CPT: [1200, 18000], DBSB: [1000, 48], DBSE: [1000, 72], CXM: [1, 1], FUN: [0, 1], YUU: [0, 200], ABP: [800, 25000], SCC: [0, 1], KD: [0, 1] }; // [miles, units]
 for (const [id, u] of Object.entries(rules.units)) {
   const [miles, units] = PUBLISHED[id] || [];
   check("unit " + id, "miles rate", units > 0 && Math.abs(u.miles * units - miles) < 0.001, "got " + u.miles);
@@ -505,6 +506,38 @@ for (const [text, near] of [["600 Uniqlue in store", "Uniqlo"], ["300 unqilo", "
   const t3 = T([CU, EJ], [Object.assign({ date: "2026-12-10", card: CU, amount: 10000 }, tax)], Object.assign({ amount: 40000 }, tax), tr).find((t) => t.cards[0] === EJ && t.req === "tax10k");
   check("enJoy", "tax across +FUN and yuu cards", t3 && t3.gain.units === 14000 && t3.gain.value === 70, JSON.stringify(t3));
   for (const [text, name] of [["simplylife dinner 300", "Simply Life"], ["Shanghai Garden dinner 800", "Shanghai Garden"], ["東海堂 200", "Arome Bakery"]]) { const q = P.quickParse(text); check("enJoy", text, q.merchant === name && q.region !== "overseas" && q.category === "dining", JSON.stringify(q)); }
+}
+
+// AEON Purple (Agnes, 2 Jan 2027). Every number is worked out by hand from AEON's terms: 250 points = HK$1.
+{
+  const AP = "aeon-purple", reg = { registrations: { "aeon-purple-2026": "2027-01-15" } };
+  const run = (p, st, hist) => E.recommend(rules, Object.assign({ date: "2027-01-10", currency: "hkd", region: "hk", channel: "instore" }, p), [AP], hist || [], Object.assign({ promos }, st === undefined ? reg : st))[0];
+  const u = (label, got, units) => check("AEON", label, Math.abs(got.units - units) < 0.01, "want " + units + " got " + got.units);
+  const eat = { category: "dining", amount: 1000 }, ph = { mobile: true };
+  u("dinner by phone 15X, registered later the same month", run(Object.assign({}, eat, ph)), 15000);
+  u("dinner by card 5X", run(eat), 5000);
+  u("dinner, not registered 1X", run(eat, {}), 1000);
+  u("dinner the month before registering 1X", run(Object.assign({ }, eat, ph, { date: "2026-12-31" })), 1000);
+  u("dinner after 28 Feb 1X", run(Object.assign({}, eat, ph, { date: "2027-03-01" })), 1000);
+  u("AEON's own example, HK$1,250 by phone", run(Object.assign({}, eat, ph, { amount: 1250 })), 18750); // 15 x 1,250 a month; AEON's table misprints 15,000
+  u("cap: HK$3,000 dinner by phone", run(Object.assign({}, eat, ph, { amount: 3000 })), 28000); // 3,000 + 25,000
+  const h = [Object.assign({ card: AP, date: "2027-01-05", currency: "hkd", region: "hk", channel: "instore" }, eat, ph)]; // 14,000 extra used, 11,000 left
+  u("cap shared by phone and card", run(Object.assign({}, eat, { amount: 5000 }), undefined, h), 16000); // 5,000 + 11,000
+  u("transport has its own cap", run(Object.assign({ merchant: "MTR", amount: 100 }, ph), undefined, h), 1500);
+  u("AEON by phone 15X", run(Object.assign({ merchant: "AEON", category: "supermarket", amount: 1000 }, ph)), 15000);
+  u("AEON by card 5X", run({ merchant: "AEON", category: "supermarket", amount: 1000 }), 5000);
+  u("AEON, not registered 2X", run({ merchant: "AEON", category: "supermarket", amount: 1000 }, {}), 2000);
+  u("Daiso by card 5X", run({ merchant: "Daiso", amount: 100 }), 500);
+  for (const [l, p] of [["Airport Express", { merchant: "Airport Express" }], ["Uber, not Uber Taxi", { merchant: "Uber", category: "travel", channel: "online" }], ["hotel dining", { category: "hoteldining" }], ["foodpanda", { merchant: "foodpanda", category: "dining", channel: "online" }], ["AlipayHK at a restaurant", { category: "dining", payment: "ewallet" }], ["Uniqlo", { merchant: "Uniqlo", category: "shopping" }]]) u(l + " 1X", run(Object.assign({ amount: 1000 }, p, ph)), 1000);
+  u("Uber Taxi 15X", run(Object.assign({ merchant: "Uber Taxi", category: "travel", channel: "online", amount: 100 }, ph)), 1500);
+  u("tax earns nothing", run({ category: "tax", payment: "billpay", amount: 1000 }), 0);
+  u("bills stop at 10,000 points a month", run({ category: "bills", payment: "billpay", amount: 12000 }), 10000);
+  check("AEON", "overseas HK$1,000: 4 less 19.50", Math.abs(run({ amount: 1000, region: "overseas", currency: "fx", fxCurrency: "GBP" }).net + 15.5) < 0.01);
+  // The 20th: HK$500 at AEON, 25 off, 475 x 15 = 7,125 points = 28.50
+  check("AEON", "5% off on the 20th", Math.abs(run(Object.assign({ merchant: "AEON", category: "supermarket", amount: 500, date: "2027-01-20" }, ph)).net - 53.5) < 0.01);
+  const tips = (p, st, hh) => run(p, st, hh).tips.length;
+  check("AEON", "phone tip only when it pays", tips(eat) === 1 && tips(Object.assign({}, eat, ph)) === 0 && tips(eat, {}) === 0 && tips({ merchant: "Uniqlo", amount: 100 }) === 0 && tips(eat, undefined, [Object.assign({}, h[0], { amount: 2000 })]) === 0);
+  check("AEON", "Uber Taxi is read", P.quickParse("uber taxi 80").merchant === "Uber Taxi" && P.quickParse("uber 80").merchant === "Uber");
 }
 
 // HSBC EveryMile and Amex Explorer (Agnes, 27 Dec 2026). Every number is worked out by hand from the terms.

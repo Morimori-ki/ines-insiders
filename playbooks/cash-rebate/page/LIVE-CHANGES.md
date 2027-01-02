@@ -2,6 +2,10 @@
 
 `page/dist/index.html` is a copy of the live Moolah page (called Ines finance until 27 Dec 2026) (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685859-06c2` on 19 Dec 2026, and to `1797742008-d71c` on 20 Dec 2026 for the cha chaan teng restyle and its UX review fixes; `1798032541-19b0` on 23 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
+## 2 Jan 2027: AEON Purple
+
+A new card in AEON points, with its offer, AEON days and monthly caps. Spending caps can now show points. Not on the Claude page yet.
+
 ## 2 Jan 2027: Hang Seng enJoy
 
 A new card in yuu Points, with its discount days and restaurant offers. "Hang Seng" typed alone picks the Hang Seng card you hold. Not on the Claude page yet.

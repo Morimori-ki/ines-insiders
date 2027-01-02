@@ -177,7 +177,7 @@
       allocations.push({ poolKey: x.key, spend: n });
     }
     if (tightest) {
-      const what = tightest.payment.includes("billpay") ? "online bill payments" : tightest.payment.includes("octopus") ? "e-wallets and Octopus top-ups" : "e-wallets";
+      const what = tightest.payment.includes("billpay") && tightest.payment.length > 1 ? "bill payments, e-wallets and Octopus top-ups" : tightest.payment.includes("billpay") ? "online bill payments" : tightest.payment.includes("octopus") ? "e-wallets and Octopus top-ups" : "e-wallets";
       const period = tightest.per === "statement" ? " a statement cycle" : " a month";
       warnings.push("Only HK$" + round2(amt).toLocaleString("en-US") + " of this purchase earns" + (Object.keys(ruleAmt).length ? " the basic rate" : "") + ": " + what + " stop earning after HK$" + tightest.spend.toLocaleString("en-US") + period + ".");
     }
@@ -221,7 +221,7 @@
           continue; // not started yet, or replaced by a newer rule: nothing to say
         }
         if (r.registration) {
-          if (!registeredFor(r, date, settings)) { notes.push(r.label + ": not counted — you haven't registered (" + (r.registerWhere || "with the bank") + ")."); continue; }
+          if (!registeredFor(r, date, settings)) { if (!r.registrationMonth || !notes.some((n) => n.includes("haven't registered"))) notes.push(r.label + ": not counted — you haven't registered (" + (r.registerWhere || "with the bank") + ")."); continue; }
         }
         if (hit && r.id in ruleAmt && amtR < p.amount) warnings.push(r.label + ": only HK$" + round2(amtR).toLocaleString("en-US") + " of this purchase counts, because of the monthly e-wallet limit.");
         let eligible = (hit ? amtR : 0) + lifted;
@@ -259,7 +259,8 @@
     const unsure = units ? (card.unsure || []).filter((u) => u.payment.includes(p.payment)).map((u) => u.text) : [];
     warnings.push(...unsure);
     // A better way to pay on this card (card.tips), shown whichever card comes first.
-    const tips = (card.tips || []).filter((t) => matches(t.when, p, ctx) && !(t.to && date > t.to)).map((t) => ({ text: t.text, most: t.upTo ? Math.min(p.amount * t.upTo.rate, t.upTo.max) : 0 }));
+    const tips = (card.tips || []).filter((t) => matches(t.when, p, ctx) && !(t.to && date > t.to) && !(t.from && date < t.from) && (!t.registration || registeredFor(t, date, settings)) &&
+      !(t.pool && card.earn.some((r) => r.cap && r.cap.pool === t.pool && (ctx.used[t.pool + ":" + periodKey(date, r.cap.per, (settings.statementDay || {})[card.id])] || 0) >= r.cap.spend))).map((t) => ({ text: t.text, most: t.upTo ? Math.min(p.amount * t.upTo.rate, t.upTo.max) : 0 }));
 
     // What the bank actually credits for this purchase (whole units, carry-over, rounding).
     const cr = creditFor(card, lines, ctx.acc || {}, date);
@@ -352,7 +353,7 @@
 
   function registeredFor(rule, date, settings) {
     const reg = (settings.registrations || {})[rule.registration];
-    return !!reg && (rule.registrationNextDay ? reg < date : reg <= date);
+    return !!reg && (rule.registrationMonth ? reg.slice(0, 7) <= date.slice(0, 7) : rule.registrationNextDay ? reg < date : reg <= date); // AEON counts the whole month you register in
   }
   // Spending goals run by statement, or by calendar month when the rule says goalPer "month".
   function goalKey(card, rule, date, settings) {
