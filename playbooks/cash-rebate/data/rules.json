@@ -226,7 +226,7 @@
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
             "https://www.mrmiles.hk/hsbc-red-mastercard/"
           ],
-          "note": "Online is decided by the merchant's transaction code. Bill payments, insurance, securities, rent and e-wallet transactions are excluded. HSBC has not published 2027 terms: the app assumes the 2026 rate and cap carry on through 2027. Extended to 30 Jun 2027: HSBC's Red terms, 1 Jan–30 Jun 2027, clause 4 (per Agnes's check of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment); Mr Miles agrees). Caps by calendar month of posting."
+          "note": "Online is decided by the merchant's transaction code. Bill payments, insurance, securities, rent and e-wallet transactions are excluded. HSBC has not published 2027 terms: the app assumes the 2026 rate and cap carry on through 2027. Extended to 30 Jun 2027: HSBC's Red terms, 1 Jan–30 Jun 2027 (per Gemini's reading of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment posted from Agnes's account); not yet read by Claude, whose fetcher is blocked; Mr Miles agrees). Caps by calendar month of posting."
         },
         {
           "id": "red-merchants",
@@ -273,7 +273,7 @@
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
             "https://www.mrmiles.hk/hsbc-red-mastercard/"
           ],
-          "note": "HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. HSBC has not published 2027 terms: the app assumes the 2026 rate, cap and shops carry on through 2027. Extended to 30 Jun 2027: HSBC's Red terms, 1 Jan–30 Jun 2027, clause 4 (per Agnes's check of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment); Mr Miles agrees). Caps by calendar month of posting.",
+          "note": "HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. HSBC has not published 2027 terms: the app assumes the 2026 rate, cap and shops carry on through 2027. Extended to 30 Jun 2027: HSBC's Red terms, 1 Jan–30 Jun 2027 (per Gemini's reading of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment posted from Agnes's account); not yet read by Claude, whose fetcher is blocked; Mr Miles agrees). Caps by calendar month of posting.",
           "priority": 1
         },
         {
@@ -363,7 +363,7 @@
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
             "https://www.mrmiles.hk/hsbc-red-mastercard/"
           ],
-          "note": "Overseas list from 15 Jul 2026: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. Only Japan/Korea outlets count. The app assumes this carries on through 2027; HSBC has not published 2027 terms. Extended to 30 Jun 2027: HSBC's Red terms, 1 Jan–30 Jun 2027, clause 4 (per Agnes's check of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment); Mr Miles agrees). Caps by calendar month of posting.",
+          "note": "Overseas list from 15 Jul 2026: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. Only Japan/Korea outlets count. The app assumes this carries on through 2027; HSBC has not published 2027 terms. Extended to 30 Jun 2027: HSBC's Red terms, 1 Jan–30 Jun 2027 (per Gemini's reading of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment posted from Agnes's account); not yet read by Claude, whose fetcher is blocked; Mr Miles agrees). Caps by calendar month of posting.",
           "priority": 1
         },
         {
@@ -2222,7 +2222,7 @@
             "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/visa-signature/special-reward-tnc.pdf",
             "https://www.hsbc.com.hk/credit-cards/products/visa-signature/"
           ],
-          "note": "HSBC Visa Signature Special Reward terms VS_SRP2027: extended to 31 Dec 2027; extra 3X (1.2%) on all five 2027 Rewards of Your Choice categories, automatic, first HK$100,000 of eligible spending in 2027 (per Agnes's check of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment); HSBC's PDF is blocked to Claude's fetcher). Cap counted separately from the 5X, as in 2026.",
+          "note": "HSBC Visa Signature Special Reward terms VS_SRP2027: extended to 31 Dec 2027; extra 3X (1.2%) on all five 2027 Rewards of Your Choice categories, automatic, first HK$100,000 of eligible spending in 2027 (per Gemini's reading of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment posted from Agnes's account); not yet read by Claude, whose fetcher is blocked; HSBC's PDF is blocked to Claude's fetcher). Cap counted separately from the 5X, as in 2026.",
           "cap": {
             "spend": 100000,
             "per": "year",
@@ -7530,7 +7530,7 @@
             "https://www.mrmiles.hk/scb/",
             "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
           ],
-          "note": "Bank terms (01/2026): restaurants inside hotels, food courts, supermarkets and department stores, and banquets, don't count as dining. Hotels count only when paid at the hotel or on its own website, not through a booking site or travel agent. Charged in HKD. Renewed 1 Jan–31 Dec 2027: Standard Chartered terms hk-cc-cx-card-selected-category-tnc (01/2027), per Agnes's check of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment).",
+          "note": "Bank terms (01/2026): restaurants inside hotels, food courts, supermarkets and department stores, and banquets, don't count as dining. Hotels count only when paid at the hotel or on its own website, not through a booking site or travel agent. Charged in HKD. Renewed 1 Jan–31 Dec 2027: Standard Chartered terms hk-cc-cx-card-selected-category-tnc (01/2027), per Gemini's reading of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment posted from Agnes's account); not yet read by Claude, whose fetcher is blocked.",
           "valid": {
             "from": "2026-01-01",
             "to": "2027-12-31",
@@ -7554,7 +7554,7 @@
             "https://www.mrmiles.hk/scb/",
             "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
           ],
-          "note": "Anything charged in a foreign currency. Standard card. Priority Banking earns HK$3 = 1 mile overseas and Priority Private HK$2 = 1 mile. Renewed 1 Jan–31 Dec 2027: Standard Chartered terms hk-cc-cx-card-selected-category-tnc (01/2027), per Agnes's check of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment).",
+          "note": "Anything charged in a foreign currency. Standard card. Priority Banking earns HK$3 = 1 mile overseas and Priority Private HK$2 = 1 mile. Renewed 1 Jan–31 Dec 2027: Standard Chartered terms hk-cc-cx-card-selected-category-tnc (01/2027), per Gemini's reading of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment posted from Agnes's account); not yet read by Claude, whose fetcher is blocked.",
           "valid": {
             "from": "2026-01-01",
             "to": "2027-12-31",
