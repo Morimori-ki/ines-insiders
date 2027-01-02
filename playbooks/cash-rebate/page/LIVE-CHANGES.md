@@ -4,7 +4,7 @@
 
 ## 2 Jan 2027: trips, second version
 
-A Category / Card / All switch (Card replaces Paid with). Trips are lines under the month's categories, each opening its own screen; "+ New trip" is in the Trip menu of a purchase. "How this is worked out" became "How this works". Not yet on the Claude page: publish after the pull request merges.
+A Category / Card / All switch (Card replaces Paid with). Trips are lines under the month's categories, each opening its own screen; "+ New trip" is in the Trip menu of a purchase. "How this is worked out" became "How this works". On the Claude page since 2 Jan 2027.
 
 ## 2 Jan 2027: your own categories
 
