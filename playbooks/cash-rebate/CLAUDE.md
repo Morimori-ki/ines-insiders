@@ -40,7 +40,7 @@ Ines' Insiders follows this playbook when Ines asks which card to use, wants a p
 Write `me/profile/tx/<new id>` with the fields above, plus `source: "chat"`. Confirm in one line which card, the amount and the expected reward. A purchase the page has already logged must not be added twice; check same-day entries with the same amount first.
 
 ### "Set up my <card>" / a card waiting as "Being set up"
-Cards Ines adds in Wallet → **+ Add a card** that aren't in `data/rules.json` wait in `me/profile.cardRequests` as "Being set up". The twice-weekly refresh also picks them up from the Claude page. Give a new card the same treatment the first four got:
+Cards Ines adds in Wallet → **+ Add a card** that aren't in `data/rules.json` wait in `me/profile.cardRequests` as "Being set up". The twice-weekly refresh also picks them up from the Claude page. In the friends' app, `app/supabase/card-alerts.sql` starts the scheduled task "New card request in Moolah" as soon as a friend asks. Give a new card the same treatment the first four got:
 
 1. **Identify the exact card:** issuer, product name, network (Visa / Mastercard / UnionPay / Amex; ask Ines if the logo is unclear), and the reward currency (cash, points or miles; points-to-HK$ or points-to-miles value).
 2. **All-year earn rules, from the bank's own card page and terms (KFS / T&C PDF) first:**
@@ -114,6 +114,16 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 ## Agent Handoff Log (Claude ↔ Gemini)
 
 > **Working interchangeably:** Both Claude and Gemini edit this playbook. Before modifying rules, engine, parser, or UI, check the latest entry below so verified T&C fixes and Ines' explicit preferences are preserved. Append a new dated entry whenever you ship or open a PR.
+
+### 2 Jan 2027: Claude (alerts for new card requests)
+
+**What:** `app/supabase/card-alerts.sql` adds a trigger on the friends' `me/profile`. When `cardRequests` gains a new name, the database starts the scheduled task "New card request in Moolah" (`trig_01GpUF2ATHY9ZeKKT1pGuCnp`), which tells Agnes, researches the card and opens a pull request. Nothing in either app changes. **Why:** Agnes: "inform me when someone add a new card in the app - also if they add a new card, you need to act immediately".
+
+**Do not revert:** only card names leave the database, never who asked. The token stays in Supabase's Vault, never here. An alert that fails must not stop a friend's save. `cardRequests` must stay readable at that path if friends' data is ever encrypted. The task doesn't merge without Agnes.
+
+**Limits:** each card is sent once, at most 10 in 24 hours. If Claude refuses an alert (a deleted token, or the plan's limit), it isn't sent again by itself: look in `private.card_alert_check`, then run the file again.
+
+**Open (`you`):** make the token and run the file once (steps in `app/friends/README.md`). Until then there are no alerts.
 
 ### 2 Jan 2027: Claude (trips rolled back)
 
