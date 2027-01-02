@@ -2,33 +2,29 @@
 
 `page/dist/index.html` is a copy of the live Moolah page (called Ines finance until 27 Dec 2026) (artifact `54c28ad5-49f5-4761-bcc8-5c4f3dbec353`, version `1797511110-e5c5`, 17 Dec 2026; updated to `1797685859-06c2` on 19 Dec 2026, and to `1797742008-d71c` on 20 Dec 2026 for the cha chaan teng restyle and its UX review fixes; `1798032541-19b0` on 23 Dec 2026), committed on 18 Dec 2026 at Ines' request. These changes were made on the live page and are **not yet in `template.html`**, so running `build.js` and republishing would undo them. Until the template catches up, change the live page with `edit_version`, then copy it back here.
 
-## 2 Jan 2027: trips
-
-Tap the month's name in the spending panel to pick a month or a trip, a Category / Card / Date switch (Card replaces Paid with), a Trip menu while logging, in Edit details and in a logged entry's form. Not yet on the Claude page: publish after the pull request merges.
-
 ## 2 Jan 2027: your own categories
 
-"+ New category" in Edit details and both category menus; "Edit categories" at the foot of the month. Edit details also lists Transport, Fun, Health and Personal care. Saved as `own` on a purchase and `settings.cats`; cards ignore both. Not yet on the Claude page: publish after the pull request merges.
+"+ New category" in Edit details and both category menus; "Edit categories" at the foot of the month. Edit details also lists Transport, Fun, Health and Personal care. Saved as `own` on a purchase and `settings.cats`; cards ignore both. On the Claude page since 2 Jan 2027.
 
 ## 27 Dec 2026: Offers with a tracker, and clearer words
 
-Each offer is one row that opens on tap. Registered offers show what's left to spend, by when, what it gets, and a bar. Words were reviewed across the page, and browser pop-ups were replaced with the page's own. Not yet on the Claude page: publish after the pull request merges.
+Each offer is one row that opens on tap. Registered offers show what's left to spend, by when, what it gets, and a bar. Words were reviewed across the page, and browser pop-ups were replaced with the page's own. On the Claude page since 2 Jan 2027.
 
 ## 27 Dec 2026: your share of a payment
 
-"Your share" in Edit details, and in a logged entry's form, says how much of a payment is Ines' own spending: an amount box with "Split by" under it. The month counts that share; cards and offers count the full amount. "Paid for others" lists the rest. In the friends' app too, since later the same day. Not yet on the Claude page: publish after the pull request merges.
+"Your share" in Edit details, and in a logged entry's form, says how much of a payment is Ines' own spending: an amount box with "Split by" under it. The month counts that share; cards and offers count the full amount. "Paid for others" lists the rest. In the friends' app too, since later the same day. On the Claude page since 2 Jan 2027.
 
 ## 27 Dec 2026: backup buttons the same height
 
-Import backup was 4 px shorter than Export backup. Not yet on the Claude page: publish after the pull request merges.
+Import backup was 4 px shorter than Export backup. On the Claude page since 2 Jan 2027.
 
 ## 27 Dec 2026: renamed to Moolah
 
-Page title, hidden heading, search description and backup file name. Nothing else changed. Not yet on the Claude page: publish after the pull request merges.
+Page title, hidden heading, search description and backup file name. Nothing else changed. On the Claude page since 2 Jan 2027.
 
 ## 27 Dec 2026: starting amounts for offers
 
-Edit on a registered offer, "I've registered" on a new one, and Edit on your own offer open one form: registration date and what was already spent. One amount box at first; its parts and the "Total as of" date appear once an amount is typed. A line under the offer says what was entered. Offers that don't add up spending keep the plain date picker. Not yet on the Claude page: publish after the pull request merges.
+Edit on a registered offer, "I've registered" on a new one, and Edit on your own offer open one form: registration date and what was already spent. One amount box at first; its parts and the "Total as of" date appear once an amount is typed. A line under the offer says what was entered. Offers that don't add up spending keep the plain date picker. On the Claude page since 2 Jan 2027.
 
 ## 26 Dec 2026: plain words in "How this is worked out"
 
