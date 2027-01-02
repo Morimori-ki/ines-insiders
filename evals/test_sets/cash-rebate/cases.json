@@ -345,9 +345,9 @@
     },
     {
       "id": "tuition-expired",
-      "why": "Tuition offer ends 31 Dec 2026; must warn and fall back (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
+      "why": "Tuition offer ends 31 Dec 2027 (2027 terms, 01/2027); must warn and fall back (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
       "purchase": {
-        "date": "2027-01-10",
+        "date": "2028-01-10",
         "amount": 8000,
         "category": "tuition",
         "merchant": "CUHK School of Continuing Studies"
@@ -359,7 +359,7 @@
           "citi-pm": 58.54
         },
         "warning": {
-          "hs-cuhk": "ended on 31 Dec 2026"
+          "hs-cuhk": "ended on 31 Dec 2027"
         }
       }
     },
@@ -533,7 +533,7 @@
     },
     {
       "id": "ryc-cap-new-year",
-      "why": "Caps reset in 2027 and she registered for RYC 2027: VS earns 0.4% + 2% = HK$24 minus the 1.95% fee = HK$4.50 (the extra 3X has no 2027 terms yet). Citi: 250 miles = 3,000 points / 205 = HK$14.63 - 19.50 = -HK$4.87, so VS wins",
+      "why": "Caps reset in 2027 and she registered for RYC 2027: VS earns 0.4% + 2% + the extra 1.2% (VS_SRP2027) = HK$36 minus the 1.95% fee = HK$16.50. Citi: 250 miles = 3,000 points / 205 = HK$14.63 - 19.50 = -HK$4.87, so VS wins",
       "history": [
         {
           "date": "2026-06-01",
@@ -552,7 +552,7 @@
       "expect": {
         "best": "hsbc-vs",
         "net": {
-          "hsbc-vs": 4.5,
+          "hsbc-vs": 16.5,
           "citi-pm": -4.87
         }
       },
@@ -737,7 +737,7 @@
     },
     {
       "id": "ryc-2027-not-registered",
-      "why": "From 1 Jan 2027 the 5X needs registration, and the extra 3X has no 2027 terms yet: VS earns base 0.4% only, HK$4 − HK$19.50 fee",
+      "why": "From 1 Jan 2027 the 5X needs registration; the extra 3X is automatic (VS_SRP2027): 0.4% + 1.2% = HK$16 − HK$19.50 fee",
       "purchase": {
         "date": "2027-01-10",
         "amount": 1000,
@@ -746,7 +746,7 @@
       },
       "expect": {
         "net": {
-          "hsbc-vs": -15.5
+          "hsbc-vs": -3.5
         }
       }
     },
@@ -982,10 +982,10 @@
       }
     },
     {
-      "id": "vs-3x-ends-2026",
-      "why": "HK dining on 31 Dec 2026 still gets the extra 3X (0.4% + 1.2% = HK$16 on HK$1,000); on 5 Jan 2027 VS earns 0.4% (HK$4) until HSBC publishes 2027 terms, so Citi's HK$8/mile (HK$12.50) wins (Citi and DBS rewards at the bank’s cash rate since 26 Dec 2026: 205 PremierMiles points, 270 Rewards points or DBS$1 = HK$1.)",
+      "id": "vs-3x-ends-2027",
+      "why": "HSBC extended the extra 3X to 31 Dec 2027 (VS_SRP2027). On 5 Jan 2028 VS earns 0.4% (HK$4) until new terms, so Citi's HK$8/mile wins (Citi at 205 PremierMiles points = HK$1)",
       "purchase": {
-        "date": "2027-01-05",
+        "date": "2028-01-05",
         "amount": 1000,
         "category": "dining"
       },
@@ -994,6 +994,9 @@
         "net": {
           "hsbc-vs": 4,
           "citi-pm": 7.32
+        },
+        "warning": {
+          "hsbc-vs": "ended on 31 Dec 2027"
         }
       }
     },
@@ -1933,7 +1936,7 @@
     },
     {
       "id": "ryc-new-2027-after",
-      "why": "Registered for 2027, Toys R Us counts from 1 Jan: 0.4% + 2.0% = 24",
+      "why": "Registered for 2027, Toys R Us counts from 1 Jan: 0.4% + 2.0% + extra 1.2% = 36",
       "wallet": [
         "hsbc-vs"
       ],
@@ -1946,7 +1949,7 @@
       },
       "expect": {
         "net": {
-          "hsbc-vs": 24
+          "hsbc-vs": 36
         }
       },
       "settings": {
@@ -2191,12 +2194,12 @@
     },
     {
       "id": "tg-ended",
-      "why": "The assumption ends 31 Mar 2027: Red earns 0.4% on 1 April",
+      "why": "Travel Guru 2027 terms end 31 Dec 2027: Red earns 0.4% on 2 Jan 2028",
       "wallet": [
         "hsbc-red"
       ],
       "purchase": {
-        "date": "2027-04-01",
+        "date": "2028-01-02",
         "amount": 1000,
         "currency": "fx",
         "region": "overseas",
@@ -2208,7 +2211,7 @@
           "hsbc-red": -15.5
         },
         "warning": {
-          "hsbc-red": "ended on 31 Mar 2027"
+          "hsbc-red": "ended on 31 Dec 2027"
         }
       },
       "settings": {
@@ -2685,8 +2688,8 @@
       }
     },
     {
-      "id": "jan-2027-assumed-and-ended",
-      "why": "2 Jan 2027 dining: Standard Chartered Cathay kept at HK$4 = 1 mile (250 miles) and marked as assumed; Visa Signature's extra 3X is not counted (basic 0.4% = 4) and says when it ended (No cash rate, so HK$0 and shown as miles; Ines, 26 Dec 2026.)",
+      "id": "jan-2027-confirmed",
+      "why": "2 Jan 2027 dining: Standard Chartered Cathay HK$4 = 1 mile (250 miles, 2027 terms 01/2027) and Visa Signature's extra 3X continues in 2027 (0.4% + 1.2% = 16). No assumed or ended warning. (No cash rate for miles, so HK$0; Ines, 26 Dec 2026.)",
       "wallet": [
         "sc-cathay",
         "hsbc-vs"
@@ -2700,11 +2703,7 @@
         "best": "hsbc-vs",
         "net": {
           "sc-cathay": 0,
-          "hsbc-vs": 4
-        },
-        "warning": {
-          "sc-cathay": "assumed to continue in 2027",
-          "hsbc-vs": "ended on 31 Dec 2026"
+          "hsbc-vs": 16
         },
         "units": {
           "sc-cathay": 250
@@ -3995,6 +3994,33 @@
         "best": "hsbc-red",
         "net": {
           "hsbc-red": 24
+        }
+      }
+    },
+    {
+      "id": "vs-3x-2027-asap",
+      "why": "New 2027 Lifestyle merchant (RYC 2027 page): 0.4% + 2% + extra 1.2% = 36",
+      "wallet": [
+        "hsbc-vs"
+      ],
+      "purchase": {
+        "date": "2027-02-10",
+        "amount": 1000,
+        "region": "hk",
+        "category": "other",
+        "merchant": "ASAP Alternate Sauna And Plunge"
+      },
+      "expect": {
+        "net": {
+          "hsbc-vs": 36
+        }
+      },
+      "settings": {
+        "choices": {
+          "ryc": "lifestyle"
+        },
+        "registrations": {
+          "hsbc-ryc-2027": "2027-01-03"
         }
       }
     }

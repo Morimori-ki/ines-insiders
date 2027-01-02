@@ -1,6 +1,6 @@
 {
-  "version": "2027-01-01",
-  "verifiedOn": "2027-01-01",
+  "version": "2027-01-02",
+  "verifiedOn": "2027-01-02",
   "market": "HK",
   "notes": [
     "Rates are in reward units earned per HK$1 of eligible spend. Bonus rates are the extra on top of the base rate.",
@@ -219,13 +219,14 @@
           },
           "valid": {
             "to": "2027-06-30",
-            "published": "2027-01-01"
+            "published": "2027-01-02"
           },
           "sources": [
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/reward-scheme-terms-and-conditions.pdf",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
             "https://www.mrmiles.hk/hsbc-red-mastercard/"
           ],
-          "note": "Online is decided by the merchant's transaction code. Bill payments, insurance, securities, rent and e-wallet transactions are excluded. HSBC has not published 2027 terms: the app assumes the 2026 rate and cap carry on through 2027. Extended to 30 Jun 2027 (Mr Miles, 1 Jan 2027; HSBC's PDF couldn't be read)."
+          "note": "Online is decided by the merchant's transaction code. Bill payments, insurance, securities, rent and e-wallet transactions are excluded. HSBC has not published 2027 terms: the app assumes the 2026 rate and cap carry on through 2027. Extended to 30 Jun 2027: HSBC's Red terms, 1 Jan–30 Jun 2027, clause 4 (per Agnes's check of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment); Mr Miles agrees). Caps by calendar month of posting."
         },
         {
           "id": "red-merchants",
@@ -265,13 +266,14 @@
           },
           "valid": {
             "to": "2027-06-30",
-            "published": "2027-01-01"
+            "published": "2027-01-02"
           },
           "sources": [
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/reward-scheme-terms-and-conditions.pdf",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
             "https://www.mrmiles.hk/hsbc-red-mastercard/"
           ],
-          "note": "HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. HSBC has not published 2027 terms: the app assumes the 2026 rate, cap and shops carry on through 2027. Extended to 30 Jun 2027 (Mr Miles, 1 Jan 2027; HSBC's PDF couldn't be read).",
+          "note": "HK: Sushiro, TamJai Yunnan / SamGor, Bakehouse, Decathlon HK, NAMCO, TAITO STATION, Sephora, @cosme, 3COINS. Overseas: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. HSBC has not published 2027 terms: the app assumes the 2026 rate, cap and shops carry on through 2027. Extended to 30 Jun 2027: HSBC's Red terms, 1 Jan–30 Jun 2027, clause 4 (per Agnes's check of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment); Mr Miles agrees). Caps by calendar month of posting.",
           "priority": 1
         },
         {
@@ -354,13 +356,14 @@
           },
           "valid": {
             "to": "2027-06-30",
-            "published": "2027-01-01"
+            "published": "2027-01-02"
           },
           "sources": [
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/reward-scheme-terms-and-conditions.pdf",
             "https://www.hsbc.com.hk/zh-hk/credit-cards/products/red/",
             "https://www.mrmiles.hk/hsbc-red-mastercard/"
           ],
-          "note": "Overseas list from 15 Jul 2026: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. Only Japan/Korea outlets count. The app assumes this carries on through 2027; HSBC has not published 2027 terms. Extended to 30 Jun 2027 (Mr Miles, 1 Jan 2027; HSBC's PDF couldn't be read).",
+          "note": "Overseas list from 15 Jul 2026: FamilyMart (Japan), Suica, OLIVE YOUNG (Korea), Mobile Tmoney. Only Japan/Korea outlets count. The app assumes this carries on through 2027; HSBC has not published 2027 terms. Extended to 30 Jun 2027: HSBC's Red terms, 1 Jan–30 Jun 2027, clause 4 (per Agnes's check of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment); Mr Miles agrees). Caps by calendar month of posting.",
           "priority": 1
         },
         {
@@ -393,19 +396,21 @@
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2027-03-31",
-            "published": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "choice": {
             "key": "tg",
             "value": "go"
           },
           "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/x04jtd1d/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/media/r3jb5gze/terms-and-conditions-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
             "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. 2027 terms (read 2 Jan 2027): 1 Jan–31 Dec 2027, same rates and caps (GO 3% max $500, GING 4% max $1,200, GURU 6% max $2,200); new members enrol 5 Jan–12 Feb 2027 in Reward+.",
           "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too",
           "roundNearest": true
         },
@@ -439,19 +444,21 @@
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2027-03-31",
-            "published": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "choice": {
             "key": "tg",
             "value": "ging"
           },
           "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/x04jtd1d/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/media/r3jb5gze/terms-and-conditions-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
             "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. 2027 terms (read 2 Jan 2027): 1 Jan–31 Dec 2027, same rates and caps (GO 3% max $500, GING 4% max $1,200, GURU 6% max $2,200); new members enrol 5 Jan–12 Feb 2027 in Reward+.",
           "roundNearest": true
         },
         {
@@ -484,19 +491,21 @@
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2027-03-31",
-            "published": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "choice": {
             "key": "tg",
             "value": "guru"
           },
           "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/x04jtd1d/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/media/r3jb5gze/terms-and-conditions-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
             "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. 2027 terms (read 2 Jan 2027): 1 Jan–31 Dec 2027, same rates and caps (GO 3% max $500, GING 4% max $1,200, GURU 6% max $2,200); new members enrol 5 Jan–12 Feb 2027 in Reward+.",
           "roundNearest": true
         }
       ],
@@ -1858,6 +1867,375 @@
           }
         },
         {
+          "id": "vs-extra-3x-2027",
+          "kind": "bonus",
+          "label": "Visa Signature extra 3X (+1.2%) 2027: all five Rewards of Your Choice categories",
+          "rate": 0.012,
+          "when": {
+            "any": [
+              {
+                "region": [
+                  "overseas"
+                ],
+                "currency": [
+                  "fx"
+                ]
+              },
+              {
+                "region": [
+                  "hk"
+                ],
+                "category": [
+                  "dining"
+                ]
+              },
+              {
+                "region": [
+                  "hk"
+                ],
+                "merchant": [
+                  "759",
+                  "阿信屋",
+                  "big c",
+                  "day day store",
+                  "日記士多",
+                  "don don donki",
+                  "donki",
+                  "驚安",
+                  "ds groceries",
+                  "大生",
+                  "新鮮生活",
+                  "greenprice",
+                  "hong kong flavour",
+                  "本灣水產",
+                  "parknshop",
+                  "百佳",
+                  "fusion",
+                  "taste",
+                  "food le parc",
+                  "gourmet",
+                  "great food hall",
+                  "多來買",
+                  "at.home",
+                  "city life",
+                  "生活提案",
+                  "home+ by ella",
+                  "生活工房",
+                  "japan home",
+                  "jhc",
+                  "真好城",
+                  "keychain",
+                  "life kan",
+                  "生活館",
+                  "life@home",
+                  "生活廊",
+                  "simmons",
+                  "蓆夢思",
+                  "ulfenbo",
+                  "ulferts",
+                  "歐化",
+                  "av life",
+                  "生活影音",
+                  "broadway",
+                  "百老滙",
+                  "百老匯",
+                  "bruno",
+                  "chung yuen",
+                  "中原電器",
+                  "fortress",
+                  "豐澤",
+                  "j select",
+                  "ninki denki",
+                  "人気",
+                  "panasonic showroom",
+                  "price.com",
+                  "suning",
+                  "蘇寧",
+                  "wai ming",
+                  "偉明",
+                  "whirlpool",
+                  "惠而浦",
+                  "wilson communications",
+                  "衛訊",
+                  "yoho",
+                  "友和",
+                  "1o1o",
+                  "1010",
+                  "3hk",
+                  "3香港",
+                  "3supreme",
+                  "csl",
+                  "club sim",
+                  "hkt",
+                  "mo+",
+                  "netvigator",
+                  "網上行",
+                  "now tv",
+                  "smartone",
+                  "pet line",
+                  "寵寵線",
+                  "petmium",
+                  "q-pets",
+                  "red carrot",
+                  "紅蘿蔔",
+                  "dog's garden",
+                  "three little meow",
+                  "jakewell",
+                  "samsung",
+                  "三星",
+                  "doggyhouse",
+                  "犬家莊",
+                  "fovever pets",
+                  "forever pets",
+                  "寵物健康工房",
+                  "logo pet",
+                  "樂高寵物",
+                  "petamo",
+                  "petsco",
+                  "petsorder",
+                  "寵物網",
+                  "pettington",
+                  "柏靈頓",
+                  "=fresh",
+                  "taste x fresh",
+                  "fresh supermarket",
+                  "=international",
+                  "international supermarket",
+                  "$mart"
+                ],
+                "notMerchant": [
+                  "broadway cinema"
+                ]
+              },
+              {
+                "region": [
+                  "hk"
+                ],
+                "merchant": [
+                  "aeon",
+                  "apita",
+                  "chinese arts & crafts",
+                  "中藝",
+                  "citilife",
+                  "c生活",
+                  "citistore",
+                  "千色",
+                  "city'super",
+                  "citysuper",
+                  "harvey nichols",
+                  "hktvmall",
+                  "living plaza",
+                  "log-on",
+                  "marks & spencer",
+                  "m&s",
+                  "mono mono",
+                  "sincere",
+                  "先施",
+                  "sogo",
+                  "崇光",
+                  "uny",
+                  "wing on department",
+                  "wing on plus",
+                  "永安百貨",
+                  "yata",
+                  "一田",
+                  "chung hwa book",
+                  "中華書局",
+                  "eslite",
+                  "誠品",
+                  "joint publishing",
+                  "三聯",
+                  "commercial press",
+                  "商務印書館",
+                  "7 for all mankind",
+                  "agnes b",
+                  "agnès b",
+                  "birkenstock",
+                  "brooks brothers",
+                  "club monaco",
+                  "columbia",
+                  "crocs",
+                  "decathlon",
+                  "ecco",
+                  "egg optical",
+                  "go wild",
+                  "gu",
+                  "misch masch",
+                  "nical",
+                  "optical 88",
+                  "眼鏡88",
+                  "oriental traffic",
+                  "rockport",
+                  "skechers",
+                  "sport b",
+                  "teva",
+                  "theory",
+                  "twist",
+                  "ugg",
+                  "zalora",
+                  "zoff",
+                  "@cosme store",
+                  "beauty avenue",
+                  "guerlain",
+                  "法國嬌蘭",
+                  "ipsa",
+                  "joyce beauty",
+                  "mtm labo",
+                  "nars",
+                  "sa sa",
+                  "sasa",
+                  "莎莎",
+                  "serge lutens",
+                  "shiseido",
+                  "sulwhasoo",
+                  "雪花秀",
+                  "nam pei hong",
+                  "南北行",
+                  "osim",
+                  "oto",
+                  "slowood",
+                  "vita green",
+                  "維特健靈",
+                  "wai yuen tong",
+                  "位元堂",
+                  "watsons",
+                  "watson's",
+                  "屈臣氏",
+                  "cantevole",
+                  "casetify",
+                  "la boheme",
+                  "la bohéme",
+                  "royce",
+                  "afterschool",
+                  "toys r us",
+                  "toysrus",
+                  "toys\"r\"us",
+                  "反斗城",
+                  "wing on",
+                  "永安"
+                ],
+                "notMerchant": [
+                  "wing on travel",
+                  "永安旅遊"
+                ]
+              },
+              {
+                "region": [
+                  "hk"
+                ],
+                "merchant": [
+                  "be earth",
+                  "pure",
+                  "snap fitness",
+                  "square fitness",
+                  "cgv",
+                  "emperor cinemas",
+                  "英皇戲院",
+                  "festival grand",
+                  "grand kornhill",
+                  "康怡戲院",
+                  "grand windsor",
+                  "皇室戲院",
+                  "k11 art house",
+                  "mcl",
+                  "movie town",
+                  "star cinema",
+                  "bakebe",
+                  "焙著你",
+                  "cityline",
+                  "購票通",
+                  "ice palace",
+                  "冰上皇宮",
+                  "ef english",
+                  "greenery music",
+                  "青苗琴行",
+                  "hkticketing",
+                  "hk ticketing",
+                  "快達票",
+                  "kkbox",
+                  "kktix",
+                  "moov",
+                  "neway",
+                  "smartplay",
+                  "康體通",
+                  "tom lee",
+                  "通利",
+                  "hutchgo",
+                  "kkday",
+                  "klook",
+                  "miramar travel",
+                  "美麗華旅遊",
+                  "sunflower travel",
+                  "新華旅遊",
+                  "trip.com",
+                  "wing on travel",
+                  "永安旅遊",
+                  "ymt travel",
+                  "油麻地旅遊",
+                  "moood massage",
+                  "沐館",
+                  "shh massage",
+                  "sun and moon massage",
+                  "日月按摩",
+                  "toni&guy",
+                  "zi massage",
+                  "梔",
+                  "caltex",
+                  "加德士",
+                  "citybus",
+                  "城巴",
+                  "esso",
+                  "hketoll",
+                  "autotoll",
+                  "易通行",
+                  "hk tramways",
+                  "tram",
+                  "電車",
+                  "kmb",
+                  "九巴",
+                  "mtr",
+                  "港鐵",
+                  "shell",
+                  "sinopec",
+                  "tesla",
+                  "24/7 fitness",
+                  "gym town",
+                  "pick pop",
+                  "匹旦",
+                  "stackd",
+                  "acme wellness",
+                  "anhao",
+                  "alternate sauna",
+                  "cryo hong kong",
+                  "float co",
+                  "revive spa",
+                  "sense of touch",
+                  "senses studio",
+                  "ceremony wellness",
+                  "ice bath club",
+                  "=pit"
+                ]
+              }
+            ]
+          },
+          "sources": [
+            "https://www.hsbc.com.hk/content/dam/hsbc/hk/docs/credit-cards/visa-signature/special-reward-tnc.pdf",
+            "https://www.hsbc.com.hk/credit-cards/products/visa-signature/"
+          ],
+          "note": "HSBC Visa Signature Special Reward terms VS_SRP2027: extended to 31 Dec 2027; extra 3X (1.2%) on all five 2027 Rewards of Your Choice categories, automatic, first HK$100,000 of eligible spending in 2027 (per Agnes's check of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment); HSBC's PDF is blocked to Claude's fetcher). Cap counted separately from the 5X, as in 2026.",
+          "cap": {
+            "spend": 100000,
+            "per": "year",
+            "pool": "vs-3x",
+            "label": "Visa Signature extra 1.2%"
+          },
+          "valid": {
+            "from": "2027-01-01",
+            "to": "2027-12-31",
+            "published": "2027-01-02"
+          }
+        },
+        {
           "id": "vs-tg-go",
           "kind": "bonus",
           "label": "Travel Guru GO +3% (overseas shops, in person; up to $500 RewardCash)",
@@ -1887,19 +2265,21 @@
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2027-03-31",
-            "published": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "choice": {
             "key": "tg",
             "value": "go"
           },
           "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/x04jtd1d/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/media/r3jb5gze/terms-and-conditions-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
             "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. 2027 terms (read 2 Jan 2027): 1 Jan–31 Dec 2027, same rates and caps (GO 3% max $500, GING 4% max $1,200, GURU 6% max $2,200); new members enrol 5 Jan–12 Feb 2027 in Reward+.",
           "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too",
           "roundNearest": true
         },
@@ -1933,19 +2313,21 @@
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2027-03-31",
-            "published": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "choice": {
             "key": "tg",
             "value": "ging"
           },
           "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/x04jtd1d/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/media/r3jb5gze/terms-and-conditions-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
             "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. 2027 terms (read 2 Jan 2027): 1 Jan–31 Dec 2027, same rates and caps (GO 3% max $500, GING 4% max $1,200, GURU 6% max $2,200); new members enrol 5 Jan–12 Feb 2027 in Reward+.",
           "roundNearest": true
         },
         {
@@ -1978,19 +2360,21 @@
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2027-03-31",
-            "published": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "choice": {
             "key": "tg",
             "value": "guru"
           },
           "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/x04jtd1d/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/media/r3jb5gze/terms-and-conditions-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
             "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. 2027 terms (read 2 Jan 2027): 1 Jan–31 Dec 2027, same rates and caps (GO 3% max $500, GING 4% max $1,200, GURU 6% max $2,200); new members enrol 5 Jan–12 Feb 2027 in Reward+.",
           "roundNearest": true
         }
       ],
@@ -2426,14 +2810,15 @@
             "label": "Tuition extra 2%"
           },
           "valid": {
-            "to": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "needsRegistration": false,
           "sources": [
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2025/nov/Tuition_Fee_Rebate_Offer.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
           ],
-          "note": "The 2.4% pays only at the places in clause 6 of the terms, by card: CUHK's School of Continuing and Professional Studies, HKBU's CIE and SCE, Lingnan's LIFE, HKCC, CFA Institute, HKICPA, HKMA exam fees (not their courses), and five bookstores' Hong Kong shops. University tuition, CUHK's included, needs Hang Seng e-Banking (clause 4(i)(a)). Paid by e-Banking, these places earn only the extra 2%, because e-Banking bills earn no basic +FUN Dollars. 2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
+          "note": "The 2.4% pays only at the places in clause 6 of the terms, by card: CUHK's School of Continuing and Professional Studies, HKBU's CIE and SCE, Lingnan's LIFE, HKCC, CFA Institute, HKICPA, HKMA exam fees (not their courses), and five bookstores' Hong Kong shops. University tuition, CUHK's included, needs Hang Seng e-Banking (clause 4(i)(a)). Paid by e-Banking, these places earn only the extra 2%, because e-Banking bills earn no basic +FUN Dollars. 2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1. 2027 terms AU CVP TnC_EN (01/2027), read 2 Jan 2027: 1 Jan–31 Dec 2027 in two phases, extra max $200 a phase ($400 a year), no registration.",
           "roundDown": true
         },
         {
@@ -2639,7 +3024,8 @@
             "weight": 1.2
           },
           "valid": {
-            "to": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "needsRegistration": false,
           "sources": [
@@ -2647,7 +3033,7 @@
             "https://www.hangseng.com/content/dam/wpb/hase/rwd/personal/cards/pdfs/2026_revised/rewards/FunMerchants_TnC_EN_0419_accessible.pdf",
             "https://www.mrmiles.hk/hang-seng-student/"
           ],
-          "note": "For the 12 institutions in clause 6(i)(a), CUHK among them. Through e-Banking the 2.4% doesn't include the basic 0.4% (tuition offer, clause 4), and bills paid through e-Banking earn no basic +FUN Dollars (+FUN terms, clause 3). So it stops at $200 a phase. 2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1.",
+          "note": "For the 12 institutions in clause 6(i)(a), CUHK among them. Through e-Banking the 2.4% doesn't include the basic 0.4% (tuition offer, clause 4), and bills paid through e-Banking earn no basic +FUN Dollars (+FUN terms, clause 3). So it stops at $200 a phase. 2026 offer: 1 Jan–31 Dec 2026 in two phases (Jan–Jun, Jul–Dec). Extra capped at $200 +FUN Dollars per phase and $400 for the year (clause 7). The bank's terms don't mention registering, but Mr Miles says to register once: check with Hang Seng. Hang Seng works the bonus out per transaction in whole +FUN Dollars and drops any fraction under $1. 2027 terms AU CVP TnC_EN (01/2027), read 2 Jan 2027: 1 Jan–31 Dec 2027 in two phases, extra max $200 a phase ($400 a year), no registration.",
           "roundDown": true
         }
       ],
@@ -3685,19 +4071,21 @@
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2027-03-31",
-            "published": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "choice": {
             "key": "tg",
             "value": "go"
           },
           "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/x04jtd1d/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/media/r3jb5gze/terms-and-conditions-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
             "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. 2027 terms (read 2 Jan 2027): 1 Jan–31 Dec 2027, same rates and caps (GO 3% max $500, GING 4% max $1,200, GURU 6% max $2,200); new members enrol 5 Jan–12 Feb 2027 in Reward+.",
           "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too; paid to the HSBC card you spend most on overseas that month, so the extra is worth 20 miles a dollar only if that is EveryMile",
           "roundNearest": true
         },
@@ -3731,19 +4119,21 @@
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2027-03-31",
-            "published": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "choice": {
             "key": "tg",
             "value": "ging"
           },
           "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/x04jtd1d/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/media/r3jb5gze/terms-and-conditions-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
             "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. 2027 terms (read 2 Jan 2027): 1 Jan–31 Dec 2027, same rates and caps (GO 3% max $500, GING 4% max $1,200, GURU 6% max $2,200); new members enrol 5 Jan–12 Feb 2027 in Reward+.",
           "roundNearest": true,
           "condition": "paid to the HSBC card you spend most on overseas that month, so the extra is worth 20 miles a dollar only if that is EveryMile"
         },
@@ -3777,19 +4167,21 @@
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2027-03-31",
-            "published": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "choice": {
             "key": "tg",
             "value": "guru"
           },
           "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/x04jtd1d/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/media/r3jb5gze/terms-and-conditions-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
             "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. 2027 terms (read 2 Jan 2027): 1 Jan–31 Dec 2027, same rates and caps (GO 3% max $500, GING 4% max $1,200, GURU 6% max $2,200); new members enrol 5 Jan–12 Feb 2027 in Reward+.",
           "roundNearest": true,
           "condition": "paid to the HSBC card you spend most on overseas that month, so the extra is worth 20 miles a dollar only if that is EveryMile"
         }
@@ -4917,19 +5309,21 @@
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2027-03-31",
-            "published": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "choice": {
             "key": "tg",
             "value": "go"
           },
           "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/x04jtd1d/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/media/r3jb5gze/terms-and-conditions-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
             "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. 2027 terms (read 2 Jan 2027): 1 Jan–31 Dec 2027, same rates and caps (GO 3% max $500, GING 4% max $1,200, GURU 6% max $2,200); new members enrol 5 Jan–12 Feb 2027 in Reward+.",
           "condition": "paid only once you spend HK$8,000 in person overseas within 3 months in a row; that spending counts too",
           "roundNearest": true
         },
@@ -4963,19 +5357,21 @@
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2027-03-31",
-            "published": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "choice": {
             "key": "tg",
             "value": "ging"
           },
           "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/x04jtd1d/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/media/r3jb5gze/terms-and-conditions-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
             "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. 2027 terms (read 2 Jan 2027): 1 Jan–31 Dec 2027, same rates and caps (GO 3% max $500, GING 4% max $1,200, GURU 6% max $2,200); new members enrol 5 Jan–12 Feb 2027 in Reward+.",
           "roundNearest": true
         },
         {
@@ -5008,19 +5404,21 @@
           },
           "valid": {
             "from": "2025-04-01",
-            "to": "2027-03-31",
-            "published": "2026-12-31"
+            "to": "2027-12-31",
+            "published": "2027-01-02"
           },
           "choice": {
             "key": "tg",
             "value": "guru"
           },
           "sources": [
+            "https://www.redhotoffers.hsbc.com.hk/media/x04jtd1d/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
+            "https://www.redhotoffers.hsbc.com.hk/media/r3jb5gze/terms-and-conditions-for-travel-guru-membership-programme_en_20270101_final_clean.pdf",
             "https://www.redhotoffers.hsbc.com.hk/media/hxxhniyo/terms-and-conditions-for-spending-requirements-and-offers-for-travel-guru-membership-programme_en_20260401_clean_v2.pdf",
             "https://www.redhotoffers.hsbc.com.hk/tc/offer/travel-guru?ext=1",
             "https://www.mrmiles.hk/hsbc-travel-guru/"
           ],
-          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. HSBC's published terms end 31 Dec 2026; the app assumes the rates carry on to 31 March 2027.",
+          "note": "One cap shared by all your HSBC cards, counted 1 April to 31 March. HSBC counts it over each member's own 12 months, so yours may differ. Online purchases don't count. 2027 terms (read 2 Jan 2027): 1 Jan–31 Dec 2027, same rates and caps (GO 3% max $500, GING 4% max $1,200, GURU 6% max $2,200); new members enrol 5 Jan–12 Feb 2027 in Reward+.",
           "roundNearest": true
         }
       ],
@@ -7132,11 +7530,11 @@
             "https://www.mrmiles.hk/scb/",
             "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
           ],
-          "note": "Bank terms (01/2026): restaurants inside hotels, food courts, supermarkets and department stores, and banquets, don't count as dining. Hotels count only when paid at the hotel or on its own website, not through a booking site or travel agent. Charged in HKD.",
+          "note": "Bank terms (01/2026): restaurants inside hotels, food courts, supermarkets and department stores, and banquets, don't count as dining. Hotels count only when paid at the hotel or on its own website, not through a booking site or travel agent. Charged in HKD. Renewed 1 Jan–31 Dec 2027: Standard Chartered terms hk-cc-cx-card-selected-category-tnc (01/2027), per Agnes's check of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment).",
           "valid": {
             "from": "2026-01-01",
             "to": "2027-12-31",
-            "published": "2026-12-31"
+            "published": "2027-01-02"
           }
         },
         {
@@ -7156,11 +7554,11 @@
             "https://www.mrmiles.hk/scb/",
             "https://flyformiles.hk/41446/%E6%B8%A3%E6%89%93%E5%9C%8B%E6%B3%B0%E8%90%AC%E4%BA%8B%E9%81%94%E5%8D%A1"
           ],
-          "note": "Anything charged in a foreign currency. Standard card. Priority Banking earns HK$3 = 1 mile overseas and Priority Private HK$2 = 1 mile.",
+          "note": "Anything charged in a foreign currency. Standard card. Priority Banking earns HK$3 = 1 mile overseas and Priority Private HK$2 = 1 mile. Renewed 1 Jan–31 Dec 2027: Standard Chartered terms hk-cc-cx-card-selected-category-tnc (01/2027), per Agnes's check of the bank's 2027 PDF on 2 Jan 2027 (PR #44 comment).",
           "valid": {
             "from": "2026-01-01",
             "to": "2027-12-31",
-            "published": "2026-12-31"
+            "published": "2027-01-02"
           }
         }
       ],

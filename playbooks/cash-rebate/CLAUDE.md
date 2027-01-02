@@ -350,3 +350,9 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 - **Visa Signature extra 3X:** unchanged, so it still ends 31 Dec 2026. Sources disagree. A Threads post by pointstomiles_hk says it wasn't renewed (2027 max 2.4%). Mr Miles' VS page (1 Jan 2027) still shows 3.6% with no date. HSBC's own page shows no date, and its PDF is blocked. Do not re-add it without HSBC's terms or two sources that agree.
 - **Travel Guru 2027:** one blog post says registration runs 5 Jan–12 Feb 2027 in Reward+, with the same tiers. HSBC's page couldn't be read. The existing red-tg-* rules (to 31 Mar 2027) were left as they are.
 - Evals: 1219/1219.
+
+### 2 Jan 2027 (Claude)
+- **What:** Agnes checked the banks' 2027 PDFs in a browser (PR #44 comment, 2 Jan 2027). Applied: HSBC Visa Signature extra 3X re-added as `vs-extra-3x-2027` (1 Jan–31 Dec 2027, automatic, first HK$100,000; VS_SRP2027, product page footnote 3), covering the five 2027 Rewards of Your Choice categories; "ASAP / Alternate Sauna and Plunge" added to Lifestyle 2027 (the other new 2027 merchants were already there; UNIQLO, Japan Home Centre, DAISO and Go24 are not in the 2027 lists). Red 4%/8% source now HSBC's reward-scheme-terms PDF (1 Jan–30 Jun 2027). Travel Guru (all HSBC cards) valid to 31 Dec 2027, same rates and caps; enrolment 5 Jan–12 Feb 2027. Hang Seng tuition to 31 Dec 2027 (AU CVP TnC (01/2027), confirmed by fetch). SC Cathay dining/overseas HK$4 confirmed to 31 Dec 2027; new promo `sc-cathay-cx-2027` (2,667 miles once on HK$8,000 Cathay/HK Express, 1 Jan–30 Jun 2027, two phases).
+- **Verified by fetch myself:** Hang Seng tuition PDF and Travel Guru 2027 PDF. HSBC VS/RYC/Red and SC PDFs are blocked to the fetcher; relied on Agnes's browser check.
+- **Do not revert:** VS 3X 2027 and Travel Guru to 31 Dec 2027.
+- **Open:** SC Priority tiers (HK$3/HK$2 overseas) not modelled; Travel Guru remind Ines to enrol 5 Jan–12 Feb if she isn't a member.
