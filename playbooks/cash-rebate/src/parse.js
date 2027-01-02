@@ -25,7 +25,7 @@
   ];
   // Food, goods and flights named after a place but bought in Hong Kong: "日本料理", "Korean bbq", "Tokyo flight".
   // A trip names the place on its own ("日本 晚飯", "Tokyo dinner"), or a currency is written.
-  const FROM_THERE = /japanese|korean|taiwanese|japan home(?: centre| center)?|日本城|京都念慈|(日本|韓國|台灣|泰國|上海|北京|新加坡|法國|意大利|德國|西班牙|美國|英國|澳洲)(料理|菜|餐|燒肉|烤肉|炸雞|火鍋|放題|拉麵|壽司|刺身|牛|豬|雞|羊|海鮮|生蠔|水果|士多啤梨|米|麵|包|飲品|奶茶|咖啡|甜品|零食|小食|食品|酒莊|紅酒|白酒|清酒|護膚|化妝|家品|用品|貨|填鴨|小籠包)|(shanghai|singapore|taiwan|japan|korea|thailand|beijing) (restaurant|noodles?|cuisine|food|bbq|beef|beer|tea|snacks?|skincare|cosmetics)|(bone|fine) china|paris baguette|[^\s\d]*\s*(機票|航班)\s*[^\s\d]*|([a-z]+ )?(flights?|air ?tickets?)( to)?( [a-z]+)?/gi;
+  const FROM_THERE = /japanese|korean|taiwanese|japan home(?: centre| center)?|日本城|京都念慈|(日本|韓國|台灣|泰國|上海|北京|新加坡|法國|意大利|德國|西班牙|美國|英國|澳洲)(料理|菜|餐|燒肉|烤肉|炸雞|火鍋|放題|拉麵|壽司|刺身|牛|豬|雞|羊|海鮮|生蠔|水果|士多啤梨|米|麵|包|飲品|奶茶|咖啡|甜品|零食|小食|食品|酒莊|紅酒|白酒|清酒|護膚|化妝|家品|用品|貨|填鴨|小籠包)|(shanghai|peking) garden|北京[樓楼]|(shanghai|singapore|taiwan|japan|korea|thailand|beijing) (restaurant|noodles?|cuisine|food|bbq|beef|beer|tea|snacks?|skincare|cosmetics)|(bone|fine) china|paris baguette|[^\s\d]*\s*(機票|航班)\s*[^\s\d]*|([a-z]+ )?(flights?|air ?tickets?)( to)?( [a-z]+)?/gi;
   // Merchants: [pattern, canonical name, category, channel?, overseas-registered (charges HKD from abroad)?]
   const MERCHANTS = [
     [/sushiro|壽司郎/i, "Sushiro", "dining"], [/tam ?jai|譚仔/i, "TamJai", "dining"], [/mcdonald|麥當勞/i, "McDonald's", "dining"], [/starbucks|星巴克/i, "Starbucks", "dining"],
@@ -72,9 +72,13 @@
     [/mos burger/i, "MOS Burger"], [/shake ?shack/i, "Shake Shack"], [/\bsubway\b/i, "Subway"], [/pepper lunch/i, "Pepper Lunch"], [/pacific coffee/i, "Pacific Coffee"],
     [/%? ?arabica/i, "% Arabica"], [/blue bottle/i, "Blue Bottle"], [/tim hortons/i, "Tim Hortons"], [/lan fong yuen|蘭芳園|兰芳园/i, "Lan Fong Yuen"],
     [/australia dairy|澳洲牛奶公司/i, "Australia Dairy Company"], [/kam wah|金華冰廳/i, "Kam Wah Café"], [/honolulu|檀島/i, "Honolulu Café"], [/mak'?s noodle|麥奀/i, "Mak's Noodle"],
-    [/ho hung kee|何洪記/i, "Ho Hung Kee"], [/maxim'?s palace|美心皇宮/i, "Maxim's Palace"], [/simply life/i, "Simply Life"], [/jade garden|翠園/i, "Jade Garden"],
+    [/ho hung kee|何洪記/i, "Ho Hung Kee"], [/maxim'?s palace|美心皇宮/i, "Maxim's Palace"], [/simply ?life/i, "Simply Life"], [/jade garden|翠園/i, "Jade Garden"],
     [/lady m\b/i, "Lady M"], [/mr\.? steak|steak ?house/i, "Steakhouse"], [/pret a manger|\bpret\b/i, "Pret A Manger"], [/watami|和民/i, "Watami"],
     [/nan ?tei|南亭/i, "Nantei"], [/little sheep|小肥羊/i, "Little Sheep"], [/coco ?ichibanya|壹番屋/i, "CoCo Ichibanya"], [/hutong|胡同/i, "Hutong"],
+    // Maxim's Group and yuu partners, where Hang Seng enJoy earns 2X or 4X
+    [/\bphd\b(?! ?(?:fees?|tuition|course|thesis|student))/i, "PHD"], [/arome|東海堂|东海堂/i, "Arome Bakery"], [/paper ?stone/i, "Paper Stone Bakery"], [/peking garden|北京樓|北京楼/i, "Peking Garden"], [/shanghai garden|紫玉蘭|紫玉兰/i, "Shanghai Garden"],
+    [/chiu ?chow garden|潮江春/i, "Chiuchow Garden"], [/caf[eé] landmark/i, "Café Landmark"], [/thai basil/i, "Thai Basil"], [/don ?don ?ya|丼丼屋/i, "DONDONYA"], [/deli-?o\b/i, "Deli-O"],
+    [/cheesecake factory/i, "The Cheesecake Factory"], [/lawry'?s/i, "Lawry's"], [/\bcova\b/i, "COVA"], [/yakiniku like/i, "YAKINIKU LIKE"], [/le-?ta-?su/i, "LE-TA-SU"],
   ];
   // Restaurants inside hotels are their own category: HSBC's RYC dining (Visa Signature extra 3X) excludes them.
   const HOTEL = /st\.? ?regis|four seasons|mandarin oriental|landmark mandarin|peninsula|ritz[- ]?carlton|rosewood|grand hyatt|park hyatt|hyatt|conrad|shangri-?la|intercontinental|regent hong kong|\bregent\b|cordis|langham|marriott|\bw hong kong\b|upper house|the murray|hotel icon|eaton hk|harbour grand|sheraton|kerry hotel|the mira|hilton|半島|文華|四季|瑞吉|麗晶|香格里拉|萬豪|朗廷|君悅|酒店/i;

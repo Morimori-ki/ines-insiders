@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-02",
+  "version": "2027-01-02b",
   "verifiedOn": "2027-01-02",
   "market": "HK",
   "notes": [
@@ -177,6 +177,21 @@
         "https://debitbaba.com/ae-explorer/"
       ],
       "checked": "2026-12-27"
+    },
+    "YUU": {
+      "name": "yuu Points",
+      "cash": 0.005,
+      "miles": 0,
+      "milesBasis": "absent",
+      "cashBasis": "bank",
+      "note": "200 yuu Points = HK$1 at yuu shops. They can also be turned into +FUN Dollars in the yuu app.",
+      "limits": "At the till, points come off in steps of 4,000 (HK$20), up to HK$400 a purchase. No way to turn them into miles was found.",
+      "sources": [
+        "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf",
+        "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html",
+        "https://debitbaba.com/hang-seng-enjoy/"
+      ],
+      "checked": "2027-01-02"
     }
   },
   "cards": [
@@ -3887,6 +3902,381 @@
           "text": "Is this tuition? Hang Seng CUHK pays more on it. Tap Edit details, then Category: Tuition.",
           "to": "2026-12-31"
         }
+      ]
+    },
+    {
+      "id": "hs-enjoy",
+      "name": "Hang Seng enJoy",
+      "issuer": "Hang Seng",
+      "network": "Visa",
+      "unit": "YUU",
+      "fxFee": 0.0195,
+      "hkdOverseasFee": 0.01,
+      "earn": [
+        {
+          "id": "ej-base",
+          "kind": "base",
+          "label": "Basic 1 point per HK$1",
+          "rate": 1,
+          "when": {
+            "notPayment": [
+              "billpay"
+            ]
+          },
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf",
+            "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
+          ],
+          "note": "Everywhere else, in Hong Kong and abroad, with no cap. 200 points = HK$1, so 0.5%. yuu Reward terms TC-R8 (08/2026), clause 5."
+        },
+        {
+          "id": "ej-4x",
+          "kind": "bonus",
+          "group": "ej",
+          "label": "Maxim’s, Starbucks, KFC and Pizza Hut 4X",
+          "rate": 3,
+          "when": {
+            "merchant": [
+              "pizza hut",
+              "必勝客",
+              "phd",
+              "kfc",
+              "肯德基",
+              "maxim's",
+              "maxim’s",
+              "maxims",
+              "maxim",
+              "美心",
+              "jade garden",
+              "翠園",
+              "jasmine",
+              "八月花",
+              "the square",
+              "翠玉軒",
+              "shanghai garden",
+              "紫玉蘭",
+              "chiuchow garden",
+              "潮江春",
+              "peking garden",
+              "北京樓",
+              "duck victoria",
+              "m&c duck",
+              "m&c.duck",
+              "can lah",
+              "be my goose",
+              "cafe landmark",
+              "café landmark",
+              "=muses",
+              "wildfire",
+              "simplylife",
+              "simply life",
+              "kikusan",
+              "&you",
+              "&btr",
+              "&tmr",
+              "thai basil",
+              "=exp",
+              "port spot",
+              "minh & kok",
+              "hong kong day",
+              "can.teen",
+              "canteen maxim",
+              "deli-o",
+              "arome",
+              "東海堂",
+              "paper stone bakery",
+              "homebake",
+              "starbucks",
+              "星巴克",
+              "dondonya",
+              "丼丼屋",
+              "uo-show",
+              "魚尚"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf",
+            "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
+          ],
+          "note": "2 points from Hang Seng and 2 from the shop. The shop's 2 need the yuu app's QR code or a tap of the physical card (the membership ID online). Jade Garden at Plaza Inn is left out. No cap."
+        },
+        {
+          "id": "ej-3x",
+          "kind": "bonus",
+          "group": "ej",
+          "label": "Wellcome, Mannings, 7-Eleven, IKEA and GNC 3X",
+          "rate": 2,
+          "when": {
+            "merchant": [
+              "7-eleven",
+              "7-11",
+              "7 eleven",
+              "ikea",
+              "宜家",
+              "mannings",
+              "萬寧",
+              "wellcome",
+              "惠康",
+              "market place",
+              "pawllywood",
+              "3hreesixty",
+              "oliver's",
+              "oliver’s",
+              "yuu app",
+              "gnc"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf",
+            "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
+          ],
+          "note": "2 points from Hang Seng and 1 from the shop, which needs the yuu app's QR code or a tap of the physical card. Market Place, Pawllywood, 3hreesixty and Oliver's too. No cap."
+        },
+        {
+          "id": "ej-2x",
+          "kind": "bonus",
+          "group": "ej",
+          "label": "Shell and other Maxim’s Group restaurants 2X",
+          "rate": 1,
+          "when": {
+            "merchant": [
+              "shell",
+              "蜆殼",
+              "genki sushi",
+              "元氣壽司",
+              "sen-ryo",
+              "千両",
+              "ippudo",
+              "一風堂",
+              "shake shack",
+              "cheesecake factory",
+              "cova",
+              "lawry's",
+              "lawry’s",
+              "=chapter",
+              "curry room",
+              "central table",
+              "obihiro hageten",
+              "yakiniku kagura",
+              "uoharu",
+              "uo-haru",
+              "nakame no teppen",
+              "yakiniku like",
+              "le-ta-su",
+              "butahage",
+              "metro tonkotsu"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf",
+            "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
+          ],
+          "note": "The August 2026 terms say 2 points in all at Shell, then list 2 from Hang Seng plus 1 from Shell. Hang Seng's page shows 1%, so 2 is used. The other restaurants are in footnote 4 of Hang Seng's page."
+        }
+      ],
+      "exclude": [
+        {
+          "payment": [
+            "billpay"
+          ],
+          "rate": 0,
+          "label": "Bills paid through Hang Seng e-Banking earn nothing",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf"
+          ]
+        },
+        {
+          "category": [
+            "tax"
+          ],
+          "rate": 0,
+          "label": "Tax paid through Hang Seng e-Banking earns nothing",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf"
+          ]
+        },
+        {
+          "payment": [
+            "ewallet_topup"
+          ],
+          "rate": 0,
+          "label": "E-wallet and stored-value top-ups earn nothing",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf"
+          ]
+        },
+        {
+          "payment": [
+            "octopus"
+          ],
+          "rate": 1,
+          "label": "Octopus auto top-up earns the basic 1 point per HK$1",
+          "sources": [
+            "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf"
+          ]
+        },
+        {
+          "payment": [
+            "fps"
+          ],
+          "rate": 0,
+          "label": "Faster Payment System (FPS) transfers earn nothing"
+        }
+      ],
+      "feeNote": "1.95% foreign currency and 1% on HKD transactions abroad (Hang Seng key facts statement, 11/2026). No annual fee.",
+      "feeSources": [
+        "https://www.hangseng.com/content/dam/wpb/hase/rwd/resources/important-documents/cards/pdfs/PPL2026B_Card_KFS_1126_EN.pdf",
+        "https://www.hangseng.com/en-hk/personal/cards/products/co-branded/enjoy-card/"
+      ],
+      "crediting": {
+        "basis": "round-points",
+        "pointsPerUnit": 1,
+        "note": "The statement shows whole points only; the terms don't say how part points are treated (yuu Reward terms, clause 3). Hang Seng's points and the shop's points are added separately.",
+        "sources": [
+          "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/yuu_reward_pt_TnC_EN.pdf"
+        ]
+      },
+      "unsure": [
+        {
+          "payment": [
+            "ewallet"
+          ],
+          "text": "Rate not confirmed. With AlipayHK, WeChat Pay or PayMe you may earn nothing."
+        }
+      ],
+      "tips": [
+        {
+          "when": {
+            "merchant": [
+              "pizza hut",
+              "必勝客",
+              "phd",
+              "kfc",
+              "肯德基",
+              "maxim's",
+              "maxim’s",
+              "maxims",
+              "maxim",
+              "美心",
+              "jade garden",
+              "翠園",
+              "jasmine",
+              "八月花",
+              "the square",
+              "翠玉軒",
+              "shanghai garden",
+              "紫玉蘭",
+              "chiuchow garden",
+              "潮江春",
+              "peking garden",
+              "北京樓",
+              "duck victoria",
+              "m&c duck",
+              "m&c.duck",
+              "can lah",
+              "be my goose",
+              "cafe landmark",
+              "café landmark",
+              "=muses",
+              "wildfire",
+              "simplylife",
+              "simply life",
+              "kikusan",
+              "&you",
+              "&btr",
+              "&tmr",
+              "thai basil",
+              "=exp",
+              "port spot",
+              "minh & kok",
+              "hong kong day",
+              "can.teen",
+              "canteen maxim",
+              "deli-o",
+              "arome",
+              "東海堂",
+              "paper stone bakery",
+              "homebake",
+              "starbucks",
+              "星巴克",
+              "dondonya",
+              "丼丼屋",
+              "uo-show",
+              "魚尚"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "text": "Show your yuu app or tap the physical card. With Apple Pay alone, you get 2 points per HK$1, not 4."
+        },
+        {
+          "when": {
+            "merchant": [
+              "7-eleven",
+              "7-11",
+              "7 eleven",
+              "ikea",
+              "宜家",
+              "mannings",
+              "萬寧",
+              "wellcome",
+              "惠康",
+              "market place",
+              "pawllywood",
+              "3hreesixty",
+              "oliver's",
+              "oliver’s",
+              "yuu app",
+              "gnc"
+            ],
+            "region": [
+              "hk"
+            ],
+            "currency": [
+              "hkd"
+            ]
+          },
+          "text": "Show your yuu app or tap the physical card. With Apple Pay alone, you get 2 points per HK$1, not 3."
+        }
+      ],
+      "aliases": [
+        "Hang Seng enJoy Visa Platinum Card",
+        "Hang Seng enJoy Visa Platinum",
+        "Hang Seng enJoy Card",
+        "Hang Seng enJoy",
+        "HS enJoy",
+        "enJoy Visa Platinum",
+        "enJoy Visa",
+        "enJoy Card",
+        "yuu card",
+        "恒生enJoy卡",
+        "恒生 enJoy 卡",
+        "恒生enJoy",
+        "恒生 enJoy",
+        "enJoy卡",
+        "enJoy 卡"
       ]
     },
     {

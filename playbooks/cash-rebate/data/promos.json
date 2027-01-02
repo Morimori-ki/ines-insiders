@@ -1,5 +1,5 @@
 {
-  "version": "2027-01-02",
+  "version": "2027-01-02b",
   "verifiedOn": "2027-01-02",
   "notes": [
     "Seasonal offers for the banks behind the cards in the app: HSBC, Citi, Hang Seng, DBS, Standard Chartered.",
@@ -732,7 +732,8 @@
       "bank": "Hang Seng",
       "title": "Hang Seng Winter Spending Rewards 2026/27 (冬日簽賬賞)",
       "cards": [
-        "hs-cuhk"
+        "hs-cuhk",
+        "hs-enjoy"
       ],
       "period": {
         "from": "2026-12-01",
@@ -771,7 +772,8 @@
           "per": "phase",
           "minTxn": 500,
           "cards": [
-            "hs-cuhk"
+            "hs-cuhk",
+            "hs-enjoy"
           ],
           "excludePayment": [
             "ewallet",
@@ -818,6 +820,24 @@
           "say": {
             "goal": "HK$6,000 this month",
             "get": "$100 +FUN Dollars"
+          },
+          "cardTerms": {
+            "hs-enjoy": {
+              "reward": {
+                "units": 20000,
+                "unit": "YUU"
+              },
+              "rebate": "20,000 yuu Points",
+              "say": {
+                "goal": "HK$6,000 this month",
+                "get": "20,000 yuu Points (HK$100)"
+              },
+              "excludeCategory": [
+                "insurance",
+                "tax"
+              ],
+              "excludeMerchant": []
+            }
           }
         },
         {
@@ -828,7 +848,8 @@
           "per": "phase",
           "minTxn": 500,
           "cards": [
-            "hs-cuhk"
+            "hs-cuhk",
+            "hs-enjoy"
           ],
           "excludePayment": [
             "ewallet",
@@ -876,6 +897,25 @@
             "goal": "HK$12,000 this month",
             "get": "$400 +FUN Dollars",
             "more": "Instead of the $100."
+          },
+          "cardTerms": {
+            "hs-enjoy": {
+              "reward": {
+                "units": 80000,
+                "unit": "YUU"
+              },
+              "rebate": "80,000 yuu Points",
+              "say": {
+                "goal": "HK$12,000 this month",
+                "get": "80,000 yuu Points (HK$400)",
+                "more": "Instead of the 20,000 yuu Points (HK$100)."
+              },
+              "excludeCategory": [
+                "insurance",
+                "tax"
+              ],
+              "excludeMerchant": []
+            }
           }
         },
         {
@@ -887,7 +927,8 @@
           "per": "phase",
           "minTxn": 500,
           "cards": [
-            "hs-cuhk"
+            "hs-cuhk",
+            "hs-enjoy"
           ],
           "excludePayment": [
             "ewallet",
@@ -954,6 +995,25 @@
             "goal": "HK$6,000 at restaurants or online this month",
             "get": "$200 +FUN Dollars",
             "more": "Hong Kong restaurants, not in hotels."
+          },
+          "cardTerms": {
+            "hs-enjoy": {
+              "reward": {
+                "units": 40000,
+                "unit": "YUU"
+              },
+              "rebate": "40,000 yuu Points (if Reward 1 met)",
+              "say": {
+                "goal": "HK$6,000 at restaurants or online this month",
+                "get": "40,000 yuu Points (HK$200)",
+                "more": "Hong Kong restaurants, not in hotels."
+              },
+              "excludeCategory": [
+                "insurance",
+                "tax"
+              ],
+              "excludeMerchant": []
+            }
           }
         },
         {
@@ -964,7 +1024,8 @@
           "per": "period",
           "minTxn": 500,
           "cards": [
-            "hs-cuhk"
+            "hs-cuhk",
+            "hs-enjoy"
           ],
           "excludePayment": [
             "ewallet",
@@ -1011,6 +1072,24 @@
           "say": {
             "goal": "HK$60,000 for the whole winter",
             "get": "$800 +FUN Dollars"
+          },
+          "cardTerms": {
+            "hs-enjoy": {
+              "reward": {
+                "units": 160000,
+                "unit": "YUU"
+              },
+              "rebate": "160,000 yuu Points",
+              "say": {
+                "goal": "HK$60,000 for the whole winter",
+                "get": "160,000 yuu Points (HK$800)"
+              },
+              "excludeCategory": [
+                "insurance",
+                "tax"
+              ],
+              "excludeMerchant": []
+            }
           }
         }
       ],
@@ -1018,7 +1097,8 @@
       "sources": [
         "Hang Seng terms 'Winter Spending Rewards' T&C_EN (11/2026) (PDF read 19 Dec 2026)",
         "https://www.hangseng.com/cms/emkt/pmo/grp05/p52/chi/pdf/Winter%20Spending%20Rewards%20TnC%201126.pdf",
-        "https://www.mrmiles.hk/hangseng-winter/"
+        "https://www.mrmiles.hk/hangseng-winter/",
+        "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
       ],
       "flags": [
         {
@@ -1052,7 +1132,16 @@
         "notes": [
           "Only purchases of HK$500 or more count.",
           "Insurance, tax, tuition, bills, e-wallets and Octopus don’t count."
-        ]
+        ],
+        "cardTerms": {
+          "hs-enjoy": {
+            "get": "Up to 120,000 yuu Points (HK$600) a month, and 160,000 yuu Points (HK$800) more for the whole winter",
+            "notes": [
+              "Only purchases of HK$500 or more count.",
+              "Insurance, tax, bills, e-wallets and Octopus don’t count."
+            ]
+          }
+        }
       }
     },
     {
@@ -1638,7 +1727,8 @@
       "bank": "Hang Seng",
       "title": "Hang Seng online tax payment rewards 2026/27",
       "cards": [
-        "hs-cuhk"
+        "hs-cuhk",
+        "hs-enjoy"
       ],
       "period": {
         "from": "2026-11-25",
@@ -1660,7 +1750,8 @@
           "target": 5000,
           "per": "period",
           "cards": [
-            "hs-cuhk"
+            "hs-cuhk",
+            "hs-enjoy"
           ],
           "excludePayment": [
             "ewallet",
@@ -1690,7 +1781,8 @@
           "target": 10000,
           "per": "period",
           "cards": [
-            "hs-cuhk"
+            "hs-cuhk",
+            "hs-enjoy"
           ],
           "onlyCategory": [
             "tax"
@@ -1726,6 +1818,40 @@
           "rebate": "$80 +FUN ($150 at 50k · $250 at 100k · $350 at 200k · $700 at 300k), plus $100 if you pay 50k by 10 Jan 2027",
           "say": {
             "of": "of tax"
+          },
+          "cardTerms": {
+            "hs-enjoy": {
+              "reward": {
+                "units": 16000,
+                "unit": "YUU"
+              },
+              "rebate": "16,000 yuu Points (30,000 yuu Points at 50k · 50,000 yuu Points at 100k · 70,000 yuu Points at 200k · 140,000 yuu Points at 300k), plus 20,000 yuu Points if you pay 50k by 10 Jan 2027",
+              "tiers": [
+                [
+                  10000,
+                  16000
+                ],
+                [
+                  50000,
+                  30000
+                ],
+                [
+                  100000,
+                  50000
+                ],
+                [
+                  200000,
+                  70000
+                ],
+                [
+                  300000,
+                  140000
+                ]
+              ],
+              "say": {
+                "of": "of tax"
+              }
+            }
           }
         }
       ],
@@ -1735,7 +1861,8 @@
         "https://www.hangseng.com/cms/emkt/pmo/grp05/p65/chi/index.html",
         "https://www.mrmiles.hk/tax/",
         "https://flyformiles.hk/89360/%E6%81%92%E7%94%9F%E4%BF%A1%E7%94%A8%E5%8D%A1%E4%BA%A4%E7%A8%85%E5%84%AA%E6%83%A02025-2026",
-        "https://pandafreedom.com/hang-seng-card-tax-payment/"
+        "https://pandafreedom.com/hang-seng-card-tax-payment/",
+        "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
       ],
       "flags": [
         {
@@ -1759,7 +1886,18 @@
           "You also need HK$5,000 of other spending.",
           "Pay HK$50,000 of tax by 10 Jan 2027 for $100 more.",
           "Paid by the end of June 2027."
-        ]
+        ],
+        "cardTerms": {
+          "hs-enjoy": {
+            "get": "From 16,000 yuu Points (HK$80) for paying tax by card",
+            "notes": [
+              "Pay the tax with your card in the Hang Seng app or e-Banking.",
+              "You also need HK$5,000 of other spending.",
+              "Pay HK$50,000 of tax by 10 Jan 2027 for 20,000 yuu Points (HK$100) more.",
+              "Paid by the end of June 2027."
+            ]
+          }
+        }
       }
     },
     {
@@ -1767,7 +1905,8 @@
       "bank": "Hang Seng",
       "title": "Hang Seng Visa insurance and bill payment rewards",
       "cards": [
-        "hs-cuhk"
+        "hs-cuhk",
+        "hs-enjoy"
       ],
       "period": {
         "from": "2026-11-01",
@@ -1807,7 +1946,8 @@
           "target": 500,
           "per": "phase",
           "cards": [
-            "hs-cuhk"
+            "hs-cuhk",
+            "hs-enjoy"
           ],
           "anyRegion": true,
           "excludeCategory": [
@@ -1836,7 +1976,8 @@
           "target": 10000,
           "per": "period",
           "cards": [
-            "hs-cuhk"
+            "hs-cuhk",
+            "hs-enjoy"
           ],
           "onlyCategory": [
             "insurance"
@@ -1868,6 +2009,36 @@
                 "$1,000 +FUN Dollars"
               ]
             ]
+          },
+          "cardTerms": {
+            "hs-enjoy": {
+              "reward": {
+                "units": 10000,
+                "unit": "YUU"
+              },
+              "rebate": "10,000 yuu Points (20,000 yuu Points at 30k · 100,000 yuu Points at 100k · 200,000 yuu Points at 250k)",
+              "say": {
+                "of": "of insurance",
+                "steps": [
+                  [
+                    10000,
+                    "10,000 yuu Points (HK$50)"
+                  ],
+                  [
+                    30000,
+                    "20,000 yuu Points (HK$100)"
+                  ],
+                  [
+                    100000,
+                    "100,000 yuu Points (HK$500)"
+                  ],
+                  [
+                    250000,
+                    "200,000 yuu Points (HK$1,000)"
+                  ]
+                ]
+              }
+            }
           }
         },
         {
@@ -1878,7 +2049,8 @@
           "target": 1500,
           "per": "phase",
           "cards": [
-            "hs-cuhk"
+            "hs-cuhk",
+            "hs-enjoy"
           ],
           "onlyCategory": [
             "bills"
@@ -1899,12 +2071,27 @@
             "goal": "HK$1,500 of bills this month",
             "get": "0.4% back on bills",
             "more": "2% if you do it every month from Nov to Jan. Up to $50 +FUN Dollars."
+          },
+          "cardTerms": {
+            "hs-enjoy": {
+              "reward": {
+                "units": 10000,
+                "unit": "YUU"
+              },
+              "rebate": "0.4%, or 2% if you do it every month from Nov to Jan (max 10,000 yuu Points)",
+              "say": {
+                "goal": "HK$1,500 of bills this month",
+                "get": "0.4% back on bills",
+                "more": "2% if you do it every month from Nov to Jan. Up to 10,000 yuu Points (HK$50)."
+              }
+            }
           }
         }
       ],
       "credit": "Also needs HK$500 of eligible retail spending: once from 1 Nov 2026 to 31 Jan 2027 for the insurance reward, and in the same month for the bill reward. Insurers, tax, brokers and bank or card payments are not bills. Credited in April 2027.",
       "sources": [
-        "https://www.hangseng.com/cms/emkt/pmo/grp05/p08/eng/index.html"
+        "https://www.hangseng.com/cms/emkt/pmo/grp05/p08/eng/index.html",
+        "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
       ],
       "flags": [
         {
@@ -1927,7 +2114,17 @@
           "Pay bills through Hang Seng e-Banking. Tax and card payments aren’t bills.",
           "You also need HK$500 of shop spending: once for insurance, every month for bills.",
           "Paid in April 2027."
-        ]
+        ],
+        "cardTerms": {
+          "hs-enjoy": {
+            "get": "Up to 200,000 yuu Points (HK$1,000) for insurance, and 10,000 yuu Points (HK$50) a month for bills",
+            "notes": [
+              "Pay bills through Hang Seng e-Banking. Tax and card payments aren’t bills.",
+              "You also need HK$500 of shop spending: once for insurance, every month for bills.",
+              "Paid in April 2027."
+            ]
+          }
+        }
       }
     },
     {
@@ -2584,6 +2781,44 @@
           "Fortress, AEON, Donki, YATA and listed online shops count too."
         ]
       }
+    },
+    {
+      "id": "hs-enjoy-dining-2027",
+      "bank": "Hang Seng",
+      "title": "Hang Seng enJoy restaurant discounts",
+      "cards": [
+        "hs-enjoy"
+      ],
+      "period": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "register": {
+        "required": false
+      },
+      "requirements": [],
+      "credit": null,
+      "sources": [
+        "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/enjoy_YRO_2027_TNC_EN.pdf",
+        "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
+      ],
+      "flags": [],
+      "checked": {
+        "source": "bank terms",
+        "on": "2027-01-02"
+      },
+      "page": {
+        "name": "Restaurants and IKEA",
+        "get": "Money off at Maxim’s, Pizza Hut, KFC, Starbucks and more",
+        "notes": [
+          "Not counted when cards are compared, because each has its own conditions. Ask before you order.",
+          "Maxim’s Chinese restaurants: up to 40% off à la carte dinner on Thursdays, and half price on a set dinner from Friday to Sunday.",
+          "Pizza Hut: 10% off à la carte, eating in or taking away, except around public holidays.",
+          "KFC: 5% off from Monday to Friday, except public holidays. Order at the counter or kiosk.",
+          "Starbucks: a free tall drink on Sundays when you spend HK$100.",
+          "IKEA: free delivery on the 1st and 3rd Wednesday when you spend HK$3,500 in store."
+        ]
+      }
     }
   ],
   "watch": [
@@ -3181,6 +3416,151 @@
           "First come, first served."
         ]
       }
+    },
+    {
+      "id": "hs-enjoy-wellcome-2027",
+      "bank": "Hang Seng",
+      "title": "8% off on enJoy days",
+      "merchant": [
+        "wellcome",
+        "惠康",
+        "market place",
+        "3hreesixty",
+        "oliver's",
+        "oliver’s"
+      ],
+      "cards": [
+        "hs-enjoy"
+      ],
+      "unit": "YUU",
+      "period": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "register": {
+        "required": false
+      },
+      "type": "dayDiscount",
+      "rate": 0.08,
+      "monthDays": [
+        3,
+        13,
+        23
+      ],
+      "min": 100,
+      "credit": null,
+      "sources": [
+        "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/enjoy_YRO_2027_TNC_EN.pdf",
+        "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
+      ],
+      "flags": [],
+      "checked": {
+        "source": "bank terms",
+        "on": "2027-01-02"
+      },
+      "page": {
+        "name": "Wellcome and Market Place",
+        "get": "8% off on the 3rd, 13th and 23rd of each month",
+        "notes": [
+          "Spend HK$100 or more in one purchase, or HK$600 online.",
+          "3hreesixty and Oliver’s count too.",
+          "Vouchers, Octopus top-ups, stage 1 baby formula and SIM cards don’t count."
+        ]
+      },
+      "minOnline": 600
+    },
+    {
+      "id": "hs-enjoy-mannings-2027",
+      "bank": "Hang Seng",
+      "title": "6% off on enJoy days",
+      "merchant": [
+        "mannings",
+        "萬寧",
+        "gnc"
+      ],
+      "cards": [
+        "hs-enjoy"
+      ],
+      "unit": "YUU",
+      "period": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "register": {
+        "required": false
+      },
+      "type": "dayDiscount",
+      "rate": 0.06,
+      "monthDays": [
+        1,
+        20
+      ],
+      "min": 0,
+      "credit": null,
+      "sources": [
+        "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/enjoy_YRO_2027_TNC_EN.pdf",
+        "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
+      ],
+      "flags": [],
+      "checked": {
+        "source": "bank terms",
+        "on": "2027-01-02"
+      },
+      "page": {
+        "name": "Mannings and GNC",
+        "get": "6% off on the 1st and 20th of each month",
+        "notes": [
+          "On mannings.com.hk it runs from 6am to 11:59pm.",
+          "Prescriptions, vouchers, stage 1 baby formula and fixed-price items don’t count."
+        ]
+      }
+    },
+    {
+      "id": "hs-enjoy-7eleven-2027",
+      "bank": "Hang Seng",
+      "title": "5% off on enJoy days",
+      "merchant": [
+        "7-eleven",
+        "7-11",
+        "7 eleven"
+      ],
+      "cards": [
+        "hs-enjoy"
+      ],
+      "unit": "YUU",
+      "period": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "register": {
+        "required": false
+      },
+      "type": "dayDiscount",
+      "rate": 0.05,
+      "monthDays": [
+        8,
+        18
+      ],
+      "min": 0,
+      "credit": null,
+      "sources": [
+        "https://www.hangseng.com/content/dam/wpb/hase/emkt/cac/enjoy_YRO_2027_TNC_EN.pdf",
+        "https://www.hangseng.com/cms/emkt/pmo/grp06/p13/eng/index.html"
+      ],
+      "flags": [],
+      "checked": {
+        "source": "bank terms",
+        "on": "2027-01-02"
+      },
+      "page": {
+        "name": "7-Eleven",
+        "get": "5% off on the 8th and 18th of each month",
+        "notes": [
+          "Online, type in your card. Apple Pay and Google Pay don’t count there.",
+          "Cigarettes, vouchers, Octopus top-ups, bills, SIM cards and baby formula don’t count."
+        ]
+      },
+      "onlineNeedsCard": true
     }
   ]
 }

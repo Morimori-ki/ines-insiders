@@ -55,6 +55,7 @@ const RATES = {
   "hsbc-everymile": ["RCE", 1, 50], // $1 = 20 miles, on this card only
   "amex-explorer": ["AEP", 300, 18000], // 3,000 points = HK$10, 18,000 points = 1,000 miles
   "hs-cuhk": ["FUN", 1, 0],
+  "hs-enjoy": ["YUU", 200, 0], // 200 yuu Points = HK$1, no miles
   "citi-pm": ["MILE", 205 / 12, 1000], // counted in miles: 12 points = 1 mile, 205 points = HK$1
   "citi-rewards": ["CPT", 270, 15000], // 15 points = 1 mile, 270 points = HK$1
   "dbs-black": ["DBSB", 1, 48], "dbs-eminent-vs": ["DBSE", 1, 72], "dbs-eminent-pt": ["DBSE", 1, 72],
@@ -213,7 +214,7 @@ for (const c of parseSet.cases) {
 }
 
 // Miles and cash rates: the amounts the banks publish, typed out by hand (read 25 Dec 2026), and a source for every rate.
-const PUBLISHED = { RC: [10, 1], RCE: [20, 1], AEP: [1000, 18000], MILE: [1500, 1500], CPT: [1200, 18000], DBSB: [1000, 48], DBSE: [1000, 72], CXM: [1, 1], FUN: [0, 1], SCC: [0, 1], KD: [0, 1] }; // [miles, units]
+const PUBLISHED = { RC: [10, 1], RCE: [20, 1], AEP: [1000, 18000], MILE: [1500, 1500], CPT: [1200, 18000], DBSB: [1000, 48], DBSE: [1000, 72], CXM: [1, 1], FUN: [0, 1], YUU: [0, 200], SCC: [0, 1], KD: [0, 1] }; // [miles, units]
 for (const [id, u] of Object.entries(rules.units)) {
   const [miles, units] = PUBLISHED[id] || [];
   check("unit " + id, "miles rate", units > 0 && Math.abs(u.miles * units - miles) < 0.001, "got " + u.miles);
@@ -458,6 +459,52 @@ for (const [text, near] of [["600 Uniqlue in store", "Uniqlo"], ["300 unqilo", "
   ["300 mango", ""], ["250 Maison", ""], ["100 Zaras", ""], ["88 Market", ""], ["200 Agnes b", ""], ["50 Circle K", ""], ["300 Cotton On", ""], ["400 Nike", ""], ["100 parking", ""]]) {
   const r = P.quickParse(text);
   check("near: " + text, near ? "asks about " + near : "asks nothing", (r.near || "") === near && (!near || (r.merchantGuess && r.merchant !== near)), JSON.stringify(r));
+}
+
+// Hang Seng enJoy (Agnes, 2 Jan 2027). Worked out by hand from the yuu Reward terms (08/2026) and the year-round discount terms (2026-2027).
+{
+  const EJ = "hs-enjoy", CU = "hs-cuhk", hkd = { region: "hk", currency: "hkd", channel: "instore" };
+  const run = (p, o) => E.recommend(rules, Object.assign({ date: "2027-01-05" }, hkd, p), (o || {}).w || [EJ], (o || {}).hist || [], { promos, registrations: (o || {}).regs || {} })[0];
+  const is = (label, got, want) => check("enJoy", label, Math.abs(got - want) < 0.006, "want " + want + " got " + got);
+  const spend = (label, p, units, net) => { const x = run(p); is(label + " points", x.units, units); is(label + " net", x.net, net); };
+  spend("other shops 1X", { merchant: "Uniqlo", category: "shopping", amount: 400 }, 400, 2);
+  spend("Maxim's 4X", { merchant: "Maxim's", category: "dining", amount: 500 }, 2000, 10);
+  spend("KFC online 4X", { merchant: "KFC", category: "dining", channel: "online", amount: 100 }, 400, 2);
+  spend("Wellcome 3X", { merchant: "Wellcome", category: "supermarket", amount: 600 }, 1800, 9);
+  spend("Genki Sushi 2X", { merchant: "Genki Sushi", category: "dining", amount: 300 }, 600, 3);
+  spend("Shell 2X", { merchant: "Shell", amount: 500 }, 1000, 5);
+  spend("overseas 1X less 1.95%", { merchant: "Starbucks", category: "dining", region: "overseas", currency: "fx", fxCurrency: "GBP", amount: 1000 }, 1000, -14.5); // 5 - 19.50; the 4X is Hong Kong only
+  spend("HKD charged abroad less 1%", { region: "overseas", channel: "online", amount: 1000 }, 1000, -5);
+  spend("Octopus auto top-up", { payment: "octopus", amount: 500 }, 500, 2.5);
+  for (const [l, p] of [["e-Banking bill", { payment: "billpay", category: "bills" }], ["tax", { payment: "billpay", category: "tax" }], ["e-wallet top-up", { payment: "ewallet_topup" }]]) spend(l, Object.assign({ amount: 1000 }, p), 0, 0);
+  check("enJoy", "AlipayHK is marked unclear", run({ payment: "ewallet", amount: 100 }).unsure.length === 1);
+  check("enJoy", "yuu tip at Wellcome, none at Uniqlo", run({ merchant: "Wellcome", amount: 100 }).tips.length === 1 && run({ merchant: "Uniqlo", amount: 100 }).tips.length === 0);
+  // Discount days: points are earned on what is left. Wellcome HK$500 on the 13th: 40 off, 460 x 3 = 1,380 points = 6.90
+  const day = (label, date, p, net) => is(label, run(Object.assign({ date }, p)).net, net);
+  const W = { merchant: "Wellcome", category: "supermarket" };
+  day("Wellcome on the 13th", "2027-01-13", Object.assign({ amount: 500 }, W), 46.9);
+  day("Wellcome on the 14th", "2027-01-14", Object.assign({ amount: 500 }, W), 7.5);
+  day("Wellcome under HK$100 on the 3rd", "2027-02-03", Object.assign({ amount: 99 }, W), 1.49);
+  day("Wellcome online HK$500 on the 23rd", "2027-01-23", Object.assign({ amount: 500, channel: "online" }, W), 7.5);
+  day("Wellcome online HK$600 on the 23rd", "2027-01-23", Object.assign({ amount: 600, channel: "online" }, W), 56.28); // 48 + 552 x 0.015
+  day("Mannings on the 20th", "2027-01-20", { merchant: "Mannings", category: "shopping", amount: 200 }, 14.82); // 12 + 188 x 0.015
+  day("7-Eleven on the 8th", "2027-01-08", { merchant: "7-Eleven", amount: 100 }, 6.425); // 5 + 95 x 0.015
+  day("7-Eleven online by Apple Pay on the 8th", "2027-01-08", { merchant: "7-Eleven", channel: "online", mobile: true, amount: 100 }, 1.5);
+  const hint = (run(Object.assign({ amount: 500 }, W)).merchantOffers.find((o) => o.id === "hs-enjoy-wellcome-2027") || {}).hint;
+  check("enJoy", "other days say when", hint === "8% off here on the 3rd, 13th and 23rd of each month.", hint);
+  // Winter: enJoy and CUHK spending adds up (cl. 13); $1 +FUN = 200 yuu Points
+  const win = { "hs-winter-2026": "2027-01-01" }, T = (w, hist, p, regs) => E.targetsFor(promos, hist, w, regs || win, Object.assign({ date: "2027-01-05" }, hkd, p), rules);
+  const t1 = T([EJ], [], { amount: 6000, merchant: "Uniqlo" }).find((t) => t.req === "r1-6k");
+  check("enJoy", "winter HK$6,000 pays 20,000 yuu", t1 && t1.gain.units === 20000 && t1.gain.unit === "YUU" && t1.gain.value === 100, JSON.stringify(t1));
+  const prior = [{ date: "2027-01-02", card: CU, amount: 4000, region: "hk", currency: "hkd" }], t2 = T([CU, EJ], prior, { amount: 2000 }).find((t) => t.req === "r1-6k");
+  check("enJoy", "winter adds up across both cards", t2 && t2.spent === 4000 && t2.cards.length === 2 && t2.gain.value === 100, JSON.stringify(t2));
+  const tu = (c) => T([c], [], { amount: 1000, category: "tuition" }).some((t) => t.promo === "hs-winter-2026");
+  check("enJoy", "tuition counts for winter on enJoy, not on CUHK", tu(EJ) && !tu(CU));
+  // Tax HK$10,000 on CUHK ($80), then HK$40,000 on enJoy takes the total to HK$50,000 ($150): $70 more = 14,000 points
+  const tr = { "hs-visa-tax-2026": "2026-12-01" }, tax = { category: "tax", payment: "billpay" };
+  const t3 = T([CU, EJ], [Object.assign({ date: "2026-12-10", card: CU, amount: 10000 }, tax)], Object.assign({ amount: 40000 }, tax), tr).find((t) => t.cards[0] === EJ && t.req === "tax10k");
+  check("enJoy", "tax across +FUN and yuu cards", t3 && t3.gain.units === 14000 && t3.gain.value === 70, JSON.stringify(t3));
+  for (const [text, name] of [["simplylife dinner 300", "Simply Life"], ["Shanghai Garden dinner 800", "Shanghai Garden"], ["東海堂 200", "Arome Bakery"]]) { const q = P.quickParse(text); check("enJoy", text, q.merchant === name && q.region !== "overseas" && q.category === "dining", JSON.stringify(q)); }
 }
 
 // HSBC EveryMile and Amex Explorer (Agnes, 27 Dec 2026). Every number is worked out by hand from the terms.

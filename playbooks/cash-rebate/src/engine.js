@@ -422,9 +422,11 @@
   // Returns the extra this purchase earns from one merchant offer on one card, given earlier purchases.
   // Types: perTxnTier (one-off amount per single purchase tier), pctThreshold (% once total spend passes
   // a threshold, optional weekend extra), tieredCumulative (% by total-spend tier, capped), instantDiscount (HK$ off).
+  // dayDiscount: a % off at the till on fixed days of the month (Hang Seng enJoy at Wellcome, Mannings, 7-Eleven).
   // cardTerms: one card's own limits inside a shared offer (HSBC EveryMile's are lower).
   const topCard = (list) => { const by = {}; for (const t of list) by[t.card] = (by[t.card] || 0) + t.amount; return Object.keys(by).sort((a, b) => by[b] - by[a])[0] || null; };
   const termsOn = (mo, cardId) => Object.assign({}, mo, (mo.cardTerms || {})[cardId]);
+  const dayList = (days) => days.map((d) => d + (d % 10 === 1 && d !== 11 ? "st" : d % 10 === 2 && d !== 12 ? "nd" : d % 10 === 3 && d !== 13 ? "rd" : "th")).join(", ").replace(/, ([^,]*)$/, " and $1");
   const offerName = (mo) => (mo.page || {}).name || mo.title; // the name the Offers page uses
   // Purchases that add up toward a single-shop offer, from one date to another.
   function shopSpend(mo, history, since, date) {
@@ -545,6 +547,14 @@
       }
       return out;
     }
+    if (mo.type === "dayDiscount") {
+      if (mo.onlineNeedsCard && p.channel === "online" && p.mobile) return null;
+      const min = (p.channel === "online" && mo.minOnline) || mo.min || 0, off = Math.round(mo.rate * 100) + "%";
+      if (!mo.monthDays.includes(Number(date.slice(8)))) { if (p.amount >= min) out.hint = off + " off here on the " + dayList(mo.monthDays) + " of each month."; }
+      else if (p.amount < min) out.hint = "Spend HK$" + min + " in one purchase to get " + off + " off here today.";
+      else out.hkd = round2(p.amount * mo.rate);
+      return out;
+    }
     if (mo.type === "sameDayTier") {
       // Same-day total on one card at this merchant; every tier reached that day pays once (tiers add up).
       const day = prior.filter((t) => t.card === card.id && DAY(t.date) === date).reduce((a, t) => a + t.amount, 0);
@@ -638,6 +648,7 @@
         if (o.hkd && p.amount) { // rewards accrue on the amount paid after the discount
           const k = (p.amount - o.hkd) / p.amount, cut = r.value * (1 - k);
           r.units = round2(r.units * k); r.unitsExact *= k; r.value = round2(r.value - cut); r.net = round2(r.net - cut);
+          r.lines = r.lines.map((l) => (l.merchantOffer ? l : Object.assign({}, l, { units: l.units * k, spend: l.spend * k })));
         }
         r.value = round2(r.value + v); r.net = round2(r.net + v);
         r.netRate = p.amount ? r.net / p.amount : 0;
@@ -702,7 +713,8 @@
     return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
   }
 
-  function reqCounts(req, t, registrations) {
+  function reqCounts(req0, t, registrations) {
+    const req = termsOn(req0, t.card); // a card can have its own exclusions (tuition counts toward Hang Seng's winter offer on enJoy, not on CUHK)
     if (req.cards && !req.cards.includes(t.card)) return false;
     const pay = t.payment || "card";
     if (req.excludePayment && req.excludePayment.includes(pay)) return false;
@@ -872,9 +884,10 @@
     const from = regSince && regSince > r.window.from ? regSince : r.window.from;
     const prior = (history || []).map(norm).filter((t) => DAY(t.date) >= from && DAY(t.date) <= r.window.to && t !== p && reqCounts(req, t, registrations));
     const after = [...prior, Object.assign({}, p, { card: cardId })], lead = topCard(prior) || cardId, leadAfter = topCard(after);
-    const at = (sum, c) => termsOn(req, c).tiers.reduce((u, [min, units]) => (sum >= min ? units : u), 0);
-    const reward = termsOn(req, leadAfter).reward, unit = reward.unit, val = (u) => round2(u * (rules ? unitValue(rules, unit) : 1));
-    const u = Math.max(0, at(r.spent + p.amount, leadAfter) - at(r.spent, lead));
+    const reward = termsOn(req, leadAfter).reward, unit = reward.unit, worth = (x) => (rules ? unitValue(rules, x) : 1) || 1, val = (u) => round2(u * (rules ? unitValue(rules, unit) : 1));
+    // in HK$ first, because two cards can be paid in different units (+FUN Dollars and yuu Points)
+    const at = (sum, c) => { const q = termsOn(req, c); return q.tiers.reduce((u, [min, units]) => (sum >= min ? units : u), 0) * worth(q.reward.unit); };
+    const u = round2(Math.max(0, at(r.spent + p.amount, leadAfter) - at(r.spent, lead)) / worth(unit));
     if (u > 0) return { kind: "complete", units: u, unit, value: val(u) };
     if (r.done || p.amount >= r.left) return { kind: "progress", units: 0, unit, value: 0 };
     const s = round2(reward.units * Math.min(1, p.amount / r.target));
@@ -912,9 +925,10 @@
         const cards = wallet.filter((c) => reqCounts(req, Object.assign({}, pNorm, { card: c }), registrations));
         if (!cards.length) continue;
         // a card with its own tiers (EveryMile and tax): its own gain, added up with tax on the other cards
-        const special = req.cardTerms ? cards.filter((c) => req.cardTerms[c]) : [];
+        // without tiers every card's reward is worth the same HK$: one target, in the units of the only card held, or the shared ones
+        const special = req.cardTerms && req.tiers ? cards.filter((c) => req.cardTerms[c]) : [], mine = (req.cards || []).filter((c) => wallet.includes(c)), reqOwn = mine.length === 1 ? termsOn(req, mine[0]) : req;
         for (const group of [cards.filter((c) => !special.includes(c)), ...special.map((c) => [c])].filter((g) => g.length)) {
-        const gain = req.cardTerms ? sharedTierGain(req, r, pNorm, group[0], history, rules, regSince, registrations, start) : targetGain(req, r, pNorm, history, req.cards || wallet, rules, regSince, registrations, startOf(starts, o.id, r.id + ":bonus", r.window.from, r.window.to, since));
+        const gain = req.cardTerms && req.tiers ? sharedTierGain(req, r, pNorm, group[0], history, rules, regSince, registrations, start) : targetGain(reqOwn, r, pNorm, history, req.cards || wallet, rules, regSince, registrations, startOf(starts, o.id, r.id + ":bonus", r.window.from, r.window.to, since));
         if (r.done && !gain.units) continue;
         const t = { promo: o.id, title: o.title, req: r.id, track, spend: r.spend || r.label, rebate: r.rebate || "", spent: r.spent, target: r.target, left: r.left, until: r.window.to, cards: group, gain };
         // a second condition (other spending, for the tax offers) that isn't met yet: the reward isn't certain
