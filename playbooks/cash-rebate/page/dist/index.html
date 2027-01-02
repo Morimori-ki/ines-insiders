@@ -2513,7 +2513,7 @@ function renderLedger() {
     return Object.values(by).map((o) => "<li><strong>" + esc(o.title) + "</strong>" + (o.reg ? "" : ' <span class="warn">— not registered yet</span>') + "<ul>" + o.reqs.map((q) => "<li>" + esc(q) + "</li>").join("") + "</ul></li>").join("");
   };
   const checked = (r) => { const us = ((RULES.units[r.unit] || {}).sources || [])[0], c = RULES.cards.find((x) => x.id === r.card), src = c && c.earn.map((e) => (e.sources || [])[0]).find((u) => /^https:/.test(u || "")); return '<p class="small mute">Checked ' + esc(exNiceDate(RULES.verifiedOn).replace(/^\w+, /, "")) + (src ? ' · <a href="' + esc(src) + '" target="_blank" rel="noopener">Rates</a>' : "") + (us ? ' · <a href="' + esc(us) + '" target="_blank" rel="noopener">Reward terms</a>' : "") + "</p>"; };
-  const more = (body) => '<details class="more"><summary>How this is worked out</summary>' + body + "</details>";
+  const more = (body) => '<details class="more"><summary>How this works</summary>' + body + "</details>";
 
   // The big number: what you get after fees, plus any spend-target bonus this purchase earns with this card.
   const tgMine = bestPer(tg.filter((t) => t.cards.includes(w.card) && t.gain && worth(t) > 0));

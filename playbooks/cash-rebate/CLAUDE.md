@@ -125,6 +125,8 @@ Facts, not advice. Bank terms decide what is paid. Never register, pay or log in
 
 **All purchases**, a button under the wheel, lists every purchase in every month, newest first, by day (`exAllList`). Top-ups are in it, marked as not in the spending. Agnes: "add a button which let me check all trsacktion chronoilogically".
 
+**Words:** "How this is worked out" under the card pick is now **"How this works"** (Agnes asked). Older entries below use the old words.
+
 **Do not revert:** Trip isn't in the switch all year. Agnes: "someone only travel once a year then you have this by trip tab there all around 365 days". Trips don't go back under the month. Agnes, seeing them above "Paid with": "This feels a but weird when you have the paid with at the bottom as well". A trip is never a category, and never identified by its name. Totals add up `share` and leave out top-ups, like the month. The engine never reads `trip`. A statement import keeps the trip of the entry it replaces.
 
 **Known limit:** a Hong Kong bill dated during a trip counts until it's taken out. Totals use the HK$ amount logged, so a card's foreign currency fee isn't in them. UX review: project files `ux-design/reviews/moolah-trips-2027-01-02/`.
