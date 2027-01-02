@@ -7,6 +7,7 @@ A personal AI agent built on Claude. It handles everyday jobs (money, chores, wo
 | Playbook | What it does | Status |
 |---|---|---|
 | [Moolah (cash rebate)](playbooks/cash-rebate/) | Picks the credit card that earns the most for a purchase in Hong Kong, after fees, caps and bank offers | Live · [open the app](https://morimori-ki.github.io/ines-insiders/cash-rebate/) |
+| [GTM](playbooks/gtm/) | Works out who an app is for, why they'd pick it, and when to open it to more people | Live |
 | Finance | Tracks where money goes, with a weekly spending summary to stay on budget | Planned |
 | Groceries | Deals and a weekly shopping plan | Planned |
 
@@ -22,6 +23,7 @@ A personal AI agent built on Claude. It handles everyday jobs (money, chores, wo
 CLAUDE.md              the agent: routing and standing rules
 playbooks/
   cash-rebate/         instructions, rules engine, card data, app
+  gtm/                 instructions, evidence check
 evals/
   checks/              automated tests
   test_sets/           hand-worked expected answers
@@ -35,6 +37,7 @@ Requires Node 18+.
 
 ```bash
 node evals/checks/cash_rebate.js
+node evals/checks/gtm.js
 ```
 
 ## Privacy
