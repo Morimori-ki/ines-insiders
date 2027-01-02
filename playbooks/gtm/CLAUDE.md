@@ -72,6 +72,14 @@ Ask of each advantage: if a good rival saw it today, what would stop them having
 4. When a post mentions the app, say that Ines made it.
 5. Give Ines the draft and say where it would go.
 
+## Job 7: size the opportunity
+
+1. Turn the target into a chain of filters (people, then owners, then heavy users). Official counts first, then industry data.
+2. Mark each step as a fact or a judgement. Give low, best and high, never one number alone.
+3. Show how the answer moves when the target changes, such as the age limit.
+4. End with what the app could win, next to a rival's real size. Say what is still unknown.
+5. Keep the sums in a script beside the evidence, so they can be rerun.
+
 ## Agent Handoff Log
 
 ### 2 Jan 2027: Claude (first version)
